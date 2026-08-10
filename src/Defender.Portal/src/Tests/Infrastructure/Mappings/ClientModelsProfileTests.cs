@@ -90,12 +90,14 @@ public class ClientModelsProfileTests
         Assert.Equal(ownerId, result.OwnerId);
         Assert.Equal(42, result.WalletNumber);
         Assert.Equal("EUR", result.DefaultCurrency);
+        var currencyAccounts = Assert.IsType<List<CurrencyAccountDto>>(result.CurrencyAccounts);
+
         Assert.Equal(
             [
                 ("EUR", 125),
                 ("USD", 375),
             ],
-            result.CurrencyAccounts!.Select(account => (account.Currency, account.Balance)));
+            currencyAccounts.Select(account => (account.Currency, account.Balance)));
     }
 
     [Fact]
