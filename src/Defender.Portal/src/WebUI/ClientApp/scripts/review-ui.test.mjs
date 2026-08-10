@@ -11,7 +11,14 @@ async function writeFixture(root, relativePath, source) {
   await writeFile(filePath, source, "utf8");
 }
 
-test("auditUi reports prohibited layout and feature color patterns while allowing Grid and theme fixtures", async () => {
+function rulesFor(violations, file) {
+  return violations
+    .filter((violation) => violation.file === `content/${file}`)
+    .map((violation) => violation.rule)
+    .sort();
+}
+
+test("auditUi rejects every prohibited layout, Box, custom-property, and feature color form", async () => {
   const fixtureRoot = await mkdtemp(path.join(os.tmpdir(), "portal-ui-review-"));
   const sourceRoot = path.join(fixtureRoot, "src");
 
@@ -19,28 +26,43 @@ test("auditUi reports prohibited layout and feature color patterns while allowin
     await Promise.all([
       writeFixture(sourceRoot, "content/StackFixture.tsx", 'import { Stack } from "@mui/material";\nexport const StackFixture = Stack;\n'),
       writeFixture(sourceRoot, "content/DeepStackFixture.tsx", 'import Stack from "@mui/material/Stack";\nexport const DeepStackFixture = Stack;\n'),
-      writeFixture(sourceRoot, "content/FlexFixture.tsx", 'export const flexStyle = { display: "flex" };\n'),
-      writeFixture(sourceRoot, "content/GridFixture.tsx", "export const gridStyle = { display: 'grid' };\n"),
-      writeFixture(sourceRoot, "content/ShrinkFixture.tsx", "export const shrinkStyle = { flexShrink: 0 };\n"),
-      writeFixture(sourceRoot, "content/ColorFixture.tsx", "export const accent = '#52d017';\n"),
-      writeFixture(sourceRoot, "content/CustomPropertyFixture.tsx", "export const accent = { '--portal-accent': '#52d017' };\n"),
+      writeFixture(sourceRoot, "content/ObjectDisplayFixture.tsx", 'export const style = { display: "flex", "display": \'grid\' };\n'),
+      writeFixture(sourceRoot, "content/TemplateDisplayFixture.tsx", "export const style = { display: `flex` };\n"),
+      writeFixture(sourceRoot, "content/JsxDisplayFixture.tsx", 'export const View = () => <Grid display="flex" />;\n'),
+      writeFixture(sourceRoot, "content/JsxStringExpressionDisplayFixture.tsx", 'export const View = () => <Grid display={"grid"} />;\n'),
+      writeFixture(sourceRoot, "content/JsxExpressionDisplayFixture.tsx", "export const View = () => <Grid display={`grid`} />;\n"),
+      writeFixture(sourceRoot, "content/FlexPropertiesFixture.tsx", "export const style = { flex: 1, flexGrow: 1, flexBasis: 0, flexDirection: 'column' };\nexport const View = () => <Grid flex={1} flexGrow={1} flexBasis={0} flexDirection=\"row\" />;\n"),
+      writeFixture(sourceRoot, "content/BoxLayoutFixture.tsx", 'export const View = () => <Box display="block" flexGrow={1} sx={{ display: "flex", flexDirection: "column" }} />;\n'),
+      writeFixture(sourceRoot, "content/RawCustomPropertyFixture.tsx", "export const style = { '--portal-accent': '#52d017' };\n"),
+      writeFixture(sourceRoot, "content/ComputedThemeCustomPropertyFixture.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main ?? getFallback() });\n"),
+      writeFixture(sourceRoot, "content/CustomPropertyWithColorFixture.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main, color: '#52d017' });\n"),
+      writeFixture(sourceRoot, "content/ColorFormsFixture.tsx", "export const style = { color: '#abc', backgroundColor: 'rgb(1, 2, 3)', borderColor: 'rgba(1, 2, 3, 0.5)', outlineColor: 'hsl(0 0% 0%)', fill: 'hsla(0, 0%, 0%, 0.5)', stroke: 'red', boxShadow: 'color(display-p3 1 0 0)', textShadow: 'rebeccapurple' };\n"),
       writeFixture(sourceRoot, "content/AllowedGrid.tsx", 'import { Grid } from "@mui/material";\nexport const AllowedGrid = () => <Grid container />;\n'),
-      writeFixture(sourceRoot, "content/ThemeCustomProperty.tsx", "export const accent = (theme) => ({ '--portal-accent': theme.palette.primary.main });\n"),
+      writeFixture(sourceRoot, "content/AllowedBox.tsx", 'export const AllowedBox = () => <Box component="section" position="absolute" />;\n'),
+      writeFixture(sourceRoot, "content/ThemeCustomProperty.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main });\n"),
       writeFixture(sourceRoot, "theme/portalTheme.ts", "export const accent = '#52d017';\n"),
       writeFixture(sourceRoot, "content/ColorFixture.test.ts", "export const accent = '#52d017';\n"),
     ]);
 
     const { auditUi } = await import(pathToFileURL(path.join(process.cwd(), "scripts/review-ui.mjs")).href);
     const violations = await auditUi(sourceRoot);
-    const rules = violations.map((violation) => violation.rule);
 
-    assert.deepEqual(rules.sort(), ["css-custom-property", "feature-color", "flex-shrink", "layout-display", "layout-display", "stack-import", "stack-import"].sort());
-    assert.equal(violations.some((violation) => violation.message.includes("Stack import")), true);
-    assert.equal(violations.some((violation) => violation.message.includes("display: 'flex'")), true);
-    assert.equal(violations.some((violation) => violation.message.includes("display: 'grid'")), true);
-    assert.equal(violations.some((violation) => violation.message.includes("flexShrink")), true);
-    assert.equal(violations.some((violation) => violation.message.includes("#52d017")), true);
-    assert.equal(violations.some((violation) => violation.message.includes("CSS custom property")), true);
+    assert.deepEqual(rulesFor(violations, "StackFixture.tsx"), ["stack-import"]);
+    assert.deepEqual(rulesFor(violations, "DeepStackFixture.tsx"), ["stack-import"]);
+    assert.deepEqual(rulesFor(violations, "ObjectDisplayFixture.tsx"), ["layout-display", "layout-display"]);
+    assert.deepEqual(rulesFor(violations, "TemplateDisplayFixture.tsx"), ["layout-display"]);
+    assert.deepEqual(rulesFor(violations, "JsxDisplayFixture.tsx"), ["layout-display"]);
+    assert.deepEqual(rulesFor(violations, "JsxStringExpressionDisplayFixture.tsx"), ["layout-display"]);
+    assert.deepEqual(rulesFor(violations, "JsxExpressionDisplayFixture.tsx"), ["layout-display"]);
+    assert.deepEqual(rulesFor(violations, "FlexPropertiesFixture.tsx"), Array(8).fill("flex-property"));
+    assert.deepEqual(rulesFor(violations, "BoxLayoutFixture.tsx"), ["box-layout", "box-layout", "box-layout", "box-layout", "flex-property", "flex-property", "layout-display"]);
+    assert.deepEqual(rulesFor(violations, "RawCustomPropertyFixture.tsx"), ["css-custom-property", "feature-color"]);
+    assert.deepEqual(rulesFor(violations, "ComputedThemeCustomPropertyFixture.tsx"), ["css-custom-property"]);
+    assert.deepEqual(rulesFor(violations, "CustomPropertyWithColorFixture.tsx"), ["feature-color"]);
+    assert.deepEqual(rulesFor(violations, "ColorFormsFixture.tsx"), Array(8).fill("feature-color"));
+    assert.deepEqual(rulesFor(violations, "AllowedGrid.tsx"), []);
+    assert.deepEqual(rulesFor(violations, "AllowedBox.tsx"), []);
+    assert.deepEqual(rulesFor(violations, "ThemeCustomProperty.tsx"), []);
   } finally {
     await rm(fixtureRoot, { force: true, recursive: true });
   }

@@ -2,8 +2,8 @@
 
 ## Layout and styling
 
-- Use Material UI `Grid` for every authored horizontal, vertical, or responsive layout. Do not import `Stack` or add `display: "flex"`, `display: "grid"`, or flex sizing properties in feature source.
-- Use `Box` only for semantic or visual wrappers and absolute overlays. It must not become a second layout system.
+- Use Material UI `Grid` for every authored horizontal, vertical, or responsive layout. Do not import `Stack`, add `display: "flex"` or `display: "grid"`, or use any `flex*` layout prop in feature source.
+- Use `Box` only for semantic or visual wrappers and absolute overlays. Do not give `Box` display or flex props, including through its `sx` prop; it must not become a second layout system.
 - Reuse an existing component when one fits. Extract a shared component when the same presentation pattern appears three or more times.
 - Use typed MUI theme tokens for colors, spacing, borders, radii, typography, and shadows. Feature source must not introduce literal colors.
 - CSS custom-property declarations are allowed only when their values come from the typed MUI theme.

@@ -6,7 +6,13 @@ import { fileURLToPath, pathToFileURL } from "node:url";
 const sourceExtensions = new Set([".js", ".jsx", ".ts", ".tsx"]);
 const ignoredDirectories = new Set(["build", "coverage", "dist", "node_modules"]);
 const hexColorPattern = /#[0-9a-fA-F]{3,8}\b/g;
+const colorFunctionPattern = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\s*\(/g;
 const customPropertyPattern = /["']?--[a-zA-Z0-9_-]+["']?\s*:\s*([^,}\n]+)/g;
+const namedColorPattern = /(?:["']?(?:--[a-zA-Z0-9_-]+|[a-zA-Z]*Color|(?:box|text)Shadow|fill|stroke)["']?)\s*:\s*["']([a-zA-Z]+)["']/g;
+const directThemeExpressionPattern = /^theme(?:\.[a-zA-Z_$][\w$]*|\[["'][^"'\]]+["']\])+$/u;
+const namedColors = new Set([
+  "aliceblue", "antiquewhite", "aqua", "aquamarine", "azure", "beige", "bisque", "black", "blanchedalmond", "blue", "blueviolet", "brown", "burlywood", "cadetblue", "chartreuse", "chocolate", "coral", "cornflowerblue", "cornsilk", "crimson", "cyan", "darkblue", "darkcyan", "darkgoldenrod", "darkgray", "darkgreen", "darkgrey", "darkkhaki", "darkmagenta", "darkolivegreen", "darkorange", "darkorchid", "darkred", "darksalmon", "darkseagreen", "darkslateblue", "darkslategray", "darkslategrey", "darkturquoise", "darkviolet", "deeppink", "deepskyblue", "dimgray", "dimgrey", "dodgerblue", "firebrick", "floralwhite", "forestgreen", "fuchsia", "gainsboro", "ghostwhite", "gold", "goldenrod", "gray", "green", "greenyellow", "grey", "honeydew", "hotpink", "indianred", "indigo", "ivory", "khaki", "lavender", "lavenderblush", "lawngreen", "lemonchiffon", "lightblue", "lightcoral", "lightcyan", "lightgoldenrodyellow", "lightgray", "lightgreen", "lightgrey", "lightpink", "lightsalmon", "lightseagreen", "lightskyblue", "lightslategray", "lightslategrey", "lightsteelblue", "lightyellow", "lime", "limegreen", "linen", "magenta", "maroon", "mediumaquamarine", "mediumblue", "mediumorchid", "mediumpurple", "mediumseagreen", "mediumslateblue", "mediumspringgreen", "mediumturquoise", "mediumvioletred", "midnightblue", "mintcream", "mistyrose", "moccasin", "navajowhite", "navy", "oldlace", "olive", "olivedrab", "orange", "orangered", "orchid", "palegoldenrod", "palegreen", "paleturquoise", "palevioletred", "papayawhip", "peachpuff", "peru", "pink", "plum", "powderblue", "purple", "rebeccapurple", "red", "rosybrown", "royalblue", "saddlebrown", "salmon", "sandybrown", "seagreen", "seashell", "sienna", "silver", "skyblue", "slateblue", "slategray", "slategrey", "snow", "springgreen", "steelblue", "tan", "teal", "thistle", "tomato", "transparent", "turquoise", "violet", "wheat", "white", "whitesmoke", "yellow", "yellowgreen",
+]);
 
 function isColorCheckExcluded(relativePath) {
   const normalizedPath = relativePath.split(path.sep).join("/");
@@ -53,6 +59,58 @@ function collectPatternViolations(violations, relativePath, source, pattern, rul
   }
 }
 
+function collectJsxAttributeViolations(violations, relativePath, source, attributeNamePattern, rule, message) {
+  const openingTagPattern = /<[A-Z][a-zA-Z0-9_.]*\b[^>]*>/g;
+  const attributePattern = new RegExp(`\\b(?:${attributeNamePattern})\\s*=`, "g");
+
+  for (const tagMatch of source.matchAll(openingTagPattern)) {
+    for (const attributeMatch of tagMatch[0].matchAll(attributePattern)) {
+      violations.push(createViolation(
+        relativePath,
+        source,
+        tagMatch.index + attributeMatch.index,
+        rule,
+        message,
+      ));
+    }
+  }
+}
+
+function collectBoxLayoutViolations(violations, relativePath, source) {
+  const boxTagPattern = /<Box\b[^>]*>/gs;
+  const boxAttributePattern = /\b(?:display|flex[a-zA-Z0-9_-]*)\s*=/g;
+  const boxSxPattern = /\bsx\s*=\s*{{([\s\S]*?)}}/g;
+  const boxSxLayoutPattern = /(?<![-\w])(?:["']?(?:display|flex[a-zA-Z0-9_-]*)["']?)\s*:/g;
+
+  for (const boxMatch of source.matchAll(boxTagPattern)) {
+    for (const attributeMatch of boxMatch[0].matchAll(boxAttributePattern)) {
+      violations.push(createViolation(
+        relativePath,
+        source,
+        boxMatch.index + attributeMatch.index,
+        "box-layout",
+        "Box layout props are prohibited. Use Grid for layout.",
+      ));
+    }
+
+    for (const sxMatch of boxMatch[0].matchAll(boxSxPattern)) {
+      for (const layoutMatch of sxMatch[1].matchAll(boxSxLayoutPattern)) {
+        violations.push(createViolation(
+          relativePath,
+          source,
+          boxMatch.index + sxMatch.index + sxMatch[0].indexOf(sxMatch[1]) + layoutMatch.index,
+          "box-layout",
+          "Box layout sx is prohibited. Use Grid for layout.",
+        ));
+      }
+    }
+  }
+}
+
+function isDirectThemeExpression(value) {
+  return directThemeExpressionPattern.test(value.trim());
+}
+
 function auditSource(relativePath, source) {
   const violations = [];
 
@@ -76,31 +134,38 @@ function auditSource(relativePath, source) {
     violations,
     relativePath,
     source,
-    /display\s*:\s*["']flex["']/g,
+    /(?<![-\w])(?:["']display["']|display)\s*:\s*["'`](?:flex|grid)["'`]/g,
     "layout-display",
-    "display: 'flex' is prohibited. Use Grid for layout.",
+    "display: 'flex' or display: 'grid' is prohibited. Use Grid for layout.",
   );
   collectPatternViolations(
     violations,
     relativePath,
     source,
-    /display\s*:\s*["']grid["']/g,
+    /\bdisplay\s*=\s*(?:["'`](?:flex|grid)["'`]|{\s*["'`](?:flex|grid)["'`]\s*})/g,
     "layout-display",
-    "display: 'grid' is prohibited. Use Grid for layout.",
+    "display: 'flex' or display: 'grid' is prohibited. Use Grid for layout.",
   );
   collectPatternViolations(
     violations,
     relativePath,
     source,
-    /flexShrink\s*:/g,
-    "flex-shrink",
-    "flexShrink is prohibited. Use Grid sizing and spacing props.",
+    /(?<![-\w])(?:["']?flex[a-zA-Z0-9_-]*["']?)\s*:/g,
+    "flex-property",
+    "flex layout properties are prohibited. Use Grid sizing and spacing props.",
   );
+  collectJsxAttributeViolations(
+    violations,
+    relativePath,
+    source,
+    "flex[a-zA-Z0-9_-]*",
+    "flex-property",
+    "flex layout props are prohibited. Use Grid sizing and spacing props.",
+  );
+  collectBoxLayoutViolations(violations, relativePath, source);
 
-  const customPropertyLines = new Set();
   for (const match of source.matchAll(customPropertyPattern)) {
-    customPropertyLines.add(lineNumber(source, match.index));
-    if (!match[1].includes("theme.")) {
+    if (!isDirectThemeExpression(match[1])) {
       violations.push(createViolation(
         relativePath,
         source,
@@ -113,7 +178,25 @@ function auditSource(relativePath, source) {
 
   if (!isColorCheckExcluded(relativePath)) {
     for (const match of source.matchAll(hexColorPattern)) {
-      if (customPropertyLines.has(lineNumber(source, match.index))) {
+      violations.push(createViolation(
+        relativePath,
+        source,
+        match.index,
+        "feature-color",
+        `Literal feature color ${match[0]} is prohibited. Use a typed MUI theme token.`,
+      ));
+    }
+    for (const match of source.matchAll(colorFunctionPattern)) {
+      violations.push(createViolation(
+        relativePath,
+        source,
+        match.index,
+        "feature-color",
+        `Literal feature color function ${match[0].trim()} is prohibited. Use a typed MUI theme token.`,
+      ));
+    }
+    for (const match of source.matchAll(namedColorPattern)) {
+      if (!namedColors.has(match[1].toLowerCase())) {
         continue;
       }
 
@@ -122,7 +205,7 @@ function auditSource(relativePath, source) {
         source,
         match.index,
         "feature-color",
-        `Literal feature color ${match[0]} is prohibited. Use a typed MUI theme token.`,
+        `Literal feature color ${match[1]} is prohibited. Use a typed MUI theme token.`,
       ));
     }
   }
