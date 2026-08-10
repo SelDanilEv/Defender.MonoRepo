@@ -32,11 +32,14 @@ test("auditUi rejects every prohibited layout, Box, custom-property, and feature
       writeFixture(sourceRoot, "content/JsxStringExpressionDisplayFixture.tsx", 'export const View = () => <Grid display={"grid"} />;\n'),
       writeFixture(sourceRoot, "content/JsxExpressionDisplayFixture.tsx", "export const View = () => <Grid display={`grid`} />;\n"),
       writeFixture(sourceRoot, "content/FlexPropertiesFixture.tsx", "export const style = { flex: 1, flexGrow: 1, flexBasis: 0, flexDirection: 'column' };\nexport const View = () => <Grid flex={1} flexGrow={1} flexBasis={0} flexDirection=\"row\" />;\n"),
+      writeFixture(sourceRoot, "content/JsxBooleanFlexFixture.tsx", "export const View = () => <Grid flexGrow />;\n"),
       writeFixture(sourceRoot, "content/BoxLayoutFixture.tsx", 'export const View = () => <Box display="block" flexGrow={1} sx={{ display: "flex", flexDirection: "column" }} />;\n'),
+      writeFixture(sourceRoot, "content/BoxCallbackSxFixture.tsx", 'export const View = () => <Box sx={(theme) => ({ display: "flex", flexDirection: theme.direction })} />;\n'),
       writeFixture(sourceRoot, "content/RawCustomPropertyFixture.tsx", "export const style = { '--portal-accent': '#52d017' };\n"),
       writeFixture(sourceRoot, "content/ComputedThemeCustomPropertyFixture.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main ?? getFallback() });\n"),
       writeFixture(sourceRoot, "content/CustomPropertyWithColorFixture.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main, color: '#52d017' });\n"),
       writeFixture(sourceRoot, "content/ColorFormsFixture.tsx", "export const style = { color: '#abc', backgroundColor: 'rgb(1, 2, 3)', borderColor: 'rgba(1, 2, 3, 0.5)', outlineColor: 'hsl(0 0% 0%)', fill: 'hsla(0, 0%, 0%, 0.5)', stroke: 'red', boxShadow: 'color(display-p3 1 0 0)', textShadow: 'rebeccapurple' };\n"),
+      writeFixture(sourceRoot, "content/NamedVisualColorFixture.tsx", "export const style = { background: 'red', border: 'green', outline: 'blue' };\n"),
       writeFixture(sourceRoot, "content/AllowedGrid.tsx", 'import { Grid } from "@mui/material";\nexport const AllowedGrid = () => <Grid container />;\n'),
       writeFixture(sourceRoot, "content/AllowedBox.tsx", 'export const AllowedBox = () => <Box component="section" position="absolute" />;\n'),
       writeFixture(sourceRoot, "content/ThemeCustomProperty.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main });\n"),
@@ -55,11 +58,14 @@ test("auditUi rejects every prohibited layout, Box, custom-property, and feature
     assert.deepEqual(rulesFor(violations, "JsxStringExpressionDisplayFixture.tsx"), ["layout-display"]);
     assert.deepEqual(rulesFor(violations, "JsxExpressionDisplayFixture.tsx"), ["layout-display"]);
     assert.deepEqual(rulesFor(violations, "FlexPropertiesFixture.tsx"), Array(8).fill("flex-property"));
+    assert.deepEqual(rulesFor(violations, "JsxBooleanFlexFixture.tsx"), ["flex-property"]);
     assert.deepEqual(rulesFor(violations, "BoxLayoutFixture.tsx"), ["box-layout", "box-layout", "box-layout", "box-layout", "flex-property", "flex-property", "layout-display"]);
+    assert.deepEqual(rulesFor(violations, "BoxCallbackSxFixture.tsx"), ["box-layout", "box-layout", "flex-property", "layout-display"]);
     assert.deepEqual(rulesFor(violations, "RawCustomPropertyFixture.tsx"), ["css-custom-property", "feature-color"]);
     assert.deepEqual(rulesFor(violations, "ComputedThemeCustomPropertyFixture.tsx"), ["css-custom-property"]);
     assert.deepEqual(rulesFor(violations, "CustomPropertyWithColorFixture.tsx"), ["feature-color"]);
     assert.deepEqual(rulesFor(violations, "ColorFormsFixture.tsx"), Array(8).fill("feature-color"));
+    assert.deepEqual(rulesFor(violations, "NamedVisualColorFixture.tsx"), Array(3).fill("feature-color"));
     assert.deepEqual(rulesFor(violations, "AllowedGrid.tsx"), []);
     assert.deepEqual(rulesFor(violations, "AllowedBox.tsx"), []);
     assert.deepEqual(rulesFor(violations, "ThemeCustomProperty.tsx"), []);
