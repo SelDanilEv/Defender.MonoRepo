@@ -77,6 +77,29 @@ public class PostgresDistributedCacheUnitTests
     }
 
     [Fact]
+    public async Task ExecuteNonQueryAsync_WhenDatabaseCommandFails_LogsWarningAndDoesNotThrow()
+    {
+        var logger = new Mock<ILogger<PostgresDistributedCache>>();
+        var sut = new PostgresDistributedCache(
+            Microsoft.Extensions.Options.Options.Create(Options),
+            logger.Object,
+            (_, _) => Task.FromResult<string?>(null));
+        var method = typeof(PostgresDistributedCache)
+            .GetMethod("ExecuteNonQueryAsync", BindingFlags.Instance | BindingFlags.NonPublic)!;
+
+        var task = (Task)method.Invoke(sut, new object[] { "DELETE FROM cache", new { Key = "key" } })!;
+        var exception = await Record.ExceptionAsync(() => task);
+
+        Assert.Null(exception);
+        logger.Verify(x => x.Log(
+            LogLevel.Warning,
+            It.IsAny<EventId>(),
+            It.Is<It.IsAnyType>((state, _) => state.ToString()!.Contains("cache maintenance", StringComparison.OrdinalIgnoreCase)),
+            It.IsAny<Exception>(),
+            It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
+    }
+
+    [Fact]
     public async Task InvalidateByExpressions_WhenConnectionIsNotEstablished_DoesNotThrow()
     {
         var sut = CreateSut();

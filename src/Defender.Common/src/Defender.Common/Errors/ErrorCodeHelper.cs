@@ -1,6 +1,6 @@
 ﻿namespace Defender.Common.Errors;
 
-public class ErrorCodeHelper
+public static class ErrorCodeHelper
 {
     public static string GetErrorCode(ErrorCode status) =>
             status.ToString();

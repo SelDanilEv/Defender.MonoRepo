@@ -260,9 +260,9 @@ namespace Defender.DistributedCache.Postgres
                 await connection.OpenAsync();
                 await connection.ExecuteAsync(query, parameters);
             }
-            catch (Exception)
+            catch (Exception exception)
             {
-                // ignored
+                _logger.LogWarning(exception, "Cache maintenance command failed.");
             }
         }
 

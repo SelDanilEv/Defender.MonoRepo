@@ -2,7 +2,7 @@
 
 namespace Defender.Portal.WebUI.ErrorMapping;
 
-public class ErrorMappingHelper
+public static class ErrorMappingHelper
 {
     public static string MapErrorCode(string message)
     {
