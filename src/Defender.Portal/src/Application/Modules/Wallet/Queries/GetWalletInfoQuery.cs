@@ -25,10 +25,10 @@ public class GetWalletInfoQueryHandler(
             CacheForService.Portal, CacheModel.Wallet, 
                 currentAccountAccessor.GetAccountId().ToString());
 
-        var walletInfo = await distributedCache.Get(
-            cacheId,
+        var walletLoader = new Lazy<Task<PortalWalletInfoDto>>(
             walletManagementService.GetCurrentWalletInfoAsync);
+        var walletInfo = await distributedCache.Get(cacheId, () => walletLoader.Value);
 
-        return walletInfo ?? await walletManagementService.GetCurrentWalletInfoAsync();
+        return walletInfo ?? await walletLoader.Value;
     }
 }

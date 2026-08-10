@@ -49,4 +49,19 @@ public sealed class SendPasswordResetCodeCommandHandlerTests
             service => service.SendPasswordResetAccessCodeAsync(It.IsAny<string>()),
             Times.Never);
     }
+
+    [Fact]
+    public async Task Handle_WhenEmailIsWhitespace_RejectsRequestBeforeServiceCall()
+    {
+        var accessCodeService = new Mock<IAccessCodeService>();
+        var handler = new SendPasswordResetCodeCommandHandler(accessCodeService.Object);
+
+        await Assert.ThrowsAsync<ArgumentException>(() => handler.Handle(
+            new SendPasswordResetCodeCommand { Email = " " },
+            CancellationToken.None));
+
+        accessCodeService.Verify(
+            service => service.SendPasswordResetAccessCodeAsync(It.IsAny<string>()),
+            Times.Never);
+    }
 }

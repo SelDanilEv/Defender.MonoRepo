@@ -23,7 +23,14 @@ public sealed class GetWalletInfoQueryHandlerTests
                 It.IsAny<string>(),
                 It.IsAny<Func<Task<PortalWalletInfoDto>>>(),
                 It.IsAny<TimeSpan?>()))
-            .ReturnsAsync((PortalWalletInfoDto?)null);
+            .Returns(async (
+                string _,
+                Func<Task<PortalWalletInfoDto>> loader,
+                TimeSpan? _) =>
+            {
+                _ = await loader();
+                return (PortalWalletInfoDto?)null;
+            });
         var handler = new GetWalletInfoQueryHandler(
             currentAccountAccessor.Object,
             walletManagementService.Object,
@@ -32,6 +39,7 @@ public sealed class GetWalletInfoQueryHandlerTests
         var result = await handler.Handle(new GetWalletInfoQuery(), CancellationToken.None);
 
         Assert.Same(expected, result);
+        walletManagementService.Verify(service => service.GetCurrentWalletInfoAsync(), Times.Once);
     }
 
     [Fact]
