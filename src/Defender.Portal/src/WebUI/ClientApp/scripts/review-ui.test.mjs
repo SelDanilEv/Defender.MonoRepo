@@ -40,6 +40,8 @@ test("auditUi rejects every prohibited layout, Box, custom-property, and feature
       writeFixture(sourceRoot, "content/CustomPropertyWithColorFixture.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main, color: '#52d017' });\n"),
       writeFixture(sourceRoot, "content/ColorFormsFixture.tsx", "export const style = { color: '#abc', backgroundColor: 'rgb(1, 2, 3)', borderColor: 'rgba(1, 2, 3, 0.5)', outlineColor: 'hsl(0 0% 0%)', fill: 'hsla(0, 0%, 0%, 0.5)', stroke: 'red', boxShadow: 'color(display-p3 1 0 0)', textShadow: 'rebeccapurple' };\n"),
       writeFixture(sourceRoot, "content/NamedVisualColorFixture.tsx", "export const style = { background: 'red', border: 'green', outline: 'blue' };\n"),
+      writeFixture(sourceRoot, "content/NamedVisualColorShorthandFixture.tsx", "export const style = { background: 'red no-repeat', border: '1px solid green', outline: 'blue dotted' };\n"),
+      writeFixture(sourceRoot, "content/BoxAriaLabelFixture.tsx", 'export const View = () => <Box aria-label="display: flex" sx={{ color: theme.palette.text.primary }} />;\n'),
       writeFixture(sourceRoot, "content/AllowedGrid.tsx", 'import { Grid } from "@mui/material";\nexport const AllowedGrid = () => <Grid container />;\n'),
       writeFixture(sourceRoot, "content/AllowedBox.tsx", 'export const AllowedBox = () => <Box component="section" position="absolute" />;\n'),
       writeFixture(sourceRoot, "content/ThemeCustomProperty.tsx", "export const style = (theme) => ({ '--portal-accent': theme.palette.primary.main });\n"),
@@ -66,6 +68,8 @@ test("auditUi rejects every prohibited layout, Box, custom-property, and feature
     assert.deepEqual(rulesFor(violations, "CustomPropertyWithColorFixture.tsx"), ["feature-color"]);
     assert.deepEqual(rulesFor(violations, "ColorFormsFixture.tsx"), Array(8).fill("feature-color"));
     assert.deepEqual(rulesFor(violations, "NamedVisualColorFixture.tsx"), Array(3).fill("feature-color"));
+    assert.deepEqual(rulesFor(violations, "NamedVisualColorShorthandFixture.tsx"), Array(3).fill("feature-color"));
+    assert.deepEqual(rulesFor(violations, "BoxAriaLabelFixture.tsx"), []);
     assert.deepEqual(rulesFor(violations, "AllowedGrid.tsx"), []);
     assert.deepEqual(rulesFor(violations, "AllowedBox.tsx"), []);
     assert.deepEqual(rulesFor(violations, "ThemeCustomProperty.tsx"), []);

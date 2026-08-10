@@ -9,7 +9,7 @@ const hexColorPattern = /#[0-9a-fA-F]{3,8}\b/g;
 const colorFunctionPattern = /\b(?:rgba?|hsla?|hwb|lab|lch|oklab|oklch|color|color-mix)\s*\(/g;
 const customPropertyPattern = /["']?--[a-zA-Z0-9_-]+["']?\s*:\s*([^,}\n]+)/g;
 const visualColorPropertyPattern = "(?:background(?:Color)?|border(?:Color|(?:Top|Right|Bottom|Left|Block(?:Start|End)?|Inline(?:Start|End)?)(?:Color)?)?|outline(?:Color)?|color|fill|stroke|boxShadow|textShadow|caretColor|columnRuleColor|textDecorationColor|textEmphasisColor|webkitTextFillColor|webkitTextStrokeColor)";
-const namedColorPattern = new RegExp(`(?:["']?${visualColorPropertyPattern}["']?)\\s*:\\s*["']([a-zA-Z]+)["']`, "g");
+const namedColorPattern = new RegExp(`(?:["']?${visualColorPropertyPattern}["']?)\\s*:\\s*["']([^"']+)["']`, "g");
 const directThemeExpressionPattern = /^theme(?:\.[a-zA-Z_$][\w$]*|\[["'][^"'\]]+["']\])+$/u;
 const namedColors = new Set([
   "aliceblue", "antiquewhite", "aqua", "aquamarine", "azure", "beige", "bisque", "black", "blanchedalmond", "blue", "blueviolet", "brown", "burlywood", "cadetblue", "chartreuse", "chocolate", "coral", "cornflowerblue", "cornsilk", "crimson", "cyan", "darkblue", "darkcyan", "darkgoldenrod", "darkgray", "darkgreen", "darkgrey", "darkkhaki", "darkmagenta", "darkolivegreen", "darkorange", "darkorchid", "darkred", "darksalmon", "darkseagreen", "darkslateblue", "darkslategray", "darkslategrey", "darkturquoise", "darkviolet", "deeppink", "deepskyblue", "dimgray", "dimgrey", "dodgerblue", "firebrick", "floralwhite", "forestgreen", "fuchsia", "gainsboro", "ghostwhite", "gold", "goldenrod", "gray", "green", "greenyellow", "grey", "honeydew", "hotpink", "indianred", "indigo", "ivory", "khaki", "lavender", "lavenderblush", "lawngreen", "lemonchiffon", "lightblue", "lightcoral", "lightcyan", "lightgoldenrodyellow", "lightgray", "lightgreen", "lightgrey", "lightpink", "lightsalmon", "lightseagreen", "lightskyblue", "lightslategray", "lightslategrey", "lightsteelblue", "lightyellow", "lime", "limegreen", "linen", "magenta", "maroon", "mediumaquamarine", "mediumblue", "mediumorchid", "mediumpurple", "mediumseagreen", "mediumslateblue", "mediumspringgreen", "mediumturquoise", "mediumvioletred", "midnightblue", "mintcream", "mistyrose", "moccasin", "navajowhite", "navy", "oldlace", "olive", "olivedrab", "orange", "orangered", "orchid", "palegoldenrod", "palegreen", "paleturquoise", "palevioletred", "papayawhip", "peachpuff", "peru", "pink", "plum", "powderblue", "purple", "rebeccapurple", "red", "rosybrown", "royalblue", "saddlebrown", "salmon", "sandybrown", "seagreen", "seashell", "sienna", "silver", "skyblue", "slateblue", "slategray", "slategrey", "snow", "springgreen", "steelblue", "tan", "teal", "thistle", "tomato", "transparent", "turquoise", "violet", "wheat", "white", "whitesmoke", "yellow", "yellowgreen",
@@ -119,6 +119,45 @@ function collectJsxAttributeViolations(violations, relativePath, source, attribu
   }
 }
 
+function getJsxExpression(tagSource, attributeName) {
+  const attributeMatch = new RegExp(`\\b${attributeName}\\s*=\\s*\\{`, "u").exec(tagSource);
+  if (!attributeMatch) {
+    return undefined;
+  }
+
+  const start = attributeMatch.index + attributeMatch[0].lastIndexOf("{");
+  let depth = 0;
+  let quote;
+  let escaped = false;
+
+  for (let index = start; index < tagSource.length; index += 1) {
+    const character = tagSource[index];
+    if (quote) {
+      if (escaped) {
+        escaped = false;
+      } else if (character === "\\") {
+        escaped = true;
+      } else if (character === quote) {
+        quote = undefined;
+      }
+      continue;
+    }
+
+    if (character === '"' || character === "'" || character === "`") {
+      quote = character;
+    } else if (character === "{") {
+      depth += 1;
+    } else if (character === "}") {
+      depth -= 1;
+      if (depth === 0) {
+        return tagSource.slice(start + 1, index);
+      }
+    }
+  }
+
+  return undefined;
+}
+
 function collectBoxLayoutViolations(violations, relativePath, source) {
   const boxAttributePattern = /(?<![-\w])(?:display|flex[a-zA-Z0-9_-]*)(?![-\w])(?=\s*(?:=|\/?>))/g;
   const boxSxLayoutPattern = /(?<![-\w])(?:["']?(?:display|flex[a-zA-Z0-9_-]*)["']?)\s*:/g;
@@ -134,12 +173,13 @@ function collectBoxLayoutViolations(violations, relativePath, source) {
       ));
     }
 
-    if (/\bsx\s*=/u.test(boxMatch.source)) {
-      for (const layoutMatch of boxMatch.source.matchAll(boxSxLayoutPattern)) {
+    const sxExpression = getJsxExpression(boxMatch.source, "sx");
+    if (sxExpression) {
+      for (const layoutMatch of sxExpression.matchAll(boxSxLayoutPattern)) {
         violations.push(createViolation(
           relativePath,
           source,
-          boxMatch.index + layoutMatch.index,
+          boxMatch.index + boxMatch.source.indexOf(sxExpression) + layoutMatch.index,
           "box-layout",
           "Box layout sx is prohibited. Use Grid for layout.",
         ));
@@ -237,7 +277,7 @@ function auditSource(relativePath, source) {
       ));
     }
     for (const match of source.matchAll(namedColorPattern)) {
-      if (!namedColors.has(match[1].toLowerCase())) {
+      if (!Array.from(namedColors).some((color) => new RegExp(`\\b${color}\\b`, "iu").test(match[1]))) {
         continue;
       }
 
