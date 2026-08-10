@@ -5,6 +5,11 @@ const APIRequestValidator = {
       return false;
     }
 
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(requst.email)) {
+      utils.e("InvalidEmail");
+      return false;
+    }
+
     if (!requst.nickname) {
       utils.e("EmptyNickname");
       return false;
