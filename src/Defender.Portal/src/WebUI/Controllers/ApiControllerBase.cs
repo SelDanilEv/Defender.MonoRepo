@@ -11,6 +11,7 @@ public class BaseApiController(IMediator mediator, IMapper mapper) : ControllerB
     protected readonly IMapper _mapper = mapper;
 
     protected async Task<ActionResult> ProcessApiCallAsync<TRequest, TResult>(TRequest request)
+        where TRequest : notnull
     {
         var response = await _mediator.Send(request);
 
@@ -20,6 +21,7 @@ public class BaseApiController(IMediator mediator, IMapper mapper) : ControllerB
     }
 
     protected async Task<ActionResult> ProcessApiCallAsync<TRequest>(TRequest request)
+        where TRequest : notnull
     {
         await _mediator.Send(request);
 
@@ -27,6 +29,7 @@ public class BaseApiController(IMediator mediator, IMapper mapper) : ControllerB
     }
 
     protected async Task<ActionResult> ProcessApiCallWithoutMappingAsync<TRequest>(TRequest request)
+        where TRequest : notnull
     {
         var response = await _mediator.Send(request);
 
