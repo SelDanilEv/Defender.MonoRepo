@@ -43,8 +43,6 @@ public class ClientModelsProfileTests
         var source = new LoginResponse
         {
             Token = "portal-token",
-            UserInfo = null!,
-            AccountInfo = null!,
         };
 
         var result = _mapper.Map<SessionDto>(source);
@@ -56,9 +54,48 @@ public class ClientModelsProfileTests
         Assert.Null(user.Email);
         Assert.Null(user.Nickname);
         Assert.Null(user.Phone);
+        Assert.Equal(default, user.CreatedDate);
         Assert.False(user.IsEmailVerified);
         Assert.False(user.IsPhoneVerified);
         Assert.Empty(user.Roles);
+    }
+
+    [Fact]
+    public void MapWalletInfo_WhenCurrencyAccountsAreComplete_PreservesWalletAndAccountValues()
+    {
+        var ownerId = Guid.NewGuid();
+        var source = new WalletDto
+        {
+            OwnerId = ownerId,
+            WalletNumber = 42,
+            CurrencyAccounts =
+            [
+                new CurrencyAccount
+                {
+                    Currency = CurrencyAccountCurrency.EUR,
+                    Balance = 125,
+                    IsDefault = true,
+                },
+                new CurrencyAccount
+                {
+                    Currency = CurrencyAccountCurrency.USD,
+                    Balance = 375,
+                    IsDefault = false,
+                },
+            ],
+        };
+
+        var result = _mapper.Map<PortalWalletInfoDto>(source);
+
+        Assert.Equal(ownerId, result.OwnerId);
+        Assert.Equal(42, result.WalletNumber);
+        Assert.Equal("EUR", result.DefaultCurrency);
+        Assert.Equal(
+            [
+                ("EUR", 125),
+                ("USD", 375),
+            ],
+            result.CurrencyAccounts!.Select(account => (account.Currency, account.Balance)));
     }
 
     [Fact]
