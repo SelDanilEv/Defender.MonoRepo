@@ -155,13 +155,17 @@ public static class ConfigureServices
         IConfiguration configuration,
         IWebHostEnvironment environment)
     {
-        var signingKey = IsLocalJwtConfiguration(environment)
-            ? configuration["JwtLocalDevelopmentKey"]
+        var isLocalConfiguration = IsLocalJwtConfiguration(environment);
+        var signingKey = isLocalConfiguration
+            ? configuration["Defender_App_JwtSecret"]
             : null;
 
-        signingKey = string.IsNullOrWhiteSpace(signingKey)
-            ? SecretsHelper.GetSecretSync(Secret.JwtSecret, true)
-            : signingKey;
+        if (string.IsNullOrWhiteSpace(signingKey))
+        {
+            signingKey = isLocalConfiguration
+                ? configuration["JwtLocalDevelopmentKey"]
+                : SecretsHelper.GetSecretSync(Secret.JwtSecret, true);
+        }
 
         if (string.IsNullOrWhiteSpace(signingKey))
         {

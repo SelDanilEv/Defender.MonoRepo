@@ -48,7 +48,7 @@ public sealed class CarWebApiPipelineTests
     }
 
     [Fact]
-    public async Task Vehicles_WithJwt_ReturnsCamelCaseShapeAndUsesJwtAccount()
+    public async Task Vehicles_WhenAppHostJwtSecretIsMissing_UsesLocalDevelopmentKeyAndReturnsExpectedShape()
     {
         using var factory = new CarWebApplicationFactory();
         var accountAccessor = factory.Services.GetRequiredService<ICurrentAccountAccessor>();
@@ -90,6 +90,20 @@ public sealed class CarWebApiPipelineTests
         Assert.Equal("Daily", vehicle.GetProperty("displayName").GetString());
         Assert.True(vehicle.TryGetProperty("maintenanceCounts", out _));
         Assert.False(vehicle.TryGetProperty("DisplayName", out _));
+    }
+
+    [Fact]
+    public async Task Vehicles_WithInjectedAppHostJwtSecret_UsesItAheadOfLocalDevelopmentKey()
+    {
+        using var factory = new CarWebApplicationFactory(CarWebApplicationFactory.AppHostJwtKey);
+        factory.ApplicationService
+            .Setup(service => service.GetVehiclesAsync(It.IsAny<GetVehiclesQuery>(), It.IsAny<CancellationToken>()))
+            .ReturnsAsync(new VehiclePageDto { Items = [], TotalItemsCount = 0, CurrentPage = 0, PageSize = 25 });
+
+        using var client = factory.CreateAuthenticatedClient(UserId, CarWebApplicationFactory.AppHostJwtKey);
+        using var response = await client.GetAsync("/api/V1/car/vehicles");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
     }
 
     [Fact]
@@ -525,32 +539,44 @@ internal sealed class CarWebApplicationFactory : WebApplicationFactory<Program>
     private const string JwtKey = "Defender.CarService.Local.Development.Key.2026";
     private const string TestMongoConnectionString = "mongodb://localhost:27017";
     private static readonly object MongoEnvironmentLock = new();
+    private readonly string? _appHostJwtSecret;
     internal const string MongoConnectionStringEnvironmentVariable = "Defender_App_MongoDBConnectionString";
+    internal const string AppHostJwtKey = "Synthetic-AppHost-JWT-Key-For-Tests";
 
-    public CarWebApplicationFactory()
+    public CarWebApplicationFactory(string? appHostJwtSecret = null)
     {
+        _appHostJwtSecret = appHostJwtSecret;
         ApplicationService = new Mock<IMyGarageApplicationService>(MockBehavior.Strict);
     }
 
     public Mock<IMyGarageApplicationService> ApplicationService { get; }
 
-    public HttpClient CreateAuthenticatedClient(Guid userId)
+    public HttpClient CreateAuthenticatedClient(Guid userId, string? signingKey = null)
     {
         var client = CreateClient(new WebApplicationFactoryClientOptions { AllowAutoRedirect = false });
-        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", CreateToken(userId));
+        client.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", CreateToken(userId, signingKey ?? JwtKey));
         return client;
     }
 
     protected override void ConfigureWebHost(IWebHostBuilder builder)
     {
-        builder.UseEnvironment("Debug");
+        builder.UseEnvironment("Local");
         builder.ConfigureAppConfiguration((_, configuration) =>
-            configuration.AddInMemoryCollection(
-            [
-                new KeyValuePair<string, string?>("JwtTokenIssuer", "Defender"),
-                new KeyValuePair<string, string?>("JwtTokenAudience", "defender-api"),
-                new KeyValuePair<string, string?>("JwtLocalDevelopmentKey", JwtKey),
-            ]));
+        {
+            var values = new Dictionary<string, string?>
+            {
+                ["JwtTokenIssuer"] = "Defender",
+                ["JwtTokenAudience"] = "defender-api",
+                ["JwtLocalDevelopmentKey"] = JwtKey
+            };
+
+            if (_appHostJwtSecret is not null)
+            {
+                values["Defender_App_JwtSecret"] = _appHostJwtSecret;
+            }
+
+            configuration.AddInMemoryCollection(values);
+        });
         builder.ConfigureTestServices(services =>
         {
             services.RemoveAll<IMyGarageApplicationService>();
@@ -584,10 +610,10 @@ internal sealed class CarWebApplicationFactory : WebApplicationFactory<Program>
         }
     }
 
-    private static string CreateToken(Guid userId)
+    private static string CreateToken(Guid userId, string signingKey)
     {
         var credentials = new SigningCredentials(
-            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(JwtKey)),
+            new SymmetricSecurityKey(Encoding.UTF8.GetBytes(signingKey)),
             SecurityAlgorithms.HmacSha256);
         var token = new JwtSecurityToken(
             issuer: "Defender",

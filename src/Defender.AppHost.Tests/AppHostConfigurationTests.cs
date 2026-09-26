@@ -42,6 +42,35 @@ public sealed class AppHostConfigurationTests
     }
 
     [Fact]
+    public void JwtSecret_IsForwardedToPortalTravelCalendarAndCarService()
+    {
+        const string jwtSecret = "synthetic-shared-jwt-key";
+        var secretsFile = CreateTemporarySecretsFile(
+            $"Defender_App_SecretsEncryptionKey=synthetic-encryption-key\nDefender_App_JwtSecret={jwtSecret}");
+
+        try
+        {
+            var secrets = AppHostConfiguration.LoadSecrets(Path.GetDirectoryName(secretsFile)!, secretsFile);
+            var applications = AppHostConfiguration.Applications.ToDictionary(application => application.Name, StringComparer.Ordinal);
+            var targetNames = new[] { "portal", "travel-calendar", "car-service" };
+
+            foreach (var targetName in targetNames)
+            {
+                var application = applications[targetName];
+                var forwardedSecrets = AppHostConfiguration.SecretsFor(application, secrets);
+
+                Assert.Contains("Defender_App_JwtSecret", application.RequiredSecrets ?? []);
+                Assert.Contains("Defender_App_JwtSecret", forwardedSecrets);
+                Assert.Equal(jwtSecret, secrets[forwardedSecrets.Single(secretName => secretName == "Defender_App_JwtSecret")]);
+            }
+        }
+        finally
+        {
+            DeleteTemporarySecretsFile(secretsFile);
+        }
+    }
+
+    [Fact]
     public void Applications_ExposeExpectedInfrastructureAndServiceUrlBindings()
     {
         var applications = AppHostConfiguration.Applications;
@@ -116,6 +145,9 @@ public sealed class AppHostConfigurationTests
 
             Assert.Equal(64, jwtSecret.Length);
             Assert.Equal(jwtSecret, Convert.ToHexString(Convert.FromHexString(jwtSecret)));
+            Assert.Contains(jwtApplications, application => application.Name == "portal");
+            Assert.Contains(jwtApplications, application => application.Name == "travel-calendar");
+            Assert.Contains(jwtApplications, application => application.Name == "car-service");
             Assert.All(jwtApplications, application =>
             {
                 var secretName = AppHostConfiguration.SecretsFor(application, secrets)

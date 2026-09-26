@@ -114,8 +114,10 @@ internal static class AppHostConfiguration
         new("health-care", "src/Defender.HealthCareService/src/WebApi/WebApi.csproj", 47063,
             RequiredSecrets: ["Defender_App_JwtSecret"],
             ServiceUrls: [new("ServiceOptions__Url", "identity")]),
-        new("travel-calendar", "src/Defender.TravelCalendarService/src/WebApi/WebApi.csproj", 47064),
-        new("car-service", "src/Defender.CarService/src/WebApi/Defender.CarService.WebApi.csproj", 47065)
+        new("travel-calendar", "src/Defender.TravelCalendarService/src/WebApi/WebApi.csproj", 47064,
+            RequiredSecrets: ["Defender_App_JwtSecret"]),
+        new("car-service", "src/Defender.CarService/src/WebApi/Defender.CarService.WebApi.csproj", 47065,
+            RequiredSecrets: ["Defender_App_JwtSecret"])
     ];
 
     public static IReadOnlyList<JavaScriptApplicationDefinition> JavaScriptApplications { get; } =
