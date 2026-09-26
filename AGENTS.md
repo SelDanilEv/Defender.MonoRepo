@@ -6,6 +6,7 @@
 - Service tests live next to code in `*.Tests` projects (example: `src/Defender.PersonalFoodAdvisor/src/Defender.PersonalFoodAdvisor.Tests`).
 - `tools/` contains support apps (for example, secret management and Mongo migration tools).
 - `helm/` stores Kubernetes/ArgoCD manifests; `scripts/` contains automation; `secrets/` stores local env-file templates.
+- `src/Defender.AppHost/` contains local .NET Aspire orchestration for Portal services.
 - For service-specific guidance, check that service’s local `AGENTS.md` when present.
 
 ## Build, Test, and Development Commands
@@ -19,11 +20,14 @@
   - `docker compose -f src/docker-compose.yml --profile local up -d --build`
   - `docker compose -f src/docker-compose.yml down`
 - Portal frontend (if needed): `cd src/Defender.Portal/src/WebUI/ClientApp && npm install && npm start`.
+- Start local Portal stack with Aspire: `dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj` from repository root.
+- Check local Aspire endpoints: `powershell -NoProfile -File scripts/verify-aspire.ps1`.
 - Compact Portal verification: `powershell -NoProfile -File scripts/verify-portal.ps1` (`-IncludeE2E` for browser journeys, `-TestPath <path>` for one test file).
 - Guarded Portal deployment: preview with `powershell -NoProfile -File scripts/deploy-portal.ps1`; after explicit user approval, mutate GitHub/ArgoCD with `powershell -NoProfile -File scripts/deploy-portal.ps1 -Execute`.
 
 ## Token-Efficient Agent Workflow
 - For Portal work, use `scripts/verify-portal.ps1` instead of streaming raw npm command output. Successful runs should be reported from its compact summary; expand only the failing step's bounded log tail.
+- Stop Compose local profile before Aspire launch because both use overlapping ports. Aspire verifier checks loopback only and never probes production.
 - **Graphify knowledge graph:** After a large architectural, cross-service, infrastructure, or documentation change, refresh the root graph with `/graphify . --no-viz` (PowerShell: `graphify . --no-viz`). If a graph already exists, use the incremental `/graphify . --update --no-viz` flow. Review Graphify's health diagnostic, then stage only `graphify-out/graph.json` and `graphify-out/GRAPH_REPORT.md`; do not generate or commit HTML, caches, or hooks.
 - Do not push `main` when it triggers image publication, dispatch build/publish workflows, promote images, mutate GitHub/ArgoCD, inspect production runtime state, or run public production smoke tests by default. Before any of those steps, ask for and receive explicit user approval in the current task; a request to implement a change, commit it, or use `main` is not approval.
 - Use `scripts/deploy-portal.ps1` for Portal build/promotion/live verification only after explicit user approval. Always run preview first; `-Execute` is required for external writes.

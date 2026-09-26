@@ -5,8 +5,8 @@ import react from "@vitejs/plugin-react";
 import { loadEnv } from "vite";
 import { defineConfig } from "vitest/config";
 
-function getApiTarget(): string {
-  if (process.env.ASPNETCORE_HTTPS_PORT) {
+function getApiTarget(aspireMode: boolean): string {
+  if (!aspireMode && process.env.ASPNETCORE_HTTPS_PORT) {
     return `http://localhost:${process.env.ASPNETCORE_HTTPS_PORT}`;
   }
 
@@ -14,6 +14,7 @@ function getApiTarget(): string {
 }
 
 export default defineConfig(({ mode }) => {
+  const aspireMode = mode === "aspire";
   const env = loadEnv(mode, process.cwd(), "");
   const certificatePath = env.SSL_CRT_FILE;
   const keyPath = env.SSL_KEY_FILE;
@@ -33,12 +34,13 @@ export default defineConfig(({ mode }) => {
       "process.env.PUBLIC_URL": JSON.stringify(""),
     },
     server: {
-      https,
-      port: 47054,
+      host: aspireMode ? "127.0.0.1" : undefined,
+      https: aspireMode ? undefined : https,
+      port: aspireMode ? Number.parseInt(process.env.PORT ?? "47054", 10) : 47054,
       strictPort: true,
       proxy: {
         "/api": {
-          target: getApiTarget(),
+          target: getApiTarget(aspireMode),
           secure: false,
         },
       },

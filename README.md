@@ -1,6 +1,6 @@
 # Defender.MonoRepo
 
-Last updated: 2026-08-31
+Last updated: 2026-09-26
 
 ## AI Agent Maintenance Rules
 
@@ -21,6 +21,7 @@ A microservices monorepo for the Defender ecosystem: portal, identity, user mana
   - [Technology Stack](#technology-stack)
   - [Project Structure](#project-structure)
   - [Development Setup](#development-setup)
+  - [Aspire Local Stack](#aspire-local-stack)
   - [Quick Start](#quick-start)
   - [Local Runtime Reference](#local-runtime-reference)
   - [Testing and Quality](#testing-and-quality)
@@ -200,6 +201,24 @@ Services use `appsettings.json` plus environment overrides, usually:
 - `appsettings.Dev.json`
 - `appsettings.Debug.json`
 - `appsettings.Prod.json`
+
+### Aspire Local Stack
+
+AppHost source and Portal launch docs now exist. Builds, tests, and Portal checks passed. Aspire startup and end-to-end runtime remain unverified. See [Aspire roadmap](docs/aspire-local-orchestration-plan.md) for status and remaining gates. Requirements: .NET 10 SDK, Docker Desktop with Linux engine running, Node.js, npm, and local secrets file at `secrets/secrets.local.list`. Aspire CLI is optional for documented `dotnet run` command; CLI launch requires it.
+
+From repository root, run one command:
+
+```powershell
+dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj
+```
+
+First launch restores and builds projects, pulls Docker images, and creates persistent local data volumes. Open Aspire Dashboard URL printed in console. App endpoints use ports `47050-47054` and `47056-47065`; port `47055` stays unused. Full service map and local operations live in [AppHost README](src/Defender.AppHost/README.md).
+
+Managed worktrees omit ignored secret files. Set `DEFENDER_LOCAL_SECRETS_FILE` to absolute path of local checkout's `secrets/secrets.local.list` before launch. Default uses repository-root secret file when present.
+
+Press `Ctrl+C` to stop stack; rerun launch command to restart. Aspire stops managed processes and containers; named database volumes persist. Stop Compose local profile first because Compose and Aspire use overlapping host ports: `docker compose -f src/docker-compose.yml --profile local down`.
+
+Check local stack with `powershell -NoProfile -File scripts/verify-aspire.ps1`. Verifier probes loopback only. Aspire setup is local development only; it never publishes or deploys services.
 
 ### Quick Start
 

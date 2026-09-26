@@ -57,6 +57,7 @@
   "scripts": {
     "prestart": "node aspnetcore-https && node aspnetcore-react",
     "start": "rimraf ./build && vite",
+    "start:aspire": "vite --mode aspire --host 127.0.0.1",
     "build": "vite build",
     "test": "vitest run --exclude scripts/review-ui.test.mjs",
     "test:e2e": "playwright test",

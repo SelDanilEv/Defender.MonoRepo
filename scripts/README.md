@@ -2,6 +2,22 @@
 
 Use these wrappers first. They keep successful output compact and expose only the failing log tail.
 
+## Local Aspire verification
+
+Start local stack with `dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj`, then run:
+
+```powershell
+powershell -NoProfile -File scripts/verify-aspire.ps1
+```
+
+Verifier checks 13 API `/health/ready` endpoints, Portal React UI at `/`, and MCP `/health/ready`. It calls `127.0.0.1` only. It prints one bounded result per endpoint and exits nonzero on any failure. Each request has five-second timeout by default.
+
+Use `-ApiPorts` with exactly 13 unique, comma-separated local API ports, `-PortalUiPort`, and `-McpPort` for custom ports. Set `-TimeoutSeconds` from 1 to 30 per request. Example:
+
+```powershell
+powershell -NoProfile -File scripts/verify-aspire.ps1 -ApiPorts '47150,47151,47152,47153,47157,47158,47159,47160,47161,47162,47163,47164,47165' -PortalUiPort 47154 -McpPort 47156 -TimeoutSeconds 3
+```
+
 ## Portal verification
 
 ```powershell

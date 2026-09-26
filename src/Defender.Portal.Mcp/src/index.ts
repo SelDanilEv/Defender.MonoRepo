@@ -12,7 +12,7 @@ const bff = new PortalBffClient(config.portalBaseUrl);
 const jwks = createRemoteJWKSet(new URL("/.well-known/jwks", config.portalIssuer));
 const publicHost = new URL(config.publicUrl).host.toLowerCase();
 const publicHostname = new URL(config.publicUrl).hostname.toLowerCase();
-const app = createMcpExpressApp({ host: "0.0.0.0", allowedHosts: [publicHostname] });
+const app = createMcpExpressApp({ host: config.bindHost, allowedHosts: [publicHostname] });
 mapHealthRoutes(app, createPortalReadinessProbe(config));
 app.get("/.well-known/oauth-protected-resource/mcp", (_request, response) => response.json({
   resource: `${config.publicUrl}/mcp`, authorization_servers: [config.portalIssuer],
@@ -42,4 +42,4 @@ app.post("/mcp", async (request, response) => {
   }
 });
 
-app.listen(config.port, () => console.log(`Defender Portal MCP listening on ${config.port}`));
+app.listen(config.port, config.bindHost, () => console.log(`Defender Portal MCP listening on ${config.bindHost}:${config.port}`));
