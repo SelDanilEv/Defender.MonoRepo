@@ -3,6 +3,7 @@ import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import ts from "typescript";
 
 const sourceExtensions = new Set([".js", ".jsx", ".ts", ".tsx"]);
 const ignoredDirectories = new Set(["build", "coverage", "dist", "node_modules"]);
@@ -95,6 +96,49 @@ async function getSourceFiles(directory) {
 function collectPatternViolations(violations, relativePath, source, pattern, rule, message) {
   for (const match of source.matchAll(pattern)) {
     violations.push(createViolation(relativePath, source, match.index, rule, message));
+  }
+}
+
+function collectMuiNamespaceStackViolations(violations, relativePath, source) {
+  const sourceFile = ts.createSourceFile(relativePath, source, ts.ScriptTarget.Latest, true);
+  const namespaceAliases = new Set();
+
+  function collectNamespaceImports(node) {
+    if (
+      ts.isImportDeclaration(node)
+      && ts.isStringLiteral(node.moduleSpecifier)
+      && node.moduleSpecifier.text === "@mui/material"
+      && node.importClause?.namedBindings
+      && ts.isNamespaceImport(node.importClause.namedBindings)
+    ) {
+      namespaceAliases.add(node.importClause.namedBindings.name.text);
+    }
+
+    ts.forEachChild(node, collectNamespaceImports);
+  }
+
+  function collectStackAccesses(node) {
+    if (
+      ts.isPropertyAccessExpression(node)
+      && ts.isIdentifier(node.expression)
+      && namespaceAliases.has(node.expression.text)
+      && node.name.text === "Stack"
+    ) {
+      violations.push(createViolation(
+        relativePath,
+        source,
+        node.getStart(sourceFile),
+        "stack-import",
+        "Stack import is prohibited. Use Grid for layout.",
+      ));
+    }
+
+    ts.forEachChild(node, collectStackAccesses);
+  }
+
+  collectNamespaceImports(sourceFile);
+  if (namespaceAliases.size > 0) {
+    collectStackAccesses(sourceFile);
   }
 }
 
@@ -233,6 +277,7 @@ function isDirectThemeExpression(value) {
 function auditSource(relativePath, source) {
   const violations = [];
 
+  collectMuiNamespaceStackViolations(violations, relativePath, source);
   collectPatternViolations(
     violations,
     relativePath,

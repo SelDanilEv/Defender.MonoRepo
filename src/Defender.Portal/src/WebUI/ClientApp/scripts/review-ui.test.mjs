@@ -24,6 +24,39 @@ test("getUnbaselinedViolations allows existing findings and rejects new occurren
   assert.deepEqual(reviewUi.getUnbaselinedViolations([existing, existing], baseline), [existing]);
 });
 
+test("auditUi rejects Stack accessed through MUI namespace imports without matching lookalikes", async () => {
+  const fixtureRoot = await mkdtemp(path.join(os.tmpdir(), "portal-ui-review-"));
+  const sourceRoot = path.join(fixtureRoot, "src");
+
+  try {
+    await Promise.all([
+      writeFixture(sourceRoot, "content/MuiNamespaceStack.tsx", [
+        "import * as Mui from '@mui/material';",
+        "export const Stack = Mui.Stack;",
+        "const memberText = 'Mui.Stack';",
+        "// Mui.Stack",
+        "export const values = [Stack, memberText];",
+      ].join("\n")),
+      writeFixture(sourceRoot, "content/OtherNamespaceStack.tsx", "import * as Other from '@mui/icons-material';\nexport const Stack = Other.Stack;\n"),
+      writeFixture(sourceRoot, "content/NamespaceImportLookalikes.tsx", [
+        "const importText = \"import * as Mui from '@mui/material';\";",
+        "const memberText = 'Mui.Stack';",
+        "// import * as Mui from '@mui/material';",
+        "// Mui.Stack",
+        "export const values = [importText, memberText];",
+      ].join("\n")),
+    ]);
+
+    const violations = await reviewUi.auditUi(sourceRoot);
+
+    assert.deepEqual(rulesFor(violations, "MuiNamespaceStack.tsx"), ["stack-import"]);
+    assert.deepEqual(rulesFor(violations, "OtherNamespaceStack.tsx"), []);
+    assert.deepEqual(rulesFor(violations, "NamespaceImportLookalikes.tsx"), []);
+  } finally {
+    await rm(fixtureRoot, { force: true, recursive: true });
+  }
+});
+
 async function writeFixture(root, relativePath, source) {
   const filePath = path.join(root, relativePath);
   await mkdir(path.dirname(filePath), { recursive: true });
