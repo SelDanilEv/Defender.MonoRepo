@@ -33,6 +33,8 @@ public class SendPasswordResetCodeCommandHandler(
         SendPasswordResetCodeCommand request,
         CancellationToken cancellationToken)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(request.Email);
+
         return await accessCodeService.SendPasswordResetAccessCodeAsync(request.Email);
     }
 }

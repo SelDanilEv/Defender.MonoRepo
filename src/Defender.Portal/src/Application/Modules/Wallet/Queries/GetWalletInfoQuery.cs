@@ -17,7 +17,7 @@ public class GetWalletInfoQueryHandler(
         IDistributedCache distributedCache) :
     IRequestHandler<GetWalletInfoQuery, PortalWalletInfoDto>
 {
-    public Task<PortalWalletInfoDto> Handle(
+    public async Task<PortalWalletInfoDto> Handle(
         GetWalletInfoQuery request,
         CancellationToken cancellationToken)
     {
@@ -25,7 +25,10 @@ public class GetWalletInfoQueryHandler(
             CacheForService.Portal, CacheModel.Wallet, 
                 currentAccountAccessor.GetAccountId().ToString());
 
-        return distributedCache.Get(cacheId,
+        var walletLoader = new Lazy<Task<PortalWalletInfoDto>>(
             walletManagementService.GetCurrentWalletInfoAsync);
+        var walletInfo = await distributedCache.Get(cacheId, () => walletLoader.Value);
+
+        return walletInfo ?? await walletLoader.Value;
     }
 }

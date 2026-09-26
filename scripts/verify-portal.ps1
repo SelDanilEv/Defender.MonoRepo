@@ -53,6 +53,8 @@ if ($TestPath) {
 } else {
     Invoke-CompactStep "typecheck" $npm @("run", "typecheck")
     Invoke-CompactStep "lint" $npm @("run", "lint", "--", "--max-warnings=0")
+    Invoke-CompactStep "ui-review-tests" $npm @("run", "test:review:ui")
+    Invoke-CompactStep "ui-review" $npm @("run", "review:ui")
     Invoke-CompactStep "tests" $npm @("test")
     if (-not $SkipBuild) {
         Invoke-CompactStep "build" $npm @("run", "build")

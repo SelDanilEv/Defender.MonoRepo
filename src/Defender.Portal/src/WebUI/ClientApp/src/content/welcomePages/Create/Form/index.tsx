@@ -12,7 +12,6 @@ import { useState } from "react";
 import { Visibility, VisibilityOff } from "@mui/icons-material";
 
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import LoadingStateService from "src/services/LoadingStateService";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import { login } from "src/actions/sessionActions";
 import apiUrls from "src/api/apiUrls";
@@ -51,12 +50,6 @@ const CreateForm = (props: any) => {
 
   const u = useUtils();
 
-  const Create = () => {
-    LoadingStateService.StartLoading();
-    CreateAccount();
-    LoadingStateService.FinishLoading();
-  };
-
   const CreateAccount = async () => {
     if (
       !(await APIRequestValidator.ValidateCreateUserRequest(u, createRequest))
@@ -91,27 +84,37 @@ const CreateForm = (props: any) => {
     });
   };
 
+  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    await CreateAccount();
+  };
+
   return (
-    <Box sx={loginFormLayout}>
+    <Box component="form" sx={loginFormLayout} onSubmit={handleSubmit} noValidate>
       <FormControl sx={{ gap: 2 }} variant="outlined">
         <TextField
           id="email"
+          name="email"
           type="email"
           autoComplete="email"
+          required
           onChange={UpdateLoginRequest}
           label={u.t("welcome:email_label")}
           fullWidth
         />
         <TextField
           id="nickname"
+          name="nickname"
           type="text"
           autoComplete="nickname"
+          required
           onChange={UpdateLoginRequest}
           label={u.t("welcome:nickname_label")}
           fullWidth
         />
         <TextField
           id="phoneNumber"
+          name="phoneNumber"
           type="tel"
           autoComplete="tel"
           placeholder="+(48)726101290"
@@ -120,13 +123,15 @@ const CreateForm = (props: any) => {
           fullWidth
         />
         <FormControl variant="outlined">
-          <InputLabel htmlFor="password">
+          <InputLabel htmlFor="password" required>
             {u.t("welcome:password_label")}
           </InputLabel>
           <OutlinedInput
             id="password"
+            name="password"
             type={showPassword ? "text" : "password"}
             autoComplete="new-password"
+            required
             onChange={UpdateLoginRequest}
             endAdornment={
               <InputAdornment position="end">
@@ -152,7 +157,7 @@ const CreateForm = (props: any) => {
           sx={{ minHeight: 48, fontSize: 16, fontWeight: 700, bgcolor: "primary.dark", "&:hover": { bgcolor: "primary.dark" } }}
           variant="contained"
           fullWidth
-          onClick={() => Create()}
+          type="submit"
         >
           {u.t("welcome:create")}
         </LockedButton>

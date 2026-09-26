@@ -23,7 +23,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetPreferences(CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new GetPreferencesQuery(), cancellationToken);
+        var result = await _mediator.Send(new GetPreferencesQuery(), cancellationToken);
         if (result == null) return NoContent();
         return Ok(result);
     }
@@ -34,7 +34,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> UpdatePreferences([FromBody] UpdatePreferencesCommand command, CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(command, cancellationToken);
+        var result = await _mediator.Send(command, cancellationToken);
         return Ok(result);
     }
 
@@ -44,7 +44,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> CreateSession(CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new CreateSessionCommand(), cancellationToken);
+        var result = await _mediator.Send(new CreateSessionCommand(), cancellationToken);
         return CreatedAtAction(nameof(GetSession), new { sessionId = result.Id }, result);
     }
 
@@ -54,7 +54,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetSessions(CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new GetSessionsQuery(), cancellationToken);
+        var result = await _mediator.Send(new GetSessionsQuery(), cancellationToken);
         return Ok(result);
     }
 
@@ -65,7 +65,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetSession(Guid sessionId, CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new GetSessionQuery(sessionId), cancellationToken);
+        var result = await _mediator.Send(new GetSessionQuery(sessionId), cancellationToken);
         if (result == null) return NotFound();
         return Ok(result);
     }
@@ -77,7 +77,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> DeleteSession(Guid sessionId, CancellationToken cancellationToken)
     {
-        var deleted = await mediator.Send(new DeleteSessionCommand(sessionId), cancellationToken);
+        var deleted = await _mediator.Send(new DeleteSessionCommand(sessionId), cancellationToken);
         if (!deleted) return NotFound();
         return NoContent();
     }
@@ -121,7 +121,7 @@ public class FoodAdvisorController(
     public async Task<ActionResult> ConfirmMenu(Guid sessionId, [FromBody] ConfirmMenuRequest body, CancellationToken cancellationToken)
     {
         var command = new ConfirmMenuCommand(sessionId, body?.ConfirmedItems ?? [], body?.TrySomethingNew ?? false);
-        var result = await mediator.Send(command, cancellationToken);
+        var result = await _mediator.Send(command, cancellationToken);
         if (result == null) return NotFound();
         return Ok(result);
     }
@@ -133,7 +133,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> RequestParsing(Guid sessionId, CancellationToken cancellationToken)
     {
-        await mediator.Send(new RequestParsingCommand(sessionId), cancellationToken);
+        await _mediator.Send(new RequestParsingCommand(sessionId), cancellationToken);
         return Accepted();
     }
 
@@ -144,7 +144,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> RequestRecommendations(Guid sessionId, CancellationToken cancellationToken)
     {
-        await mediator.Send(new RequestRecommendationsCommand(sessionId), cancellationToken);
+        await _mediator.Send(new RequestRecommendationsCommand(sessionId), cancellationToken);
         return Accepted();
     }
 
@@ -155,7 +155,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetRecommendations(Guid sessionId, CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new GetRecommendationsQuery(sessionId), cancellationToken);
+        var result = await _mediator.Send(new GetRecommendationsQuery(sessionId), cancellationToken);
         if (result == null || result.Count == 0) return NoContent();
         return Ok(result);
     }
@@ -166,7 +166,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> GetRatings(CancellationToken cancellationToken)
     {
-        var result = await mediator.Send(new GetRatingsQuery(), cancellationToken);
+        var result = await _mediator.Send(new GetRatingsQuery(), cancellationToken);
         return Ok(result);
     }
 
@@ -176,7 +176,7 @@ public class FoodAdvisorController(
     [ProducesResponseType(typeof(ProblemDetails), StatusCodes.Status500InternalServerError)]
     public async Task<ActionResult> SubmitRating([FromBody] SubmitRatingCommand command, CancellationToken cancellationToken)
     {
-        await mediator.Send(command, cancellationToken);
+        await _mediator.Send(command, cancellationToken);
         return NoContent();
     }
 }

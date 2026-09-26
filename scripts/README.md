@@ -15,7 +15,9 @@ powershell -NoProfile -File scripts/verify-portal.ps1 -IncludeE2E
 powershell -NoProfile -File scripts/verify-portal.ps1 -TestPath src/components/LogoSign/index.test.tsx
 ```
 
-Default verification runs TypeScript, zero-warning ESLint, Vitest, Vite build, and npm audit. `-TestPath` runs only the named test. On success, output is two lines; on failure, the script prints the failing step and last 80 log lines.
+Default verification runs TypeScript, zero-warning ESLint, UI review tests, the UI audit, Vitest, Vite build, and npm audit. `-TestPath` runs only the named test. On success, output is two lines; on failure, the script prints the failing step and last 80 log lines.
+
+The UI audit compares findings against the exact path, rule, source-line fingerprint, and occurrence count in `src/Defender.Portal/src/WebUI/ClientApp/scripts/review-ui-baseline.json`. New findings fail the gate. Remove baseline entries as existing findings are fixed.
 
 ## Portal deployment
 

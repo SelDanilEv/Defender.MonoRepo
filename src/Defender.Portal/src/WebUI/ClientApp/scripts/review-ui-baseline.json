@@ -1,0 +1,1931 @@
+{
+  "version": 1,
+  "violations": [
+    {
+      "file": "components/Buttons/CheckBoxButton/index.tsx",
+      "rule": "feature-color",
+      "fingerprint": "8a3aed041156ffc19e0160d6028f29aaa11f1ac65b65d1eec7392fab31bf3492",
+      "count": 1
+    },
+    {
+      "file": "components/Dialog/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/Dialog/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "d135f9664f33adaedfcde0a566988a913a92ec713d14135ea2a2b75b8a1ee671",
+      "count": 1
+    },
+    {
+      "file": "components/Dialog/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/DishRatingDialog/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/DishRatingDialog/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "components/DishRatingDialog/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/DishRatingDialog/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "23b52cad25561eafbee2321c7494249f9ffacfe62fe9186bb2f004f31bdaa2b3",
+      "count": 1
+    },
+    {
+      "file": "components/ErrorBoundary/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/ErrorBoundary/index.tsx",
+      "rule": "feature-color",
+      "fingerprint": "732ad7ebb3c11e4df302ca228bca6dee546f0706793161e02497ad15c41bec1e",
+      "count": 2
+    },
+    {
+      "file": "components/ErrorBoundary/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/ErrorBoundary/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "components/Footer/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "ba03643f956443c2f04d244818b6504d9c5505c9a926ece83bcae30c675ae7c6",
+      "count": 1
+    },
+    {
+      "file": "components/HeaderPreferences/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "242709dd82683cca4730d893286e217af66baa426f227fc99915df7de3337fab",
+      "count": 1
+    },
+    {
+      "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
+      "rule": "flex-property",
+      "fingerprint": "850f679a6732b10b8fda23f3307efe7dee1e968bd0a2bb26019eb019aa2471a1",
+      "count": 1
+    },
+    {
+      "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/LogoSign/index.tsx",
+      "rule": "feature-color",
+      "fingerprint": "bbd635b9896a9ba241b5bd79d5bdf5061027408f8dfe69786677e5b2b7a90dec",
+      "count": 1
+    },
+    {
+      "file": "components/LogoSign/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69271fc98e5f7e1a17be48452ca512e60b3338d67ee84ded6ae50bd9e1e5b382",
+      "count": 1
+    },
+    {
+      "file": "components/SuspenseLoader/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/SuspenseLoader/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "components/Text/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "630dae21c98a72fbfcb965fcffbb739d1ff6e5bd75f44c2e2a3f0e40bcbaa747",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/AccountInfo/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/AccountInfo/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/Admin/Users/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "3093c3bd26ca4cb93a6924dd5cbe16836e87cb156f4e61a4728f2d25d90c8d56",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "9e213b8f9394d02ad61a47f2485978af1525172a0b72dfbda7b4c0645df5ab5e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "9e213b8f9394d02ad61a47f2485978af1525172a0b72dfbda7b4c0645df5ab5e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/BasicInfo/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "a62b9d7d1cab5c9621bd2fabe88a0a6e2ae07ac47171dccd8f68e7502c8cdd83",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/BasicInfo/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/BasicInfo/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "a62b9d7d1cab5c9621bd2fabe88a0a6e2ae07ac47171dccd8f68e7502c8cdd83",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/BasicInfo/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/UpdateAccountInfo/UpdateAccount/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 4
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/UpdateAccountInfo/UpdateAccount/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 4
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/WalletTab/WalletAccountsInfo/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserInfoTabs/WalletTab/WalletAccountsInfo/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Banking/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Banking/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Banking/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Banking/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/GroupDialogBody/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "bad0e78b2a77f6f67b6a874eecf46a1a74af19c757b23ee719bfe7158e88ca44",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Positions/Table/PositionDialogBody/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "0e76cda9bb4cad89c1f25f549e546c5c291bf52e44273813ed947d4ec1e2e669",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "dfd2a24be9c91a26114899454731819f674bcf63ae04339ea7cc6459c534d1bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "0e76cda9bb4cad89c1f25f549e546c5c291bf52e44273813ed947d4ec1e2e669",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "3e27d1fe6601a148082bb030f71a1a008ed14c6863313e12f8ee6f59d6e594f0",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/ExpenseDialog.tsx",
+      "rule": "layout-display",
+      "fingerprint": "f2bcea2854c9fe6367d1fe5dc0b1be0675c58e640521c020ff8b0cf930b489bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/ReviewDialog.tsx",
+      "rule": "layout-display",
+      "fingerprint": "f2bcea2854c9fe6367d1fe5dc0b1be0675c58e640521c020ff8b0cf930b489bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/ReviewDialog.tsx",
+      "rule": "layout-display",
+      "fingerprint": "f30fd9f82accf98b7eef9b2b60a70c2cd3bd8751e6d48a27e0d45c430ede9c17",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/BudgetTracker/Review/Table/ReviewDialogBody/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "db32f04107b3c8ab21519195ca581771a389d044e0a3685ef2311f6e4957d7b1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionNew/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionRecommendations/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionRecommendations/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionRecommendations/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionReview/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionReview/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionReview/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/SessionReview/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b6ed5ee0c90b873e1166a28f1725bdaff5b340c78d232139dea6680e2c29c652",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 6
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "ae8fe6a92e1ffe326ce85aae35fe86ffb000a8bd5ec461d282a84cf1d1efb17e",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "b6ed5ee0c90b873e1166a28f1725bdaff5b340c78d232139dea6680e2c29c652",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 6
+    },
+    {
+      "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/DrawCard/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/DrawCard/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "2d9ebcb14f87e71e59649759a3f7164ecef6527fc66d14dbf6095992e755ffdc",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/ActiveDraws/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "167165189fc6475087dfe3c493a0043ec855c68a57ce6c965487d1403cd6b23a",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "bc4d17a85c042519c588f742595615471bd36f88808a778f38eb2280af8a63d1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "167165189fc6475087dfe3c493a0043ec855c68a57ce6c965487d1403cd6b23a",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "bc4d17a85c042519c588f742595615471bd36f88808a778f38eb2280af8a63d1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Games/Lottery/PurchaseTickets/SelectAndPayPanel/TicketSelection/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
+      "rule": "feature-color",
+      "fingerprint": "0d3c039fa303bbfa89555309b2cfaf44b5b61c57d769456402ddd7ac9e7ff2c5",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
+      "rule": "feature-color",
+      "fingerprint": "5924b4c0beae2bf9b34c677f8da9d9feacf606fbcb4f08271c86ac75ee5268bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
+      "rule": "feature-color",
+      "fingerprint": "61bdb8ee4eef0d57580decf137989aea9f77e7df66761c041598fe0809d2ff43",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthDateRangeSelector.tsx",
+      "rule": "flex-property",
+      "fingerprint": "91c3ff1d02eb691d1add1414cfbd24ce7d667a1169199a517d2e65862d5afbe7",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthDateRangeSelector.tsx",
+      "rule": "flex-property",
+      "fingerprint": "9c755fed406acee48bb075923c0075ec279038dc74b84827a61ff9bd2942f11a",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/HealthDateRangeSelector.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e55139e1a59ee2809006cbb8c53743ba41d8ac25547b4ddd96c5d057625df9aa",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "ae8fe6a92e1ffe326ce85aae35fe86ffb000a8bd5ec461d282a84cf1d1efb17e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/Share.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/Share.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/Share.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/Share.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/Share.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/TemperatureSlider.tsx",
+      "rule": "box-layout",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/TemperatureSlider.tsx",
+      "rule": "flex-property",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/TemperatureSlider.tsx",
+      "rule": "stack-import",
+      "fingerprint": "d7d395f7315b146973ef736966adfeba6a006d09c22dbcf8fdc8871aa0e14bd9",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/WellbeingSelector.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/WellbeingSelector.tsx",
+      "rule": "stack-import",
+      "fingerprint": "62f61aa04dd3c577284b2a949e93b94c33cf9d5d2332c50869f6cb6715bbfde4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/WellbeingSummary.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HealthCare/WellbeingSummary.tsx",
+      "rule": "stack-import",
+      "fingerprint": "95e5f07bfa76f00fa984ffe723fc8d9e7f4eb9f1f213b087f315554fb45f9929",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HomePage/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99b1d7f2f71d1988b9c883ec910d0f19f8468d91c19b173cd46d0805b18f93ea",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/HomePage/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/components/GarageTable.tsx",
+      "rule": "box-layout",
+      "fingerprint": "8ba1eb70bdcf21750edb0ea39641581c69f31ffe90b9d95cb3a1a9527f96d053",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/components/GarageTable.tsx",
+      "rule": "layout-display",
+      "fingerprint": "8ba1eb70bdcf21750edb0ea39641581c69f31ffe90b9d95cb3a1a9527f96d053",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/History/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "31e36e3c0992a861d63e50f19ff49c34b8363f81eaf2140ebeb56d9c85b50771",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/History/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "31e36e3c0992a861d63e50f19ff49c34b8363f81eaf2140ebeb56d9c85b50771",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/History/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Insurance/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b614e556f8e1c4eb819679ce83d2c3964f1212f2d225c26da201a10588440695",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Insurance/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "b614e556f8e1c4eb819679ce83d2c3964f1212f2d225c26da201a10588440695",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Insurance/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "088f7e5544a49a33caca047c407d55c327195bf0c89a69c47dd506b5157518d0",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "088f7e5544a49a33caca047c407d55c327195bf0c89a69c47dd506b5157518d0",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "7338122c97b25bc8f403dfdacf3cf34f1d04943f3b746bdfe0f02ed446ac25b1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "7338122c97b25bc8f403dfdacf3cf34f1d04943f3b746bdfe0f02ed446ac25b1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "23a4af2723a6d14b92120ec08c4174761d750ab9dc1a1aadb59e6268b81cd0ed",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "23a4af2723a6d14b92120ec08c4174761d750ab9dc1a1aadb59e6268b81cd0ed",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "278791d4eb4bd32f66fd96e4cca1a7c99049422496a6ee73b5d1ab52f81ea5c3",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/CreateAccountDialogBody/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/CreateAccountDialogBody/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "917c750295a41c58174d3145d71fd2931e56a616c26fea9d7a688379d474fa61",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 5
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/RechargeOrRefundDialogBody/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/RechargeOrRefundDialogBody/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/Shared/WalletAccountsInfo/styledComponents.tsx",
+      "rule": "flex-property",
+      "fingerprint": "a896f43d5ddd04d11174a3487acd5db61bcad036482da72f1599494fccee620b",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "box-layout",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "flex-property",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "flex-property",
+      "fingerprint": "be9c6ba09ce1279001870d528c2299f28af8b259d681d573e39242cde0cebf8e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "flex-property",
+      "fingerprint": "dab9c1f34acd6046f46010eb24d8a77d1a6f8763874fd9973dcf9cdab35577eb",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "layout-display",
+      "fingerprint": "be9c6ba09ce1279001870d528c2299f28af8b259d681d573e39242cde0cebf8e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d34045efad2096872f09e754d0ba57da05724e8af342f2e12ce5117e55786471",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/eventDrawerStyles.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "d074cf3cece7ccf4162d58286ce0a4ad44deaab4a655182e936339f7218428cd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/eventDrawerStyles.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "e832e096f01243b509f53c1fe5a40563a6575c9d9c463c7036fa90139fb731d1",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "box-layout",
+      "fingerprint": "2f1509b2c2f55db959f9855b06ea0f71f29ad4d282623a7caae98c54db18bceb",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "box-layout",
+      "fingerprint": "4464913fd8bcbef3e913c3df0e497a9b1d2815d975feecba774980eefb67afaf",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "box-layout",
+      "fingerprint": "5330c2284c99c0caf15c420b48aac6ff554314b53a0a45c3a316b3af00a5cf54",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "box-layout",
+      "fingerprint": "728da324fbc9761a0944514e643c09559f32759e0038a0fcd73225ed6859ee02",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "flex-property",
+      "fingerprint": "4464913fd8bcbef3e913c3df0e497a9b1d2815d975feecba774980eefb67afaf",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "flex-property",
+      "fingerprint": "728da324fbc9761a0944514e643c09559f32759e0038a0fcd73225ed6859ee02",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "flex-property",
+      "fingerprint": "ae5b7671a6f926bc0c46a3602e10240e6d5f9077b69e9d326197a4a9c14828a7",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "layout-display",
+      "fingerprint": "2f1509b2c2f55db959f9855b06ea0f71f29ad4d282623a7caae98c54db18bceb",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "layout-display",
+      "fingerprint": "5330c2284c99c0caf15c420b48aac6ff554314b53a0a45c3a316b3af00a5cf54",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/MonthGrid.tsx",
+      "rule": "box-layout",
+      "fingerprint": "f42c13f05eb4fce9dcda302286c6a565064185a7b902b6bde6bd4e4ab89df5f6",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/MonthGrid.tsx",
+      "rule": "feature-color",
+      "fingerprint": "c9b7db135159a6a1a166d6d61e32fff153bcf2baac73d16caec82d84bf7d4c9e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/components/MonthGrid.tsx",
+      "rule": "layout-display",
+      "fingerprint": "f42c13f05eb4fce9dcda302286c6a565064185a7b902b6bde6bd4e4ab89df5f6",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "box-layout",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 4
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "3d13bd8f085babff927c81905232da733a41ecabe794faeddef1fbbd8e71e54c",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "42ffaea4fd2831e0f3916d76824f528fcd17abb07d39ffdc6dab4908e22a44b7",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "435a81ef04df263b46875a23a8a08021a49b5d462bd2cea227ae98ac69d746c4",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "7ce527dcc1088c341d6093d59d30569bdde1e4fcc55af9e3394138e2f98cbe13",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "94cdc4e214999ce1917804c544066287c2bb9de80efeefdcf4b730b477d7005e",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "95461d760ec0ac93a740363f6aaeee27d3fa48f40e9885828d6b10205be1e5d0",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "d712e06de7c68512cd59d93c8cf5734cb2c8af61ebbb05bfbe367ecde24aa9f8",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "f6a0d38d0b80a50dd88e7290f655e23db41f4339d94bee3fd887e16f5f45d483",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "css-custom-property",
+      "fingerprint": "f7158ce1802c9a08852921d6f6111a3e793bac7f4a8d90dab12ceb146bb5c103",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "feature-color",
+      "fingerprint": "6fa3407ac908f0cb82284d7153edd81ae3a30f5b44b59eb44ed2f9bce86748c2",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "feature-color",
+      "fingerprint": "d63d3dec651f7dabeaca49db56e589e7cb677449461c0747646014fd309fc71d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "feature-color",
+      "fingerprint": "d71d345903356cc2e8dd6d44f45138640a9fd796628dba3aa6adf3a8ba6e35cd",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "flex-property",
+      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
+      "count": 3
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "flex-property",
+      "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
+      "count": 1
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 4
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/ComingSoon/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/ComingSoon/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Maintenance/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Maintenance/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Status404/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Status404/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Status500/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
+      "count": 1
+    },
+    {
+      "file": "content/basePages/Status/Status500/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Components/AuthPageShell.tsx",
+      "rule": "stack-import",
+      "fingerprint": "a4f1d8e8aa8246be18dad0b87c2448faa929137834175deec77f3b7a482a1987",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Components/LineWithText.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Components/LineWithText.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/Form/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "ecdfc48b1fcdb4850d6f3d7b30962d256427782eaf60e5646d7bd05e9cb71bfb",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/Form/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "ecdfc48b1fcdb4850d6f3d7b30962d256427782eaf60e5646d7bd05e9cb71bfb",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/Form/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "ecdfc48b1fcdb4850d6f3d7b30962d256427782eaf60e5646d7bd05e9cb71bfb",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "feature-color",
+      "fingerprint": "0e452844a13a3ad09a289ff55966b2bf5e99f15a3e66a951fa591e5d452a223a",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "feature-color",
+      "fingerprint": "30a7ce692fd8202496ca68d65f71eece7b29b5cd1e24f8fb816ea9c178c7e1db",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "feature-color",
+      "fingerprint": "491ce7cfdabdb2ec315cc593f0454f9c025300112d9c1f87720251d509848935",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "feature-color",
+      "fingerprint": "59dbec0736367cd334a573238390a315a0c524e57b7e0b81939d203f074bd060",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "feature-color",
+      "fingerprint": "abd1d5178b9c21ab4f835fc4feb2e1f3418acc09e17d98201d3f8f3ef5a7b296",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/loginFormLayout.ts",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/loginPageLayout.ts",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 2
+    },
+    {
+      "file": "content/welcomePages/Login/loginPageLayout.ts",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Login/loginPageLayout.ts",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/ResetPassword/Form/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "a62b9d7d1cab5c9621bd2fabe88a0a6e2ae07ac47171dccd8f68e7502c8cdd83",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/ResetPassword/Form/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/ResetPassword/Form/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "a62b9d7d1cab5c9621bd2fabe88a0a6e2ae07ac47171dccd8f68e7502c8cdd83",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/ResetPassword/Form/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Verification/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "619ea000eba870cfb518c477301e2c8e3136a9cd66c1ec7704a7cd166f363cfc",
+      "count": 1
+    },
+    {
+      "file": "content/welcomePages/Verification/VerifyEmail/index.tsx",
+      "rule": "stack-import",
+      "fingerprint": "a3eab62b717ee920717cb2032e59efb7a5dbe0acf1784448a7c7d0e405b8da0f",
+      "count": 1
+    },
+    {
+      "file": "layouts/EmptyLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "layouts/EmptyLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "layouts/EmptyLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/Notification/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "b29e64c13f87c0538cb3747e2d394bb61dd36837442eaca09b79b3c9d58f1f03",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/Notification/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/Notification/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "b29e64c13f87c0538cb3747e2d394bb61dd36837442eaca09b79b3c9d58f1f03",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Buttons/Notifications/Notification/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "0d37bc8c11ecc312dc353a60c7880784c9f905ec45a264db3823a8193b2de906",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/index.tsx",
+      "rule": "feature-color",
+      "fingerprint": "dea82baa69dd05b569a7842df4018ba242789f11c974f4c84e9fcf6a9acc3216",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "5327c59aaf62866df78936ce5e95508a9db4874aef85386f4883f5ec68af1d92",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Userbox/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "2903b5955a1bee29d8c3b7f75c42d45c51a7c875ee85da437431c32ec042d302",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Userbox/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "2f373222727bc1a4fa756dd042d79fbc44c71bfccfef23e93a968f6455f3a2e0",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Header/Userbox/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "1a612da473e517af774b524f0d9234391535cbf3465391c7c07e45a99d60e0e7",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "de13755af4a4214501e9e5424cc150d8c61d9e4c117e92c1e06acb02c6f49b81",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/index.tsx",
+      "rule": "feature-color",
+      "fingerprint": "88c2b6f512ad4d8e5e8b873f4c2fa3d8e8278160d578b95337ce5218ea1c4c35",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 2
+    },
+    {
+      "file": "layouts/SidebarLayout/Sidebar/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Sidebar/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "layouts/SidebarLayout/Sidebar/SidebarMenu/RoleBasedMenu.tsx",
+      "rule": "flex-property",
+      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 1
+    },
+    {
+      "file": "layouts/WelcomeLayout/index.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 3
+    },
+    {
+      "file": "layouts/WelcomeLayout/welcomeHeaderLayout.ts",
+      "rule": "layout-display",
+      "fingerprint": "b543ce8c85fa68f7498ccf28e7d4349741461a4d264c679c535c237a6b9c82e1",
+      "count": 1
+    },
+    {
+      "file": "telegram/TelegramLink.tsx",
+      "rule": "stack-import",
+      "fingerprint": "d4d1eb7b3991217feff95a66ca666d51e5f49f8eec06ab76f967c90b02dc23a5",
+      "count": 1
+    },
+    {
+      "file": "telegram/TelegramShell.tsx",
+      "rule": "box-layout",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "telegram/TelegramShell.tsx",
+      "rule": "flex-property",
+      "fingerprint": "94a9581aa1901db899cfbcb872d18ad96a952c10b0953d9713654d525bf8e8a1",
+      "count": 1
+    },
+    {
+      "file": "telegram/TelegramShell.tsx",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 1
+    },
+    {
+      "file": "telegram/TelegramShell.tsx",
+      "rule": "stack-import",
+      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
+      "count": 1
+    },
+    {
+      "file": "theme/schemes/NebulaFighterLightTheme.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "3afc000919d27c52c34aff91683b6373d0f16d3260cb703b7c4986635d361a2e",
+      "count": 1
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "076f77567d383835a8f6c919c43b6d6fe38b53320af318004e8e910897eb7a66",
+      "count": 1
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "652dec30fafa260c87cb2d44f59d495b32fd0df7d56ec223245d1444e14000d5",
+      "count": 1
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "css-custom-property",
+      "fingerprint": "9ab909a27c50a6cdf0ad009bf218e7860bc366656bbc756182b175e3f8c62a67",
+      "count": 1
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "flex-property",
+      "fingerprint": "69abe7d40b67ceb33347851b37f37d0b1b00c39d29c8c4466b461c86e3a7dd47",
+      "count": 2
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "flex-property",
+      "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
+      "count": 4
+    },
+    {
+      "file": "theme/schemes/NebulaFighterTheme.ts",
+      "rule": "layout-display",
+      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
+      "count": 4
+    }
+  ]
+}

@@ -23,7 +23,7 @@ public class TravelCalendarControllerTests
         var cache = new Mock<IDistributedCache>();
         cache
             .Setup(item => item.Get<TravelCalendarCacheEntry>(It.IsAny<string>(), It.IsAny<Func<Task<TravelCalendarCacheEntry>>>(), TimeSpan.FromDays(7)))
-            .ReturnsAsync(new TravelCalendarCacheEntry(userId, "2026-07-01", "2026-07-31", calendar));
+            .Returns(Task.FromResult<TravelCalendarCacheEntry?>(new TravelCalendarCacheEntry(userId, "2026-07-01", "2026-07-31", calendar)));
         var sut = new TravelCalendarController(
             Mock.Of<IMediator>(),
             Mock.Of<IMapper>(),
@@ -56,7 +56,7 @@ public class TravelCalendarControllerTests
         var cache = new Mock<IDistributedCache>();
         cache
             .Setup(item => item.Get<TravelCalendarCacheEntry>(It.IsAny<string>(), It.IsAny<Func<Task<TravelCalendarCacheEntry>>>(), TimeSpan.FromDays(7)))
-            .Returns((string _, Func<Task<TravelCalendarCacheEntry>> factory, TimeSpan _) => factory());
+            .Returns(async (string _, Func<Task<TravelCalendarCacheEntry>> factory, TimeSpan _) => (TravelCalendarCacheEntry?)await factory());
         var sut = new TravelCalendarController(Mock.Of<IMediator>(), Mock.Of<IMapper>(), wrapper.Object, users.Object, account.Object, cache.Object);
 
         var result = await sut.Get("2026-07-01", "2026-07-31", CancellationToken.None);

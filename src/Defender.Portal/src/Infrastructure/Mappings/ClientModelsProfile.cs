@@ -73,73 +73,49 @@ public class ClientModelsProfile : BaseMappingProfile
             PagedResult<PortalTransactionDto>>();
 
         CreateMap<WalletDto, PortalWalletInfoDto>()
-            .ForMember(
-                dest => dest.WalletNumber,
-                opt => opt.MapFrom(
-                    src => src.WalletNumber))
-            .ForMember(
-                dest => dest.OwnerId,
-                opt => opt.MapFrom(
-                    src => src.OwnerId))
-            .ForMember(
-                dest => dest.DefaultCurrency,
-                opt => opt.MapFrom(
-                    src => src.CurrencyAccounts.FirstOrDefault(
-                        x => x.IsDefault)!.Currency))
-            .ForMember(
-                dest => dest.CurrencyAccounts,
-                opt => opt.MapFrom(
-                    src => src.CurrencyAccounts.Select(
-                        x => new CurrencyAccountDto
-                        {
-                            Currency = x.Currency.ToString(),
-                            Balance = x.Balance
-                        })));
+            .ForMember(dest => dest.DefaultCurrency, opt => opt.Ignore())
+            .ForMember(dest => dest.CurrencyAccounts, opt => opt.Ignore())
+            .AfterMap(MapWalletInfo);
     }
 
     private void RegisterIdentityMappings()
     {
         CreateMap<LoginResponse, SessionDto>()
-            .ForPath(
-                dest => dest.User.Id,
-                opt => opt.MapFrom(
-                    src => src.UserInfo.Id))
-            .ForPath(
-                dest => dest.User.Email,
-                opt => opt.MapFrom(
-                    src => src.UserInfo.Email))
-            .ForPath(
-                dest => dest.User.Nickname,
-                opt => opt.MapFrom(
-                    src => src.UserInfo.Nickname))
-            .ForPath(
-                dest => dest.User.Phone,
-                opt => opt.MapFrom(
-                    src => src.UserInfo.PhoneNumber))
-            .ForPath(
-                dest => dest.User.IsEmailVerified,
-                opt => opt.MapFrom(
-                    src => src.AccountInfo.IsEmailVerified))
-            .ForPath(dest =>
-                dest.User.IsPhoneVerified,
-                opt => opt.MapFrom(
-                    src => src.AccountInfo.IsPhoneVerified))
-            .ForMember(
-                dest => dest.IsAuthenticated,
-                opt => opt.MapFrom(
-                    src => true))
-            .ForMember(
-                dest => dest.Token,
-                opt => opt.MapFrom(
-                    src => src.Token))
-            .ForPath(
-                dest => dest.User.Roles,
-                opt => opt.MapFrom(
-                    src => src.AccountInfo.Roles))
-            .ForPath(
-                dest => dest.User.CreatedDate,
-                opt => opt.MapFrom(
-                    src => src.UserInfo.CreatedDate));
+            .ForMember(dest => dest.User, opt => opt.Ignore())
+            .ForMember(dest => dest.IsAuthenticated, opt => opt.MapFrom(_ => true))
+            .AfterMap(MapLoginResponse);
+    }
+
+    private static void MapWalletInfo(WalletDto source, PortalWalletInfoDto destination)
+    {
+        destination.CurrencyAccounts = source.CurrencyAccounts?
+            .Select(account => new CurrencyAccountDto
+            {
+                Currency = account.Currency.ToString(),
+                Balance = account.Balance,
+            })
+            .ToList() ?? [];
+        destination.DefaultCurrency = source.CurrencyAccounts?
+            .FirstOrDefault(account => account.IsDefault)?
+            .Currency.ToString() ?? Currency.USD.ToString();
+    }
+
+    private static void MapLoginResponse(LoginResponse source, SessionDto destination)
+    {
+        var userInfo = source.UserInfo;
+        var accountInfo = source.AccountInfo;
+
+        destination.User = new Application.DTOs.Accounts.PortalAccountDto
+        {
+            Id = userInfo?.Id ?? Guid.Empty,
+            Email = userInfo?.Email,
+            Nickname = userInfo?.Nickname,
+            Phone = userInfo?.PhoneNumber,
+            CreatedDate = userInfo?.CreatedDate ?? default,
+            IsEmailVerified = accountInfo?.IsEmailVerified ?? false,
+            IsPhoneVerified = accountInfo?.IsPhoneVerified ?? false,
+            Roles = accountInfo?.Roles?.ToList() ?? [],
+        };
     }
 
     private void RegisterBudgetTrackerMappings()

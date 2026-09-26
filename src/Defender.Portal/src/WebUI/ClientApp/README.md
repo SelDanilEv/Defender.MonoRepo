@@ -25,9 +25,13 @@ arithmetic uses Day.js. Moment and its duplicate runtime cost were removed.
 ```shell
 npm run typecheck
 npm run lint -- --max-warnings=0
+npm run test:review:ui
+npm run review:ui
 npm test
 npm run build
 npm audit
 npx playwright install chromium
 npm run test:e2e
 ```
+
+The UI review compares production-source findings against exact fingerprints in `scripts/review-ui-baseline.json`. New findings fail the gate. Remove baseline entries as existing findings are fixed.

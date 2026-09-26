@@ -52,6 +52,15 @@ const isCollinear = (
 };
 
 describe("generateSeries trend line", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-09-26T12:00:00Z"));
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+  });
+
   test("WhenRecordsAreIrregularlySpacedInTime_TrendPointsStayCollinearOnTheDateAxis", () => {
     const firstDate = dayjs().subtract(100, "day");
 
@@ -81,10 +90,16 @@ describe("generateSeries trend line", () => {
       x: dayjs(record.date).valueOf(),
       y: trendData[index],
     }));
+    const xRange = points[points.length - 1].x - points[0].x;
+    const yRange = points[points.length - 1].y - points[0].y;
+    const normalizedPoints = points.map((point) => ({
+      x: (point.x - points[0].x) / xRange,
+      y: (point.y - points[0].y) / yRange,
+    }));
 
-    for (let i = 0; i < points.length - 2; i++) {
+    for (let i = 0; i < normalizedPoints.length - 2; i++) {
       expect(
-        isCollinear(points[i], points[i + 1], points[i + 2], 1e-6)
+        isCollinear(normalizedPoints[i], normalizedPoints[i + 1], normalizedPoints[i + 2], 1e-12)
       ).toBe(true);
     }
   });

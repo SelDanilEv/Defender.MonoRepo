@@ -58,8 +58,10 @@
     "prestart": "node aspnetcore-https && node aspnetcore-react",
     "start": "rimraf ./build && vite",
     "build": "vite build",
-    "test": "vitest run",
+    "test": "vitest run --exclude scripts/review-ui.test.mjs",
     "test:e2e": "playwright test",
+    "review:ui": "node scripts/review-ui.mjs",
+    "test:review:ui": "node --test scripts/review-ui.test.mjs",
     "lint": "eslint ./src/",
     "typecheck": "tsc --noEmit",
     "postinstall": "patch-package"
