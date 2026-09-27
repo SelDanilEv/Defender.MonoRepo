@@ -63,21 +63,29 @@ public sealed class CreateAccountCommandHandlerTests
     }
 
     [Fact]
-    public async Task Handle_WhenPhoneNumberIsMissing_RejectsRequestBeforeServiceCall()
+    public async Task Handle_WhenPhoneNumberIsMissing_PassesEmptyValueToService()
     {
+        const string email = "member@example.com";
+        const string nickname = "member";
+        const string password = "StrongPassword1!";
+        var expected = new SessionDto { IsAuthenticated = true };
         var authorizationService = new Mock<IAuthorizationService>();
+        authorizationService
+            .Setup(service => service.CreateUserAccountAsync(email, nickname, string.Empty, password))
+            .ReturnsAsync(expected);
         var handler = new CreateAccountCommandHandler(authorizationService.Object);
 
-        await Assert.ThrowsAsync<ArgumentNullException>(() => handler.Handle(
-            new CreateAccountCommand("member@example.com", null, "member", "StrongPassword1!"),
-            CancellationToken.None));
+        var result = await handler.Handle(
+            new CreateAccountCommand(email, null, nickname, password),
+            CancellationToken.None);
 
+        Assert.Same(expected, result);
         authorizationService.Verify(
             service => service.CreateUserAccountAsync(
-                It.IsAny<string>(),
-                It.IsAny<string>(),
-                It.IsAny<string>(),
-                It.IsAny<string>()),
-            Times.Never);
+                email,
+                nickname,
+                string.Empty,
+                password),
+            Times.Once);
     }
 }

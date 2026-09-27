@@ -35,14 +35,13 @@ public sealed class CreateAccountCommandHandler(IAuthorizationService _authoriza
     public async Task<SessionDto> Handle(CreateAccountCommand request, CancellationToken cancellationToken)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Email);
-        ArgumentNullException.ThrowIfNull(request.PhoneNumber);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Nickname);
         ArgumentException.ThrowIfNullOrWhiteSpace(request.Password);
 
         return await _authorizationService.CreateUserAccountAsync(
             request.Email,
             request.Nickname,
-            request.PhoneNumber,
+            request.PhoneNumber ?? string.Empty,
             request.Password);
     }
 }
