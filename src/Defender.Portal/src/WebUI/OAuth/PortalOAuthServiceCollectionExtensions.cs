@@ -1,16 +1,22 @@
 using Defender.Common.Configuration.Options;
+using Defender.Common.Extension;
 using System.Threading.RateLimiting;
 using Microsoft.AspNetCore.RateLimiting;
+using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using MongoDB.Driver;
 using OpenIddict.Abstractions;
 using OpenIddict.Server;
+using OpenIddict.Server.AspNetCore;
 
 namespace Defender.Portal.WebUI.OAuth;
 
 public static class PortalOAuthServiceCollectionExtensions
 {
-    public static IServiceCollection AddPortalOAuth(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddPortalOAuth(
+        this IServiceCollection services,
+        IConfiguration configuration,
+        IHostEnvironment hostEnvironment)
     {
         var discoveryMetadata = PortalOAuthDiscoveryMetadata.Create(
             configuration.GetRequiredSection(PortalOAuthOptions.SectionName).Get<PortalOAuthOptions>()!);
@@ -18,7 +24,10 @@ public static class PortalOAuthServiceCollectionExtensions
         services
             .AddOptions<PortalOAuthOptions>()
             .Bind(configuration.GetRequiredSection(PortalOAuthOptions.SectionName))
-            .Validate(options => options.Validate().Succeeded, "Portal OAuth configuration is invalid.");
+            .Validate(
+                options => options.Validate(
+                    hostEnvironment.IsDevelopment() || hostEnvironment.IsLocalOrDevelopment()).Succeeded,
+                "Portal OAuth configuration is invalid.");
 
         services.AddSingleton<IMongoDatabase>(serviceProvider =>
         {
@@ -32,7 +41,12 @@ public static class PortalOAuthServiceCollectionExtensions
             .AddCore(options => options.UseMongoDb())
             .AddServer(options =>
             {
-                options.UseAspNetCore().EnableAuthorizationEndpointPassthrough();
+                var aspNetCore = options.UseAspNetCore().EnableAuthorizationEndpointPassthrough();
+                if (hostEnvironment.IsDevelopment() || hostEnvironment.IsLocalOrDevelopment())
+                {
+                    aspNetCore.DisableTransportSecurityRequirement();
+                }
+
                 options.AddEventHandler<OpenIddictServerEvents.HandleConfigurationRequestContext>(builder =>
                     builder.UseInlineHandler(context =>
                     {

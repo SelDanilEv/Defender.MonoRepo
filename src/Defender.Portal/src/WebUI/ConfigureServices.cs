@@ -42,7 +42,7 @@ public static class ConfigureServices
 
         services.AddJwtAuthentication(configuration);
 
-        services.AddPortalOAuth(configuration);
+        services.AddPortalOAuth(configuration, environment);
 
         services.AddSwagger();
 

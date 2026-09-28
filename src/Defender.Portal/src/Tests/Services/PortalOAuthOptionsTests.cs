@@ -6,6 +6,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Options;
 using OpenIddict.Abstractions;
 using OpenIddict.Server;
+using OpenIddict.Server.AspNetCore;
 
 namespace Defender.Portal.Tests.Services;
 
@@ -26,10 +27,82 @@ public class PortalOAuthOptionsTests
     }
 
     [Fact]
+    public void Validate_WhenLocalHttpUrisAreLoopbackAndLocalModeIsEnabled_ReturnsSuccess()
+    {
+        var options = new PortalOAuthOptions
+        {
+            Issuer = "http://localhost:47053",
+            McpResourceUri = "http://127.0.0.1:47056/mcp",
+            McpAudience = "defender-mcp",
+            BffAudience = "defender-api",
+        };
+
+        Assert.True(options.Validate(allowInsecureLocal: true).Succeeded);
+        Assert.False(options.Validate().Succeeded);
+
+        var nonLoopbackOptions = new PortalOAuthOptions
+        {
+            Issuer = "http://portal.example.com",
+            McpResourceUri = options.McpResourceUri,
+            McpAudience = options.McpAudience,
+            BffAudience = options.BffAudience,
+        };
+
+        Assert.False(nonLoopbackOptions.Validate(allowInsecureLocal: true).Succeeded);
+    }
+
+    [Theory]
+    [InlineData("Development")]
+    [InlineData("Dev")]
+    [InlineData("Debug")]
+    [InlineData("Local")]
+    public void AddPortalOAuth_WhenRunningLocally_AllowsLoopbackHttpOAuthUris(string environmentName)
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(
+            [
+                new KeyValuePair<string, string?>("PortalOAuth:Issuer", "http://localhost:47053"),
+                new KeyValuePair<string, string?>("PortalOAuth:McpResourceUri", "http://127.0.0.1:47056/mcp"),
+                new KeyValuePair<string, string?>("PortalOAuth:McpAudience", "defender-mcp"),
+                new KeyValuePair<string, string?>("PortalOAuth:BffAudience", "defender-api"),
+            ])
+            .Build();
+        var services = new ServiceCollection();
+
+        services.AddPortalOAuth(configuration, new TestHostEnvironment { EnvironmentName = environmentName });
+        var provider = services.BuildServiceProvider();
+        var options = provider.GetRequiredService<IOptions<PortalOAuthOptions>>().Value;
+
+        Assert.Equal("http://localhost:47053", options.Issuer);
+    }
+
+    [Theory]
+    [InlineData("Production")]
+    [InlineData("Prod")]
+    public void AddPortalOAuth_WhenRunningOutsideLocalEnvironments_RejectsLoopbackHttpOAuthUris(string environmentName)
+    {
+        var configuration = new ConfigurationBuilder()
+            .AddInMemoryCollection(
+            [
+                new KeyValuePair<string, string?>("PortalOAuth:Issuer", "http://localhost:47053"),
+                new KeyValuePair<string, string?>("PortalOAuth:McpResourceUri", "http://127.0.0.1:47056/mcp"),
+                new KeyValuePair<string, string?>("PortalOAuth:McpAudience", "defender-mcp"),
+                new KeyValuePair<string, string?>("PortalOAuth:BffAudience", "defender-api"),
+            ])
+            .Build();
+        var services = new ServiceCollection();
+        services.AddPortalOAuth(configuration, new TestHostEnvironment { EnvironmentName = environmentName });
+        var provider = services.BuildServiceProvider();
+
+        Assert.Throws<OptionsValidationException>(() =>
+            provider.GetRequiredService<IOptions<PortalOAuthOptions>>().Value);
+    }
+
+    [Fact]
     public void AddPortalOAuth_RegistersOAuthOptions()
     {
         var services = new ServiceCollection();
-        services.AddPortalOAuth(BuildConfiguration());
+        services.AddPortalOAuth(BuildConfiguration(), new TestHostEnvironment());
         var provider = services.BuildServiceProvider();
 
         var options = provider.GetRequiredService<Microsoft.Extensions.Options.IOptions<PortalOAuthOptions>>().Value;
@@ -42,9 +115,37 @@ public class PortalOAuthOptionsTests
     {
         var services = new ServiceCollection();
 
-        services.AddPortalOAuth(BuildConfiguration());
+        services.AddPortalOAuth(BuildConfiguration(), new TestHostEnvironment());
 
         Assert.Contains(services, item => item.ServiceType == typeof(IOpenIddictApplicationManager));
+    }
+
+    [Theory]
+    [InlineData("Development")]
+    [InlineData("Dev")]
+    [InlineData("Debug")]
+    [InlineData("Local")]
+    public void AddPortalOAuth_WhenRunningLocally_DisablesTransportSecurityRequirement(string environmentName)
+    {
+        var services = new ServiceCollection();
+        services.AddPortalOAuth(BuildConfiguration(), new TestHostEnvironment { EnvironmentName = environmentName });
+        var provider = services.BuildServiceProvider();
+
+        var options = provider.GetRequiredService<IOptions<OpenIddictServerAspNetCoreOptions>>().Value;
+
+        Assert.True(options.DisableTransportSecurityRequirement);
+    }
+
+    [Fact]
+    public void AddPortalOAuth_WhenRunningInProduction_RequiresTransportSecurity()
+    {
+        var services = new ServiceCollection();
+        services.AddPortalOAuth(BuildConfiguration(), new TestHostEnvironment { EnvironmentName = "Production" });
+        var provider = services.BuildServiceProvider();
+
+        var options = provider.GetRequiredService<IOptions<OpenIddictServerAspNetCoreOptions>>().Value;
+
+        Assert.False(options.DisableTransportSecurityRequirement);
     }
 
     [Fact]

@@ -3,6 +3,51 @@ using Xunit;
 public sealed class AppHostConfigurationTests
 {
     [Fact]
+    public void EnsureDevelopmentEnvironment_WhenEnvironmentIsProduction_ThrowsWithLaunchInstructions()
+    {
+        var exception = Assert.Throws<InvalidOperationException>(() =>
+            AppHostConfiguration.EnsureDevelopmentEnvironment("Production"));
+
+        Assert.Contains("Development", exception.Message);
+        Assert.Contains("DOTNET_ENVIRONMENT", exception.Message);
+    }
+
+    [Fact]
+    public void DevelopmentLaunchProfiles_WhenRead_ConfigureAppHostEnvironment()
+    {
+        var repositoryRoot = FindRepositoryRoot();
+        var launchSettings = ReadProfile(
+            Path.Combine(repositoryRoot, "src", "Defender.AppHost", "Properties", "launchSettings.json"),
+            "Defender.AppHost");
+        var aspireRunSettings = ReadProfile(
+            Path.Combine(repositoryRoot, "src", "Defender.AppHost", "apphost.run.json"),
+            "Development");
+
+        AssertDevelopmentEnvironment(launchSettings);
+        AssertDevelopmentEnvironment(aspireRunSettings);
+    }
+
+    [Fact]
+    public void AspireParameterNames_WhenDerivedFromAllSecretKeys_AreValidAndUnique()
+    {
+        var parameterNames = AppHostConfiguration.AllSecretNames.ToDictionary(
+            secretName => secretName,
+            AppHostConfiguration.CreateAspireParameterName,
+            StringComparer.Ordinal);
+
+        Assert.Equal("secret-telegram-bottoken", parameterNames["Telegram__BotToken"]);
+        Assert.All(parameterNames.Values, parameterName =>
+        {
+            Assert.True(char.IsAsciiLetterLower(parameterName[0]));
+            Assert.True(char.IsAsciiLetterOrDigit(parameterName[^1]));
+            Assert.DoesNotContain("--", parameterName);
+            Assert.All(parameterName, character =>
+                Assert.True(char.IsAsciiLetterLower(character) || char.IsAsciiDigit(character) || character == '-'));
+        });
+        Assert.Equal(parameterNames.Count, parameterNames.Values.Distinct(StringComparer.OrdinalIgnoreCase).Count());
+    }
+
+    [Fact]
     public void ParseSecrets_ReadsKnownKeysWithoutExposingUnknownEntries()
     {
         var secrets = AppHostConfiguration.ParseSecrets("""
@@ -121,9 +166,9 @@ public sealed class AppHostConfigurationTests
         Assert.Equal("/health/ready", mcp.HealthCheckPath);
         Assert.True(mcp.WaitForPortal);
         Assert.Equal("true", mcp.EnvironmentVariables["MCP_ALLOW_INSECURE_LOCAL"]);
-        Assert.Equal("http://localhost:47053", mcp.EnvironmentVariables["PORTAL_BASE_URL"]);
-        Assert.Equal("http://localhost:47053", mcp.EnvironmentVariables["PORTAL_OAUTH_ISSUER"]);
-        Assert.Equal("http://localhost:47056", mcp.EnvironmentVariables["MCP_PUBLIC_URL"]);
+        Assert.Equal(AppHostConfiguration.PortalLocalBaseUrl, mcp.EnvironmentVariables["PORTAL_BASE_URL"]);
+        Assert.Equal(AppHostConfiguration.PortalOAuthIssuer, mcp.EnvironmentVariables["PORTAL_OAUTH_ISSUER"]);
+        Assert.Equal(AppHostConfiguration.PortalMcpLocalPublicUrl, mcp.EnvironmentVariables["MCP_PUBLIC_URL"]);
         Assert.Equal("http://localhost:47054", mcp.EnvironmentVariables["MCP_ALLOWED_ORIGINS"]);
         Assert.Equal("defender-mcp", mcp.EnvironmentVariables["MCP_AUDIENCE"]);
     }
@@ -256,4 +301,40 @@ public sealed class AppHostConfigurationTests
 
     private static void DeleteTemporarySecretsFile(string path) =>
         Directory.Delete(Path.GetDirectoryName(path)!, recursive: true);
+
+    private static Dictionary<string, string> ReadProfile(string filePath, string profileName)
+    {
+        using var document = System.Text.Json.JsonDocument.Parse(File.ReadAllText(filePath));
+        var variables = document.RootElement
+            .GetProperty("profiles")
+            .GetProperty(profileName)
+            .GetProperty("environmentVariables");
+
+        return variables.EnumerateObject().ToDictionary(
+            property => property.Name,
+            property => property.Value.GetString()!,
+            StringComparer.Ordinal);
+    }
+
+    private static void AssertDevelopmentEnvironment(IReadOnlyDictionary<string, string> variables)
+    {
+        Assert.Equal("Development", variables["DOTNET_ENVIRONMENT"]);
+        Assert.Equal("Development", variables["ASPNETCORE_ENVIRONMENT"]);
+        Assert.Equal("Development", variables["ASPIRE_ENVIRONMENT"]);
+    }
+
+    private static string FindRepositoryRoot()
+    {
+        var directory = new DirectoryInfo(AppContext.BaseDirectory);
+        while (directory is not null && !File.Exists(Path.Combine(
+            directory.FullName,
+            "src",
+            "Defender.AppHost",
+            "Defender.AppHost.csproj")))
+        {
+            directory = directory.Parent;
+        }
+
+        return directory?.FullName ?? throw new DirectoryNotFoundException("Repository root was not found.");
+    }
 }

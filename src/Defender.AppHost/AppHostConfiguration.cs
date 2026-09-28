@@ -45,19 +45,46 @@ internal sealed record JavaScriptApplicationDefinition(
 
 internal static class AppHostConfiguration
 {
+    public const string MongoDataVolumeName = "defender-aspire-mongo-data-v3";
+    public const string PostgresDataVolumeName = "defender-aspire-postgres-data-v3";
     public const string SecretsFileEnvironmentVariable = "DEFENDER_LOCAL_SECRETS_FILE";
     public const string MongoConnectionStringKey = "Defender_App_MongoDBConnectionString";
     public const string CacheConnectionStringKey = "Defender_App_DistributedCacheConnectionString";
     public const string KafkaBootstrapServersKey = "KafkaOptions__BootstrapServers";
     public const string PortalHealthCheckPath = "/health/ready";
+    public const string PortalLocalBaseUrl = "http://localhost:47053";
+    public const string PortalMcpLocalPublicUrl = "http://127.0.0.1:47056";
+    public const string PortalOAuthIssuer = PortalLocalBaseUrl;
+    public const string PortalOAuthMcpResourceUri = PortalMcpLocalPublicUrl + "/mcp";
     private const string JwtSecretName = "Defender_App_JwtSecret";
     private static readonly string[] SharedRequiredSecrets = ["Defender_App_SecretsEncryptionKey"];
+
+    public static void EnsureDevelopmentEnvironment(string? environmentName)
+    {
+        if (!string.Equals(environmentName, "Development", StringComparison.OrdinalIgnoreCase))
+        {
+            throw new InvalidOperationException(
+                "The Aspire AppHost requires the Development environment so database passwords persist in User Secrets. " +
+                "Use the Development launch profile or set DOTNET_ENVIRONMENT=Development before starting the AppHost.");
+        }
+    }
+
     public static IReadOnlyList<string> AllSecretNames =>
         SharedRequiredSecrets
             .Concat(Applications.SelectMany(application => application.RequiredSecrets ?? []))
             .Concat(Applications.SelectMany(application => application.OptionalSecrets ?? []))
             .Distinct(StringComparer.Ordinal)
             .ToArray();
+
+    public static string CreateAspireParameterName(string secretName)
+    {
+        var parameterSuffix = secretName.StartsWith("Defender_App_", StringComparison.Ordinal)
+            ? secretName["Defender_App_".Length..]
+            : secretName;
+        var segments = parameterSuffix.Split(['_', '-'], StringSplitOptions.RemoveEmptyEntries);
+
+        return "secret-" + string.Join("-", segments).ToLowerInvariant();
+    }
 
     public static IReadOnlyList<ApplicationDefinition> Applications { get; } =
     [
@@ -141,9 +168,9 @@ internal static class AppHostConfiguration
             new ReadOnlyDictionary<string, string>(new Dictionary<string, string>(StringComparer.Ordinal)
             {
                 ["MCP_ALLOW_INSECURE_LOCAL"] = "true",
-                ["PORTAL_BASE_URL"] = "http://localhost:47053",
-                ["PORTAL_OAUTH_ISSUER"] = "http://localhost:47053",
-                ["MCP_PUBLIC_URL"] = "http://localhost:47056",
+                ["PORTAL_BASE_URL"] = PortalLocalBaseUrl,
+                ["PORTAL_OAUTH_ISSUER"] = PortalOAuthIssuer,
+                ["MCP_PUBLIC_URL"] = PortalMcpLocalPublicUrl,
                 ["MCP_ALLOWED_ORIGINS"] = "http://localhost:47054",
                 ["MCP_AUDIENCE"] = "defender-mcp"
             }),

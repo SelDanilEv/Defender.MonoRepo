@@ -20,9 +20,10 @@ public sealed class PortalOAuthOptions
 
     public string[] AllowedClientOrigins { get; init; } = [];
 
-    public ValidateOptionsResult Validate()
+    public ValidateOptionsResult Validate(bool allowInsecureLocal = false)
     {
-        if (!IsHttpsUri(Issuer) || !IsHttpsUri(McpResourceUri))
+        if (!IsHttpsOrLocalHttpUri(Issuer, allowInsecureLocal)
+            || !IsHttpsOrLocalHttpUri(McpResourceUri, allowInsecureLocal))
         {
             return ValidateOptionsResult.Fail("Portal OAuth issuer and MCP resource URI must use HTTPS.");
         }
@@ -40,7 +41,10 @@ public sealed class PortalOAuthOptions
         return ValidateOptionsResult.Success;
     }
 
-    private static bool IsHttpsUri(string value) =>
+    private static bool IsHttpsOrLocalHttpUri(string value, bool allowInsecureLocal) =>
         Uri.TryCreate(value, UriKind.Absolute, out var uri)
-        && string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase);
+        && (string.Equals(uri.Scheme, Uri.UriSchemeHttps, StringComparison.OrdinalIgnoreCase)
+            || (allowInsecureLocal
+                && string.Equals(uri.Scheme, Uri.UriSchemeHttp, StringComparison.OrdinalIgnoreCase)
+                && uri.IsLoopback));
 }

@@ -5,6 +5,7 @@
     <OutputType>Exe</OutputType>
     <IsAspireHost>true</IsAspireHost>
     <AspireUseCliBundle>true</AspireUseCliBundle>
+    <UserSecretsId>8d4dc5b7-1791-4baf-8aca-1b68b9236505</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>

@@ -1,20 +1,29 @@
 using Aspire.Hosting.ApplicationModel;
 
 var builder = DistributedApplication.CreateBuilder(args);
+AppHostConfiguration.EnsureDevelopmentEnvironment(builder.Environment.EnvironmentName);
 var repositoryRoot = AppHostConfiguration.FindRepositoryRoot(AppContext.BaseDirectory);
 var secrets = AppHostConfiguration.LoadSecrets(
     repositoryRoot,
     Environment.GetEnvironmentVariable(AppHostConfiguration.SecretsFileEnvironmentVariable));
 
+var mongoKeyFileInitializer = builder.AddContainer(MongoKeyFileInitializer.ResourceName, "busybox", "1.37.0")
+    .WithEntrypoint("sh")
+    .WithVolume(MongoKeyFileInitializer.VolumeName, MongoKeyFileInitializer.VolumePath)
+    .WithArgs("-ec", MongoKeyFileInitializer.Command)
+    .ExcludeFromManifest();
+
 var mongo = builder.AddMongoDB("mongo", port: 27017)
     .WithImageTag("7.0")
-    .WithArgs("--replSet", "rs0", "--bind_ip_all", "--port", "27017")
-    .WithDataVolume("defender-aspire-mongo-data");
+    .WithArgs("--replSet", "rs0", "--bind_ip_all", "--port", "27017", "--keyFile", MongoKeyFileInitializer.KeyFilePath)
+    .WithDataVolume(AppHostConfiguration.MongoDataVolumeName)
+    .WithVolume(MongoKeyFileInitializer.VolumeName, MongoKeyFileInitializer.VolumePath, isReadOnly: true)
+    .WaitForCompletion(mongoKeyFileInitializer);
 
 var mongoInit = builder.AddContainer("mongo-init", "mongo", "7.0")
     .WithEntrypoint("bash")
     .WithReference(mongo)
-    .WaitFor(mongo)
+    .WaitForStart(mongo)
     .WithEnvironment(context =>
     {
         context.EnvironmentVariables["MONGO_INITDB_ROOT_USERNAME"] = mongo.Resource.UserNameReference;
@@ -25,7 +34,7 @@ var mongoInit = builder.AddContainer("mongo-init", "mongo", "7.0")
 
 var postgres = builder.AddPostgres("postgres")
     .WithImageTag("16")
-    .WithDataVolume("defender-aspire-postgres-data");
+    .WithDataVolume(AppHostConfiguration.PostgresDataVolumeName);
 var cacheDatabase = postgres.AddDatabase("cache-database", databaseName: "cache_database");
 var kafka = builder.AddKafka("kafka").WithKafkaUI();
 
@@ -34,10 +43,7 @@ foreach (var secretName in AppHostConfiguration.AllSecretNames)
 {
     if (secrets.TryGetValue(secretName, out var secretValue))
     {
-        var parameterName = "secret-" + secretName
-            .Replace("Defender_App_", string.Empty, StringComparison.Ordinal)
-            .Replace('_', '-')
-            .ToLowerInvariant();
+        var parameterName = AppHostConfiguration.CreateAspireParameterName(secretName);
         parameters.Add(secretName, builder.AddParameter(parameterName, () => secretValue, secret: true));
     }
 }
@@ -78,6 +84,13 @@ foreach (var application in AppHostConfiguration.Applications)
             .WaitFor(kafka);
     }
 
+    if (application.Name == "portal")
+    {
+        resource = resource
+            .WithEnvironment("PortalOAuth__Issuer", AppHostConfiguration.PortalOAuthIssuer)
+            .WithEnvironment("PortalOAuth__McpResourceUri", AppHostConfiguration.PortalOAuthMcpResourceUri);
+    }
+
     foreach (var secretName in AppHostConfiguration.SecretsFor(application, secrets))
     {
         resource = resource.WithEnvironment(secretName, parameters[secretName]);
@@ -93,7 +106,7 @@ foreach (var application in AppHostConfiguration.Applications)
     {
         resource.WithEnvironment(
             serviceUrl.ConfigurationKey,
-            projectResources[serviceUrl.TargetApplication].GetEndpoint("http").Url);
+            projectResources[serviceUrl.TargetApplication].GetEndpoint("http"));
     }
 }
 
