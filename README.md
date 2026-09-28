@@ -1,6 +1,6 @@
 # Defender.MonoRepo
 
-Last updated: 2026-09-26
+Last updated: 2026-09-28
 
 ## AI Agent Maintenance Rules
 
@@ -227,7 +227,13 @@ Managed worktrees omit ignored secret files. Set `DEFENDER_LOCAL_SECRETS_FILE` t
 
 Press `Ctrl+C` to stop stack; rerun launch command to restart. Aspire stops managed processes and containers; named database volumes persist. Stop Compose local profile first because Compose and Aspire use overlapping host ports: `docker compose -f src/docker-compose.yml --profile local down`.
 
-Check local stack with `powershell -NoProfile -File scripts/verify-aspire.ps1`. The CLI 13.5.4 run passed twice with 15/15 checks on the `-v3` MongoDB data, MongoDB keyfile, and PostgreSQL volumes. The checks cover 13 API readiness endpoints, React UI shell, and MCP readiness; the Portal discovery endpoint returned HTTP 200 and its issuer matched MCP issuer metadata. Database credential fingerprints stayed stable across runs. These checks do not exercise interactive OAuth login or token issuance. The verifier probes loopback only. Aspire setup is local development only; it never publishes or deploys services.
+Check local stack with `powershell -NoProfile -File scripts/verify-aspire.ps1`; verifier probes loopback only.
+
+CLI 13.5.4 runtime evidence comes from separate `codex/aspire-main-integration` branch: two runs, 15/15 checks each, against MongoDB data/keyfile and PostgreSQL `-v3` volumes. Checks covered 13 API readiness endpoints, Portal UI shell, MCP readiness, Portal discovery HTTP 200 with matching issuer metadata, and stable database credential fingerprints.
+
+Current `main` code tests passed: AppHost 24/24; full Portal suite 333/333; focused Portal test project 150/150. Aspire runtime was not rerun on current `main`. Branch runs did not cover visual UI review, interactive real-user OAuth, token issuance, or production.
+
+Aspire setup is local development only; it never publishes or deploys services. See [Aspire roadmap](docs/aspire-local-orchestration-plan.md) for evidence boundaries and open gates.
 
 ### Quick Start
 
