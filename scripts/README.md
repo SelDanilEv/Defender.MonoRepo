@@ -12,6 +12,14 @@ powershell -NoProfile -File scripts/verify-aspire.ps1
 
 Verifier checks 13 API `/health/ready` endpoints, Portal React UI at `/`, and MCP `/health/ready`. It calls `127.0.0.1` only. It prints one bounded result per endpoint and exits nonzero on any failure. Each request has five-second timeout by default.
 
+To stop the local AppHost and clean up only exited containers owned by this checkout, run from repository root:
+
+```powershell
+powershell -NoProfile -File scripts/stop-aspire.ps1
+```
+
+It runs `aspire stop --apphost` before Docker cleanup, aborts on stop failure, and matches exact owner and AppHost project path hash labels. It does not remove volumes. Older unlabeled containers are not selected. Mocked checks run with `powershell -NoProfile -File scripts/tests/stop-aspire.Tests.ps1`.
+
 Use `-ApiPorts` with exactly 13 unique, comma-separated local API ports, `-PortalUiPort`, and `-McpPort` for custom ports. Set `-TimeoutSeconds` from 1 to 30 per request. Example:
 
 ```powershell

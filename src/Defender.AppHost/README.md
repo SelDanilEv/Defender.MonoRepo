@@ -88,6 +88,14 @@ Branch runs cover startup, readiness, Portal UI shell, discovery metadata, and c
 
 Press `Ctrl+C` once; wait for AppHost exit. Rerun the same Aspire CLI command. Aspire stops managed processes and containers. MongoDB, PostgreSQL, and keyfile volumes persist across runs. Initializer reuses existing key, enforces owner `999:999` and mode `0400`, then checks key length. Keep `defender-aspire-mongo-keyfile-v3` with `defender-aspire-mongo-data-v3`; replica-set authentication needs same durable key.
 
+To stop Aspire and remove only exited containers labeled for this exact AppHost checkout, run from repository root:
+
+```powershell
+powershell -NoProfile -File scripts/stop-aspire.ps1
+```
+
+The script calls `aspire stop --apphost` first and aborts cleanup if it fails. It removes containers only when both owner and canonical AppHost project path hash labels match. It never removes volumes. Containers from runs before these labels existed are left alone and may need manual review.
+
 Stop Compose local profile before launch. Compose and Aspire publish overlapping app ports; MongoDB uses host port `27017`. Stop Compose stack with:
 
 ```powershell

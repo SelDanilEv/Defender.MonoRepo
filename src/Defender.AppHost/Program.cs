@@ -6,11 +6,13 @@ var repositoryRoot = AppHostConfiguration.FindRepositoryRoot(AppContext.BaseDire
 var secrets = AppHostConfiguration.LoadSecrets(
     repositoryRoot,
     Environment.GetEnvironmentVariable(AppHostConfiguration.SecretsFileEnvironmentVariable));
+var appHostProjectPath = AppHostContainerOwnership.GetAppHostProjectPath(repositoryRoot);
 
 var mongoKeyFileInitializer = builder.AddContainer(MongoKeyFileInitializer.ResourceName, "busybox", "1.37.0")
     .WithEntrypoint("sh")
     .WithVolume(MongoKeyFileInitializer.VolumeName, MongoKeyFileInitializer.VolumePath)
     .WithArgs("-ec", MongoKeyFileInitializer.Command)
+    .WithCheckoutOwnership(appHostProjectPath)
     .ExcludeFromManifest();
 
 var mongo = builder.AddMongoDB("mongo", port: 27017)
@@ -18,6 +20,7 @@ var mongo = builder.AddMongoDB("mongo", port: 27017)
     .WithArgs("--replSet", "rs0", "--bind_ip_all", "--port", "27017", "--keyFile", MongoKeyFileInitializer.KeyFilePath)
     .WithDataVolume(AppHostConfiguration.MongoDataVolumeName)
     .WithVolume(MongoKeyFileInitializer.VolumeName, MongoKeyFileInitializer.VolumePath, isReadOnly: true)
+    .WithCheckoutOwnership(appHostProjectPath)
     .WaitForCompletion(mongoKeyFileInitializer);
 
 var mongoInit = builder.AddContainer("mongo-init", "mongo", "7.0")
@@ -30,13 +33,20 @@ var mongoInit = builder.AddContainer("mongo-init", "mongo", "7.0")
         context.EnvironmentVariables["MONGO_INITDB_ROOT_PASSWORD"] = mongo.Resource.PasswordParameter!;
     })
     .WithArgs("-ec", MongoReplicaSetInitializer.Command)
+    .WithCheckoutOwnership(appHostProjectPath)
     .ExcludeFromManifest();
 
 var postgres = builder.AddPostgres("postgres")
     .WithImageTag("16")
-    .WithDataVolume(AppHostConfiguration.PostgresDataVolumeName);
+    .WithDataVolume(AppHostConfiguration.PostgresDataVolumeName)
+    .WithCheckoutOwnership(appHostProjectPath);
 var cacheDatabase = postgres.AddDatabase("cache-database", databaseName: "cache_database");
-var kafka = builder.AddKafka("kafka").WithKafkaUI();
+var kafka = builder.AddKafka("kafka")
+    .WithCheckoutOwnership(appHostProjectPath)
+    .WithKafkaUI(configureContainer: kafkaUi =>
+    {
+        kafkaUi.WithCheckoutOwnership(appHostProjectPath);
+    });
 
 var parameters = new Dictionary<string, IResourceBuilder<ParameterResource>>(StringComparer.Ordinal);
 foreach (var secretName in AppHostConfiguration.AllSecretNames)

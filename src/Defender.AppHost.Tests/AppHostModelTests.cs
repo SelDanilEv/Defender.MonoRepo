@@ -18,6 +18,15 @@ public sealed class AppHostModelTests
     }
 
     [Fact]
+    public void CheckoutHash_WhenPathIsCanonicalized_MatchesPowerShellHashContract()
+    {
+        var hash = AppHostContainerOwnership.GetCheckoutHash(
+            @"C:\CHECKOUT\src\Defender.AppHost\Defender.AppHost.csproj");
+
+        Assert.Equal("30c81e260ce51752345b2dc28d2fea9caf93a66caf7f3b9d987bf53f4319b4e5", hash);
+    }
+
+    [Fact]
     public async Task CreateModel_WhenServiceEndpointsAreNotAllocated_DoesNotReadEndpointUrls()
     {
         await WithAppHostAsync(async appHost =>
@@ -180,6 +189,42 @@ public sealed class AppHostModelTests
 
             Assert.Equal(WaitType.WaitUntilStarted, mongoWait.WaitType);
             return Task.CompletedTask;
+        });
+    }
+
+    [Fact]
+    public async Task ContainerResources_WhenModelCreated_HaveCheckoutOwnershipLabels()
+    {
+        await WithAppHostAsync(async appHost =>
+        {
+            var repositoryRoot = AppHostConfiguration.FindRepositoryRoot(AppContext.BaseDirectory);
+            var projectPath = AppHostContainerOwnership.GetAppHostProjectPath(repositoryRoot);
+            var expectedLabels = new[]
+            {
+                $"{AppHostContainerOwnership.OwnerLabelKey}={AppHostContainerOwnership.OwnerLabelValue}",
+                $"{AppHostContainerOwnership.CheckoutHashLabelKey}={AppHostContainerOwnership.GetCheckoutHash(projectPath)}"
+            };
+            var resourceNames = new[]
+            {
+                "mongo-keyfile-init",
+                "mongo",
+                "mongo-init",
+                "postgres",
+                "kafka",
+                "kafka-ui"
+            };
+
+            foreach (var resourceName in resourceNames)
+            {
+                var resource = appHost.Resources.Single(candidate => candidate.Name == resourceName);
+                var callback = Assert.Single(resource.Annotations.OfType<ContainerRuntimeArgsCallbackAnnotation>());
+                var arguments = new List<object>();
+                await callback.Callback(new ContainerRuntimeArgsCallbackContext(arguments, CancellationToken.None));
+                var stringArguments = arguments.Select(argument => argument.ToString()).ToArray();
+
+                Assert.Equal(2, stringArguments.Count(argument => argument == "--label"));
+                Assert.All(expectedLabels, label => Assert.Contains(label, stringArguments));
+            }
         });
     }
 
