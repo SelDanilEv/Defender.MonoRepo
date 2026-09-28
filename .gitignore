@@ -437,6 +437,7 @@ publish/
 # Azure functions local settings
 local.settings.json
 launchSettings.json
+!src/Defender.AppHost/Properties/launchSettings.json
 
 appsettings.Development.json
 

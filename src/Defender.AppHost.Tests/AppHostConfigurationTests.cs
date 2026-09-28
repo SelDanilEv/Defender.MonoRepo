@@ -166,9 +166,11 @@ public sealed class AppHostConfigurationTests
         Assert.Equal("/health/ready", mcp.HealthCheckPath);
         Assert.True(mcp.WaitForPortal);
         Assert.Equal("true", mcp.EnvironmentVariables["MCP_ALLOW_INSECURE_LOCAL"]);
-        Assert.Equal(AppHostConfiguration.PortalLocalBaseUrl, mcp.EnvironmentVariables["PORTAL_BASE_URL"]);
+        Assert.Equal("http://localhost:47053", mcp.EnvironmentVariables["PORTAL_BASE_URL"]);
+        Assert.Equal("http://localhost:47053", AppHostConfiguration.PortalOAuthIssuer);
         Assert.Equal(AppHostConfiguration.PortalOAuthIssuer, mcp.EnvironmentVariables["PORTAL_OAUTH_ISSUER"]);
-        Assert.Equal(AppHostConfiguration.PortalMcpLocalPublicUrl, mcp.EnvironmentVariables["MCP_PUBLIC_URL"]);
+        Assert.Equal("http://127.0.0.1:47056/mcp", AppHostConfiguration.PortalOAuthMcpResourceUri);
+        Assert.Equal("http://127.0.0.1:47056", mcp.EnvironmentVariables["MCP_PUBLIC_URL"]);
         Assert.Equal("http://localhost:47054", mcp.EnvironmentVariables["MCP_ALLOWED_ORIGINS"]);
         Assert.Equal("defender-mcp", mcp.EnvironmentVariables["MCP_AUDIENCE"]);
     }

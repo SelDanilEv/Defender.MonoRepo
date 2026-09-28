@@ -20,7 +20,7 @@
   - `docker compose -f src/docker-compose.yml --profile local up -d --build`
   - `docker compose -f src/docker-compose.yml down`
 - Portal frontend (if needed): `cd src/Defender.Portal/src/WebUI/ClientApp && npm install && npm start`.
-- Start local Portal stack with Aspire: `dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj` from repository root.
+- Start local Portal stack with Aspire CLI 13.5.4: set `DEFENDER_LOCAL_SECRETS_FILE` to the absolute local secrets file path, change to `src/Defender.AppHost`, then run `aspire run --apphost .\Defender.AppHost.csproj`. The CLI config selects `Development` and enables persistent AppHost User Secrets. Direct DLL runs must set `DOTNET_ENVIRONMENT`, `ASPNETCORE_ENVIRONMENT`, and `ASPIRE_ENVIRONMENT` to `Development`.
 - Check local Aspire endpoints: `powershell -NoProfile -File scripts/verify-aspire.ps1`.
 - Compact Portal verification: `powershell -NoProfile -File scripts/verify-portal.ps1` (`-IncludeE2E` for browser journeys, `-TestPath <path>` for one test file).
 - Guarded Portal deployment: preview with `powershell -NoProfile -File scripts/deploy-portal.ps1`; after explicit user approval, mutate GitHub/ArgoCD with `powershell -NoProfile -File scripts/deploy-portal.ps1 -Execute`.

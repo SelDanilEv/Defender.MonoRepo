@@ -9,28 +9,48 @@ Run Defender Portal and local services with .NET Aspire. Setup is local developm
 - Node.js and npm, for Portal React UI and MCP.
 - Local secrets at `secrets/secrets.local.list` in repository root.
 
-Aspire CLI is optional for documented `dotnet run` launch. Install it with [official Aspire CLI setup](https://learn.microsoft.com/dotnet/aspire/cli/overview) and confirm `aspire --version` works only when using `aspire run`.
-
-## Start
+The verified entrypoint uses Aspire CLI 13.5.4. Install it with [official Aspire CLI setup](https://learn.microsoft.com/dotnet/aspire/cli/overview).
 
 From repository root, run:
 
 ```powershell
-dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj
+$env:DEFENDER_LOCAL_SECRETS_FILE = (Resolve-Path .\secrets\secrets.local.list).Path
+Push-Location .\src\Defender.AppHost
+try {
+    aspire run --apphost .\Defender.AppHost.csproj
+}
+finally {
+    Pop-Location
+}
 ```
 
-First launch restores and builds projects, pulls Docker images, and creates named local data volumes. Wait for resources to become healthy, then open Dashboard URL printed in console.
+The adjacent `aspire.config.json` points the CLI to `Defender.AppHost.csproj`. The `apphost.run.json` selects `Development`, which enables persistent AppHost .NET User Secrets. In managed worktrees, set `DEFENDER_LOCAL_SECRETS_FILE` to the absolute path of the local checkout's `secrets/secrets.local.list`, because ignored local secret files are absent there.
+
+## Start
+
+From repository root, use the Aspire CLI command above. The `Development` CLI profile enables persistent AppHost .NET User Secrets.
+
+First launch restores/builds projects, pulls Docker images, and creates fresh persistent database volumes: `defender-aspire-mongo-data-v3`, `defender-aspire-mongo-keyfile-v3`, and `defender-aspire-postgres-data-v3`. New MongoDB and PostgreSQL databases start empty. The key initializer creates the MongoDB replica-set key in its separate named volume before Mongo starts. Wait for healthy resources, then open Dashboard URL printed in console.
 
 Managed worktrees omit ignored local secret files. Set `DEFENDER_LOCAL_SECRETS_FILE` to absolute path of local checkout secret file before launch:
 
 ```powershell
 $env:DEFENDER_LOCAL_SECRETS_FILE = 'E:\MyApps\Defender.MonoRepo\secrets\secrets.local.list'
-dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj
 ```
+
+Then start the stack with the Aspire CLI command above.
+
+Direct execution of the built DLL skips launch profiles; set `DOTNET_ENVIRONMENT`, `ASPNETCORE_ENVIRONMENT`, and `ASPIRE_ENVIRONMENT` to `Development` first. The AppHost stops with a clear error before defining database resources if its environment is not `Development`.
 
 AppHost uses `secrets/secrets.local.list` under repository root by default when file exists. Never commit file or paste values into console output.
 
+Aspire generates `mongo-password` and `postgres-password` once for these fresh databases, then stores them in AppHost's .NET User Secrets so they stay stable across runs. AppHost has a stable `UserSecretsId` for this store. .NET User Secrets is plaintext development storage in the current user's profile, not an encrypted vault. Protect the account and never commit its files.
+
+Existing `defender-aspire-mongo-data`, `defender-aspire-mongo-keyfile`, and `defender-aspire-postgres-data` volumes, plus the earlier `-v2` volumes, remain untouched for later recovery. Their database credentials may differ from the new User Secrets passwords. Aspire does not restore or copy application data from those volumes. Never delete old volumes to fix authentication. Use a data-preserving credential recovery before intentionally reusing them.
+
 `Defender_App_SecretsEncryptionKey` remains required for Mongo secret decryption. AppHost uses supplied `Defender_App_JwtSecret` when present. Otherwise, it generates one shared ephemeral JWT key per AppHost run and injects it into JWT services. New run gets new key. AppHost injects optional secrets only into owning services.
+
+AppHost sets Portal OAuth issuer to `http://localhost:47053` and MCP resource URI to `http://127.0.0.1:47056/mcp`. Portal accepts these loopback HTTP values only in `Development`, `Dev`, `Debug`, or `Local` environments. MCP issuer must match Portal discovery metadata. Production keeps HTTPS validation.
 
 ## Local endpoints
 
@@ -52,11 +72,15 @@ AppHost uses `secrets/secrets.local.list` under repository root by default when 
 | CarService | 47065 | `GET /health/ready` |
 | Portal MCP | 47056 | `GET /health/ready` |
 
-Use `powershell -NoProfile -File scripts/verify-aspire.ps1` to check all 13 API readiness endpoints, React UI, and MCP readiness. It checks loopback only.
+Use `powershell -NoProfile -File scripts/verify-aspire.ps1` to check all 13 API readiness endpoints, React UI shell, and MCP readiness. It checks loopback only; it does not run interactive OAuth login or production checks.
+
+## Verified run
+
+Aspire CLI 13.5.4 completed two runs against the existing `-v3` MongoDB data, MongoDB keyfile, and PostgreSQL volumes. Each run passed all 15 verifier checks. Portal discovery returned HTTP 200, and its issuer matched MCP issuer metadata. MongoDB and PostgreSQL credential fingerprints remained stable across runs, confirming AppHost User Secrets persistence without recording secret values. These results cover startup, readiness, UI shell, discovery metadata, and credential persistence. They do not cover interactive OAuth login or token issuance.
 
 ## Stop and restart
 
-Press `Ctrl+C` once and wait for AppHost to exit. Rerun same `dotnet run` command to restart. Aspire stops managed processes and containers. Named database volumes persist between runs.
+Press `Ctrl+C` once; wait for AppHost exit. Rerun the same Aspire CLI command. Aspire stops managed processes and containers. The new MongoDB, PostgreSQL, and keyfile volumes persist across runs. Initializer reuses existing key, checks owner, permissions, and length. Keep `defender-aspire-mongo-keyfile-v3` with `defender-aspire-mongo-data-v3`; replica-set authentication needs same durable key.
 
 Stop Compose local profile before launch. Compose and Aspire publish overlapping app ports; MongoDB uses host port `27017`. Stop Compose stack with:
 

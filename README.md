@@ -204,13 +204,22 @@ Services use `appsettings.json` plus environment overrides, usually:
 
 ### Aspire Local Stack
 
-AppHost source and Portal launch docs now exist. Builds, tests, and Portal checks passed. Aspire startup and end-to-end runtime remain unverified. See [Aspire roadmap](docs/aspire-local-orchestration-plan.md) for status and remaining gates. Requirements: .NET 10 SDK, Docker Desktop with Linux engine running, Node.js, npm, and local secrets file at `secrets/secrets.local.list`. Aspire CLI is optional for documented `dotnet run` command; CLI launch requires it.
+Run full Portal stack locally with Aspire. Requirements: .NET 10 SDK, Aspire CLI 13.5.4, Docker Desktop with Linux engine running, Node.js, npm, and local secrets file at `secrets/secrets.local.list`.
 
-From repository root, run one command:
+From repository root, set the local secrets path, then run the AppHost from its directory:
 
 ```powershell
-dotnet run --project src/Defender.AppHost/Defender.AppHost.csproj
+$env:DEFENDER_LOCAL_SECRETS_FILE = (Resolve-Path .\secrets\secrets.local.list).Path
+Push-Location .\src\Defender.AppHost
+try {
+    aspire run --apphost .\Defender.AppHost.csproj
+}
+finally {
+    Pop-Location
+}
 ```
+
+The adjacent `src/Defender.AppHost/apphost.run.json` selects `Development`, which stores generated database credentials in AppHost .NET User Secrets. In managed worktrees, point `DEFENDER_LOCAL_SECRETS_FILE` to the absolute path of the local checkout's `secrets/secrets.local.list`; ignored secrets are absent from worktrees. Direct DLL execution requires `DOTNET_ENVIRONMENT=Development`, `ASPNETCORE_ENVIRONMENT=Development`, and `ASPIRE_ENVIRONMENT=Development`. See [AppHost README](src/Defender.AppHost/README.md) for volume names and validation details.
 
 First launch restores and builds projects, pulls Docker images, and creates persistent local data volumes. Open Aspire Dashboard URL printed in console. App endpoints use ports `47050-47054` and `47056-47065`; port `47055` stays unused. Full service map and local operations live in [AppHost README](src/Defender.AppHost/README.md).
 
@@ -218,7 +227,7 @@ Managed worktrees omit ignored secret files. Set `DEFENDER_LOCAL_SECRETS_FILE` t
 
 Press `Ctrl+C` to stop stack; rerun launch command to restart. Aspire stops managed processes and containers; named database volumes persist. Stop Compose local profile first because Compose and Aspire use overlapping host ports: `docker compose -f src/docker-compose.yml --profile local down`.
 
-Check local stack with `powershell -NoProfile -File scripts/verify-aspire.ps1`. Verifier probes loopback only. Aspire setup is local development only; it never publishes or deploys services.
+Check local stack with `powershell -NoProfile -File scripts/verify-aspire.ps1`. The CLI 13.5.4 run passed twice with 15/15 checks on the `-v3` MongoDB data, MongoDB keyfile, and PostgreSQL volumes. The checks cover 13 API readiness endpoints, React UI shell, and MCP readiness; the Portal discovery endpoint returned HTTP 200 and its issuer matched MCP issuer metadata. Database credential fingerprints stayed stable across runs. These checks do not exercise interactive OAuth login or token issuance. The verifier probes loopback only. Aspire setup is local development only; it never publishes or deploys services.
 
 ### Quick Start
 
