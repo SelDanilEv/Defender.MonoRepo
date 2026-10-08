@@ -11,7 +11,7 @@ metadata:
 spec:
   project: auto-deploy-dev
   source:
-    repoURL: https://github.com/SelDanilEv/Defender.MonoRepo.git
+    repoURL: https://git.home.coded-by-danil.dev/danil/Defender.MonoRepo.git
     targetRevision: main
     path: helm/service-template
     helm:

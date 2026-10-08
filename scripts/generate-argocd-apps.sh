@@ -8,7 +8,7 @@ set -e
 
 # Configuration
 ARGOCD_APPS_DIR="${ARGOCD_APPS_DIR:-helm/argocd-applications}"
-GITHUB_REPO="SelDanilEv/Defender.MonoRepo"
+REPO_URL="https://git.home.coded-by-danil.dev/danil/Defender.MonoRepo.git"
 K8S_NAMESPACE="defender"
 ARGOCD_NAMESPACE="argocd"
 ENVIRONMENT="dev"
@@ -40,7 +40,7 @@ metadata:
 spec:
   project: auto-deploy-dev
   source:
-    repoURL: https://github.com/${GITHUB_REPO}.git
+    repoURL: ${REPO_URL}
     targetRevision: main
     path: helm/service-template
     helm:

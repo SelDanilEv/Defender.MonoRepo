@@ -9,8 +9,7 @@ metadata:
     app.kubernetes.io/part-of: argocd
 spec:
   description: Default project for all repositories
-  sourceRepos:
-    - 'https://github.com/SelDanilEv/Defender.Localnfra.git'
+  sourceRepos: []
   destinations:
     - namespace: defender
       server: https://kubernetes.default.svc
@@ -52,7 +51,7 @@ metadata:
 spec:
   description: Staging environment for pre-production testing
   sourceRepos:
-    - 'https://github.com/SelDanilEv/Defender.MonoRepo.git'
+    - 'https://git.home.coded-by-danil.dev/danil/Defender.MonoRepo.git'
   destinations:
     - namespace: defender-staging
       server: https://kubernetes.default.svc
@@ -90,7 +89,7 @@ metadata:
 spec:
   description: Observability stack project for Defender
   sourceRepos:
-    - 'https://github.com/SelDanilEv/Defender.MonoRepo.git'
+    - 'https://git.home.coded-by-danil.dev/danil/Defender.MonoRepo.git'
   destinations:
     - namespace: defender-observability
       server: https://kubernetes.default.svc
