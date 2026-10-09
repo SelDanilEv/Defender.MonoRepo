@@ -4,7 +4,7 @@ param(
     [string]$Repo = "danil/Defender.MonoRepo",
     [string]$Ref = "main",
     [string]$HomeServerRoot = "E:\MyApps\Defender.HomeServer",
-    [int]$TimeoutMinutes = 15,
+    [int]$TimeoutMinutes = 90,
     [switch]$SkipLiveCheck,
     [switch]$SkipBrowserSmoke,
     [switch]$Execute
