@@ -3,16 +3,22 @@ Describe "rebuild-and-deploy-all" {
     $scriptContent = Get-Content -Raw $scriptPath
 
     It "waits for the Docker build before promoting image tags" {
-        $buildDispatch = $scriptContent.IndexOf('"Build and Publish Docker Images"')
-        $buildWait = $scriptContent.IndexOf('"run", "watch"')
-        $promotionDispatch = $scriptContent.IndexOf('"Promote Image Tag"')
+        $buildDispatch = $scriptContent.IndexOf('Start-Workflow "docker-build-publish.yml"')
+        $buildWait = $scriptContent.IndexOf('Wait-Run $buildRun.id')
+        $promotionDispatch = $scriptContent.IndexOf('Start-Workflow "promote-image-tag.yml"')
 
         $buildDispatch | Should BeGreaterThan -1
         $buildWait | Should BeGreaterThan $buildDispatch
         $promotionDispatch | Should BeGreaterThan $buildWait
     }
 
-    It "enumerates GitHub workflow runs before selecting a build run" {
-        $scriptContent | Should Match 'ConvertFrom-Json\s*\|\s*ForEach-Object\s*\{\s*\$_\s*\}'
+    It "uses the run id returned by the Forgejo dispatch" {
+        $scriptContent | Should Match 'return_run_info = \$true'
+        $scriptContent | Should Match '/actions/runs/\$RunId'
+        $scriptContent | Should Not Match 'gh'
+    }
+
+    It "performs no writes in dry run" {
+        $scriptContent | Should Match 'if \(\$DryRun\) \{ return \$null \}'
     }
 }
