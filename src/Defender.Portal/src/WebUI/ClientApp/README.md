@@ -16,6 +16,10 @@ is enabled. Narrow `patch-package` patches under `patches/` correct declaration
 visibility, missing queue typing, and invalid extension-point conditionals.
 `npm install` applies these patches automatically.
 
+`patch-package` pulls `find-yarn-workspace-root`, whose `micromatch` and `braces` chain has an unpatched
+high advisory (GHSA-vfj7-8cjw-p6xm). An npm override points it at the stub in
+`vendor/find-yarn-workspace-root`, which is safe because the Portal uses npm without yarn workspaces.
+
 Both date libraries remain intentional: MUI X uses the `date-fns` adapter and
 existing tables use its locale/format helpers, while budget and lottery date
 arithmetic uses Day.js. Moment and its duplicate runtime cost were removed.
