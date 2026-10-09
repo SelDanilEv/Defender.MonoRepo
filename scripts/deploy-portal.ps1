@@ -1,6 +1,7 @@
 [CmdletBinding()]
 param(
-    [string]$Repo = "SelDanilEv/Defender.MonoRepo",
+    [string]$ForgejoUrl = "https://git.home.coded-by-danil.dev",
+    [string]$Repo = "danil/Defender.MonoRepo",
     [string]$Ref = "main",
     [string]$HomeServerRoot = "E:\MyApps\Defender.HomeServer",
     [int]$TimeoutMinutes = 15,
@@ -12,10 +13,19 @@ param(
 $ErrorActionPreference = "Stop"
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $liveScript = Join-Path $PSScriptRoot "portal-live-status.py"
+$portalPackagePath = Join-Path $repoRoot "src\Defender.Portal\src\WebUI\ClientApp\package.json"
+$dockerHubTagsUrl = "https://hub.docker.com/v2/repositories/defendersd/defender.portal/tags"
+$terminalRunStatuses = @("success", "failure", "cancelled", "skipped")
 
 function Require-Command([string]$Name) {
     if (-not (Get-Command $Name -ErrorAction SilentlyContinue)) {
         throw "Required command '$Name' was not found."
+    }
+}
+
+function Require-ForgejoToken {
+    if ([string]::IsNullOrWhiteSpace($env:FORGEJO_TOKEN)) {
+        throw "Environment variable FORGEJO_TOKEN is required."
     }
 }
 
@@ -30,57 +40,69 @@ function Invoke-SilentNative([scriptblock]$Command) {
     }
 }
 
-function Get-Runs([string]$Workflow) {
-    $runs = & gh run list --repo $Repo --workflow $Workflow --branch $Ref --limit 30 --json databaseId,headSha,event,createdAt,status,conclusion | ConvertFrom-Json
-    foreach ($run in $runs) {
-        $run
+function Invoke-Forgejo([string]$Method, [string]$Path, $Body = $null) {
+    $request = @{
+        Method  = $Method
+        Uri     = "$ForgejoUrl/api/v1$Path"
+        Headers = @{ Authorization = "token $env:FORGEJO_TOKEN" }
+    }
+    if ($null -ne $Body) {
+        $request.Body = $Body | ConvertTo-Json -Depth 5 -Compress
+        $request.ContentType = "application/json"
+    }
+    Invoke-RestMethod @request
+}
+
+function Test-ForgejoAuth {
+    try {
+        $null = Invoke-Forgejo "GET" "/user"
+        return $true
+    } catch {
+        return $false
     }
 }
 
-function Get-PublishedImageTag([long]$RunId) {
-    $log = & gh run view "$RunId" --repo $Repo --log
-    if ($LASTEXITCODE -ne 0) { throw "Could not read build run '$RunId' output." }
-    $match = [regex]::Match(($log -join "`n"), 'defender\.portal:(?<tag>\d{8}-\d+_\d+\.\d+\.\d+)')
-    if (-not $match.Success) { throw "No Portal release tag found in build run '$RunId'." }
-    return $match.Groups["tag"].Value
+function Start-Workflow([string]$Workflow, [hashtable]$Inputs) {
+    $body = @{ ref = $Ref; inputs = $Inputs; return_run_info = $true }
+    $run = Invoke-Forgejo "POST" "/repos/$Repo/actions/workflows/$Workflow/dispatches" $body
+    if (-not $run.id) { throw "Workflow '$Workflow' dispatch returned no run info." }
+    return $run
 }
 
-function Wait-NewRun {
-    param([string]$Workflow, [string]$HeadSha, [long[]]$ExistingIds)
-    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
-    do {
-        Start-Sleep -Seconds 2
-        $run = Get-Runs $Workflow |
-            Where-Object { $_.headSha -eq $HeadSha -and $_.event -eq "workflow_dispatch" -and $_.databaseId -notin $ExistingIds } |
-            Sort-Object createdAt -Descending |
-            Select-Object -First 1
-        if ($run) { return $run }
-    } while ((Get-Date) -lt $deadline)
-    throw "Timed out waiting for workflow '$Workflow'."
+function Get-PublishedImageTag($BuildRun) {
+    $run = Invoke-Forgejo "GET" "/repos/$Repo/actions/runs/$($BuildRun.id)"
+    $version = (Get-Content -Raw -LiteralPath $portalPackagePath | ConvertFrom-Json).version
+    $buildDates = @($run.created, $run.stopped) |
+        Where-Object { $_ } |
+        ForEach-Object { ([datetime]$_).ToUniversalTime().ToString("yyyyMMdd") } |
+        Select-Object -Unique
+    foreach ($buildDate in $buildDates) {
+        $tag = "$buildDate-$($BuildRun.run_number)_$version"
+        try {
+            $null = Invoke-RestMethod -Uri "$dockerHubTagsUrl/$tag"
+            return $tag
+        } catch {
+            continue
+        }
+    }
+    throw "No Portal release tag for build run '$($BuildRun.id)' found on Docker Hub."
 }
 
 function Watch-Run([long]$RunId, [string]$Label) {
-    $log = Join-Path ([System.IO.Path]::GetTempPath()) ("portal-deploy-{0}-{1}.log" -f $Label, [guid]::NewGuid())
-    $previousPreference = $ErrorActionPreference
-    try {
-        $ErrorActionPreference = "Continue"
-        & gh run watch "$RunId" --repo $Repo --exit-status --interval 10 *> $log
-        $exitCode = $LASTEXITCODE
-    } finally {
-        $ErrorActionPreference = $previousPreference
-    }
-    if ($exitCode -ne 0) {
-        Write-Host "PORTAL_DEPLOY FAIL step=$Label run=$RunId" -ForegroundColor Red
-        Get-Content -LiteralPath $log -Tail 100
-        Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue
+    $deadline = (Get-Date).AddMinutes($TimeoutMinutes)
+    do {
+        $run = Invoke-Forgejo "GET" "/repos/$Repo/actions/runs/$RunId"
+        if ($run.status -in $terminalRunStatuses) { break }
+        Start-Sleep -Seconds 10
+    } while ((Get-Date) -lt $deadline)
+    if ($run.status -ne "success") {
+        Write-Host "PORTAL_DEPLOY FAIL step=$Label run=$RunId status=$($run.status) url=$($run.html_url)" -ForegroundColor Red
         exit 1
     }
-    Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue
     Write-Host "PORTAL_DEPLOY PASS step=$Label run=$RunId"
 }
 
 Require-Command "git"
-Require-Command "gh"
 Push-Location $repoRoot
 try {
     $branch = (& git branch --show-current).Trim()
@@ -89,49 +111,35 @@ try {
     $imageTag = "CI-published-release-tag"
 
     if (-not $Execute) {
+        $auth = if ([string]::IsNullOrWhiteSpace($env:FORGEJO_TOKEN)) { "token-missing" } elseif (Test-ForgejoAuth) { "ok" } else { "failed" }
         Write-Host "PORTAL_DEPLOY PREVIEW"
-        Write-Host "repo=$Repo ref=$Ref branch=$branch head=$shortSha image=$imageTag"
+        Write-Host "forgejo=$ForgejoUrl repo=$Repo ref=$Ref branch=$branch head=$shortSha image=$imageTag auth=$auth"
         Write-Host "would=push,build Defender.Portal,promote,live-check"
         if ($SkipBrowserSmoke) {
             Write-Host "skip-browser-smoke=true (internal Browser verification required)"
         }
-        Write-Host "Run again with -Execute to mutate GitHub and ArgoCD state."
+        Write-Host "Run again with -Execute to mutate Forgejo and ArgoCD state."
         exit 0
     }
 
+    Require-ForgejoToken
     if ($branch -ne $Ref) { throw "Current branch '$branch' must match ref '$Ref'." }
     if (& git status --porcelain) { throw "Worktree must be clean before deployment." }
 
-    if ((Invoke-SilentNative { & gh auth status }) -ne 0) { throw "GitHub CLI authentication failed." }
+    if (-not (Test-ForgejoAuth)) { throw "Forgejo authentication failed." }
 
     if ((Invoke-SilentNative { & git push origin $Ref }) -ne 0) { throw "git push failed." }
 
-    $buildWorkflow = "docker-build-publish.yml"
-    $existingBuildIds = @(Get-Runs $buildWorkflow | ForEach-Object { [long]$_.databaseId })
-    $buildDispatchArgs = @(
-        "workflow", "run", $buildWorkflow,
-        "--repo", $Repo,
-        "--ref", $Ref,
-        "-f", "service=Defender.Portal",
-        "-f", "force_build=true"
-    )
+    $buildInputs = @{ service = "Defender.Portal"; force_build = "true" }
     if ($SkipBrowserSmoke) {
-        $buildDispatchArgs += @("-f", "skip_browser_smoke=true")
+        $buildInputs.skip_browser_smoke = "true"
     }
-    if ((Invoke-SilentNative { & gh @buildDispatchArgs }) -ne 0) {
-        throw "Portal build dispatch failed."
-    }
-    $buildRun = Wait-NewRun $buildWorkflow $headSha $existingBuildIds
-    Watch-Run $buildRun.databaseId "build"
-    $imageTag = Get-PublishedImageTag $buildRun.databaseId
+    $buildRun = Start-Workflow "docker-build-publish.yml" $buildInputs
+    Watch-Run $buildRun.id "build"
+    $imageTag = Get-PublishedImageTag $buildRun
 
-    $promoteWorkflow = "promote-image-tag.yml"
-    $existingPromoteIds = @(Get-Runs $promoteWorkflow | ForEach-Object { [long]$_.databaseId })
-    if ((Invoke-SilentNative { & gh workflow run $promoteWorkflow --repo $Repo --ref $Ref -f service=Defender.Portal -f "image_tag=$imageTag" }) -ne 0) {
-        throw "Portal promotion dispatch failed."
-    }
-    $promoteRun = Wait-NewRun $promoteWorkflow $headSha $existingPromoteIds
-    Watch-Run $promoteRun.databaseId "promote"
+    $promoteRun = Start-Workflow "promote-image-tag.yml" @{ service = "Defender.Portal"; image_tag = $imageTag }
+    Watch-Run $promoteRun.id "promote"
 
     if (-not $SkipLiveCheck) {
         Require-Command "python"
@@ -141,7 +149,7 @@ try {
         Write-Host "PORTAL_DEPLOY PASS live image=$($live.image) portal=$($live.portal_http) health=$($live.health_http)"
     }
 
-    Write-Host "PORTAL_DEPLOY PASS head=$shortSha image=$imageTag build=$($buildRun.databaseId) promote=$($promoteRun.databaseId)"
+    Write-Host "PORTAL_DEPLOY PASS head=$shortSha image=$imageTag build=$($buildRun.id) promote=$($promoteRun.id)"
 } finally {
     Pop-Location
 }

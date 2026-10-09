@@ -4,7 +4,7 @@ SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 
 . "$SCRIPT_DIR/all_systems.sh"
 
-echo "=== Service Options for GitHub Actions Workflows ==="
+echo "=== Service Options for Forgejo Actions Workflows ==="
 echo ""
 echo "Copy this to replace the 'options:' section in:"
 echo "  - .github/workflows/docker-build-publish.yml"

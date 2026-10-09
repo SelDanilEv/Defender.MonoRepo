@@ -96,7 +96,7 @@ Infrastructure   -> Repositories, clients, external adapters
 - Kubernetes
 - Helm
 - ArgoCD
-- GitHub Actions
+- Forgejo Actions
 
 #### Third-Party Integrations
 
@@ -108,7 +108,7 @@ Infrastructure   -> Repositories, clients, external adapters
 
 ```
 Defender.MonoRepo/
-|-- .github/workflows/             # GitHub Actions workflows
+|-- .github/workflows/             # Forgejo Actions workflows
 |-- docs/                          # Project docs
 |-- helm/                          # ArgoCD manifests + Helm chart template
 |-- scripts/                       # Automation scripts
@@ -382,7 +382,7 @@ For every task that changes behavior, follow this delivery flow:
 1. Turn approved requirements into a Superpowers specification, implementation plan, then implementation.
 2. Run focused unit tests and all relevant local checks.
 3. Start `docker compose -f src/docker-compose.yml --profile local up -d --build`, run affected applications, and test changed behavior locally in detail.
-4. Commit scoped changes. Pushes that publish images, GitHub Actions build/publish dispatches, and image promotion are separate production actions.
+4. Commit scoped changes. Pushes that publish images, Forgejo Actions build/publish dispatches, and image promotion are separate production actions.
 5. Before any production action, ask for and receive explicit user approval in the current task. Approval to implement, commit, or use `main` does not approve publication or deployment.
 6. Only after approval, push/publish/promote the selected version, verify ArgoCD desired and live state, then smoke-test affected public endpoints and user journeys.
 
@@ -455,7 +455,9 @@ See [OPERATIONS-GUIDE.md](./docs/OPERATIONS-GUIDE.md) for details.
 
 ### CI/CD Pipeline
 
-#### GitHub Actions Workflows
+#### Forgejo Actions Workflows
+
+Workflows run on Forgejo (`https://git.home.coded-by-danil.dev`) on the self-hosted runner in LXC 107 `ci-runner` on the home server. Repository secrets are set in Forgejo repo Settings > Actions > Secrets. Logs are available only in the Forgejo web UI.
 
 1. Build and publish (`.github/workflows/docker-build-publish.yml`)
    - Triggers on push to `main`/`develop`, tags, PRs, and manual dispatch

@@ -1,6 +1,6 @@
 # Docker Build and Publish Workflow
 
-This GitHub Action workflow automatically builds and publishes Docker images for all Defender services to Docker Hub.
+This Forgejo Actions workflow (stored in `.github/workflows/`, executed by Forgejo) automatically builds and publishes Docker images for all Defender services to Docker Hub.
 
 ## Features
 
@@ -11,7 +11,7 @@ This GitHub Action workflow automatically builds and publishes Docker images for
 - **Portal frontend quality gate**: For Portal, Portal Dockerfile, and shared build-input changes, uses Node.js 24 and the committed npm lockfile to run `npm ci`, dependency audit, TypeScript checks, ESLint with zero warnings, Vitest, the production Vite build, and Playwright Chromium smoke tests. Unrelated backend-only manual releases bypass this gate.
 - **Portal MCP quality gate**: For MCP, its Dockerfile, and shared .NET build-input changes, runs locked Node install, production dependency audit, TypeScript checks, MCP tests, and a production build. Non-MCP manual releases skip it safely.
 - **Release test gates**: Image publishing waits for shared-library and service tests; a manual single-service publication waits for its targeted test job.
-- **Caching**: Uses GitHub Actions cache for faster builds
+- **Caching**: Docker layer cache of the self-hosted runner only; no `gha` cache backend is used
 - **Security gates**: Gitleaks secret scanning, NuGet and npm dependency audits, Helm lint/template validation, and Trivy configuration scans run before every publish-capable event; built-image Trivy scans run for pull requests. High and critical findings fail the workflow; no baseline exceptions are currently configured.
 - **Security**: Only pushes images on main/develop branches and tags (not on PRs)
 
@@ -44,7 +44,7 @@ The workflow automatically builds the following services:
 
 ## Required Secrets
 
-Add these secrets to your GitHub repository:
+Add these secrets in Forgejo under the repository Settings > Actions > Secrets:
 
 1. **DOCKERHUB_USERNAME**: Your Docker Hub username
 2. **DOCKERHUB_TOKEN**: Your Docker Hub access token (not password)
@@ -55,7 +55,7 @@ Add these secrets to your GitHub repository:
 2. Sign in to your account
 3. Go to Account Settings → Security
 4. Create a new access token
-5. Copy the token and add it to your GitHub repository secrets
+5. Copy the token and add it to the Forgejo repository secrets (Settings > Actions > Secrets)
 
 ## Tagging Strategy
 
@@ -107,7 +107,7 @@ git push origin v1.0.0
 ```
 
 ### Build Specific Service
-1. Go to Actions tab in GitHub
+1. Go to the Actions tab of the repository in Forgejo
 2. Select "Build and Publish Docker Images"
 3. Click "Run workflow"
 4. Enter the service name (e.g., `Defender.Portal`)
@@ -137,7 +137,7 @@ docker.io/myusername/Defender.UserManagementService:v1.0.0
 
 CarService image: `defendersd/defender.car`. Promotion updates `values-car.yaml`.
 
-Portal release tags use `YYYYMMDD-build_version`, for example `20260712-208_1.3.0`. The version is read from `src/Defender.Portal/src/WebUI/ClientApp/package.json`; promotion to production requires explicit user approval in the current task.
+Portal release tags use `YYYYMMDD-runnumber_version`, for example `20260712-208_1.3.0`. The version is read from `src/Defender.Portal/src/WebUI/ClientApp/package.json`; promotion to production requires explicit user approval in the current task.
 
 ## Build Context
 
@@ -150,7 +150,7 @@ The workflow uses the `./src` directory as the build context, which contains:
 ## Performance Features
 
 - **Parallel builds**: All services build simultaneously
-- **Layer caching**: Uses GitHub Actions cache for faster rebuilds
+- **Layer caching**: Reuses image layers on the self-hosted runner (no `gha` cache)
 - **Multi-stage builds**: Leverages Docker multi-stage builds for smaller images
 - **Alpine base**: Uses lightweight Alpine Linux base images
 
@@ -163,10 +163,14 @@ The workflow uses the `./src` directory as the build context, which contains:
 3. **Service not found**: Verify the service name matches exactly (case-sensitive)
 4. **NuGet restore fails (NU1301)**: Allow outbound HTTPS to `*.nuget.org` on port `443`
 
+### Runner
+
+Jobs run on the self-hosted runner in LXC 107 `ci-runner` on the home server.
+
 ### Debug Mode
 
 To debug build issues:
-1. Check the workflow logs in the Actions tab
+1. Check the workflow logs in the Forgejo web UI Actions tab (logs are not available through the API)
 2. Verify the Dockerfile paths and build arguments
 3. Ensure all required dependencies are available in the build context
 

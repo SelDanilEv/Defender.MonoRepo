@@ -17,9 +17,10 @@ Describe "Portal token-efficient automation" {
         (Test-Path $deployPath) | Should Be $true
         $content = Get-Content -Raw $deployPath
         $content | Should Match '\[switch\]\$Execute'
-        $content | Should Match 'service=Defender\.Portal'
-        $content | Should Match 'gh run watch'
-        $content.IndexOf('Watch-Run $buildRun.databaseId "build"') | Should BeLessThan $content.IndexOf('$promoteWorkflow = "promote-image-tag.yml"')
+        $content | Should Match 'service = "Defender\.Portal"'
+        $content | Should Match '/actions/runs/'
+        $content | Should Match 'return_run_info'
+        $content.IndexOf('Watch-Run $buildRun.id "build"') | Should BeLessThan $content.IndexOf('Start-Workflow "promote-image-tag.yml"')
         $content | Should Match 'portal-live-status\.py'
     }
 
@@ -30,16 +31,34 @@ Describe "Portal token-efficient automation" {
         $content | Should Match '\$ErrorActionPreference = "Continue"'
     }
 
-    It "enumerates workflow run arrays on Windows PowerShell" {
+    It "talks to Forgejo instead of GitHub" {
         $content = Get-Content -Raw $deployPath
-        $content | Should Match 'foreach \(\$run in \$runs\)'
+        $content | Should Match 'git\.home\.coded-by-danil\.dev'
+        $content | Should Match 'danil/Defender\.MonoRepo'
+        $content | Should Match 'Authorization = "token \$env:FORGEJO_TOKEN"'
+        $content | Should Match '/repos/\$Repo/actions/workflows/\$Workflow/dispatches'
+        $content | Should Not Match 'gh'
+        $content | Should Not Match 'SelDanilEv'
+    }
+
+    It "requires the Forgejo token only when executing" {
+        $content = Get-Content -Raw $deployPath
+        $content.IndexOf('if (-not $Execute)') | Should BeLessThan $content.IndexOf("`n    Require-ForgejoToken")
+    }
+
+    It "stops waiting only on terminal run statuses" {
+        $content = Get-Content -Raw $deployPath
+        $content | Should Match '\$terminalRunStatuses = @\("success", "failure", "cancelled", "skipped"\)'
+        $content | Should Match 'Start-Sleep -Seconds 10'
+        $content | Should Match 'url=\$\(\$run\.html_url\)'
     }
 
     It "promotes the versioned tag published by CI" {
         $content = Get-Content -Raw $deployPath
         $content | Should Match 'function Get-PublishedImageTag'
-        $content | Should Match '\$imageTag = Get-PublishedImageTag \$buildRun\.databaseId'
-        $content | Should Match '\(\?<tag>\\d\{8\}-\\d\+_\\d\+\\.\\d\+\\.\\d\+\)'
+        $content | Should Match '\$imageTag = Get-PublishedImageTag \$buildRun'
+        $content | Should Match '\$buildDate-\$\(\$BuildRun\.run_number\)_\$version'
+        $content | Should Match 'hub\.docker\.com/v2/repositories/defendersd/defender\.portal/tags'
     }
 
     It "publishes Portal tags as date-build_version" {
