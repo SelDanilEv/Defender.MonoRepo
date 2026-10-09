@@ -51,3 +51,4 @@ The mutable `latest` bootstrap tag and every immutable promoted tag stay manual.
 - `src/Tests` contains service tests.
 
 MongoDB uses `MongoDbOptions` and resolves the local database as `local_Defender_CarService`. Local and Debug configurations use the development JWT key from their environment-specific settings. Dev and Prod require the normal secret provider.
+
