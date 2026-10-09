@@ -1,7 +1,7 @@
 #!/bin/bash
 
 # Script to generate ArgoCD Application manifests for all Defender services
-# This script reads the service matrix from the GitHub Actions workflow and generates
+# This script reads the service matrix from the Forgejo Actions workflow and generates
 # corresponding ArgoCD Application manifests
 
 set -e

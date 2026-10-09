@@ -163,7 +163,7 @@ graph LR
 | **Containers** | Docker (Alpine-based) | Multi-stage builds |
 | **Orchestration** | Kubernetes + Helm | |
 | **GitOps** | ArgoCD | |
-| **CI/CD** | GitHub Actions | |
+| **CI/CD** | Forgejo Actions | |
 | **Package Management** | MSBuild Central Package Management | `Directory.Packages.props` |
 
 ---

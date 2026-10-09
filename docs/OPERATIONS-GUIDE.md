@@ -5,7 +5,7 @@ Current guide for image promotion, ArgoCD, and observability. Service workloads 
 
 ## Deployment flow
 
-Current workflows:
+Current workflows (Forgejo Actions on the self-hosted runner in LXC 107 `ci-runner`; logs only in the Forgejo web UI; secrets in Forgejo repo Settings > Actions > Secrets):
 
 - `.github/workflows/docker-build-publish.yml` builds, tests, and publishes images.
 - `.github/workflows/promote-image-tag.yml` writes selected image tags into
