@@ -17,3 +17,10 @@ f27599da149eebc9c4f5c45d3ba07d129c367a14:tools/Defender.SecretManagementService/
 f27599da149eebc9c4f5c45d3ba07d129c367a14:tools/Defender.SecretManagementService/secrets/secrets.local.list:generic-api-key:3
 6edbe05cdd3754026c10d52241656a5c01452885:tools/Defender.SecretManagementService/secrets/secrets.prod.list:generic-api-key:2
 6edbe05cdd3754026c10d52241656a5c01452885:tools/Defender.SecretManagementService/secrets/secrets.prod.list:generic-api-key:3
+# Same historical findings under the Forgejo history commit ids, test fixtures and graphify metadata, not credentials.
+fe20bc4232beba772e91a107051c5938b556adff:src/Defender.Portal/src/Tests/Services/TelegramSessionTokenIssuerTests.cs:generic-api-key:14
+b97a3976e41e83bf78cd9b4c419c5db658b442b2:src/Defender.IdentityService/src/Tests/Services/TokenManagementServiceTests.cs:generic-api-key:20
+1bb62002cceeedd13b28f46d95e41d9c74b06dac:src/Defender.Common/src/Tests/AccessorsAndBehaviorsTests.cs:generic-api-key:56
+363be344ad5f1b2cccd23c590e371b5bf17161b4:graphify-out/graph.json:generic-api-key:673285
+fa2d6d4e191fd950bfa9c11e1e6e6e20348fce10:graphify-out/graph.json:generic-api-key:610625
+c6029a956a94f0fe7c8b074a446a4e69e16b7e36:graphify-out/graph.json:generic-api-key:621412
