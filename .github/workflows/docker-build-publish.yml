@@ -680,6 +680,12 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$archive" -C "$RUNNER_TEMP/trivy" trivy
           "$RUNNER_TEMP/trivy/trivy" image --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 "$IMAGE_REF"
 
+      - name: Remove locally loaded image
+        if: always() && github.event_name == 'pull_request'
+        shell: bash
+        run: |
+          echo "${{ steps.meta.outputs.tags }}" | xargs -r docker rmi -f || true
+
       - name: Output image info
         run: |
           echo "Built image: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ matrix.service.name }}"
