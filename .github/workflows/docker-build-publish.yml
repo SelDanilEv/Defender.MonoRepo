@@ -635,7 +635,7 @@ jobs:
         id: meta
         uses: docker/metadata-action@v5
         with:
-          images: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service.name }}
+          images: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ matrix.service.name }}
           tags: |
             type=ref,event=branch
             type=ref,event=pr
@@ -670,7 +670,7 @@ jobs:
         env:
           TRIVY_VERSION: 0.75.0
           TRIVY_SHA256: c6e65abddb348e25f10549df887045629cf28cc72453cd1c63acb717316b3f3f
-          IMAGE_REF: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service.name }}:${{ steps.meta.outputs.version }}
+          IMAGE_REF: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ matrix.service.name }}:${{ steps.meta.outputs.version }}
         run: |
           set -euo pipefail
           archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
@@ -682,7 +682,7 @@ jobs:
 
       - name: Output image info
         run: |
-          echo "Built image: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME }}/${{ matrix.service.name }}"
+          echo "Built image: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ matrix.service.name }}"
           echo "Tags: ${{ steps.meta.outputs.tags }}"
 
   test-specific-service:
