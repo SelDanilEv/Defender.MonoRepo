@@ -47,6 +47,7 @@
     "axe-core": "^4.12.1",
     "eslint": "^10.7.0",
     "eslint-plugin-react-hooks": "^7.1.1",
+    "find-yarn-workspace-root": "file:vendor/find-yarn-workspace-root",
     "jsdom": "^29.1.1",
     "patch-package": "^8.0.1",
     "typescript": "^6.0.3",
@@ -78,5 +79,8 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "find-yarn-workspace-root": "$find-yarn-workspace-root"
   }
 }

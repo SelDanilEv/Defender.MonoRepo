@@ -1,0 +1,7 @@
+{
+  "name": "find-yarn-workspace-root",
+  "version": "2.0.0",
+  "description": "Local replacement for patch-package's workspace lookup; the Portal is an npm project without yarn workspaces, and the upstream package pulls the vulnerable braces chain.",
+  "main": "index.js",
+  "license": "MIT"
+}
