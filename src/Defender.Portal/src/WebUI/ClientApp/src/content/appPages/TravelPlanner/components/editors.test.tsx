@@ -1,0 +1,162 @@
+import { act, fireEvent, render, screen } from "@testing-library/react";
+
+import "src/localization/i18n";
+import ThemeProvider from "src/theme/ThemeProvider";
+import { TRANSPORT_MODES } from "src/api/travelItinerary";
+import { exampleItinerary, exampleSearchResults } from "../mocks/exampleItinerary";
+import { GEO_SEARCH_DEBOUNCE_MS, GeoSearchBox } from "./GeoSearchBox";
+import { LegEditor } from "./LegEditor";
+import { MapAttribution } from "./MapAttribution";
+import { StopList, reorderIds } from "./StopList";
+import { WarningList } from "./WarningList";
+
+const renderThemed = (node: React.ReactNode) => render(<ThemeProvider>{node}</ThemeProvider>);
+const [home, airport, kutaisi, hotel] = exampleItinerary.stops;
+const [taxiLeg, flightLeg] = exampleItinerary.legs;
+
+describe("MapAttribution", () => {
+  test("render_WhenShown_ContainsAllRequiredAttributionsWithLinks", () => {
+    renderThemed(<MapAttribution />);
+
+    expect(screen.getByText("OpenFreeMap")).toBeTruthy();
+    expect(screen.getByText("© OpenMapTiles")).toBeTruthy();
+    expect(screen.getByText("Data from OpenStreetMap")).toBeTruthy();
+    expect(screen.getByText("Routing by FOSSGIS").getAttribute("href")).toBe("https://routing.openstreetmap.de/");
+    expect(screen.getByText("Transit data: Transitous sources").getAttribute("href")).toBe("https://transitous.org/sources/");
+  });
+});
+
+describe("GeoSearchBox", () => {
+  beforeEach(() => vi.useFakeTimers());
+  afterEach(() => vi.useRealTimers());
+
+  test("typing_WhenQueryChangesQuickly_SearchesOnceAfterDebounceAndSelectsResult", async () => {
+    const search = vi.fn().mockResolvedValue(exampleSearchResults);
+    const onSelect = vi.fn();
+    renderThemed(<GeoSearchBox search={search} onSelect={onSelect} />);
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+
+    fireEvent.change(input, { target: { value: "Tb" } });
+    fireEvent.change(input, { target: { value: "Tbil" } });
+    expect(search).not.toHaveBeenCalled();
+    await act(async () => { vi.advanceTimersByTime(GEO_SEARCH_DEBOUNCE_MS); });
+
+    expect(search).toHaveBeenCalledTimes(1);
+    expect(search.mock.calls[0][0]).toBe("Tbil");
+    await act(async () => {});
+    fireEvent.click(screen.getByText("Tbilisi, Georgia"));
+    expect(onSelect).toHaveBeenCalledWith(exampleSearchResults[0]);
+  });
+
+  test("typing_WhenQueryIsTooShort_DoesNotSearch", async () => {
+    const search = vi.fn().mockResolvedValue([]);
+    renderThemed(<GeoSearchBox search={search} onSelect={vi.fn()} />);
+
+    const input = screen.getByRole("combobox");
+    fireEvent.focus(input);
+    fireEvent.change(input, { target: { value: "T" } });
+    await act(async () => { vi.advanceTimersByTime(GEO_SEARCH_DEBOUNCE_MS * 2); });
+
+    expect(search).not.toHaveBeenCalled();
+  });
+});
+
+describe("StopList", () => {
+  const baseProps = {
+    stops: exampleItinerary.stops,
+    legs: exampleItinerary.legs,
+    warnings: [{ code: "MissingLeg" as const, severity: "Warning" as const, messageKey: "k", stopIds: [airport.id], legIds: [] }],
+    selection: null,
+    onSelect: vi.fn(),
+    onReorder: vi.fn(),
+    onRemoveStop: vi.fn(),
+  };
+
+  test("reorderIds_WhenDraggedOntoLaterId_MovesItToThatPosition", () => {
+    expect(reorderIds(["a", "b", "c", "d"], "a", "c")).toEqual(["b", "c", "a", "d"]);
+    expect(reorderIds(["a", "b"], "a", "a")).toEqual(["a", "b"]);
+  });
+
+  test("drop_WhenFirstStopDraggedOntoThird_ReportsFullReorderedIdList", () => {
+    const onReorder = vi.fn();
+    renderThemed(<StopList {...baseProps} onReorder={onReorder} />);
+
+    fireEvent.dragStart(screen.getByTestId("stop-row-1"));
+    fireEvent.drop(screen.getByTestId("stop-row-3"));
+
+    expect(onReorder).toHaveBeenCalledWith([airport.id, kutaisi.id, home.id, hotel.id]);
+  });
+
+  test("render_WhenStopHasWarning_ShowsLocalizedWarningUnderThatStop", () => {
+    renderThemed(<StopList {...baseProps} />);
+
+    expect(screen.getByText("No leg to the next stop")).toBeTruthy();
+  });
+
+  test("click_WhenLegChipAndRemoveButton_ReportSelectionAndRemoval", () => {
+    const onSelect = vi.fn();
+    const onRemoveStop = vi.fn();
+    renderThemed(<StopList {...baseProps} onSelect={onSelect} onRemoveStop={onRemoveStop} />);
+
+    fireEvent.click(screen.getByText("Flight"));
+    fireEvent.click(screen.getByLabelText("Remove stop Hotel in Tbilisi"));
+
+    expect(onSelect).toHaveBeenCalledWith({ type: "leg", id: flightLeg.id });
+    expect(onRemoveStop).toHaveBeenCalledWith(hotel.id);
+  });
+});
+
+describe("WarningList", () => {
+  test("render_WhenWarningsGiven_ShowsLocalizedMessagePerWarning", () => {
+    renderThemed(<WarningList warnings={[{ code: "TransferBufferTooShort", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] }]} />);
+
+    expect(screen.getByText("Transfer buffer is too short")).toBeTruthy();
+  });
+});
+
+describe("LegEditor", () => {
+  const props = {
+    leg: flightLeg,
+    fromStop: airport,
+    toStop: kutaisi,
+    warnings: [],
+    onSave: vi.fn(),
+    onRemove: vi.fn(),
+    onComputeRoute: vi.fn(),
+    onClose: vi.fn(),
+  };
+
+  test("render_WhenOpened_OffersAllThirteenTransportModesAndShowsZones", () => {
+    renderThemed(<LegEditor {...props} />);
+
+    for (const mode of TRANSPORT_MODES) expect(screen.getByTestId(`mode-icon-${mode}`)).toBeTruthy();
+    expect(TRANSPORT_MODES).toHaveLength(13);
+    expect(screen.getByText(/Europe\/Warsaw/)).toBeTruthy();
+    expect(screen.getByText(/Asia\/Tbilisi/)).toBeTruthy();
+  });
+
+  test("submit_WhenModeAndCostChanged_SavesLegWithUpperCaseCurrencyAndNewMode", () => {
+    const onSave = vi.fn();
+    renderThemed(<LegEditor {...props} leg={taxiLeg} fromStop={home} toStop={airport} onSave={onSave} />);
+
+    fireEvent.click(screen.getByLabelText("Train"));
+    fireEvent.change(screen.getByLabelText("Currency"), { target: { value: "eur" } });
+    fireEvent.change(screen.getByLabelText("Cost"), { target: { value: "42.5" } });
+    fireEvent.click(screen.getByText("Save"));
+
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({ id: taxiLeg.id, mode: "Train", costAmount: 42.5, currencyCode: "EUR" }));
+  });
+
+  test("click_WhenDeleteAndComputeRoute_InvokeCallbacks", () => {
+    const onRemove = vi.fn();
+    const onComputeRoute = vi.fn();
+    renderThemed(<LegEditor {...props} onRemove={onRemove} onComputeRoute={onComputeRoute} />);
+
+    fireEvent.click(screen.getByText("Delete"));
+    fireEvent.click(screen.getByText("Compute route"));
+
+    expect(onRemove).toHaveBeenCalledTimes(1);
+    expect(onComputeRoute).toHaveBeenCalledTimes(1);
+  });
+});

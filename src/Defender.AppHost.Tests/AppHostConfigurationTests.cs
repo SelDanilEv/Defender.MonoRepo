@@ -130,7 +130,7 @@ public sealed class AppHostConfigurationTests
             ["job-scheduler", "personal-food-advisor", "risk-games", "wallet"],
             applications.Where(application => application.UsesKafka).Select(application => application.Name).Order().ToArray());
         Assert.Equal(
-            ["portal", "wallet"],
+            ["portal", "travel-calendar", "wallet"],
             applications.Where(application => application.UsesPostgres).Select(application => application.Name).Order().ToArray());
         Assert.All(applications.SelectMany(application => application.ServiceUrls ?? []), binding =>
             Assert.Contains(binding.TargetApplication, byName.Keys));

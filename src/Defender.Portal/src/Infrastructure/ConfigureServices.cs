@@ -49,6 +49,7 @@ public static class ConfigureServices
         services.AddTransient<IPersonalFoodAdvisorWrapper, PersonalFoodAdvisorWrapper>();
         services.AddTransient<IHealthCareWrapper, HealthCareWrapper>();
         services.AddTransient<ITravelCalendarWrapper, TravelCalendarWrapper>();
+        services.AddTransient<ITravelItineraryWrapper, TravelItineraryWrapper>();
         services.AddTransient<ICarServiceWrapper, CarServiceWrapper>();
 
         //services.AddHostedService<KeepAliveHostedService>();
@@ -110,6 +111,11 @@ public static class ConfigureServices
         });
 
         services.AddHttpClient<ITravelCalendarClient, TravelCalendarClient>((serviceProvider, client) =>
+        {
+            client.BaseAddress = new Uri(serviceProvider.GetRequiredService<IOptions<TravelCalendarOptions>>().Value.Url.TrimEnd('/') + "/");
+        });
+
+        services.AddHttpClient<ITravelItineraryClient, TravelItineraryClient>((serviceProvider, client) =>
         {
             client.BaseAddress = new Uri(serviceProvider.GetRequiredService<IOptions<TravelCalendarOptions>>().Value.Url.TrimEnd('/') + "/");
         });

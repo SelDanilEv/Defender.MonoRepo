@@ -86,6 +86,7 @@
     "add": "Add"
   },
   "drawer": {
+    "openPlanner": "Open trip planner",
     "title": "Trip plan",
     "ownerMode": "You are the event owner",
     "sharedMode": "Shared event view",

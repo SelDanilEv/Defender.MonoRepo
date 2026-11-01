@@ -1,0 +1,143 @@
+{
+  "title": "Trip planner",
+  "loading": "Loading itinerary",
+  "totals": "{{distance}} km, {{hours}} h in transit",
+  "pickHint": "Click the map to add the point",
+  "attribution": {
+    "routing": "Routing by FOSSGIS",
+    "transit": "Transit data: Transitous sources"
+  },
+  "actions": {
+    "back": "Back to calendar",
+    "close": "Close",
+    "save": "Save",
+    "delete": "Delete",
+    "retry": "Retry",
+    "pickStop": "Add stop on map",
+    "pickPlace": "Add place on map"
+  },
+  "errors": {
+    "load": "Could not load the itinerary",
+    "conflict": "The itinerary was changed elsewhere. The latest version is loaded, repeat your change.",
+    "stopHasLegs": "This stop has legs attached.",
+    "failed": "The change was not saved",
+    "removeWithLegs": "Delete with legs"
+  },
+  "search": {
+    "label": "Search place",
+    "placeholder": "City, airport, station, hotel",
+    "loading": "Searching",
+    "noResults": "Nothing found",
+    "failed": "Search is unavailable"
+  },
+  "stops": {
+    "title": "Stops",
+    "empty": "No stops yet. Search for a place or click the map.",
+    "edit": "Edit stop",
+    "remove": "Remove stop",
+    "removeNamed": "Remove stop {{name}}"
+  },
+  "legs": {
+    "edit": "Edit leg",
+    "computeRoute": "Compute route",
+    "routeInfo": "Route source: {{source}}, {{distance}} km, {{minutes}} min"
+  },
+  "places": {
+    "title": "Places to visit",
+    "edit": "Edit place"
+  },
+  "fields": {
+    "name": "Name",
+    "kind": "Type",
+    "timeZone": "Time zone",
+    "noTimeZone": "No time zone",
+    "address": "Address",
+    "arriveAt": "Arrive",
+    "departAt": "Depart",
+    "hotelRef": "Hotel booking reference",
+    "notes": "Notes",
+    "mode": "Transport mode",
+    "carrier": "Carrier",
+    "number": "Number",
+    "bookingRef": "Booking reference",
+    "bookingUrl": "Booking link",
+    "cost": "Cost",
+    "currency": "Currency",
+    "status": "Status",
+    "category": "Category",
+    "nearStop": "Near stop",
+    "none": "None",
+    "plannedStart": "Planned start",
+    "durationMinutes": "Duration, min",
+    "url": "Link",
+    "mustVisit": "Must visit",
+    "visited": "Visited"
+  },
+  "stopKinds": {
+    "Home": "Home",
+    "Airport": "Airport",
+    "Station": "Station",
+    "Port": "Port",
+    "Hotel": "Hotel",
+    "City": "City",
+    "Place": "Place",
+    "Other": "Other"
+  },
+  "modes": {
+    "Walk": "Walk",
+    "Bicycle": "Bicycle",
+    "Car": "Car",
+    "Taxi": "Taxi",
+    "Bus": "Bus",
+    "Transfer": "Transfer",
+    "Train": "Train",
+    "Metro": "Metro",
+    "Tram": "Tram",
+    "Flight": "Flight",
+    "Ferry": "Ferry",
+    "Rideshare": "Rideshare",
+    "Other": "Other"
+  },
+  "legStatuses": {
+    "Idea": "Idea",
+    "Planned": "Planned",
+    "Booked": "Booked"
+  },
+  "warnings": {
+    "LegOverlap": "Leg times overlap",
+    "ArrivalAfterNextDeparture": "Arrival is after the next departure",
+    "MissingLeg": "No leg to the next stop",
+    "TransferBufferTooShort": "Transfer buffer is too short",
+    "StopOutsideTripDates": "Stop is outside the trip dates",
+    "MissingTimeZone": "Stop has no time zone",
+    "NegativeDuration": "Arrival is before departure",
+    "OffsetZoneMismatch": "Time offset does not match the stop time zone"
+  },
+  "timeline": {
+    "title": "Trip timeline",
+    "empty": "No timeline entries yet",
+    "emptyDay": "No timeline entries",
+    "stay": "Stay",
+    "stayDuration": "Stay duration: {{duration}}",
+    "travel": "Travel",
+    "gap": "Unplanned time",
+    "gapNote": "No stop or travel segment is planned for this interval.",
+    "unlinkedStay": "Unlinked stay",
+    "unlinkedStop": "Unlinked stop",
+    "range": "{{start}} to {{end}}",
+    "continued": "Continued from an earlier day",
+    "now": "Now",
+    "selectStay": "Select stay at {{name}}",
+    "selectTravel": "Select travel to {{name}}",
+    "travelRoute": "{{from}} to {{to}}",
+    "totalsTitle": "Trip totals",
+    "cityTitle": "Time in cities",
+    "noCityTime": "No linked city stays",
+    "stopPlaceTitle": "Other stop/place time",
+    "noStopPlaceTime": "No other stays",
+    "transitTitle": "Transit time",
+    "costTitle": "Cost by mode and currency",
+    "noCosts": "No costs recorded",
+    "duration": "{{hours}} h {{minutes}} min"
+  }
+}

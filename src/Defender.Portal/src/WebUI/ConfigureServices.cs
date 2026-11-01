@@ -50,18 +50,20 @@ public static class ConfigureServices
 
         services
             .AddControllers()
-            .AddJsonOptions(x =>
-            {
-                x.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
-                x.JsonSerializerOptions.DefaultIgnoreCondition =
-                    JsonIgnoreCondition.WhenWritingNull;
-            });
+            .AddJsonOptions(ConfigureJsonOptions);
 
         services.Configure<ApiBehaviorOptions>(options =>
             options.SuppressModelStateInvalidFilter = true
         );
 
         return services;
+    }
+
+    public static void ConfigureJsonOptions(JsonOptions options)
+    {
+        options.JsonSerializerOptions.Converters.Add(new JsonStringEnumConverter());
+        options.JsonSerializerOptions.DefaultIgnoreCondition =
+            JsonIgnoreCondition.WhenWritingNull;
     }
 
     private static IServiceCollection AddJwtAuthentication(

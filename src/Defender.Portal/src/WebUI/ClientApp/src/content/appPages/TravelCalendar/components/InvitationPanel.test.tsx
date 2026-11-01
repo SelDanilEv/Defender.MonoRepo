@@ -5,6 +5,9 @@ import ThemeProvider from "src/theme/ThemeProvider";
 import type { TravelEvent, TravelParticipant, TravelParticipantStatus } from "src/api/travelCalendar";
 import { InvitationPanel } from "./InvitationPanel";
 
+beforeEach(() => vi.setSystemTime(new Date(2026, 6, 18, 12)));
+afterEach(() => vi.useRealTimers());
+
 const receivedInvite = (status: "Pending" | "Accepted" | "Declined", overrides: Partial<TravelEvent> = {}): TravelEvent => ({
   id: status,
   version: 1,

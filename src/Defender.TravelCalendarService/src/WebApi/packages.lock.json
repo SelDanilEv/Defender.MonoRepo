@@ -209,6 +209,13 @@
           "Newtonsoft.Json": "[13.0.4, )"
         }
       },
+      "defender.distributedcache": {
+        "type": "Project",
+        "dependencies": {
+          "Dapper": "[2.1.79, )",
+          "Npgsql": "[10.0.3, )"
+        }
+      },
       "Defender.TravelCalendarService.Application": {
         "type": "Project",
         "dependencies": {
@@ -226,6 +233,7 @@
       "Defender.TravelCalendarService.Infrastructure": {
         "type": "Project",
         "dependencies": {
+          "Defender.DistributedCache": "[0.1.8, )",
           "Defender.TravelCalendarService.Application": "[1.0.0, )",
           "MongoDB.Driver": "[3.10.0, )"
         }
@@ -238,6 +246,12 @@
         "dependencies": {
           "Microsoft.IdentityModel.JsonWebTokens": "8.14.0"
         }
+      },
+      "Dapper": {
+        "type": "CentralTransitive",
+        "requested": "[2.1.79, )",
+        "resolved": "2.1.79",
+        "contentHash": "8YijbzgTfmqmQOnVNorYM6K++pxqnW3nJ4aC1sRHzxUA2CcuoJ9gsTem3kgBnPRMc38zZHl4Esb6hAezXIEEuw=="
       },
       "FluentValidation": {
         "type": "CentralTransitive",
@@ -288,6 +302,12 @@
         "requested": "[13.0.4, )",
         "resolved": "13.0.4",
         "contentHash": "pdgNNMai3zv51W5aq268sujXUyx7SNdE2bj1wZcWjAQrKMFZV260lbqYop1d2GM67JI1huLRwxo9ZqnfF/lC6A=="
+      },
+      "Npgsql": {
+        "type": "CentralTransitive",
+        "requested": "[10.0.3, )",
+        "resolved": "10.0.3",
+        "contentHash": "7nb5YzXuvWWJxB0J8DiyL3we+X4FOctZrt0fIBnucOIaIevFEEwGQVZKtiu9olXdlNAK1eNgqSral6r/jlhI4w=="
       },
       "Serilog": {
         "type": "CentralTransitive",

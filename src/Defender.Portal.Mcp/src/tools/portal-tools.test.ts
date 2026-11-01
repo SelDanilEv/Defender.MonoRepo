@@ -48,6 +48,7 @@ function createRegularExpenseToolHarness(
     registerTool: (name: string, _config: unknown, callback: RegisteredToolHandler) => {
       if (name === "defender_portal_regular_expenses_mutate") handler = callback;
     },
+    registerPrompt: () => undefined,
   } as unknown as McpServer;
 
   registerPortalTools(fakeServer, {

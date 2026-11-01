@@ -4,6 +4,8 @@ export const PortalMcpScopes = {
   CalendarDelete: "mcp:calendar:delete",
   BudgetWrite: "mcp:budget:write",
   BudgetDelete: "mcp:budget:delete",
+  TravelWrite: "mcp:travel:write",
+  TravelDelete: "mcp:travel:delete",
 } as const;
 
 export const PortalReadResources = {

@@ -18,6 +18,7 @@ import {
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddIcon from "@mui/icons-material/Add";
+import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PersonAddAlt1Icon from "@mui/icons-material/PersonAddAlt1";
 import { useTranslation } from "react-i18next";
 import { TravelCalendar, TravelCalendarUserOption, TravelEvent, TravelParticipantStatus, TravelEventType, UpdateEventRequest } from "src/api/travelCalendar";
@@ -42,6 +43,7 @@ export const EventDrawer = ({
   onAddParticipant,
   onRemoveParticipant,
   onRespond,
+  onOpenPlanner,
 }: {
   event: TravelEvent | null;
   calendar: TravelCalendar;
@@ -58,6 +60,7 @@ export const EventDrawer = ({
   onAddParticipant: (userId: string, displayName: string, avatarUrl?: string) => Promise<any>;
   onRemoveParticipant: (participantUserId: string) => Promise<any>;
   onRespond: (status: TravelParticipantStatus) => Promise<any>;
+  onOpenPlanner?: () => void;
 }) => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
@@ -296,6 +299,7 @@ export const EventDrawer = ({
         <Stack direction="row" spacing={1} sx={{
           flexWrap: "wrap"
         }}>
+          {!isDraft && onOpenPlanner && <Button variant="outlined" startIcon={<MapOutlinedIcon />} onClick={onOpenPlanner}>{t("travelCalendar:drawer.openPlanner")}</Button>}
           {event.canEdit && !isDraft && <Button color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</Button>}
           {!event.canEdit && event.canRespond && <>
             <Button variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</Button>

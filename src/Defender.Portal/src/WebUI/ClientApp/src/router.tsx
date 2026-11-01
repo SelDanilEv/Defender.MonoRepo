@@ -11,6 +11,11 @@ import { canAccessMyGarage } from "src/routes/myGarageAccess";
 import UserService from "src/services/UserService";
 import WelcomeLayout from "./layouts/WelcomeLayout";
 
+if (import.meta.env.DEV) {
+  const { installPlannerMockIfRequested } = await import("src/content/appPages/TravelPlanner/mocks/installPlannerMock");
+  installPlannerMockIfRequested();
+}
+
 const Loader = (Component) => (props) =>
   (
     <ErrorBoundary
@@ -120,6 +125,9 @@ const HealthCareSharePage = Loader(
 );
 const TravelCalendarPage = Loader(
   lazy(() => import("src/content/appPages/TravelCalendar"))
+);
+const TravelPlannerPage = Loader(
+  lazy(() => import("src/content/appPages/TravelPlanner"))
 );
 
 export const MY_GARAGE_PLACEHOLDER_MODULE = "src/content/basePages/Status/ComingSoon";
@@ -373,6 +381,7 @@ const routes: RouteObject[] = [
     element: <SidebarLayout />,
     children: [
       { path: "", element: <TravelCalendarPage /> },
+      { path: ":eventId/planner", element: <TravelPlannerPage /> },
       { path: "*", element: <Status404 /> },
     ],
   },

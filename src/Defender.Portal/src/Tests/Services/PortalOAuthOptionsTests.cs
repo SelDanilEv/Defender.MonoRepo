@@ -215,8 +215,12 @@ public class PortalOAuthOptionsTests
         Assert.Contains("mcp:calendar:delete", options.Scopes);
         Assert.Contains("mcp:budget:write", options.Scopes);
         Assert.Contains("mcp:budget:delete", options.Scopes);
+        Assert.Contains("mcp:travel:write", options.Scopes);
+        Assert.Contains("mcp:travel:delete", options.Scopes);
         Assert.Contains(PortalOAuthScopes.BudgetWrite, PortalOAuthScopes.All);
         Assert.Contains(PortalOAuthScopes.BudgetDelete, PortalOAuthScopes.All);
+        Assert.Contains("mcp:travel:write", PortalOAuthScopes.All);
+        Assert.Contains("mcp:travel:delete", PortalOAuthScopes.All);
     }
 
     private static IConfiguration BuildConfiguration() => new ConfigurationBuilder()

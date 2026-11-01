@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router";
 import { alpha, useTheme } from "@mui/material/styles";
 import useMediaQuery from "@mui/material/useMediaQuery";
 import {
@@ -53,6 +54,7 @@ const Panel = ({ children, ...props }: any) => (
 );
 
 export default function TravelCalendarPage() {
+  const navigate = useNavigate();
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const laptop = useMediaQuery(theme.breakpoints.up("md"));
@@ -770,6 +772,7 @@ export default function TravelCalendarPage() {
         onRespond={(status) =>
           state.updateMyParticipation(state.activeEvent!.id, status)
         }
+        onOpenPlanner={() => navigate(`/travel-calendar/${state.activeEvent!.id}/planner`)}
       />
     </Box>
   );

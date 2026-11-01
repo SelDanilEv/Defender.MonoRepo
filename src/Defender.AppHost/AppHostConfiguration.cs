@@ -142,6 +142,7 @@ internal static class AppHostConfiguration
             RequiredSecrets: ["Defender_App_JwtSecret"],
             ServiceUrls: [new("ServiceOptions__Url", "identity")]),
         new("travel-calendar", "src/Defender.TravelCalendarService/src/WebApi/WebApi.csproj", 47064,
+            UsesPostgres: true,
             RequiredSecrets: ["Defender_App_JwtSecret"]),
         new("car-service", "src/Defender.CarService/src/WebApi/Defender.CarService.WebApi.csproj", 47065,
             RequiredSecrets: ["Defender_App_JwtSecret"])

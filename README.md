@@ -1,6 +1,6 @@
 # Defender.MonoRepo
 
-Last updated: 2026-09-28
+Last updated: 2026-11-01
 
 ## AI Agent Maintenance Rules
 
@@ -71,15 +71,15 @@ Infrastructure   -> Repositories, clients, external adapters
 
 - .NET 10.0 (`TargetFramework` is centralized in `src/Directory.Build.props`)
 - ASP.NET Core
-- MediatR 14.0.0
-- AutoMapper 16.0.0
+- MediatR 14.2.0
+- AutoMapper 16.2.0
 - FluentValidation 12.1.1
-- MongoDB.Driver 3.6.0
-- Npgsql 10.0.1 (PostgreSQL access)
-- Confluent.Kafka 2.13.0
+- MongoDB.Driver 3.10.0
+- Npgsql 10.0.3 (PostgreSQL access)
+- Confluent.Kafka 2.15.0
 - JWT Bearer Authentication
-- Serilog 4.3.0
-- Swashbuckle.AspNetCore 10.1.0
+- Serilog 4.4.0
+- Swashbuckle.AspNetCore 10.2.3
 
 #### Frontend Technologies
 
@@ -87,7 +87,7 @@ Infrastructure   -> Repositories, clients, external adapters
 - TypeScript 6.0.3
 - Material UI 9.2.0
 - Redux Toolkit 2.12.0
-- React Router 7.18.1
+- React Router 8.3.0
 - i18next
 
 #### Infrastructure and DevOps

@@ -39,3 +39,10 @@ npm run test:e2e
 ```
 
 The UI review compares production-source findings against exact fingerprints in `scripts/review-ui-baseline.json`. New findings fail the gate. Remove baseline entries as existing findings are fixed.
+
+## Trip planner
+
+Route `/travel-calendar/:eventId/planner` (opened from the trip event drawer) edits the itinerary on an OpenFreeMap liberty map with MapLibre GL JS. The API client is `src/api/travelItinerary.ts`, the UI lives in `src/content/appPages/TravelPlanner/`.
+
+- `maplibre-gl` and `@vis.gl/react-maplibre` are pinned to exact versions. MapLibre v6 loads its worker from `maplibre-gl/dist/maplibre-gl-worker.mjs?url` via `setWorkerUrl` (see `TravelPlanner/mapStyle.ts`).
+- Without a backend, run `npm run start:aspire` and open the planner with `?plannerMock=1`. In dev builds the fetch mock in `TravelPlanner/mocks/` serves the contract example itinerary. The page still needs a signed-in session in `localStorage` (`defender_apps:state`).

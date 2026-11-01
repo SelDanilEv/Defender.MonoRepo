@@ -14,6 +14,7 @@ import en_foodAdvisor from "src/localization/en/foodAdvisor.json";
 import en_healthCare from "src/localization/en/healthCare.json";
 import en_travelCalendar from "src/localization/en/travelCalendar.json";
 import en_myGarage from "src/localization/en/myGarage.json";
+import en_travelPlanner from "src/localization/en/travelPlanner.json";
 
 import ru from "src/localization/ru/ru.json";
 import ru_home from "src/localization/ru/home.json";
@@ -26,6 +27,7 @@ import ru_foodAdvisor from "src/localization/ru/foodAdvisor.json";
 import ru_healthCare from "src/localization/ru/healthCare.json";
 import ru_travelCalendar from "src/localization/ru/travelCalendar.json";
 import ru_myGarage from "src/localization/ru/myGarage.json";
+import ru_travelPlanner from "src/localization/ru/travelPlanner.json";
 
 const resources: any = {
   en: {
@@ -40,6 +42,7 @@ const resources: any = {
     healthCare: en_healthCare,
     travelCalendar: en_travelCalendar,
     myGarage: en_myGarage,
+    travelPlanner: en_travelPlanner,
   },
   ru: {
     translation: ru,
@@ -53,6 +56,7 @@ const resources: any = {
     healthCare: ru_healthCare,
     travelCalendar: ru_travelCalendar,
     myGarage: ru_myGarage,
+    travelPlanner: ru_travelPlanner,
   },
 };
 

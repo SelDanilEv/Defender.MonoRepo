@@ -10,7 +10,7 @@ var logger = new LoggerConfiguration().ReadFrom.Configuration(builder.Configurat
 builder.Logging.ClearProviders().AddSerilog(logger).AddConsole();
 builder.Services.AddCommonServices(builder.Configuration);
 builder.Services.AddApplicationServices();
-builder.Services.AddInfrastructureServices();
+builder.Services.AddInfrastructureServices(builder.Configuration);
 builder.Services.AddTravelCalendarWebApi(builder.Configuration, builder.Environment);
 builder.Services.AddDefenderHealthChecks();
 builder.Services.AddDefenderCors(builder.Environment);

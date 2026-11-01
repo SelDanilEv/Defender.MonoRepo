@@ -37,11 +37,13 @@ Add a remote Streamable HTTP server with the URL above. On first use, follow the
 
 ### What access means
 
-- `mcp:portal:read`: read your Calendar, wallet, lottery, and BudgetTracker regular-expense data.
+- `mcp:portal:read`: read your Calendar, travel itineraries, travel locations and routes, wallet, lottery, and BudgetTracker regular-expense data.
 - `mcp:calendar:write`: change your Travel Calendar.
 - `mcp:calendar:delete`: delete Calendar data. Delete operations require explicit confirmation.
 - `mcp:budget:write`: create or update regular expenses, monthly reviews, and regular-expense diagram setup.
 - `mcp:budget:delete`: delete regular expenses or monthly reviews. Delete operations also require explicit confirmation.
+- `mcp:travel:write`: replace or update travel itineraries, stops, legs, and places, or compute a leg route.
+- `mcp:travel:delete`: remove itinerary stops, legs, or places. Each removal requires explicit confirmation.
 
 Access is tied to the Portal account that approved it. Another person must connect and sign in with their own account; they cannot read or change your data. You can reconnect or reauthenticate if a client reports `401` or no longer lists the server as logged in.
 
@@ -71,6 +73,11 @@ Access is tied to the Portal account that approved it. Another person must conne
 - `defender_portal_regular_expenses_list`, `defender_portal_regular_expenses_reviews_list`, `defender_portal_regular_expenses_review_template`, `defender_portal_regular_expenses_reviews_by_date_range`, and `defender_portal_regular_expenses_diagram_get` read BudgetTracker regular-expense data.
 - `defender_portal_regular_expenses_mutate` supports `create_expense`, `update_expense`, `delete_expense`, `save_review`, `delete_review`, and `update_diagram_setup`. Request bodies must match the corresponding Portal request model.
 - `defender_portal_read` exposes only current read routes from `BankingController` and `LotteryController`: wallet info, transaction history, active draws, user tickets, and available tickets.
+- `defender_portal_travel_itinerary_get`, `defender_portal_travel_itinerary_replace`, and `defender_portal_travel_itinerary_validate` read, replace, or validate an event itinerary through Portal.
+- `defender_portal_travel_stop_upsert`, `defender_portal_travel_leg_upsert`, `defender_portal_travel_place_upsert`, and `defender_portal_travel_leg_route` write itinerary data with `expectedVersion`.
+- `defender_portal_travel_stop_remove`, `defender_portal_travel_leg_remove`, and `defender_portal_travel_place_remove` require `mcp:travel:delete` and `confirm: true`.
+- `defender_portal_travel_geo_search` and `defender_portal_travel_route_preview` search places and preview routes through Portal.
+- `travel_plan_guide` outlines trip creation, geo lookup, itinerary replacement, validation, version refresh, route previews, time buffers, and deletion confirmation.
 
 All write tools call the Portal BFF. Request `body` fields must match the corresponding Portal request model, including `expectedVersion` for Calendar optimistic concurrency.
 
