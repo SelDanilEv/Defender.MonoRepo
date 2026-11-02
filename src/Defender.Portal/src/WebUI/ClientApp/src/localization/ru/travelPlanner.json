@@ -7,6 +7,17 @@
     "routing": "Маршруты: FOSSGIS",
     "transit": "Данные транспорта: источники Transitous"
   },
+  "map": {
+    "show": "Показать карту",
+    "hide": "Скрыть карту"
+  },
+  "legend": {
+    "title": "Обозначения маршрута",
+    "outbound": "Туда",
+    "return": "Обратно",
+    "local": "На месте"
+  },
+  "tripDates": "{{start}} - {{end}}",
   "actions": {
     "back": "Назад к календарю",
     "close": "Закрыть",

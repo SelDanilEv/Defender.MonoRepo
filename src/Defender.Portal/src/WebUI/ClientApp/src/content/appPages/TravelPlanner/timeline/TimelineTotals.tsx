@@ -5,6 +5,7 @@ import type { TimelineTotals as TimelineTotalsModel } from "./timelineModel";
 
 interface TimelineTotalsProps {
   totals: TimelineTotalsModel;
+  showTitle?: boolean;
 }
 
 const formatDuration = (seconds: number, translate: (key: string, options: { hours: number; minutes: number }) => string) => {
@@ -15,7 +16,7 @@ const formatDuration = (seconds: number, translate: (key: string, options: { hou
   });
 };
 
-export const TimelineTotals = ({ totals }: TimelineTotalsProps) => {
+export const TimelineTotals = ({ totals, showTitle = true }: TimelineTotalsProps) => {
   const { t, i18n } = useTranslation();
   const formatAmount = (amount: number, currencyCode: string) => new Intl.NumberFormat(i18n.language, {
     style: "currency",
@@ -28,7 +29,7 @@ export const TimelineTotals = ({ totals }: TimelineTotalsProps) => {
       <Grid size={12}>
         <Paper variant="outlined" sx={{ p: 1.5 }}>
           <Grid container spacing={1}>
-            <Grid size={12}><Typography variant="h6" component="h3">{t("travelPlanner:timeline.totalsTitle")}</Typography></Grid>
+            {showTitle && <Grid size={12}><Typography variant="h6" component="h3">{t("travelPlanner:timeline.totalsTitle")}</Typography></Grid>}
             <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:timeline.cityTitle")}</Typography></Grid>
             {totals.cityRows.length === 0
               ? <Grid size={12}><Typography variant="body2" color="text.secondary">{t("travelPlanner:timeline.noCityTime")}</Typography></Grid>

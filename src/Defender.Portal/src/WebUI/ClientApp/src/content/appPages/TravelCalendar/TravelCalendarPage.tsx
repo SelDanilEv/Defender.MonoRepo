@@ -772,7 +772,7 @@ export default function TravelCalendarPage() {
         onRespond={(status) =>
           state.updateMyParticipation(state.activeEvent!.id, status)
         }
-        onOpenPlanner={() => navigate(`/travel-calendar/${state.activeEvent!.id}/planner`)}
+        onOpenPlanner={() => navigate(`/travel-calendar/${state.activeEvent!.id}/planner`, { state: { eventTitle: state.activeEvent!.title } })}
       />
     </Box>
   );

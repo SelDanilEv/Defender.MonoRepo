@@ -223,4 +223,19 @@ describe("TravelTimeline", () => {
 
     expect(screen.getByText("No timeline entries yet")).toBeTruthy();
   });
+
+  test("render_WhenLegsAreClassified_MarksTravelEntriesWithTheirDirection", () => {
+    const returnLeg: ItineraryLeg = { ...transfer, id: "return-leg", fromStopId: hotel.id, toStopId: tbilisi.id, departAt: "2026-12-14T10:00:00+04:00" };
+    renderTimeline({
+      ...itinerary,
+      legs: [flight, transfer, returnLeg],
+      timeline: [
+        { kind: "Travel", start: "2026-12-10T07:55:00+01:00", end: "2026-12-10T14:40:00+04:00", legId: flight.id },
+        { kind: "Travel", start: "2026-12-14T10:00:00+04:00", end: "2026-12-14T12:00:00+04:00", legId: returnLeg.id },
+      ],
+    });
+
+    expect(screen.getByTestId("timeline-entry-travel-0").getAttribute("data-direction")).toBe("outbound");
+    expect(screen.getByTestId("timeline-entry-travel-1").getAttribute("data-direction")).toBe("return");
+  });
 });

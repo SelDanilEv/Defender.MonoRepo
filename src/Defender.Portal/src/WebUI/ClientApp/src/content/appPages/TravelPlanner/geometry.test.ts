@@ -1,7 +1,7 @@
 import { createTheme } from "@mui/material/styles";
 import type { ItineraryLeg, ItineraryStop } from "src/api/travelItinerary";
 import { exampleItinerary } from "./mocks/exampleItinerary";
-import { boundsOf, decodePolyline6, greatCirclePoints, legCoordinates } from "./geometry";
+import { boundsOf, decodePolyline6, distanceMeters, greatCirclePoints, legCoordinates } from "./geometry";
 import { buildLegFeatures } from "./legFeatures";
 
 const encodeValue = (value: number): string => {
@@ -81,7 +81,7 @@ describe("geometry", () => {
     expect(boundsOf([{ lat: 1, lng: 5 }, { lat: 3, lng: 2 }])).toEqual([[2, 1], [5, 3]]);
   });
 
-  test("buildLegFeatures_WhenExampleItinerary_StylesFlightDashedAndSelectedLegWider", () => {
+  test("buildLegFeatures_WhenExampleItinerary_ColorsOutboundAndWidensSelectedLeg", () => {
     const theme = createTheme();
     const flightId = "aaaaaaa2-0000-4000-8000-000000000002";
 
@@ -90,7 +90,16 @@ describe("geometry", () => {
 
     const flight = plain.features.find((feature) => feature.properties.legId === flightId)!;
     expect(plain.features).toHaveLength(3);
-    expect(flight.properties.dashed).toBe(true);
+    expect(flight.properties.direction).toBe("outbound");
+    expect(flight.properties.color).toBe(theme.palette.primary.main);
     expect(selected.features.find((feature) => feature.properties.legId === flightId)!.properties.width).toBe(flight.properties.width + 2);
+  });
+
+  test("distanceMeters_WhenWarsawToRome_IsAboutOneThousandThreeHundredKilometers", () => {
+    const meters = distanceMeters({ lat: 52.2297, lng: 21.0122 }, { lat: 41.9028, lng: 12.4964 });
+
+    expect(meters).toBeGreaterThan(1_290_000);
+    expect(meters).toBeLessThan(1_320_000);
+    expect(distanceMeters({ lat: 1, lng: 1 }, { lat: 1, lng: 1 })).toBe(0);
   });
 });

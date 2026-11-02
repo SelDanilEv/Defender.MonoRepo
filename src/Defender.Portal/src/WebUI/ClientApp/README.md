@@ -46,3 +46,6 @@ Route `/travel-calendar/:eventId/planner` (opened from the trip event drawer) ed
 
 - `maplibre-gl` and `@vis.gl/react-maplibre` are pinned to exact versions. MapLibre v6 loads its worker from `maplibre-gl/dist/maplibre-gl-worker.mjs?url` via `setWorkerUrl` (see `TravelPlanner/mapStyle.ts`).
 - Without a backend, run `npm run start:aspire` and open the planner with `?plannerMock=1`. In dev builds the fetch mock in `TravelPlanner/mocks/` serves the contract example itinerary. The page still needs a signed-in session in `localStorage` (`defender_apps:state`).
+- Layout: on desktop the page fills the viewport below the app header with no page scroll; panels scroll inside. The map toggle stores its choice in `localStorage` key `travelPlanner:mapVisible` (default shown on desktop, hidden on mobile). Editors open in a right drawer.
+- Legs are classified as outbound, return or local by `legDirection.ts` (anchor is the longest-stay Hotel stop, else the stop furthest from the first). Colors and dash patterns come from `legDirectionStyle.ts` and are shared by the map, timeline and stop list.
+- Layout and toggle e2e: `e2e/travel-planner-layout.spec.ts` with the Rome fixture in `e2e/fixtures/romeTrip.ts`.

@@ -32,6 +32,15 @@ export const decodePolyline6 = (encoded: string): LngLatTuple[] => {
 const toRadians = (degrees: number) => (degrees * Math.PI) / 180;
 const toDegrees = (radians: number) => (radians * 180) / Math.PI;
 
+const EARTH_RADIUS_METERS = 6_371_000;
+
+export const distanceMeters = (from: GeoPoint, to: GeoPoint): number => {
+  const deltaLat = toRadians(to.lat - from.lat);
+  const deltaLng = toRadians(to.lng - from.lng);
+  const a = Math.sin(deltaLat / 2) ** 2 + Math.cos(toRadians(from.lat)) * Math.cos(toRadians(to.lat)) * Math.sin(deltaLng / 2) ** 2;
+  return 2 * EARTH_RADIUS_METERS * Math.asin(Math.sqrt(a));
+};
+
 export const greatCirclePoints = (from: GeoPoint, to: GeoPoint, segments = 64): LngLatTuple[] => {
   const lat1 = toRadians(from.lat);
   const lng1 = toRadians(from.lng);

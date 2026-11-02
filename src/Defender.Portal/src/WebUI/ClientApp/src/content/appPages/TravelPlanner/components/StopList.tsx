@@ -1,12 +1,15 @@
 import { useState } from "react";
-import { Chip, IconButton, Tooltip, Typography } from "@mui/material";
+import { Chip, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
 import { useTranslation } from "react-i18next";
 import type { ItineraryLeg, ItineraryStop, ItineraryWarning } from "src/api/travelItinerary";
 import { TransportModeIcon } from "../TransportModeIcon";
+import type { LegDirection } from "../legDirection";
+import { getLegDirectionStyle } from "../legDirectionStyle";
 import type { PlannerSelection } from "../selection";
+import { MutedText } from "./MutedText";
 import { WarningList, warningsFor } from "./WarningList";
 
 export const reorderIds = (ids: string[], fromId: string, toId: string): string[] => {
@@ -24,14 +27,16 @@ export interface StopListProps {
   legs: ItineraryLeg[];
   warnings: ItineraryWarning[];
   selection: PlannerSelection | null;
+  directions?: Record<string, LegDirection>;
   disabled?: boolean;
   onSelect: (selection: PlannerSelection) => void;
   onReorder: (stopIds: string[]) => void;
   onRemoveStop: (stopId: string) => void;
 }
 
-export const StopList = ({ stops, legs, warnings, selection, disabled, onSelect, onReorder, onRemoveStop }: StopListProps) => {
+export const StopList = ({ stops, legs, warnings, selection, directions = {}, disabled, onSelect, onReorder, onRemoveStop }: StopListProps) => {
   const { t } = useTranslation();
+  const theme = useTheme();
   const [draggedId, setDraggedId] = useState<string | null>(null);
   const ordered = [...stops].sort((a, b) => a.order - b.order);
   const ids = ordered.map((stop) => stop.id);
@@ -67,7 +72,7 @@ export const StopList = ({ stops, legs, warnings, selection, disabled, onSelect,
               <Grid><Chip size="small" color="primary" label={index + 1} /></Grid>
               <Grid size="grow" onClick={() => onSelect({ type: "stop", id: stop.id })} sx={{ cursor: "pointer", minWidth: 0 }}>
                 <Typography variant="body2" noWrap>{stop.name}</Typography>
-                <Typography variant="caption" color="text.secondary">{t(`travelPlanner:stopKinds.${stop.kind}`)}</Typography>
+                <MutedText>{t(`travelPlanner:stopKinds.${stop.kind}`)}</MutedText>
               </Grid>
               <Grid>
                 <Tooltip title={t("travelPlanner:stops.remove")}>
@@ -80,23 +85,31 @@ export const StopList = ({ stops, legs, warnings, selection, disabled, onSelect,
               </Grid>
             </Grid>
             {stopWarnings.length > 0 && <WarningList warnings={stopWarnings} />}
-            {outgoing.map((leg) => {
-              const legWarnings = warningsFor(warnings, { legId: leg.id });
-              return (
-                <Grid key={leg.id} container sx={{ pl: 4, py: 0.25 }}>
-                  <Grid size={12}>
-                    <Chip
-                      size="small"
-                      variant={selection?.type === "leg" && selection.id === leg.id ? "filled" : "outlined"}
-                      icon={<TransportModeIcon mode={leg.mode} />}
-                      label={t(`travelPlanner:modes.${leg.mode}`)}
-                      onClick={() => onSelect({ type: "leg", id: leg.id })}
-                    />
-                  </Grid>
-                  {legWarnings.length > 0 && <Grid size={12}><WarningList warnings={legWarnings} /></Grid>}
-                </Grid>
-              );
-            })}
+            {outgoing.length > 0 && (
+              <Grid container spacing={0.5} sx={{ pl: 4, py: 0.25 }}>
+                {outgoing.map((leg) => {
+                  const legWarnings = warningsFor(warnings, { legId: leg.id });
+                  const style = getLegDirectionStyle(theme, directions[leg.id] ?? "local");
+                  const selected = selection?.type === "leg" && selection.id === leg.id;
+                  return (
+                    <Grid key={leg.id} container size={legWarnings.length > 0 ? 12 : "auto"}>
+                      <Grid>
+                        <Chip
+                          size="small"
+                          variant={selected ? "filled" : "outlined"}
+                          icon={<TransportModeIcon mode={leg.mode} />}
+                          data-direction={directions[leg.id] ?? "local"}
+                          label={t(`travelPlanner:modes.${leg.mode}`)}
+                          onClick={() => onSelect({ type: "leg", id: leg.id })}
+                          sx={{ borderColor: style.color, borderStyle: style.cssBorderStyle, borderWidth: 2 }}
+                        />
+                      </Grid>
+                      {legWarnings.length > 0 && <Grid size={12}><WarningList warnings={legWarnings} /></Grid>}
+                    </Grid>
+                  );
+                })}
+              </Grid>
+            )}
           </Grid>
         );
       })}

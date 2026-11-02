@@ -82,7 +82,7 @@ const datePartsInZone = (instant: number, timeZoneId: string) =>
     day: "2-digit",
   }).formatToParts(new Date(instant));
 
-const localDateKey = (instant: number, timeZoneId: string): string => {
+export const localDateKey = (instant: number, timeZoneId: string): string => {
   const parts = datePartsInZone(instant, timeZoneId);
   const part = (type: Intl.DateTimeFormatPartTypes) => parts.find((item) => item.type === type)?.value ?? "00";
   return `${part("year")}-${part("month")}-${part("day")}`;

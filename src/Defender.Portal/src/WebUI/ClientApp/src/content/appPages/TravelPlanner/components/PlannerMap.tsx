@@ -8,12 +8,13 @@ import type { TravelItinerary } from "src/api/travelItinerary";
 import { boundsOf } from "../geometry";
 import { buildLegFeatures } from "../legFeatures";
 import { OPEN_FREE_MAP_STYLE_URL, configureMapWorker } from "../mapStyle";
-import { DASH_PATTERN } from "../transportModeStyle";
+import { LEG_LINE_OFFSETS, getLegDirectionStyle } from "../legDirectionStyle";
 import type { PickMode, PlannerSelection } from "../selection";
 import { MapAttribution } from "./MapAttribution";
 
-const LEG_LAYER_IDS = ["legs-solid", "legs-dashed"];
+const LEG_LAYER_IDS = ["legs-outbound", "legs-return", "legs-local"];
 const FIT_OPTIONS = { padding: 60, maxZoom: 12 };
+const LINE_LAYOUT = { "line-cap": "butt", "line-join": "round" } as const;
 const DEFAULT_VIEW = { longitude: 21.0122, latitude: 52.2297, zoom: 4 };
 
 configureMapWorker();
@@ -22,17 +23,21 @@ export interface PlannerMapProps {
   itinerary: TravelItinerary;
   selection: PlannerSelection | null;
   pickMode: PickMode;
+  visible?: boolean;
   onPick: (point: { lat: number; lng: number }) => void;
   onSelect: (selection: PlannerSelection) => void;
 }
 
-export const PlannerMap = ({ itinerary, selection, pickMode, onPick, onSelect }: PlannerMapProps) => {
+export const PlannerMap = ({ itinerary, selection, pickMode, visible = true, onPick, onSelect }: PlannerMapProps) => {
   const theme = useTheme();
   const mapRef = useRef<MapRef>(null);
   const orderedStops = useMemo(() => [...itinerary.stops].sort((a, b) => a.order - b.order), [itinerary.stops]);
   const legs = useMemo(
     () => buildLegFeatures(itinerary, theme, selection?.type === "leg" ? selection.id : null),
     [itinerary, theme, selection]);
+
+  const returnDash = getLegDirectionStyle(theme, "return").dashArray ?? [1, 0];
+  const localDash = getLegDirectionStyle(theme, "local").dashArray ?? [1, 0];
 
   const locationSignature = orderedStops.map((stop) => `${stop.location.lat},${stop.location.lng}`).join("|");
   const fittedSignature = useRef(locationSignature);
@@ -70,6 +75,12 @@ export const PlannerMap = ({ itinerary, selection, pickMode, onPick, onSelect }:
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [selection?.type, selection?.id]);
 
+  useEffect(() => {
+    if (!visible) return;
+    const frame = window.requestAnimationFrame(() => mapRef.current?.resize());
+    return () => window.cancelAnimationFrame(frame);
+  }, [visible]);
+
   const handleClick = (event: MapLayerMouseEvent) => {
     const legId = event.features?.[0]?.properties?.legId as string | undefined;
     if (legId) {
@@ -80,7 +91,7 @@ export const PlannerMap = ({ itinerary, selection, pickMode, onPick, onSelect }:
   };
 
   return (
-    <Box data-testid="planner-map" sx={{ position: "relative", width: "100%", height: "100%", minHeight: 360 }}>
+    <Box data-testid="planner-map" sx={{ position: "relative", width: "100%", height: "100%", minHeight: 240 }}>
       <Map
         ref={mapRef}
         mapStyle={OPEN_FREE_MAP_STYLE_URL}
@@ -93,10 +104,12 @@ export const PlannerMap = ({ itinerary, selection, pickMode, onPick, onSelect }:
       >
         <NavigationControl position="top-left" />
         <Source id="legs" type="geojson" data={legs}>
-          <Layer id="legs-solid" type="line" filter={["!", ["get", "dashed"]]} layout={{ "line-cap": "round", "line-join": "round" }}
-            paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"] }} />
-          <Layer id="legs-dashed" type="line" filter={["get", "dashed"]} layout={{ "line-join": "round" }}
-            paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"], "line-dasharray": DASH_PATTERN }} />
+          <Layer id="legs-outbound" type="line" filter={["==", ["get", "direction"], "outbound"]} layout={LINE_LAYOUT}
+            paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"], "line-offset": LEG_LINE_OFFSETS.outbound }} />
+          <Layer id="legs-return" type="line" filter={["==", ["get", "direction"], "return"]} layout={LINE_LAYOUT}
+            paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"], "line-dasharray": returnDash, "line-offset": LEG_LINE_OFFSETS.return }} />
+          <Layer id="legs-local" type="line" filter={["==", ["get", "direction"], "local"]} layout={LINE_LAYOUT}
+            paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"], "line-dasharray": localDash, "line-offset": LEG_LINE_OFFSETS.local }} />
         </Source>
         {orderedStops.map((stop, index) => {
           const selected = selection?.type === "stop" && selection.id === stop.id;

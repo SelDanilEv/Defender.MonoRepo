@@ -7,6 +7,17 @@
     "routing": "Routing by FOSSGIS",
     "transit": "Transit data: Transitous sources"
   },
+  "map": {
+    "show": "Show map",
+    "hide": "Hide map"
+  },
+  "legend": {
+    "title": "Journey legend",
+    "outbound": "Outbound",
+    "return": "Return",
+    "local": "Local"
+  },
+  "tripDates": "{{start}} to {{end}}",
   "actions": {
     "back": "Back to calendar",
     "close": "Close",

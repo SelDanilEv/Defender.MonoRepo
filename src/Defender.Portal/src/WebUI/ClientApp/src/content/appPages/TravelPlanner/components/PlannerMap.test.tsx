@@ -1,23 +1,24 @@
-import { render } from "@testing-library/react";
+import { render, waitFor } from "@testing-library/react";
 import type { PlannerSelection } from "../selection";
 import "src/localization/i18n";
 import ThemeProvider from "src/theme/ThemeProvider";
 import { exampleItinerary } from "../mocks/exampleItinerary";
 import { PlannerMap } from "./PlannerMap";
 
-const mapCamera = vi.hoisted(() => ({ fitBounds: vi.fn(), flyTo: vi.fn() }));
+const mapLayers = vi.hoisted(() => [] as Array<Record<string, unknown>>);
+const mapCamera = vi.hoisted(() => ({ fitBounds: vi.fn(), flyTo: vi.fn(), resize: vi.fn() }));
 
 vi.mock("@vis.gl/react-maplibre", async () => {
   const React = await import("react");
   return {
-    Map: React.forwardRef<unknown, Record<string, unknown>>((_props, ref) => {
+    Map: React.forwardRef<unknown, Record<string, unknown>>((props, ref) => {
       React.useImperativeHandle(ref, () => mapCamera);
-      return React.createElement("div", { "data-testid": "mock-map" });
+      return React.createElement("div", { "data-testid": "mock-map" }, props.children as React.ReactNode);
     }),
-    Layer: () => null,
+    Layer: (props: Record<string, unknown>) => { mapLayers.push(props); return null; },
     Marker: () => null,
     NavigationControl: () => null,
-    Source: () => null,
+    Source: ({ children }: { children?: React.ReactNode }) => children ?? null,
   };
 });
 
@@ -36,14 +37,14 @@ const propsFor = (selection: PlannerSelection | null) => ({
   onSelect: vi.fn(),
 });
 
-const renderPlannerMap = (selection: PlannerSelection | null) => render(
+const renderPlannerMap = (selection: PlannerSelection | null, visible = true) => render(
   <ThemeProvider>
-    <PlannerMap {...propsFor(selection)} />
+    <PlannerMap {...propsFor(selection)} visible={visible} />
   </ThemeProvider>,
 );
 
 describe("PlannerMap", () => {
-  beforeEach(() => vi.clearAllMocks());
+  beforeEach(() => { vi.clearAllMocks(); mapLayers.length = 0; });
 
   test("PlannerMap_WhenStopSelectionChanges_FliesToSelectedStop", () => {
     const { rerender } = renderPlannerMap(null);
@@ -90,5 +91,27 @@ describe("PlannerMap", () => {
 
     expect(mapCamera.flyTo).not.toHaveBeenCalled();
     expect(mapCamera.fitBounds).not.toHaveBeenCalled();
+  });
+
+  test("PlannerMap_WhenBecomesVisible_ResizesTheMapSoTilesFillTheContainer", async () => {
+    const { rerender } = renderPlannerMap(null, false);
+    expect(mapCamera.resize).not.toHaveBeenCalled();
+
+    rerender(
+      <ThemeProvider>
+        <PlannerMap {...propsFor(null)} visible />
+      </ThemeProvider>,
+    );
+
+    await waitFor(() => expect(mapCamera.resize).toHaveBeenCalledTimes(1));
+  });
+
+  test("PlannerMap_WhenRendered_OffsetsOutboundAndReturnLinesByTravelDirection", () => {
+    renderPlannerMap(null);
+
+    const offsetOf = (id: string) => (mapLayers.find((layer) => layer.id === id)?.paint as Record<string, number>)["line-offset"];
+    expect(offsetOf("legs-outbound")).toBe(4);
+    expect(offsetOf("legs-return")).toBe(4);
+    expect(offsetOf("legs-local")).toBe(0);
   });
 });
