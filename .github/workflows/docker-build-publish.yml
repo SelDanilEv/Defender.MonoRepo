@@ -668,8 +668,8 @@ jobs:
 
       - name: Promote image tag
         run: |
-          chmod +x scripts/map-service-name.sh scripts/promote-image-tag.sh scripts/commit-promotion.sh
-          ./scripts/promote-image-tag.sh "$(./scripts/map-service-name.sh Defender.Portal)" "${{ needs.check-changes.outputs.portal-release-tag }}"
+          bash scripts/promote-image-tag.sh "$(bash scripts/map-service-name.sh Defender.Portal)" "${{ needs.check-changes.outputs.portal-release-tag }}"
 
       - name: Commit and push changes
-        run: ./scripts/commit-promotion.sh Defender.Portal "${{ needs.check-changes.outputs.portal-release-tag }}" main skip-ci
+        # chmod would leave mode changes that make the rebase in commit-promotion.sh refuse to run.
+        run: bash scripts/commit-promotion.sh Defender.Portal "${{ needs.check-changes.outputs.portal-release-tag }}" main skip-ci
