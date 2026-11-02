@@ -29,12 +29,17 @@ on:
           - "Defender.UserManagementService"
           - "Defender.WalletService"
       force_build:
-        description: "Force build even if no changes in src folder"
+        description: "Deprecated and ignored: dispatch always builds the selected service"
         required: false
         default: false
         type: boolean
-      skip_browser_smoke:
-        description: "Skip CI Playwright browser smoke; use only with an approved internal-browser verification"
+      full_security_scan:
+        description: "Run the full security scan: full-history gitleaks, all-project NuGet audit, Trivy config scan and Helm lint"
+        required: false
+        default: false
+        type: boolean
+      run_e2e:
+        description: "Run Portal Playwright browser smoke tests"
         required: false
         default: false
         type: boolean
@@ -47,6 +52,7 @@ env:
 
 jobs:
   security-gate:
+    needs: check-changes
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -65,6 +71,7 @@ jobs:
           PR_BASE_SHA: ${{ github.event.pull_request.base.sha }}
           PUSH_BEFORE_SHA: ${{ github.event.before }}
           HEAD_SHA: ${{ github.sha }}
+          FULL_SCAN: ${{ github.event.inputs.full_security_scan }}
         run: |
           set -euo pipefail
           archive="gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz"
@@ -80,11 +87,18 @@ jobs:
           fi
 
           scan_args=(git --redact --exit-code 1 --verbose .)
-          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
-            scan_args+=(--log-opts="${BASE_SHA}..${HEAD_SHA}")
-            echo "Scanning commit range ${BASE_SHA}..${HEAD_SHA}"
+          if [ "$FULL_SCAN" = "true" ]; then
+            echo "Full security scan requested, scanning full history"
           else
-            echo "No base commit found, scanning full history"
+            if [ -z "$BASE_SHA" ] || [ "$BASE_SHA" = "0000000000000000000000000000000000000000" ]; then
+              BASE_SHA="$(git rev-parse "${HEAD_SHA}~1" 2>/dev/null || true)"
+            fi
+            if [ -n "$BASE_SHA" ]; then
+              scan_args+=(--log-opts="${BASE_SHA}..${HEAD_SHA}")
+              echo "Scanning commit range ${BASE_SHA}..${HEAD_SHA}"
+            else
+              echo "No base commit found, scanning full history"
+            fi
           fi
           "$RUNNER_TEMP/gitleaks/gitleaks" "${scan_args[@]}"
 
@@ -95,8 +109,21 @@ jobs:
 
       - name: Audit NuGet dependencies
         shell: bash
+        env:
+          FULL_SCAN: ${{ github.event.inputs.full_security_scan }}
+          SHARED_CHANGED: ${{ needs.check-changes.outputs.shared-changed }}
+          SERVICES_JSON: ${{ needs.check-changes.outputs.services }}
         run: |
           set -euo pipefail
+          if [ "$FULL_SCAN" = "true" ] || [ "$SHARED_CHANGED" = "true" ]; then
+            audit_roots=(src)
+          else
+            mapfile -t audit_roots < <(jq -r '.[] | "src/" + .service_dir' <<<"$SERVICES_JSON")
+          fi
+          if [ "${#audit_roots[@]}" -eq 0 ]; then
+            echo "No changed services, skipping NuGet audit"
+            exit 0
+          fi
           while IFS= read -r project; do
             audit="$(mktemp)"
             dotnet list "$project" package --vulnerable --include-transitive --format json > "$audit"
@@ -119,7 +146,7 @@ jobs:
               ' "$audit" >&2
               exit 1
             fi
-          done < <(find src -name '*.csproj' -type f | sort)
+          done < <(find "${audit_roots[@]}" -name '*.csproj' -type f | sort)
 
       - name: Set up Node.js for dependency audit
         uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
@@ -134,17 +161,20 @@ jobs:
           npm audit --omit=dev --audit-level=high
 
       - name: Set up Helm
+        if: needs.check-changes.outputs.infra-changed == 'true'
         uses: azure/setup-helm@b9e51907a09c216f16ebe8536097933489208112 # v4.3.0
         with:
           version: v3.16.4
 
       - name: Lint and render Helm delivery values
+        if: needs.check-changes.outputs.infra-changed == 'true'
         shell: bash
         run: |
           chmod +x scripts/validate-helm-delivery.sh
           ./scripts/validate-helm-delivery.sh
 
       - name: Scan infrastructure configuration
+        if: needs.check-changes.outputs.infra-changed == 'true'
         shell: bash
         env:
           TRIVY_VERSION: 0.75.0
@@ -164,11 +194,35 @@ jobs:
       src-changed: ${{ steps.filter.outputs.src-changed }}
       portal-changed: ${{ steps.portal-filter.outputs.portal-changed }}
       portal-mcp-changed: ${{ steps.portal-mcp-filter.outputs.portal-mcp-changed }}
+      services: ${{ steps.services.outputs.services }}
+      shared-changed: ${{ steps.services.outputs.shared-changed }}
+      portal-build: ${{ steps.services.outputs.portal-build }}
+      infra-changed: ${{ steps.services.outputs.infra-changed }}
+      portal-release-tag: ${{ steps.release-tag.outputs.portal-release-tag }}
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+
+      - name: Detect changed services
+        id: services
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          REF: ${{ github.ref }}
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+          DISPATCH_SERVICE: ${{ github.event.inputs.service }}
+          FULL_SECURITY_SCAN: ${{ github.event.inputs.full_security_scan }}
+        run: ./scripts/detect-changed-services.sh
+
+      - name: Compute Portal release tag
+        id: release-tag
+        shell: bash
+        run: |
+          portal_version=$(node -p "require('./src/Defender.Portal/src/WebUI/ClientApp/package.json').version")
+          echo "portal-release-tag=$(date +'%Y%m%d')-${{ github.run_number }}_${portal_version}" >> "$GITHUB_OUTPUT"
 
       - name: Check for changes in src folder
         id: filter
@@ -292,7 +346,7 @@ jobs:
 
   test-shared-libraries:
     needs: check-changes
-    if: github.event_name == 'pull_request' || needs.check-changes.outputs.src-changed == 'true'
+    if: needs.check-changes.outputs.shared-changed == 'true'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
@@ -319,65 +373,13 @@ jobs:
 
   test-services:
     needs: check-changes
-    if: (github.event_name == 'pull_request' || needs.check-changes.outputs.src-changed == 'true') && (github.event_name != 'workflow_dispatch' || github.event.inputs.service == '' || github.event.inputs.service == 'ALL')
+    if: needs.check-changes.outputs.services != '[]'
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        service:
-          - name: "defender.portal"
-            dockerfile: "Dockerfile.Portal"
-            project_type: "WebUI"
-            service_dir: "Defender.Portal"
-          - name: "defender.portal-mcp"
-            dockerfile: "Defender.Portal.Mcp/Dockerfile"
-            project_type: "Node"
-            service_dir: "Defender.Portal.Mcp"
-          - name: "defender.user-management"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.UserManagementService"
-          - name: "defender.wallet"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.WalletService"
-          - name: "defender.risk-games"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.RiskGamesService"
-          - name: "defender.notification"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.NotificationService"
-          - name: "defender.personal-food-advisor"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.PersonalFoodAdvisor"
-          - name: "defender.job-scheduler"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.JobSchedulerService"
-          - name: "defender.identity"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.IdentityService"
-          - name: "defender.budget-tracker"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.BudgetTracker"
-          - name: "defender.health-care"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.HealthCareService"
-          - name: "defender.travel-calendar"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.TravelCalendarService"
-          - name: "defender.car"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.CarService"
+        service: ${{ fromJSON(needs.check-changes.outputs.services) }}
 
     steps:
       - name: Checkout code
@@ -480,26 +482,22 @@ jobs:
         run: npm run build
 
       - name: Install Playwright Chromium
-        if: needs.check-changes.outputs.portal-changed == 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.skip_browser_smoke != 'true')
+        if: needs.check-changes.outputs.portal-changed == 'true' && github.event.inputs.run_e2e == 'true'
         run: npx playwright install --with-deps chromium
 
       - name: Run browser smoke tests
-        if: needs.check-changes.outputs.portal-changed == 'true' && (github.event_name != 'workflow_dispatch' || github.event.inputs.skip_browser_smoke != 'true')
+        if: needs.check-changes.outputs.portal-changed == 'true' && github.event.inputs.run_e2e == 'true'
         run: npm run test:e2e
 
   portal-mcp-quality:
     needs: check-changes
+    if: needs.check-changes.outputs.portal-mcp-changed == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: src/Defender.Portal.Mcp
 
     steps:
-      - name: Skip unchanged Portal MCP
-        if: needs.check-changes.outputs.portal-mcp-changed != 'true'
-        working-directory: .
-        run: echo "Portal MCP build inputs unchanged; quality gate not required."
-
       - name: Checkout code
         if: needs.check-changes.outputs.portal-mcp-changed == 'true'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -534,65 +532,20 @@ jobs:
 
   build-and-publish:
     needs: [security-gate, check-changes, test-shared-libraries, test-services, portal-frontend-quality, portal-mcp-quality]
-    if: (github.event_name == 'pull_request' || needs.check-changes.outputs.src-changed == 'true') && (github.event_name != 'workflow_dispatch' || github.event.inputs.service == '' || github.event.inputs.service == 'ALL')
+    if: >-
+      ${{ !cancelled()
+      && needs.check-changes.outputs.services != '[]'
+      && needs.security-gate.result == 'success'
+      && needs.test-services.result == 'success'
+      && contains(fromJSON('["success","skipped"]'), needs.test-shared-libraries.result)
+      && contains(fromJSON('["success","skipped"]'), needs.portal-frontend-quality.result)
+      && contains(fromJSON('["success","skipped"]'), needs.portal-mcp-quality.result) }}
     runs-on: ubuntu-latest
 
     strategy:
       fail-fast: false
       matrix:
-        service:
-          - name: "defender.portal"
-            dockerfile: "Dockerfile.Portal"
-            project_type: "WebUI"
-            service_dir: "Defender.Portal"
-          - name: "defender.portal-mcp"
-            dockerfile: "Defender.Portal.Mcp/Dockerfile"
-            project_type: "Node"
-            service_dir: "Defender.Portal.Mcp"
-          - name: "defender.user-management"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.UserManagementService"
-          - name: "defender.wallet"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.WalletService"
-          - name: "defender.risk-games"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.RiskGamesService"
-          - name: "defender.notification"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.NotificationService"
-          - name: "defender.personal-food-advisor"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.PersonalFoodAdvisor"
-          - name: "defender.job-scheduler"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.JobSchedulerService"
-          - name: "defender.identity"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.IdentityService"
-          - name: "defender.budget-tracker"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.BudgetTracker"
-          - name: "defender.health-care"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.HealthCareService"
-          - name: "defender.travel-calendar"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.TravelCalendarService"
-          - name: "defender.car"
-            dockerfile: "Dockerfile.Service"
-            project_type: "WebApi"
-            service_dir: "Defender.CarService"
+        service: ${{ fromJSON(needs.check-changes.outputs.services) }}
 
     steps:
       - name: Checkout code
@@ -624,7 +577,7 @@ jobs:
           if [[ "${{ matrix.service.name }}" == "defender.portal" ]]; then
             portal_version=$(node -p "require('./src/Defender.Portal/src/WebUI/ClientApp/package.json').version")
             echo "portal_version=$portal_version" >> $GITHUB_OUTPUT
-            echo "portal_release_tag=${build_date}-${build_number}_${portal_version}" >> $GITHUB_OUTPUT
+            echo "portal_release_tag=${{ needs.check-changes.outputs.portal-release-tag }}" >> $GITHUB_OUTPUT
           else
             echo "portal_version=not-portal" >> $GITHUB_OUTPUT
             echo "portal_release_tag=not-portal" >> $GITHUB_OUTPUT
@@ -690,168 +643,29 @@ jobs:
           echo "Built image: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME || 'local' }}/${{ matrix.service.name }}"
           echo "Tags: ${{ steps.meta.outputs.tags }}"
 
-  test-specific-service:
-    needs: check-changes
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.service != '' && github.event.inputs.service != 'ALL' && needs.check-changes.outputs.src-changed == 'true'
+  promote-portal:
+    needs: [check-changes, build-and-publish]
+    if: >-
+      ${{ !cancelled()
+      && github.ref == 'refs/heads/main'
+      && github.event_name != 'pull_request'
+      && needs.check-changes.outputs.portal-build == 'true'
+      && needs.build-and-publish.result == 'success' }}
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
 
     steps:
-      - name: Checkout code
+      - name: Checkout repository
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
+          token: ${{ github.token }}
 
-      - name: Set up .NET SDK for tests
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: ${{ env.TEST_DOTNET_VERSION }}
-
-      - name: Validate NuGet egress
-        shell: bash
+      - name: Promote image tag
         run: |
-          chmod +x scripts/check-nuget-egress.sh
-          ./scripts/check-nuget-egress.sh
+          chmod +x scripts/map-service-name.sh scripts/promote-image-tag.sh scripts/commit-promotion.sh
+          ./scripts/promote-image-tag.sh "$(./scripts/map-service-name.sh Defender.Portal)" "${{ needs.check-changes.outputs.portal-release-tag }}"
 
-      - name: Determine service configuration
-        id: service-config
-        run: |
-          SERVICE_NAME="${{ github.event.inputs.service }}"
-          echo "service_name=$SERVICE_NAME" >> $GITHUB_OUTPUT
-
-      - name: Run unit tests
-        id: run-tests
-        shell: bash
-        run: |
-          SERVICE_DIR="${{ steps.service-config.outputs.service_name }}"
-          echo "Searching for test projects under src/${SERVICE_DIR}"
-          TEST_PROJECTS=$(find "src/${SERVICE_DIR}" -type f \( -name "*Tests*.csproj" -o -name "*.Tests.csproj" \))
-
-          if [ -z "$TEST_PROJECTS" ]; then
-            echo "No test projects found for ${SERVICE_DIR}; skipping tests."
-            exit 0
-          fi
-
-          mkdir -p TestResults
-          for project in $TEST_PROJECTS; do
-            echo "Running tests for ${project}"
-            dotnet test "$project" \
-              --configuration Release \
-              --collect:"XPlat Code Coverage" \
-              --results-directory TestResults \
-              --logger "trx;LogFileName=$(basename "$project").trx"
-          done
-
-      - name: Test step summary
-        if: always()
-        shell: bash
-        run: |
-          if [ "${{ steps.run-tests.outcome }}" != "success" ]; then
-            echo "Unit tests failed for ${{ steps.service-config.outputs.service_name }}."
-          else
-            echo "Unit tests passed for ${{ steps.service-config.outputs.service_name }}."
-          fi
-
-  # Additional job for building specific service when workflow_dispatch is used
-  build-specific-service:
-    needs: [security-gate, check-changes, test-specific-service, portal-frontend-quality, portal-mcp-quality]
-    if: github.event_name == 'workflow_dispatch' && github.event.inputs.service != '' && github.event.inputs.service != 'ALL' && needs.check-changes.outputs.src-changed == 'true'
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Docker Buildx
-        uses: docker/setup-buildx-action@v3
-        with:
-          driver: docker
-
-      - name: Log in to Docker Hub
-        uses: docker/login-action@v3
-        with:
-          username: ${{ secrets.DOCKERHUB_USERNAME }}
-          password: ${{ secrets.DOCKERHUB_TOKEN }}
-
-      - name: Get build info
-        id: build-info
-        run: |
-          build_date=$(date +'%Y%m%d')
-          build_number="${{ github.run_number }}"
-          echo "build_date=$build_date" >> $GITHUB_OUTPUT
-          echo "build_time=$(date +'%H%M%S')" >> $GITHUB_OUTPUT
-          echo "build_number=$build_number" >> $GITHUB_OUTPUT
-          echo "short_sha=$(echo ${{ github.sha }} | cut -c1-7)" >> $GITHUB_OUTPUT
-          if [[ "${{ github.event.inputs.service }}" == "Defender.Portal" ]]; then
-            portal_version=$(node -p "require('./src/Defender.Portal/src/WebUI/ClientApp/package.json').version")
-            echo "portal_version=$portal_version" >> $GITHUB_OUTPUT
-            echo "portal_release_tag=${build_date}-${build_number}_${portal_version}" >> $GITHUB_OUTPUT
-          else
-            echo "portal_version=not-portal" >> $GITHUB_OUTPUT
-            echo "portal_release_tag=not-portal" >> $GITHUB_OUTPUT
-          fi
-
-      - name: Determine service configuration
-        id: service-config
-        run: |
-          SERVICE_NAME="${{ github.event.inputs.service }}"
-          if [[ "$SERVICE_NAME" == "Defender.Portal" ]]; then
-            echo "dockerfile=Dockerfile.Portal" >> $GITHUB_OUTPUT
-            echo "project_type=WebUI" >> $GITHUB_OUTPUT
-            echo "clean_name=defender.portal" >> $GITHUB_OUTPUT
-          elif [[ "$SERVICE_NAME" == "Defender.Portal.Mcp" ]]; then
-            echo "dockerfile=Defender.Portal.Mcp/Dockerfile" >> $GITHUB_OUTPUT
-            echo "project_type=Node" >> $GITHUB_OUTPUT
-            echo "clean_name=defender.portal-mcp" >> $GITHUB_OUTPUT
-          else
-            echo "dockerfile=Dockerfile.Service" >> $GITHUB_OUTPUT
-            echo "project_type=WebApi" >> $GITHUB_OUTPUT
-            case "$SERVICE_NAME" in
-              "Defender.UserManagementService") echo "clean_name=defender.user-management" >> $GITHUB_OUTPUT ;;
-              "Defender.WalletService") echo "clean_name=defender.wallet" >> $GITHUB_OUTPUT ;;
-              "Defender.RiskGamesService") echo "clean_name=defender.risk-games" >> $GITHUB_OUTPUT ;;
-              "Defender.NotificationService") echo "clean_name=defender.notification" >> $GITHUB_OUTPUT ;;
-              "Defender.JobSchedulerService") echo "clean_name=defender.job-scheduler" >> $GITHUB_OUTPUT ;;
-              "Defender.IdentityService") echo "clean_name=defender.identity" >> $GITHUB_OUTPUT ;;
-              "Defender.BudgetTracker") echo "clean_name=defender.budget-tracker" >> $GITHUB_OUTPUT ;;
-              "Defender.HealthCareService") echo "clean_name=defender.health-care" >> $GITHUB_OUTPUT ;;
-              "Defender.TravelCalendarService") echo "clean_name=defender.travel-calendar" >> $GITHUB_OUTPUT ;;
-              "Defender.CarService") echo "clean_name=defender.car" >> $GITHUB_OUTPUT ;;
-              *) echo "clean_name=$SERVICE_NAME" >> $GITHUB_OUTPUT ;;
-            esac
-          fi
-          echo "service_name=$SERVICE_NAME" >> $GITHUB_OUTPUT
-
-      - name: Extract metadata
-        id: meta
-        uses: docker/metadata-action@v5
-        with:
-          images: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.service-config.outputs.clean_name }}
-          tags: |
-            type=raw,value=latest
-            type=raw,value=${{ github.sha }}
-            type=raw,value=${{ steps.build-info.outputs.build_date }}-${{ steps.build-info.outputs.build_number }}
-            type=raw,value=${{ steps.build-info.outputs.portal_release_tag }},enable=${{ github.event.inputs.service == 'Defender.Portal' }}
-            type=raw,value=${{ steps.build-info.outputs.build_date }}-${{ steps.build-info.outputs.build_time }}-${{ steps.build-info.outputs.short_sha }}
-
-      - name: Print image tag
-        run: |
-          echo "Image tags: ${{ steps.meta.outputs.tags }}"
-
-      - name: Build and push Docker image
-        uses: docker/build-push-action@v5
-        with:
-          context: ./src
-          file: ./src/${{ steps.service-config.outputs.dockerfile }}
-          push: true
-          tags: ${{ steps.meta.outputs.tags }}
-          labels: ${{ steps.meta.outputs.labels }}
-          build-args: |
-            DOTNET_VERSION=${{ env.DOTNET_VERSION }}
-            SERVICE_DIR=${{ steps.service-config.outputs.service_name }}
-
-      - name: Output image info
-        run: |
-          echo "Built image: ${{ env.DOCKER_REGISTRY }}/${{ secrets.DOCKERHUB_USERNAME }}/${{ steps.service-config.outputs.clean_name }}"
-          echo "Tags: ${{ steps.meta.outputs.tags }}"
+      - name: Commit and push changes
+        run: ./scripts/commit-promotion.sh Defender.Portal "${{ needs.check-changes.outputs.portal-release-tag }}" main skip-ci

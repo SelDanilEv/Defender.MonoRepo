@@ -1,0 +1,15 @@
+[
+  {"name": "defender.portal", "dockerfile": "Dockerfile.Portal", "project_type": "WebUI", "service_dir": "Defender.Portal"},
+  {"name": "defender.portal-mcp", "dockerfile": "Defender.Portal.Mcp/Dockerfile", "project_type": "Node", "service_dir": "Defender.Portal.Mcp"},
+  {"name": "defender.user-management", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.UserManagementService"},
+  {"name": "defender.wallet", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.WalletService"},
+  {"name": "defender.risk-games", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.RiskGamesService"},
+  {"name": "defender.notification", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.NotificationService"},
+  {"name": "defender.personal-food-advisor", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.PersonalFoodAdvisor"},
+  {"name": "defender.job-scheduler", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.JobSchedulerService"},
+  {"name": "defender.identity", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.IdentityService"},
+  {"name": "defender.budget-tracker", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.BudgetTracker"},
+  {"name": "defender.health-care", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.HealthCareService"},
+  {"name": "defender.travel-calendar", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.TravelCalendarService"},
+  {"name": "defender.car", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.CarService"}
+]

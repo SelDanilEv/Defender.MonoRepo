@@ -42,11 +42,6 @@ jobs:
           fetch-depth: 0
           token: ${{ github.token }}
 
-      - name: Configure Git
-        run: |
-          git config user.name "forgejo-actions[bot]"
-          git config user.email "actions@git.coded-by-danil.dev"
-
       - name: Convert service name
         id: convert-service
         run: |
@@ -56,27 +51,8 @@ jobs:
 
       - name: Promote image tag
         run: |
-          chmod +x scripts/promote-image-tag.sh
+          chmod +x scripts/promote-image-tag.sh scripts/commit-promotion.sh
           ./scripts/promote-image-tag.sh "${{ steps.convert-service.outputs.short_name }}" "${{ inputs.image_tag }}"
 
-      - name: Check for changes
-        id: check-changes
-        run: |
-          if [ -n "$(git status --porcelain)" ]; then
-            echo "has_changes=true" >> $GITHUB_OUTPUT
-          else
-            echo "has_changes=false" >> $GITHUB_OUTPUT
-          fi
-
       - name: Commit and push changes
-        if: steps.check-changes.outputs.has_changes == 'true'
-        run: |
-          BRANCH_NAME=$(git rev-parse --abbrev-ref HEAD)
-          git add helm/service-template/values-*.yaml
-          git commit -m "chore(deploy): promote ${{ inputs.service }} to ${{ inputs.image_tag }} on $BRANCH_NAME"
-          git push origin $BRANCH_NAME
-
-      - name: No changes detected
-        if: steps.check-changes.outputs.has_changes == 'false'
-        run: |
-          echo "No changes detected. Values files already contain the specified tag."
+        run: ./scripts/commit-promotion.sh "${{ inputs.service }}" "${{ inputs.image_tag }}"

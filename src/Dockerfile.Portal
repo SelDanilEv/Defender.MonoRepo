@@ -26,17 +26,16 @@ COPY Defender.Kafka/src/Defender.Kafka ./Defender.Kafka/src/Defender.Kafka
 
 RUN dotnet restore "service/src/WebUI/WebUI.csproj"
 
-COPY $SERVICE_DIR/src ./service/src
+COPY $SERVICE_DIR/src/WebUI/ClientApp/package.json $SERVICE_DIR/src/WebUI/ClientApp/package-lock.json ./service/src/WebUI/ClientApp/
+COPY $SERVICE_DIR/src/WebUI/ClientApp/patches ./service/src/WebUI/ClientApp/patches
+COPY $SERVICE_DIR/src/WebUI/ClientApp/vendor ./service/src/WebUI/ClientApp/vendor
+RUN cd service/src/WebUI/ClientApp && npm ci
 
-WORKDIR /app-src/service/src/WebUI
-RUN dotnet build "WebUI.csproj" -c Release -o /app/build
+COPY $SERVICE_DIR/src ./service/src
 
 FROM build AS publish
 WORKDIR /app-src/service/src/WebUI
-RUN dotnet publish "WebUI.csproj" -c Release -o /app/publish
-
-# ⬇️ DEBUG: Explicitly list all files in publish folder to confirm
-RUN echo "Checking publish output:" && ls -Rla /app/publish
+RUN dotnet publish "WebUI.csproj" -c Release -o /app/publish -p:SkipNpmCi=true
 
 FROM base AS final
 ARG SERVICE_DIR
@@ -45,9 +44,6 @@ WORKDIR /app
 RUN addgroup -S -g 10001 appgroup \
     && adduser -S -D -H -u 10001 -G appgroup appuser
 COPY --from=publish --chown=10001:10001 /app/publish ./
-
-# ⬇️ DEBUG: List final app directory to confirm DLL is copied correctly
-RUN echo "Final image contents:" && ls -Rla /app
 
 USER 10001:10001
 ENTRYPOINT ["sh","-c","dotnet WebUI.dll"]

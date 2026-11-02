@@ -17,10 +17,13 @@ Describe "Portal token-efficient automation" {
         (Test-Path $deployPath) | Should Be $true
         $content = Get-Content -Raw $deployPath
         $content | Should Match '\[switch\]\$Execute'
-        $content | Should Match 'service = "Defender\.Portal"'
         $content | Should Match '/actions/runs/'
-        $content | Should Match 'return_run_info'
-        $content.IndexOf('Watch-Run $buildRun.id "build"') | Should BeLessThan $content.IndexOf('Start-Workflow "promote-image-tag.yml"')
+        $content | Should Not Match 'return_run_info'
+        $content | Should Not Match 'dispatches'
+        $content | Should Match 'function Find-PushRun'
+        $content | Should Match '\$_\.commit_sha -eq \$CommitSha -and \$_\.event -eq "push"'
+        $content.IndexOf('Find-PushRun $headSha') | Should BeLessThan $content.IndexOf('Watch-Run $buildRun.id')
+        $content | Should Match 'Assert-PortalChangeInPush'
         $content | Should Match 'portal-live-status\.py'
     }
 
@@ -36,7 +39,6 @@ Describe "Portal token-efficient automation" {
         $content | Should Match 'git\.home\.coded-by-danil\.dev'
         $content | Should Match 'danil/Defender\.MonoRepo'
         $content | Should Match 'Authorization = "token \$env:FORGEJO_TOKEN"'
-        $content | Should Match '/repos/\$Repo/actions/workflows/\$Workflow/dispatches'
         $content | Should Not Match 'gh'
         $content | Should Not Match 'SelDanilEv'
     }
@@ -57,7 +59,7 @@ Describe "Portal token-efficient automation" {
         $content = Get-Content -Raw $deployPath
         $content | Should Match 'function Get-PublishedImageTag'
         $content | Should Match '\$imageTag = Get-PublishedImageTag \$buildRun'
-        $content | Should Match '\$buildDate-\$\(\$BuildRun\.run_number\)_\$version'
+        $content | Should Match '\$buildDate-\$\(\$BuildRun\.index_in_repo\)_\$version'
         $content | Should Match 'hub\.docker\.com/v2/repositories/defendersd/defender\.portal/tags'
     }
 
@@ -65,6 +67,15 @@ Describe "Portal token-efficient automation" {
         $workflow = Get-Content -Raw (Join-Path $repoRoot '.github\workflows\docker-build-publish.yml')
         $workflow | Should Match 'portal_release_tag'
         $workflow | Should Match 'portal_version'
+    }
+
+    It "folds promotion into the push-triggered build workflow" {
+        $workflow = Get-Content -Raw (Join-Path $repoRoot '.github\workflows\docker-build-publish.yml')
+        $workflow | Should Match 'promote-portal:'
+        $workflow | Should Match 'commit-promotion\.sh Defender\.Portal .* main skip-ci'
+        $workflow | Should Match 'fromJSON\(needs\.check-changes\.outputs\.services\)'
+        $workflow | Should Match 'run_e2e'
+        $workflow | Should Match 'full_security_scan'
     }
 
     It "keeps live credentials out of command output" {

@@ -23,7 +23,7 @@
 - Start local Portal stack with Aspire CLI 13.5.4: set `DEFENDER_LOCAL_SECRETS_FILE` to the absolute local secrets file path, change to `src/Defender.AppHost`, then run `aspire run --apphost .\Defender.AppHost.csproj`. The CLI config selects `Development` and enables persistent AppHost User Secrets. Direct DLL runs must set `DOTNET_ENVIRONMENT`, `ASPNETCORE_ENVIRONMENT`, and `ASPIRE_ENVIRONMENT` to `Development`.
 - Check local Aspire endpoints: `powershell -NoProfile -File scripts/verify-aspire.ps1`.
 - Compact Portal verification: `powershell -NoProfile -File scripts/verify-portal.ps1` (`-IncludeE2E` for browser journeys, `-TestPath <path>` for one test file).
-- Guarded Portal deployment: preview with `powershell -NoProfile -File scripts/deploy-portal.ps1`; after explicit user approval, mutate Forgejo/ArgoCD with `powershell -NoProfile -File scripts/deploy-portal.ps1 -Execute` (needs `FORGEJO_TOKEN` in the environment; the scripts call the Forgejo API, not `gh`).
+- Guarded Portal deployment: preview with `powershell -NoProfile -File scripts/deploy-portal.ps1`; after explicit user approval, mutate Forgejo/ArgoCD with `powershell -NoProfile -File scripts/deploy-portal.ps1 -Execute` (needs `FORGEJO_TOKEN` in the environment; the scripts call the Forgejo API, not `gh`). The script only pushes and watches the single push-triggered CI run, which builds changed services and promotes Portal itself; CI details and the on-demand `full_security_scan` / `run_e2e` dispatch inputs are in `scripts/README.md`.
 
 ## Token-Efficient Agent Workflow
 - For Portal work, use `scripts/verify-portal.ps1` instead of streaming raw npm command output. Successful runs should be reported from its compact summary; expand only the failing step's bounded log tail.

@@ -6,7 +6,6 @@ param(
     [string]$HomeServerRoot = "E:\MyApps\Defender.HomeServer",
     [int]$TimeoutMinutes = 90,
     [switch]$SkipLiveCheck,
-    [switch]$SkipBrowserSmoke,
     [switch]$Execute
 )
 
@@ -15,6 +14,7 @@ $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $liveScript = Join-Path $PSScriptRoot "portal-live-status.py"
 $portalPackagePath = Join-Path $repoRoot "src\Defender.Portal\src\WebUI\ClientApp\package.json"
 $dockerHubTagsUrl = "https://hub.docker.com/v2/repositories/defendersd/defender.portal/tags"
+$portalBuildInputPattern = '^(src/Defender\.Portal/|src/Dockerfile\.Portal$|src/Defender\.(Common|Kafka|DistributedCache)/|src/Directory\.|src/[^/]*\.props$|\.github/workflows/docker-build-publish\.yml$|\.github/ci/services\.json$|scripts/detect-changed-services\.sh$)'
 $terminalRunStatuses = @("success", "failure", "cancelled", "skipped")
 
 function Require-Command([string]$Name) {
@@ -62,11 +62,28 @@ function Test-ForgejoAuth {
     }
 }
 
-function Start-Workflow([string]$Workflow, [hashtable]$Inputs) {
-    $body = @{ ref = $Ref; inputs = $Inputs; return_run_info = $true }
-    $run = Invoke-Forgejo "POST" "/repos/$Repo/actions/workflows/$Workflow/dispatches" $body
-    if (-not $run.id) { throw "Workflow '$Workflow' dispatch returned no run info." }
-    return $run
+# Forgejo run listings leave head_sha blank, so match on commit_sha + event=push, newest first.
+function Find-PushRun([string]$CommitSha) {
+    $deadline = (Get-Date).AddMinutes(5)
+    do {
+        $runs = (Invoke-Forgejo "GET" "/repos/$Repo/actions/runs?limit=30").workflow_runs
+        $match = $runs |
+            Where-Object { $_.commit_sha -eq $CommitSha -and $_.event -eq "push" } |
+            Sort-Object { [long]$_.id } -Descending |
+            Select-Object -First 1
+        if ($match) { return $match }
+        Start-Sleep -Seconds 5
+    } while ((Get-Date) -lt $deadline)
+    throw "No push-triggered workflow run found for commit $CommitSha."
+}
+
+function Assert-PortalChangeInPush {
+    if ((Invoke-SilentNative { & git fetch origin $Ref }) -ne 0) { throw "git fetch failed." }
+    $changed = @(& git diff --name-only "origin/$Ref" HEAD)
+    if ($changed.Count -eq 0) { throw "Nothing to push: HEAD already matches origin/$Ref." }
+    if (-not ($changed | Where-Object { $_ -match $portalBuildInputPattern })) {
+        throw "The push contains no Portal build input change, so CI would build no Portal image."
+    }
 }
 
 function Get-PublishedImageTag($BuildRun) {
@@ -77,7 +94,7 @@ function Get-PublishedImageTag($BuildRun) {
         ForEach-Object { ([datetime]$_).ToUniversalTime().ToString("yyyyMMdd") } |
         Select-Object -Unique
     foreach ($buildDate in $buildDates) {
-        $tag = "$buildDate-$($BuildRun.run_number)_$version"
+        $tag = "$buildDate-$($BuildRun.index_in_repo)_$version"
         try {
             $null = Invoke-RestMethod -Uri "$dockerHubTagsUrl/$tag"
             return $tag
@@ -114,10 +131,7 @@ try {
         $auth = if ([string]::IsNullOrWhiteSpace($env:FORGEJO_TOKEN)) { "token-missing" } elseif (Test-ForgejoAuth) { "ok" } else { "failed" }
         Write-Host "PORTAL_DEPLOY PREVIEW"
         Write-Host "forgejo=$ForgejoUrl repo=$Repo ref=$Ref branch=$branch head=$shortSha image=$imageTag auth=$auth"
-        Write-Host "would=push,build Defender.Portal,promote,live-check"
-        if ($SkipBrowserSmoke) {
-            Write-Host "skip-browser-smoke=true (internal Browser verification required)"
-        }
+        Write-Host "would=push,find push-triggered run for head $shortSha (build and promote run inside it),live-check"
         Write-Host "Run again with -Execute to mutate Forgejo and ArgoCD state."
         exit 0
     }
@@ -128,18 +142,14 @@ try {
 
     if (-not (Test-ForgejoAuth)) { throw "Forgejo authentication failed." }
 
+    Assert-PortalChangeInPush
+
     if ((Invoke-SilentNative { & git push origin $Ref }) -ne 0) { throw "git push failed." }
 
-    $buildInputs = @{ service = "Defender.Portal"; force_build = "true" }
-    if ($SkipBrowserSmoke) {
-        $buildInputs.skip_browser_smoke = "true"
-    }
-    $buildRun = Start-Workflow "docker-build-publish.yml" $buildInputs
-    Watch-Run $buildRun.id "build"
+    $buildRun = Find-PushRun $headSha
+    Write-Host "PORTAL_DEPLOY RUN id=$($buildRun.id) url=$($buildRun.html_url)"
+    Watch-Run $buildRun.id "build-and-promote"
     $imageTag = Get-PublishedImageTag $buildRun
-
-    $promoteRun = Start-Workflow "promote-image-tag.yml" @{ service = "Defender.Portal"; image_tag = $imageTag }
-    Watch-Run $promoteRun.id "promote"
 
     if (-not $SkipLiveCheck) {
         Require-Command "python"
@@ -149,7 +159,7 @@ try {
         Write-Host "PORTAL_DEPLOY PASS live image=$($live.image) portal=$($live.portal_http) health=$($live.health_http)"
     }
 
-    Write-Host "PORTAL_DEPLOY PASS head=$shortSha image=$imageTag build=$($buildRun.id) promote=$($promoteRun.id)"
+    Write-Host "PORTAL_DEPLOY PASS head=$shortSha image=$imageTag run=$($buildRun.id)"
 } finally {
     Pop-Location
 }
