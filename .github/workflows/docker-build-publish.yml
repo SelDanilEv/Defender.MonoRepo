@@ -215,7 +215,7 @@ jobs:
           HEAD_SHA: ${{ github.sha }}
           DISPATCH_SERVICE: ${{ github.event.inputs.service }}
           FULL_SECURITY_SCAN: ${{ github.event.inputs.full_security_scan }}
-        run: ./scripts/detect-changed-services.sh
+        run: bash scripts/detect-changed-services.sh
 
       - name: Compute Portal release tag
         id: release-tag
