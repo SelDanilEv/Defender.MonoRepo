@@ -533,13 +533,13 @@ jobs:
   build-and-publish:
     needs: [security-gate, check-changes, test-shared-libraries, test-services, portal-frontend-quality, portal-mcp-quality]
     if: >-
-      ${{ !cancelled()
+      !cancelled()
       && needs.check-changes.outputs.services != '[]'
       && needs.security-gate.result == 'success'
       && needs.test-services.result == 'success'
-      && contains(fromJSON('["success","skipped"]'), needs.test-shared-libraries.result)
-      && contains(fromJSON('["success","skipped"]'), needs.portal-frontend-quality.result)
-      && contains(fromJSON('["success","skipped"]'), needs.portal-mcp-quality.result) }}
+      && (needs.test-shared-libraries.result == 'success' || needs.test-shared-libraries.result == 'skipped')
+      && (needs.portal-frontend-quality.result == 'success' || needs.portal-frontend-quality.result == 'skipped')
+      && (needs.portal-mcp-quality.result == 'success' || needs.portal-mcp-quality.result == 'skipped')
     runs-on: ubuntu-latest
 
     strategy:
@@ -646,11 +646,11 @@ jobs:
   promote-portal:
     needs: [check-changes, build-and-publish]
     if: >-
-      ${{ !cancelled()
+      !cancelled()
       && github.ref == 'refs/heads/main'
       && github.event_name != 'pull_request'
       && needs.check-changes.outputs.portal-build == 'true'
-      && needs.build-and-publish.result == 'success' }}
+      && needs.build-and-publish.result == 'success'
     runs-on: ubuntu-latest
     permissions:
       contents: write
