@@ -115,7 +115,7 @@ jobs:
                 | .id as $id
                 | .vulnerabilities[]?
                 | select(.severity == "High" or .severity == "Critical")
-                | "\\($id) [\\(.severity)] \\(.advisoryurl)"
+                | "\($id) [\(.severity)] \(.advisoryurl)"
               ' "$audit" >&2
               exit 1
             fi
