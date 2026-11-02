@@ -533,7 +533,7 @@ jobs:
   build-and-publish:
     needs: [security-gate, check-changes, test-shared-libraries, test-services, portal-frontend-quality, portal-mcp-quality]
     if: >-
-      !cancelled()
+      always()
       && needs.check-changes.outputs.services != '[]'
       && needs.security-gate.result == 'success'
       && needs.test-services.result == 'success'
@@ -646,7 +646,7 @@ jobs:
   promote-portal:
     needs: [check-changes, build-and-publish]
     if: >-
-      !cancelled()
+      always()
       && github.ref == 'refs/heads/main'
       && github.event_name != 'pull_request'
       && needs.check-changes.outputs.portal-build == 'true'
