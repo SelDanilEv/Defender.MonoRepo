@@ -1,7 +1,7 @@
 image:
   repository: defendersd/defender.travel-calendar
-  tag: 20261102-25
-  digest: sha256:1748da3865f3c6b5855ff18aec39242d902198dfc56e5df9ff86046b70b6785e
+  tag: 20261102-41
+  digest: sha256:1f55e45754463f5a5aa0447a77667434bd8809cfbdb186d0f3107b8ca307ca86
   pullPolicy: Always
 deploymentStrategy:
   # The single-node cluster cannot schedule the old and replacement pods together.
