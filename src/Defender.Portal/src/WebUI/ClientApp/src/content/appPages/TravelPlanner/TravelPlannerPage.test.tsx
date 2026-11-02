@@ -1,5 +1,7 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { configureStore } from "@reduxjs/toolkit";
 import { MemoryRouter, Route, Routes } from "react-router";
+import { Provider } from "react-redux";
 
 import "src/localization/i18n";
 import ThemeProvider from "src/theme/ThemeProvider";
@@ -9,20 +11,44 @@ import { MAP_VISIBILITY_STORAGE_KEY } from "./hooks/useMapVisibility";
 import TravelPlannerPage from "./TravelPlannerPage";
 
 vi.mock("./components/PlannerMap", () => ({
-  PlannerMap: ({ itinerary, pickMode, selection, onPick }: {
+  PlannerMap: ({ itinerary, pickMode, selection, draft, connectingFromStopId, onPick, onSelect, onConnectStop }: {
     itinerary: TravelItinerary;
     pickMode: string | null;
     selection: { type: string; id: string } | null;
+    draft: { type: "stop" | "place"; name: string; location: { lat: number; lng: number } } | { type: "leg"; from: { lat: number; lng: number }; to: { lat: number; lng: number } } | null;
+    connectingFromStopId: string | null;
     onPick: (p: { lat: number; lng: number }) => void;
+    onSelect: (selection: { type: string; id: string }) => void;
+    onConnectStop?: (stopId: string) => void;
   }) => (
-    <button
-      type="button"
-      data-testid="map-mock"
-      data-stops={itinerary.stops.length}
-      data-pick={pickMode ?? ""}
-      data-selection={selection ? `${selection.type}:${selection.id}` : ""}
-      onClick={() => onPick({ lat: 41.7, lng: 44.8 })}
-    >map</button>
+    <div
+      data-testid="planner-map-state"
+      data-draft-type={draft?.type ?? ""}
+      data-draft-lat={draft && draft.type !== "leg" ? draft.location.lat : ""}
+      data-draft-lng={draft && draft.type !== "leg" ? draft.location.lng : ""}
+      data-draft-from-lat={draft?.type === "leg" ? draft.from.lat : ""}
+      data-draft-from-lng={draft?.type === "leg" ? draft.from.lng : ""}
+      data-draft-to-lat={draft?.type === "leg" ? draft.to.lat : ""}
+      data-draft-to-lng={draft?.type === "leg" ? draft.to.lng : ""}
+      data-connecting-from={connectingFromStopId ?? ""}
+    >
+      <button
+        type="button"
+        data-testid="map-mock"
+        data-stops={itinerary.stops.length}
+        data-pick={pickMode ?? ""}
+        data-selection={selection ? `${selection.type}:${selection.id}` : ""}
+        onClick={() => onPick({ lat: 41.7, lng: 44.8 })}
+      >map</button>
+      {itinerary.stops.map((stop) => (
+        <button
+          key={stop.id}
+          type="button"
+          aria-label={`Select stop ${stop.name}`}
+          onClick={() => pickMode === "connect" ? onConnectStop?.(stop.id) : onSelect({ type: "stop", id: stop.id })}
+        />
+      ))}
+    </div>
   ),
 }));
 
@@ -52,16 +78,35 @@ vi.mock("src/api/travelItinerary", async (importOriginal) => {
 const api = vi.mocked(travelItineraryApi);
 const geo = vi.mocked(travelGeoApi);
 
-const renderPage = (state?: { eventTitle: string }) => render(
-  <ThemeProvider>
-    <MemoryRouter initialEntries={[{ pathname: "/travel-calendar/event-1/planner", state }]}>
-      <Routes><Route path="/travel-calendar/:eventId/planner" element={<TravelPlannerPage />} /></Routes>
-    </MemoryRouter>
-  </ThemeProvider>);
+const renderPage = (state?: { eventTitle: string }, userId = exampleItinerary.ownerUserId) => {
+  const store = configureStore({
+    reducer: { session: (current = { user: { id: userId } }) => current },
+  });
+
+  return render(
+    <Provider store={store}>
+      <ThemeProvider>
+        <MemoryRouter initialEntries={[{ pathname: "/travel-calendar/event-1/planner", state }]}>
+          <Routes><Route path="/travel-calendar/:eventId/planner" element={<TravelPlannerPage />} /></Routes>
+        </MemoryRouter>
+      </ThemeProvider>
+    </Provider>,
+  );
+};
 
 const findStopName = async (row: number, name: string) => {
+  const manageStops = await screen.findByRole("button", { name: "Manage stops" });
+  if (manageStops.getAttribute("aria-expanded") === "false") fireEvent.click(manageStops);
   const stopRow = await screen.findByTestId(`stop-row-${row}`);
   return within(stopRow).findByText(name);
+};
+
+const selectSearchResult = async (query = "Tbilisi") => {
+  geo.search.mockResolvedValue(exampleSearchResults);
+  const input = screen.getByRole("combobox", { name: "Search place" });
+  fireEvent.focus(input);
+  fireEvent.change(input, { target: { value: query } });
+  fireEvent.click(await screen.findByText("Tbilisi, Georgia"));
 };
 
 const stubDesktopViewport = () => {
@@ -97,6 +142,45 @@ describe("TravelPlannerPage", () => {
     expect(screen.getByTestId("map-mock").getAttribute("data-stops")).toBe("4");
   });
 
+  test("render_WhenAcceptedParticipantOpensPlanner_ShowsDetailsWithoutMutationControls", async () => {
+    renderPage(undefined, "participant-1");
+
+    expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
+    expect(screen.getByTestId("map-mock")).toBeTruthy();
+    expect(screen.queryByRole("combobox", { name: "Search place" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add stop on map" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Add place on map" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Connect stops" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Remove stop Hotel in Tbilisi" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Select stop Hotel in Tbilisi" }));
+    const stopForm = await screen.findByRole("form", { name: "Edit stop" });
+    expect((within(stopForm).getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).disabled).toBe(true);
+    expect(within(stopForm).queryByRole("button", { name: "Save" })).toBeNull();
+    fireEvent.click(within(stopForm).getByRole("button", { name: "Close" }));
+
+    fireEvent.click(screen.getByRole("button", { name: `Select travel to ${exampleItinerary.stops[2].name}` }));
+    const legForm = await screen.findByRole("form", { name: "Edit leg" });
+    expect((within(legForm).getByLabelText("Depart") as HTMLInputElement).disabled).toBe(true);
+    expect(within(legForm).queryByRole("button", { name: "Save" })).toBeNull();
+    expect(within(legForm).queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(within(legForm).queryByRole("button", { name: "Compute route" })).toBeNull();
+    fireEvent.click(within(legForm).getByRole("button", { name: "Close" }));
+
+    fireEvent.click(screen.getByText("Narikala Fortress"));
+    const placeForm = await screen.findByRole("form", { name: "Edit place" });
+    expect((within(placeForm).getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).disabled).toBe(true);
+    expect(within(placeForm).queryByRole("button", { name: "Save" })).toBeNull();
+    expect(within(placeForm).queryByRole("button", { name: "Delete" })).toBeNull();
+    expect(api.updateStop).not.toHaveBeenCalled();
+    expect(api.updateLeg).not.toHaveBeenCalled();
+    expect(api.updatePlace).not.toHaveBeenCalled();
+    expect(api.removeStop).not.toHaveBeenCalled();
+    expect(api.removeLeg).not.toHaveBeenCalled();
+    expect(api.removePlace).not.toHaveBeenCalled();
+    expect(api.computeLegRoute).not.toHaveBeenCalled();
+  });
+
   test("render_WhenTimelineSelectionChanges_SharesSelectionWithStopListAndMap", async () => {
     const stop = exampleItinerary.stops[0];
     const leg = exampleItinerary.legs[0];
@@ -104,19 +188,24 @@ describe("TravelPlannerPage", () => {
       ...exampleItinerary,
       timeline: [
         { kind: "Stay", start: "2026-12-10T04:00:00Z", end: "2026-12-10T04:30:00Z", stopId: stop.id },
+        { kind: "Gap", start: "2026-12-10T04:30:00Z", end: "2026-12-10T05:00:00Z" },
         { kind: "Travel", start: "2026-12-10T05:00:00Z", end: "2026-12-10T05:35:00Z", legId: leg.id },
       ],
     });
     renderPage();
 
     const staySelection = await screen.findByRole("button", { name: `Select stay at ${stop.name}` });
+    const gapSelection = screen.getByRole("button", { name: `Select nearest stop: ${stop.name}` });
     const travelSelection = screen.getByRole("button", { name: `Select travel to ${exampleItinerary.stops[1].name}` });
     const map = screen.getByTestId("map-mock");
 
-    fireEvent.click(staySelection);
-    expect(map.getAttribute("data-selection")).toBe(`stop:${stop.id}`);
     fireEvent.click(travelSelection);
     expect(map.getAttribute("data-selection")).toBe(`leg:${leg.id}`);
+    fireEvent.click(gapSelection);
+    expect(map.getAttribute("data-selection")).toBe(`stop:${stop.id}`);
+    fireEvent.click(staySelection);
+    expect(map.getAttribute("data-selection")).toBe(`stop:${stop.id}`);
+    await findStopName(4, "Hotel in Tbilisi");
     fireEvent.click(screen.getByText("Hotel in Tbilisi"));
     expect(map.getAttribute("data-selection")).toBe(`stop:${exampleItinerary.stops[3].id}`);
   });
@@ -143,39 +232,312 @@ describe("TravelPlannerPage", () => {
     expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
   });
 
-  test("pickOnMap_WhenStopModeAndMapClicked_ReverseGeocodesAddsStopThenLinksLegWithLatestVersion", async () => {
-    const hotel = exampleItinerary.stops[3];
-    const added: TravelItinerary = {
-      ...exampleItinerary,
-      version: 2,
-      stops: [...exampleItinerary.stops, { id: "new-stop", order: 4, name: "Tbilisi", kind: "City", location: { lat: 41.7, lng: 44.8 } }],
-    };
-    geo.reverse.mockResolvedValue(exampleSearchResults[0]);
-    api.addStop.mockResolvedValue(added);
-    api.addLeg.mockResolvedValue({ ...added, version: 3 });
+  test("search_WhenResultSelected_CreatesUnsavedStopDraftWithConnectEnabled", async () => {
     renderPage();
     await findStopName(4, "Hotel in Tbilisi");
+    await selectSearchResult();
 
-    fireEvent.click(screen.getByLabelText("Add stop on map"));
-    fireEvent.click(screen.getByTestId("map-mock"));
-
-    await waitFor(() => expect(api.addLeg).toHaveBeenCalled());
-    expect(geo.reverse).toHaveBeenCalledWith({ lat: 41.7, lng: 44.8 });
-    expect(api.addStop).toHaveBeenCalledWith("event-1", 1, expect.objectContaining({ name: "Tbilisi", location: { lat: 41.7, lng: 44.8 } }), expect.anything());
-    expect(api.addLeg).toHaveBeenCalledWith("event-1", 2, expect.objectContaining({ fromStopId: hotel.id, toStopId: "new-stop", mode: "Transfer" }), expect.anything());
+    expect((screen.getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).value).toBe("Tbilisi");
+    expect((screen.getByRole("checkbox", { name: "Connect to previous stop" }) as HTMLInputElement).checked).toBe(true);
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-type")).toBe("stop");
+    expect(api.addStop).not.toHaveBeenCalled();
+    expect(api.addLeg).not.toHaveBeenCalled();
+    expect(api.addPlace).not.toHaveBeenCalled();
   });
 
-  test("pickOnMap_WhenPlaceModeAndMapClicked_AddsPlace", async () => {
+  test("search_WhenPlaceModeSelected_CreatesUnsavedPlaceDraft", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    fireEvent.click(screen.getByRole("button", { name: "Add place on map" }));
+    await selectSearchResult();
+
+    expect((screen.getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).value).toBe("Tbilisi");
+    expect(screen.getByLabelText("Category")).toBeTruthy();
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-type")).toBe("place");
+    expect(api.addPlace).not.toHaveBeenCalled();
+    expect(api.addStop).not.toHaveBeenCalled();
+  });
+
+  test("pickOnMap_WhenPlaceModeSelected_CreatesUnsavedPlaceDraft", async () => {
     geo.reverse.mockResolvedValue(exampleSearchResults[1]);
-    api.addPlace.mockResolvedValue({ ...exampleItinerary, version: 2 });
     renderPage();
     await findStopName(4, "Hotel in Tbilisi");
 
-    fireEvent.click(screen.getByLabelText("Add place on map"));
+    fireEvent.click(screen.getByRole("button", { name: "Add place on map" }));
     fireEvent.click(screen.getByTestId("map-mock"));
 
-    await waitFor(() => expect(api.addPlace).toHaveBeenCalled());
+    expect(await screen.findByLabelText("Category")).toBeTruthy();
+    expect((screen.getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).value).toBe("Warsaw");
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-type")).toBe("place");
+    expect(api.addPlace).not.toHaveBeenCalled();
+  });
+
+  test("savePlaceDraft_WhenSaved_AddsPlaceOnce", async () => {
+    api.addPlace.mockResolvedValueOnce({ ...exampleItinerary, version: 2, places: [...exampleItinerary.places, { id: "new-place", name: "Warsaw", location: exampleSearchResults[1].location, isMustVisit: false, isVisited: false }] });
+    geo.reverse.mockResolvedValue(exampleSearchResults[1]);
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Add place on map" }));
+    fireEvent.click(screen.getByTestId("map-mock"));
+    await screen.findByLabelText("Category");
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    await waitFor(() => expect(api.addPlace).toHaveBeenCalledTimes(1));
     expect(api.addPlace.mock.calls[0][2]).toEqual(expect.objectContaining({ name: "Warsaw", location: { lat: 41.7, lng: 44.8 } }));
+    expect(api.addStop).not.toHaveBeenCalled();
+  });
+
+  test("draft_WhenDiscardedAfterMapPick_WritesNothing", async () => {
+    geo.reverse.mockResolvedValue(exampleSearchResults[0]);
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Add stop on map" }));
+    fireEvent.click(screen.getByTestId("map-mock"));
+    await screen.findByRole("textbox", { name: /^Name/ });
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+
+    expect(screen.queryByRole("textbox", { name: /^Name/ })).toBeNull();
+    expect(api.addStop).not.toHaveBeenCalled();
+    expect(api.addLeg).not.toHaveBeenCalled();
+    expect(api.addPlace).not.toHaveBeenCalled();
+  });
+
+  test("draft_WhenDiscardedBeforeReverseLookupCompletes_IgnoresLateResult", async () => {
+    let resolveReverse: (result: typeof exampleSearchResults[number]) => void = () => undefined;
+    geo.reverse.mockReturnValueOnce(new Promise((resolve) => { resolveReverse = resolve; }));
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Add stop on map" }));
+    fireEvent.click(screen.getByTestId("map-mock"));
+    await screen.findByRole("textbox", { name: /^Name/ });
+    fireEvent.click(screen.getByRole("button", { name: "Discard" }));
+    resolveReverse(exampleSearchResults[0]);
+
+    await waitFor(() => expect(screen.queryByRole("textbox", { name: /^Name/ })).toBeNull());
+    expect(api.addStop).not.toHaveBeenCalled();
+  });
+
+  test("pickOnMap_WhenReverseLookupFails_KeepsClickedCoordinatesInStopDraft", async () => {
+    geo.reverse.mockRejectedValue(new Error("reverse lookup failed"));
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Add stop on map" }));
+    fireEvent.click(screen.getByTestId("map-mock"));
+
+    expect((await screen.findByRole("textbox", { name: /^Name/ }) as HTMLInputElement).value).toBe("41.7000, 44.8000");
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-lat")).toBe("41.7");
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-lng")).toBe("44.8");
+    expect(api.addStop).not.toHaveBeenCalled();
+  });
+
+  test("saveStopDraft_WhenLinkOptionIsUnchecked_AddsStopWithoutLeg", async () => {
+    const newStop = { id: "new-stop", order: 4, name: "Tbilisi", kind: "City" as const, location: { lat: 41.6938, lng: 44.8015 } };
+    api.addStop.mockResolvedValueOnce({ ...exampleItinerary, version: 2, stops: [...exampleItinerary.stops, newStop] });
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    await selectSearchResult();
+
+    fireEvent.click(screen.getByRole("checkbox", { name: "Connect to previous stop" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    await waitFor(() => expect(api.addStop).toHaveBeenCalledTimes(1));
+    expect(api.addLeg).not.toHaveBeenCalled();
+    expect(api.addStop.mock.calls[0][2]).toEqual(expect.objectContaining({ name: "Tbilisi", location: exampleSearchResults[0].location }));
+  });
+
+  test("saveStopDraft_WhenConnectOptionStaysChecked_AddsLegToPreviousStop", async () => {
+    const newStop = { id: "new-stop", order: 4, name: "Tbilisi", kind: "City" as const, location: exampleSearchResults[0].location };
+    const withStop = { ...exampleItinerary, version: 2, stops: [...exampleItinerary.stops, newStop] };
+    api.addStop.mockResolvedValueOnce(withStop);
+    api.addLeg.mockResolvedValueOnce({ ...withStop, version: 3, legs: [...exampleItinerary.legs, { id: "new-leg", fromStopId: exampleItinerary.stops[3].id, toStopId: newStop.id, mode: "Transfer" as const, status: "Idea" as const, routeSource: "Manual" as const }] });
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    await selectSearchResult();
+
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    await waitFor(() => expect(api.addLeg).toHaveBeenCalledTimes(1));
+    expect(api.addLeg.mock.calls[0][2]).toEqual(expect.objectContaining({ fromStopId: exampleItinerary.stops[3].id, toStopId: newStop.id, mode: "Transfer" }));
+  });
+
+  test("saveDraft_WhenStopSaveFails_KeepsDraftAndShowsError", async () => {
+    api.addStop.mockRejectedValueOnce(new ItineraryApiError({ status: 500, detail: "save failed" }));
+    geo.reverse.mockResolvedValue(exampleSearchResults[0]);
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Add stop on map" }));
+    fireEvent.click(screen.getByTestId("map-mock"));
+    await screen.findByRole("textbox", { name: /^Name/ });
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    expect(await screen.findByText("The change was not saved")).toBeTruthy();
+    expect((screen.getByRole("textbox", { name: /^Name/ }) as HTMLInputElement).value).toBe("Tbilisi");
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-draft-type")).toBe("stop");
+  });
+
+  test("connect_WhenTwoDifferentStopsSelected_CreatesUnsavedEditableLegDraft", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` }));
+    expect(screen.getByTestId("planner-map-state").getAttribute("data-connecting-from")).toBe(exampleItinerary.stops[1].id);
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[2].name}` }));
+
+    const form = await screen.findByRole("form", { name: "New leg" });
+    expect(within(form).getByRole("combobox", { name: "From stop" })).toBeTruthy();
+    expect(within(form).getByRole("combobox", { name: "To stop" })).toBeTruthy();
+    expect(within(form).getByRole("button", { name: "Train" })).toBeTruthy();
+    expect(within(form).getByLabelText("Depart")).toBeTruthy();
+    expect(within(form).getByLabelText("Arrive")).toBeTruthy();
+    fireEvent.mouseDown(within(form).getByRole("combobox", { name: "From stop" }));
+    fireEvent.click(await screen.findByRole("option", { name: exampleItinerary.stops[0].name }));
+    expect(within(form).getByText(`${exampleItinerary.stops[0].name} → ${exampleItinerary.stops[2].name}`)).toBeTruthy();
+    fireEvent.change(within(form).getByLabelText("Depart"), { target: { value: "2026-12-10T08:00" } });
+    expect((within(form).getByLabelText("Depart") as HTMLInputElement).value).toBe("2026-12-10T08:00");
+    expect(api.addLeg).not.toHaveBeenCalled();
+  });
+
+  test("connect_WhenLegDraftEndpointChanges_UpdatesMapPreviewBeforeSave", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[2].name}` }));
+
+    const form = await screen.findByRole("form", { name: "New leg" });
+    const map = screen.getByTestId("planner-map-state");
+    expect(map.getAttribute("data-draft-from-lat")).toBe(String(exampleItinerary.stops[1].location.lat));
+
+    fireEvent.mouseDown(within(form).getByRole("combobox", { name: "From stop" }));
+    fireEvent.click(await screen.findByRole("option", { name: exampleItinerary.stops[0].name }));
+
+    expect(map.getAttribute("data-draft-from-lat")).toBe(String(exampleItinerary.stops[0].location.lat));
+    expect(map.getAttribute("data-draft-from-lng")).toBe(String(exampleItinerary.stops[0].location.lng));
+    expect(api.addLeg).not.toHaveBeenCalled();
+  });
+
+  test("draft_WhenSaveIsPending_DisablesFieldsUntilSuccessfulSave", async () => {
+    const newStop = { id: "new-stop", order: 4, name: "Tbilisi", kind: "City" as const, location: exampleSearchResults[0].location };
+    const savedItinerary = { ...exampleItinerary, version: 2, stops: [...exampleItinerary.stops, newStop] };
+    let resolveSave: (itinerary: TravelItinerary) => void = () => undefined;
+    api.addStop.mockReturnValueOnce(new Promise<TravelItinerary>((resolve) => { resolveSave = resolve; }));
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    await selectSearchResult();
+    fireEvent.click(screen.getByRole("checkbox", { name: "Connect to previous stop" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    const form = screen.getByRole("form", { name: "New stop" });
+    await waitFor(() => expect((within(form).getByRole("button", { name: "Save draft" }) as HTMLButtonElement).disabled).toBe(true));
+    const visibleFields = Array.from(form.querySelectorAll<HTMLInputElement | HTMLTextAreaElement>("input, textarea"))
+      .filter((field) => field.getAttribute("aria-hidden") !== "true");
+    expect(visibleFields.every((field) => field.disabled)).toBe(true);
+    expect((within(form).getByRole("button", { name: "Discard" }) as HTMLButtonElement).disabled).toBe(true);
+
+    await act(async () => { resolveSave(savedItinerary); });
+
+    expect(await screen.findByRole("form", { name: "Edit stop" })).toBeTruthy();
+    expect(api.addStop).toHaveBeenCalledTimes(1);
+    expect(api.addStop.mock.calls[0][2]).toEqual(expect.objectContaining({ name: "Tbilisi" }));
+  });
+
+  test("saveStop_WhenLinkFails_PreservesStopAndAllowsSeparateConnectRetry", async () => {
+    const newStop = { id: "new-stop", order: 4, name: "Tbilisi", kind: "City" as const, location: exampleSearchResults[0].location };
+    const withStop = { ...exampleItinerary, version: 2, stops: [...exampleItinerary.stops, newStop] };
+    const retryLeg = { ...exampleItinerary.legs[0], id: "retry-leg", fromStopId: exampleItinerary.stops[3].id, toStopId: newStop.id };
+    const withLink = { ...withStop, version: 3, legs: [...withStop.legs, retryLeg] };
+    api.addStop.mockResolvedValueOnce(withStop);
+    api.addLeg
+      .mockRejectedValueOnce(new ItineraryApiError({ status: 500, detail: "link failed" }))
+      .mockResolvedValueOnce(withLink);
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    await selectSearchResult();
+    fireEvent.click(screen.getByRole("button", { name: "Save draft" }));
+
+    expect(await screen.findByText("Stop saved, but its link failed. Select Connect stops to retry.")).toBeTruthy();
+    expect(await findStopName(5, "Tbilisi")).toBeTruthy();
+    expect(screen.queryByRole("form", { name: "New stop" })).toBeNull();
+    expect(screen.getByRole("form", { name: "Edit stop" })).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[3].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${newStop.name}` }));
+    fireEvent.click(await within(await screen.findByRole("form", { name: "New leg" })).findByRole("button", { name: "Save draft" }));
+
+    expect(await screen.findByRole("form", { name: "Edit leg" })).toBeTruthy();
+    expect(api.addStop).toHaveBeenCalledTimes(1);
+    expect(api.addLeg).toHaveBeenCalledTimes(2);
+    expect(api.addLeg.mock.calls[1][2]).toEqual(expect.objectContaining({ fromStopId: exampleItinerary.stops[3].id, toStopId: newStop.id }));
+  });
+
+  test("connect_WhenSameStopSelectedTwice_DoesNotCreateLegDraft", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    const stop = screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` });
+    fireEvent.click(stop);
+    fireEvent.click(stop);
+
+    expect(screen.queryByRole("form", { name: "New leg" })).toBeNull();
+    expect(api.addLeg).not.toHaveBeenCalled();
+  });
+
+  test("connect_WhenDraftIsDiscarded_WritesNothing", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[2].name}` }));
+    const form = await screen.findByRole("form", { name: "New leg" });
+    fireEvent.click(within(form).getByRole("button", { name: "Discard" }));
+
+    expect(screen.queryByRole("form", { name: "New leg" })).toBeNull();
+    expect(api.addLeg).not.toHaveBeenCalled();
+  });
+
+  test("saveLegDraft_WhenSaved_OpensSavedLegInspectorAfterOneAdd", async () => {
+    const newLeg = { id: "new-leg", fromStopId: exampleItinerary.stops[1].id, toStopId: exampleItinerary.stops[2].id, mode: "Train" as const, status: "Idea" as const, routeSource: "Manual" as const };
+    api.addLeg.mockResolvedValueOnce({ ...exampleItinerary, version: 2, legs: [...exampleItinerary.legs, newLeg] });
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[2].name}` }));
+    const form = await screen.findByRole("form", { name: "New leg" });
+    fireEvent.click(within(form).getByRole("button", { name: "Train" }));
+    fireEvent.click(within(form).getByRole("button", { name: "Save draft" }));
+
+    await waitFor(() => expect(api.addLeg).toHaveBeenCalledTimes(1));
+    expect(api.addLeg.mock.calls[0][2]).toEqual(expect.objectContaining({ fromStopId: exampleItinerary.stops[1].id, toStopId: exampleItinerary.stops[2].id, mode: "Train", status: "Idea" }));
+    expect(await screen.findByLabelText("Edit leg")).toBeTruthy();
+    expect(screen.queryByRole("form", { name: "New leg" })).toBeNull();
+  });
+
+  test("saveLegDraft_WhenSaveFails_KeepsLegDraftAndShowsError", async () => {
+    api.addLeg.mockRejectedValueOnce(new ItineraryApiError({ status: 500, detail: "save failed" }));
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByRole("button", { name: "Connect stops" }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[1].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: `Select stop ${exampleItinerary.stops[2].name}` }));
+    const form = await screen.findByRole("form", { name: "New leg" });
+    fireEvent.click(within(form).getByRole("button", { name: "Save draft" }));
+
+    expect(await screen.findByText("The change was not saved")).toBeTruthy();
+    expect(screen.getByRole("form", { name: "New leg" })).toBeTruthy();
+    expect(api.addLeg).toHaveBeenCalledTimes(1);
   });
 
   test("removeStop_WhenVersionConflict_ShowsConflictAlertAndReloadsLatestItinerary", async () => {
@@ -255,13 +617,13 @@ describe("TravelPlannerPage", () => {
     expect(window.localStorage.getItem(MAP_VISIBILITY_STORAGE_KEY)).toBe("true");
   });
 
-  test("mapToggle_WhenNothingStoredOnMobile_StartsHidden", async () => {
+  test("mapToggle_WhenNothingStoredOnMobile_StartsShown", async () => {
     window.localStorage.clear();
     renderPage();
     await findStopName(4, "Hotel in Tbilisi");
 
-    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(true);
-    expect(screen.getByRole("button", { name: "Show map" })).toBeTruthy();
+    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(false);
+    expect(screen.getByRole("button", { name: "Hide map" })).toBeTruthy();
   });
 
   test("mapToggle_WhenNothingStoredOnDesktop_StartsShown", async () => {
@@ -285,7 +647,19 @@ describe("TravelPlannerPage", () => {
     expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
 
     fireEvent.click(screen.getByRole("tab", { name: "Trip totals" }));
+    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
     expect(screen.getByTestId("timeline-totals")).toBeTruthy();
+  });
+
+  test("render_WhenStopsPanelIsShown_CollapsesManagementByDefault", async () => {
+    window.localStorage.setItem(MAP_VISIBILITY_STORAGE_KEY, "false");
+    renderPage();
+
+    const summary = await screen.findByRole("button", { name: "Manage stops" });
+    expect(summary.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByTestId("stop-row-1")).toBeNull();
+    fireEvent.click(summary);
+    expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
   });
 
   test("render_WhenDesktopWithoutMap_ShowsStopsTimelineAndTotalsSideBySide", async () => {
@@ -295,6 +669,7 @@ describe("TravelPlannerPage", () => {
 
     expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
     expect(screen.getByTestId("travel-timeline")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
     expect(screen.getByTestId("timeline-totals")).toBeTruthy();
     expect(screen.queryByRole("tab")).toBeNull();
   });
@@ -316,9 +691,22 @@ describe("TravelPlannerPage", () => {
     fireEvent.click(await findStopName(4, "Hotel in Tbilisi"));
     const drawer = screen.getByTestId("editor-drawer");
     expect(within(drawer).getByLabelText("Edit stop")).toBeTruthy();
+    expect(drawer.className).toContain("MuiDrawer-anchorBottom");
 
     fireEvent.click(within(drawer).getByText("Close"));
     await waitFor(() => expect(screen.queryByLabelText("Edit stop")).toBeNull());
+  });
+
+  test("editStop_WhenDesktopStopSelected_AnchorsInspectorOnRight", async () => {
+    stubDesktopViewport();
+    renderPage();
+    fireEvent.click(await screen.findByRole("tab", { name: "Stops" }));
+    await findStopName(4, "Hotel in Tbilisi");
+    fireEvent.click(await findStopName(4, "Hotel in Tbilisi"));
+
+    const drawer = screen.getByTestId("editor-drawer");
+    expect(within(drawer).getByLabelText("Edit stop")).toBeTruthy();
+    expect(drawer.className).toContain("MuiDrawer-anchorRight");
   });
 
   test("header_WhenEventTitleIsInRouteState_ShowsItAsHeadingWithTripPlannerLabel", async () => {

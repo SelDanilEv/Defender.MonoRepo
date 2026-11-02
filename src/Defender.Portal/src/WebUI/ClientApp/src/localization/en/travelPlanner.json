@@ -2,7 +2,8 @@
   "title": "Trip planner",
   "loading": "Loading itinerary",
   "totals": "{{distance}} km, {{hours}} h in transit",
-  "pickHint": "Click the map to add the point",
+  "pickHint": "Click the map to preview a new point",
+  "connectHint": "Select two stop markers to preview a new leg",
   "attribution": {
     "routing": "Routing by FOSSGIS",
     "transit": "Transit data: Transitous sources"
@@ -25,13 +26,18 @@
     "delete": "Delete",
     "retry": "Retry",
     "pickStop": "Add stop on map",
-    "pickPlace": "Add place on map"
+    "pickPlace": "Add place on map",
+    "connectStops": "Connect stops",
+    "connectToPrevious": "Connect to previous stop",
+    "saveDraft": "Save draft",
+    "discard": "Discard"
   },
   "errors": {
     "load": "Could not load the itinerary",
     "conflict": "The itinerary was changed elsewhere. The latest version is loaded, repeat your change.",
     "stopHasLegs": "This stop has legs attached.",
     "failed": "The change was not saved",
+    "linkFailed": "Stop saved, but its link failed. Select Connect stops to retry.",
     "removeWithLegs": "Delete with legs"
   },
   "search": {
@@ -43,22 +49,27 @@
   },
   "stops": {
     "title": "Stops",
+    "manage": "Manage stops",
+    "create": "New stop",
     "empty": "No stops yet. Search for a place or click the map.",
     "edit": "Edit stop",
     "remove": "Remove stop",
     "removeNamed": "Remove stop {{name}}"
   },
   "legs": {
+    "create": "New leg",
     "edit": "Edit leg",
     "computeRoute": "Compute route",
     "routeInfo": "Route source: {{source}}, {{distance}} km, {{minutes}} min"
   },
   "places": {
     "title": "Places to visit",
+    "create": "New place",
     "edit": "Edit place"
   },
   "fields": {
     "name": "Name",
+    "coordinates": "Coordinates: {{coordinates}}",
     "kind": "Type",
     "timeZone": "Time zone",
     "noTimeZone": "No time zone",
@@ -77,6 +88,8 @@
     "status": "Status",
     "category": "Category",
     "nearStop": "Near stop",
+    "fromStop": "From stop",
+    "toStop": "To stop",
     "none": "None",
     "plannedStart": "Planned start",
     "durationMinutes": "Duration, min",
@@ -140,6 +153,9 @@
     "now": "Now",
     "selectStay": "Select stay at {{name}}",
     "selectTravel": "Select travel to {{name}}",
+    "selectGap": "Select nearest stop: {{name}}",
+    "scrollLeft": "Scroll timeline left",
+    "scrollRight": "Scroll timeline right",
     "travelRoute": "{{from}} to {{to}}",
     "totalsTitle": "Trip totals",
     "cityTitle": "Time in cities",

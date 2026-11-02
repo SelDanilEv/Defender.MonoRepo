@@ -17,37 +17,50 @@ import { TransportModeIcon } from "../TransportModeIcon";
 import { WarningList, warningsFor } from "./WarningList";
 import { ZonedDateTimeField } from "./ZonedDateTimeField";
 
-export interface LegEditorProps {
-  leg: ItineraryLeg;
+interface LegEditorCommonProps {
   fromStop: ItineraryStop;
   toStop: ItineraryStop;
-  warnings: ItineraryWarning[];
   busy?: boolean;
+  readOnly?: boolean;
   onSave: (leg: ItineraryLegInput) => void;
-  onRemove: () => void;
-  onComputeRoute: () => void;
   onClose: () => void;
 }
 
+export type LegEditorProps = LegEditorCommonProps & (
+  | { mode: "edit"; leg: ItineraryLeg; warnings: ItineraryWarning[]; onRemove: () => void; onComputeRoute: () => void }
+  | { mode: "create"; draft: ItineraryLegInput; stops: ItineraryStop[]; onDraftChange: (draft: ItineraryLegInput) => void }
+);
+
 const emptyToNull = (value: string | null | undefined) => (value && value.trim() !== "" ? value.trim() : null);
 
-export const LegEditor = ({ leg, fromStop, toStop, warnings, busy, onSave, onRemove, onComputeRoute, onClose }: LegEditorProps) => {
+export const LegEditor = (props: LegEditorProps) => {
   const { t } = useTranslation();
-  const [draft, setDraft] = useState<ItineraryLeg>(leg);
+  const editLeg = props.mode === "edit" ? props.leg : null;
+  const [draft, setDraft] = useState<ItineraryLegInput>(() => props.mode === "create" ? props.draft : toLegInput(props.leg));
+  const fieldsDisabled = Boolean(props.busy || props.readOnly);
 
   useEffect(() => {
-    setDraft(leg);
-  }, [leg]);
+    if (editLeg) setDraft(toLegInput(editLeg));
+  }, [editLeg]);
 
-  const patch = (changes: Partial<ItineraryLeg>) => setDraft((current) => ({ ...current, ...changes }));
+  const patch = (changes: Partial<ItineraryLegInput>) => {
+    if (fieldsDisabled) return;
+    const nextDraft = { ...draft, ...changes };
+    setDraft(nextDraft);
+    if (props.mode === "create") props.onDraftChange(nextDraft);
+  };
   const costText = draft.costAmount === null || draft.costAmount === undefined ? "" : String(draft.costAmount);
+  const stops = props.mode === "create" ? props.stops : [props.fromStop, props.toStop];
+  const fromStop = stops.find((stop) => stop.id === draft.fromStopId) ?? props.fromStop;
+  const toStop = stops.find((stop) => stop.id === draft.toStopId) ?? props.toStop;
 
   return (
-    <Grid container spacing={1.5} component="form" aria-label={t("travelPlanner:legs.edit")}
+    <Grid container spacing={1.5} component="form" aria-label={t(props.mode === "create" ? "travelPlanner:legs.create" : "travelPlanner:legs.edit")}
       onSubmit={(event) => {
         event.preventDefault();
+        if (fieldsDisabled) return;
         const hasCost = draft.costAmount !== null && draft.costAmount !== undefined;
-        onSave(toLegInput({
+        props.onSave({
           ...draft,
           carrier: emptyToNull(draft.carrier),
           number: emptyToNull(draft.number),
@@ -55,19 +68,29 @@ export const LegEditor = ({ leg, fromStop, toStop, warnings, busy, onSave, onRem
           bookingUrl: emptyToNull(draft.bookingUrl),
           notes: emptyToNull(draft.notes),
           currencyCode: hasCost ? emptyToNull(draft.currencyCode)?.toUpperCase() ?? null : null,
-        }));
+        });
       }}>
-      <Grid size={12}>
-        <Typography variant="subtitle2">{fromStop.name} → {toStop.name}</Typography>
-      </Grid>
-      <Grid size={12}>
-        <WarningList warnings={warningsFor(warnings, { legId: leg.id })} />
-      </Grid>
+      {props.mode === "create" && (
+        <>
+          <Grid size={6}>
+            <TextField select fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.fromStop")} value={draft.fromStopId} onChange={(event) => patch({ fromStopId: event.target.value })}>
+              {props.stops.map((stop) => <MenuItem key={stop.id} value={stop.id}>{stop.name}</MenuItem>)}
+            </TextField>
+          </Grid>
+          <Grid size={6}>
+            <TextField select fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.toStop")} value={draft.toStopId} onChange={(event) => patch({ toStopId: event.target.value })}>
+              {props.stops.map((stop) => <MenuItem key={stop.id} value={stop.id}>{stop.name}</MenuItem>)}
+            </TextField>
+          </Grid>
+        </>
+      )}
+      <Grid size={12}><Typography variant="subtitle2">{fromStop.name} → {toStop.name}</Typography></Grid>
+      {props.mode === "edit" && <Grid size={12}><WarningList warnings={warningsFor(props.warnings, { legId: props.leg.id })} /></Grid>}
       <Grid size={12} container spacing={0.5} role="group" aria-label={t("travelPlanner:fields.mode")}>
         {TRANSPORT_MODES.map((mode) => (
           <Grid key={mode}>
             <Tooltip title={t(`travelPlanner:modes.${mode}`)}>
-              <ToggleButton size="small" value={mode} selected={draft.mode === mode} aria-label={t(`travelPlanner:modes.${mode}`)} aria-pressed={draft.mode === mode} onChange={() => patch({ mode })}>
+              <ToggleButton size="small" disabled={fieldsDisabled} value={mode} selected={draft.mode === mode} aria-label={t(`travelPlanner:modes.${mode}`)} aria-pressed={draft.mode === mode} onChange={() => patch({ mode })}>
                 <TransportModeIcon mode={mode} fontSize="small" />
               </ToggleButton>
             </Tooltip>
@@ -75,57 +98,59 @@ export const LegEditor = ({ leg, fromStop, toStop, warnings, busy, onSave, onRem
         ))}
       </Grid>
       <Grid size={6}>
-        <ZonedDateTimeField label={t("travelPlanner:fields.departAt")} value={draft.departAt} timeZoneId={fromStop.timeZoneId} onChange={(iso) => patch({ departAt: iso })} />
+        <ZonedDateTimeField label={t("travelPlanner:fields.departAt")} value={draft.departAt} timeZoneId={fromStop.timeZoneId} disabled={fieldsDisabled} onChange={(iso) => patch({ departAt: iso })} />
       </Grid>
       <Grid size={6}>
-        <ZonedDateTimeField label={t("travelPlanner:fields.arriveAt")} value={draft.arriveAt} timeZoneId={toStop.timeZoneId} onChange={(iso) => patch({ arriveAt: iso })} />
+        <ZonedDateTimeField label={t("travelPlanner:fields.arriveAt")} value={draft.arriveAt} timeZoneId={toStop.timeZoneId} disabled={fieldsDisabled} onChange={(iso) => patch({ arriveAt: iso })} />
       </Grid>
       <Grid size={6}>
-        <TextField fullWidth size="small" label={t("travelPlanner:fields.carrier")} value={draft.carrier ?? ""} onChange={(event) => patch({ carrier: event.target.value })} />
+        <TextField fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.carrier")} value={draft.carrier ?? ""} onChange={(event) => patch({ carrier: event.target.value })} />
       </Grid>
       <Grid size={6}>
-        <TextField fullWidth size="small" label={t("travelPlanner:fields.number")} value={draft.number ?? ""} onChange={(event) => patch({ number: event.target.value })} />
+        <TextField fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.number")} value={draft.number ?? ""} onChange={(event) => patch({ number: event.target.value })} />
       </Grid>
       <Grid size={6}>
-        <TextField fullWidth size="small" label={t("travelPlanner:fields.bookingRef")} value={draft.bookingRef ?? ""} onChange={(event) => patch({ bookingRef: event.target.value })} />
+        <TextField fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.bookingRef")} value={draft.bookingRef ?? ""} onChange={(event) => patch({ bookingRef: event.target.value })} />
       </Grid>
       <Grid size={6}>
-        <TextField fullWidth size="small" type="url" label={t("travelPlanner:fields.bookingUrl")} value={draft.bookingUrl ?? ""} onChange={(event) => patch({ bookingUrl: event.target.value })} />
+        <TextField fullWidth size="small" disabled={fieldsDisabled} type="url" label={t("travelPlanner:fields.bookingUrl")} value={draft.bookingUrl ?? ""} onChange={(event) => patch({ bookingUrl: event.target.value })} />
       </Grid>
       <Grid size={4}>
-        <TextField fullWidth size="small" type="number" label={t("travelPlanner:fields.cost")} value={costText} slotProps={{ htmlInput: { min: 0, step: "any" } }}
+        <TextField fullWidth size="small" disabled={fieldsDisabled} type="number" label={t("travelPlanner:fields.cost")} value={costText} slotProps={{ htmlInput: { min: 0, step: "any" } }}
           onChange={(event) => patch({ costAmount: event.target.value === "" ? null : Number(event.target.value) })} />
       </Grid>
       <Grid size={4}>
-        <TextField fullWidth size="small" label={t("travelPlanner:fields.currency")} value={draft.currencyCode ?? ""} slotProps={{ htmlInput: { maxLength: 3 } }}
+        <TextField fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.currency")} value={draft.currencyCode ?? ""} slotProps={{ htmlInput: { maxLength: 3 } }}
           onChange={(event) => patch({ currencyCode: event.target.value.toUpperCase() })} />
       </Grid>
       <Grid size={4}>
-        <TextField select fullWidth size="small" label={t("travelPlanner:fields.status")} value={draft.status} onChange={(event) => patch({ status: event.target.value as LegStatus })}>
+        <TextField select fullWidth size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.status")} value={draft.status} onChange={(event) => patch({ status: event.target.value as LegStatus })}>
           {LEG_STATUSES.map((status) => <MenuItem key={status} value={status}>{t(`travelPlanner:legStatuses.${status}`)}</MenuItem>)}
         </TextField>
       </Grid>
       <Grid size={12}>
-        <TextField fullWidth multiline minRows={2} size="small" label={t("travelPlanner:fields.notes")} value={draft.notes ?? ""} onChange={(event) => patch({ notes: event.target.value })} />
+        <TextField fullWidth multiline minRows={2} size="small" disabled={fieldsDisabled} label={t("travelPlanner:fields.notes")} value={draft.notes ?? ""} onChange={(event) => patch({ notes: event.target.value })} />
       </Grid>
-      <Grid size={12}>
-        <Typography variant="caption" color="text.secondary">
-          {t("travelPlanner:legs.routeInfo", {
-            source: leg.routeSource,
-            distance: leg.distanceMeters ? Math.round(leg.distanceMeters / 1000) : "-",
-            minutes: leg.durationSeconds ? Math.round(leg.durationSeconds / 60) : "-",
-          })}
-        </Typography>
-      </Grid>
-      <Grid size={12} container spacing={1} sx={{ justifyContent: "space-between" }}>
-        <Grid container spacing={1}>
-          <Grid><Button color="error" disabled={busy} onClick={onRemove}>{t("travelPlanner:actions.delete")}</Button></Grid>
-          <Grid><Button disabled={busy} onClick={onComputeRoute}>{t("travelPlanner:legs.computeRoute")}</Button></Grid>
-        </Grid>
-        <Grid container spacing={1}>
-          <Grid><Button onClick={onClose}>{t("travelPlanner:actions.close")}</Button></Grid>
-          <Grid><Button type="submit" variant="contained" disabled={busy}>{t("travelPlanner:actions.save")}</Button></Grid>
-        </Grid>
+      {props.mode === "edit" && !props.readOnly && (
+        <>
+          <Grid size={12}>
+            <Typography variant="caption" color="text.secondary">
+              {t("travelPlanner:legs.routeInfo", {
+                source: props.leg.routeSource,
+                distance: props.leg.distanceMeters ? Math.round(props.leg.distanceMeters / 1000) : "-",
+                minutes: props.leg.durationSeconds ? Math.round(props.leg.durationSeconds / 60) : "-",
+              })}
+            </Typography>
+          </Grid>
+          <Grid size={12} container spacing={1}>
+            <Grid><Button color="error" disabled={props.busy} onClick={props.onRemove}>{t("travelPlanner:actions.delete")}</Button></Grid>
+            <Grid><Button disabled={props.busy} onClick={props.onComputeRoute}>{t("travelPlanner:legs.computeRoute")}</Button></Grid>
+          </Grid>
+        </>
+      )}
+      <Grid size={12} container spacing={1} sx={{ justifyContent: "end" }}>
+        <Grid><Button disabled={props.busy} onClick={props.onClose}>{t(props.mode === "create" ? "travelPlanner:actions.discard" : "travelPlanner:actions.close")}</Button></Grid>
+        {!props.readOnly && <Grid><Button type="submit" variant="contained" disabled={fieldsDisabled || (props.mode === "create" && draft.fromStopId === draft.toStopId)}>{t(props.mode === "create" ? "travelPlanner:actions.saveDraft" : "travelPlanner:actions.save")}</Button></Grid>}
       </Grid>
     </Grid>
   );

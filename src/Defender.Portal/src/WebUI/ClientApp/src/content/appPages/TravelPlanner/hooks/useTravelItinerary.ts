@@ -10,7 +10,7 @@ import {
 } from "src/api/travelItinerary";
 import { defaultLegMode } from "../defaultLegMode";
 
-export type PlannerErrorKind = "load" | "conflict" | "stopHasLegs" | "failed";
+export type PlannerErrorKind = "load" | "conflict" | "stopHasLegs" | "failed" | "linkFailed";
 
 export interface PlannerError {
   kind: PlannerErrorKind;
@@ -59,10 +59,10 @@ export const useTravelItinerary = (eventId: string) => {
     void reload();
   }, [reload]);
 
-  const mutate = useCallback(async (operation: (current: TravelItinerary) => Promise<TravelItinerary>) => {
+  const mutate = useCallback(async (operation: (current: TravelItinerary) => Promise<TravelItinerary>, manageBusy = true) => {
     const current = itineraryRef.current;
     if (!current) return null;
-    setBusy(true);
+    if (manageBusy) setBusy(true);
     try {
       const next = apply(await operation(current));
       setError(null);
@@ -79,7 +79,7 @@ export const useTravelItinerary = (eventId: string) => {
       }
       return null;
     } finally {
-      setBusy(false);
+      if (manageBusy) setBusy(false);
     }
   }, [apply, eventId]);
 
@@ -89,16 +89,25 @@ export const useTravelItinerary = (eventId: string) => {
   const addStop = useCallback(async (stop: ItineraryStopInput, linkToPrevious = true) => {
     const before = itineraryRef.current;
     const previous = before ? [...before.stops].sort((a, b) => a.order - b.order).at(-1) : undefined;
-    const added = await mutate((current) => api.addStop(eventId, current.version, stop, u()));
-    if (!added || !before || !linkToPrevious || !previous) return added;
-    const created = added.stops.find((candidate) => !before.stops.some((existing) => existing.id === candidate.id));
-    if (!created) return added;
-    return mutate((current) => api.addLeg(eventId, current.version, {
-      fromStopId: previous.id,
-      toStopId: created.id,
-      mode: defaultLegMode(previous.kind, created.kind),
-      status: "Idea",
-    }, u()));
+    setBusy(true);
+    try {
+      const added = await mutate((current) => api.addStop(eventId, current.version, stop, u()), false);
+      if (!added || !before || !linkToPrevious || !previous) return added;
+      const created = added.stops.find((candidate) => !before.stops.some((existing) => existing.id === candidate.id));
+      if (!created) return added;
+      const linked = await mutate((current) => api.addLeg(eventId, current.version, {
+        fromStopId: previous.id,
+        toStopId: created.id,
+        mode: defaultLegMode(previous.kind, created.kind),
+        status: "Idea",
+      }, u()), false);
+      if (linked) return linked;
+
+      setError((current) => current?.kind === "conflict" ? current : { kind: "linkFailed" });
+      return itineraryRef.current ?? added;
+    } finally {
+      setBusy(false);
+    }
   }, [api, eventId, mutate]);
 
   return {

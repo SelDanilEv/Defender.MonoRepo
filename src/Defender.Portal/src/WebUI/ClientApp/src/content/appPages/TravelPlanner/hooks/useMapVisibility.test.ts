@@ -5,6 +5,10 @@ describe("useMapVisibility", () => {
   beforeEach(() => window.localStorage.clear());
   afterEach(() => vi.restoreAllMocks());
 
+  test("useMapVisibility_WhenNothingStored_DefaultsMapVisible", () => {
+    expect(renderHook(() => useMapVisibility()).result.current.mapVisible).toBe(true);
+  });
+
   test("useMapVisibility_WhenNothingStored_UsesTheDefault", () => {
     expect(renderHook(() => useMapVisibility(true)).result.current.mapVisible).toBe(true);
     expect(renderHook(() => useMapVisibility(false)).result.current.mapVisible).toBe(false);

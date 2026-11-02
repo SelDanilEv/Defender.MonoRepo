@@ -53,6 +53,7 @@ export const GeoSearchBox = ({ search, onSelect, disabled }: GeoSearchBoxProps) 
 
   return (
     <Autocomplete<GeoSearchResult>
+      fullWidth
       disabled={disabled}
       options={options}
       loading={loading}
@@ -66,7 +67,7 @@ export const GeoSearchBox = ({ search, onSelect, disabled }: GeoSearchBoxProps) 
       noOptionsText={failed ? t("travelPlanner:search.failed") : t("travelPlanner:search.noResults")}
       loadingText={t("travelPlanner:search.loading")}
       renderInput={(params) => (
-        <TextField {...params} size="small" label={t("travelPlanner:search.label")} placeholder={t("travelPlanner:search.placeholder")} />
+        <TextField {...params} fullWidth size="small" label={t("travelPlanner:search.label")} placeholder={t("travelPlanner:search.placeholder")} />
       )}
     />
   );

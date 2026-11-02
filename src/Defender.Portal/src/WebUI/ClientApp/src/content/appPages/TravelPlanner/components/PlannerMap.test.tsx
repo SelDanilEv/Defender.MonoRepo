@@ -1,4 +1,4 @@
-import { render, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import type { PlannerSelection } from "../selection";
 import "src/localization/i18n";
 import ThemeProvider from "src/theme/ThemeProvider";
@@ -13,10 +13,13 @@ vi.mock("@vis.gl/react-maplibre", async () => {
   return {
     Map: React.forwardRef<unknown, Record<string, unknown>>((props, ref) => {
       React.useImperativeHandle(ref, () => mapCamera);
-      return React.createElement("div", { "data-testid": "mock-map" }, props.children as React.ReactNode);
+      return React.createElement("div", {
+        "data-testid": "mock-map",
+        onClick: () => (props.onClick as ((event: unknown) => void) | undefined)?.({ lngLat: { lat: 41.7, lng: 44.8 }, features: [] }),
+      }, props.children as React.ReactNode);
     }),
     Layer: (props: Record<string, unknown>) => { mapLayers.push(props); return null; },
-    Marker: () => null,
+    Marker: ({ children }: { children?: React.ReactNode }) => React.createElement("div", { "data-testid": "mock-marker" }, children),
     NavigationControl: () => null,
     Source: ({ children }: { children?: React.ReactNode }) => children ?? null,
   };
@@ -33,8 +36,11 @@ const propsFor = (selection: PlannerSelection | null) => ({
   itinerary: exampleItinerary,
   selection,
   pickMode: null,
+  draft: null,
+  connectingFromStopId: null,
   onPick: vi.fn(),
   onSelect: vi.fn(),
+  onConnectStop: vi.fn(),
 });
 
 const renderPlannerMap = (selection: PlannerSelection | null, visible = true) => render(
@@ -113,5 +119,79 @@ describe("PlannerMap", () => {
     expect(offsetOf("legs-outbound")).toBe(4);
     expect(offsetOf("legs-return")).toBe(4);
     expect(offsetOf("legs-local")).toBe(0);
+  });
+
+  test("PlannerMap_WhenMapClickedInPickMode_ReportsClickedCoordinates", () => {
+    const props = { ...propsFor(null), pickMode: "stop" as const };
+    render(<ThemeProvider><PlannerMap {...props} /></ThemeProvider>);
+
+    fireEvent.click(screen.getByTestId("mock-map"));
+
+    expect(props.onPick).toHaveBeenCalledWith({ lat: 41.7, lng: 44.8 });
+  });
+
+  test("PlannerMap_WhenStopMarkerReceivesEnter_ReportsKeyboardSelection", () => {
+    const props = propsFor(null);
+    render(<ThemeProvider><PlannerMap {...props} /></ThemeProvider>);
+    const stop = exampleItinerary.stops[0];
+    const marker = screen.getByRole("button", { name: stop.name });
+
+    fireEvent.keyDown(marker, { key: "Enter" });
+
+    expect(props.onSelect).toHaveBeenCalledWith({ type: "stop", id: stop.id });
+  });
+
+  test("PlannerMap_WhenConnectMarkerReceivesSpace_ReportsEndpointSelection", () => {
+    const props = propsFor(null);
+    const onConnectStop = vi.fn();
+    const connectProps = { ...props, pickMode: "connect", onConnectStop } as unknown as React.ComponentProps<typeof PlannerMap>;
+    render(<ThemeProvider><PlannerMap {...connectProps} /></ThemeProvider>);
+    const stop = exampleItinerary.stops[0];
+
+    fireEvent.keyDown(screen.getByRole("button", { name: stop.name }), { key: " " });
+
+    expect(onConnectStop).toHaveBeenCalledWith(stop.id);
+    expect(props.onSelect).not.toHaveBeenCalled();
+  });
+
+  test("PlannerMap_WhenDraftChanges_ShowsPreviewMarker", () => {
+    const props = propsFor(null);
+    const draft = { type: "stop", name: "New stop", location: { lat: 41.7, lng: 44.8 } };
+    const previewProps = { ...props, draft } as unknown as React.ComponentProps<typeof PlannerMap>;
+    render(<ThemeProvider><PlannerMap {...previewProps} /></ThemeProvider>);
+
+    expect(screen.getByRole("img", { name: "New stop" })).toBeTruthy();
+  });
+
+  test("PlannerMap_WhenLegDraftIsProvided_RendersDirectLinePreview", () => {
+    const props = propsFor(null);
+    const draft = {
+      type: "leg",
+      from: exampleItinerary.stops[1].location,
+      to: exampleItinerary.stops[2].location,
+    };
+    const previewProps = { ...props, draft } as unknown as React.ComponentProps<typeof PlannerMap>;
+    render(<ThemeProvider><PlannerMap {...previewProps} /></ThemeProvider>);
+
+    expect(mapLayers.some((layer) => layer.id === "draft-leg-line")).toBe(true);
+  });
+
+  test("PlannerMap_WhenReducedMotionIsEnabled_FocusesSelectedStopWithoutAnimation", () => {
+    const originalMatchMedia = window.matchMedia;
+    window.matchMedia = ((query: string) => ({
+      matches: query.includes("prefers-reduced-motion"),
+      media: query,
+      addEventListener: vi.fn(),
+      removeEventListener: vi.fn(),
+      addListener: vi.fn(),
+      removeListener: vi.fn(),
+      dispatchEvent: vi.fn(),
+      onchange: null,
+    })) as unknown as typeof window.matchMedia;
+
+    renderPlannerMap({ type: "stop", id: exampleItinerary.stops[0].id });
+
+    expect(mapCamera.flyTo).toHaveBeenCalledWith(expect.objectContaining({ duration: 0 }));
+    window.matchMedia = originalMatchMedia;
   });
 });

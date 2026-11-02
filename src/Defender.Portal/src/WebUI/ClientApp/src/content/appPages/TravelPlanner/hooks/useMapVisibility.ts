@@ -19,7 +19,7 @@ const storeMapVisibility = (visible: boolean) => {
   }
 };
 
-export const useMapVisibility = (defaultVisible: boolean) => {
+export const useMapVisibility = (defaultVisible = true) => {
   const [mapVisible, setMapVisible] = useState<boolean>(() => readStoredMapVisibility() ?? defaultVisible);
 
   const toggleMap = useCallback(() => {

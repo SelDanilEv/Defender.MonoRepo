@@ -28,13 +28,14 @@ export interface StopListProps {
   warnings: ItineraryWarning[];
   selection: PlannerSelection | null;
   directions?: Record<string, LegDirection>;
+  canEdit?: boolean;
   disabled?: boolean;
   onSelect: (selection: PlannerSelection) => void;
   onReorder: (stopIds: string[]) => void;
   onRemoveStop: (stopId: string) => void;
 }
 
-export const StopList = ({ stops, legs, warnings, selection, directions = {}, disabled, onSelect, onReorder, onRemoveStop }: StopListProps) => {
+export const StopList = ({ stops, legs, warnings, selection, directions = {}, canEdit = true, disabled, onSelect, onReorder, onRemoveStop }: StopListProps) => {
   const { t } = useTranslation();
   const theme = useTheme();
   const [draggedId, setDraggedId] = useState<string | null>(null);
@@ -68,13 +69,13 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, di
                 opacity: draggedId === stop.id ? 0.5 : 1,
               })}
             >
-              <Grid><DragIndicatorIcon fontSize="small" color="disabled" /></Grid>
+              {canEdit && <Grid><DragIndicatorIcon fontSize="small" color="disabled" /></Grid>}
               <Grid><Chip size="small" color="primary" label={index + 1} /></Grid>
               <Grid size="grow" onClick={() => onSelect({ type: "stop", id: stop.id })} sx={{ cursor: "pointer", minWidth: 0 }}>
                 <Typography variant="body2" noWrap>{stop.name}</Typography>
                 <MutedText>{t(`travelPlanner:stopKinds.${stop.kind}`)}</MutedText>
               </Grid>
-              <Grid>
+              {canEdit && <Grid>
                 <Tooltip title={t("travelPlanner:stops.remove")}>
                   <span>
                     <IconButton size="small" disabled={disabled} aria-label={t("travelPlanner:stops.removeNamed", { name: stop.name })} onClick={() => onRemoveStop(stop.id)}>
@@ -82,7 +83,7 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, di
                     </IconButton>
                   </span>
                 </Tooltip>
-              </Grid>
+              </Grid>}
             </Grid>
             {stopWarnings.length > 0 && <WarningList warnings={stopWarnings} />}
             {outgoing.length > 0 && (

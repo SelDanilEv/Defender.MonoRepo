@@ -4,6 +4,7 @@ import "src/localization/i18n";
 import ThemeProvider from "src/theme/ThemeProvider";
 import { exampleItinerary } from "../mocks/exampleItinerary";
 import { TravelTimeline } from "./TravelTimeline";
+import type { PlannerSelection } from "../selection";
 
 const warsaw: ItineraryStop = {
   id: "warsaw-city",
@@ -88,9 +89,9 @@ const itinerary: TravelItinerary = {
   },
 };
 
-const renderTimeline = (value: TravelItinerary = itinerary, onSelect = vi.fn()) => render(
+const renderTimeline = (value: TravelItinerary = itinerary, onSelect = vi.fn(), selection: PlannerSelection | null = null) => render(
   <ThemeProvider>
-    <TravelTimeline itinerary={value} onSelect={onSelect} />
+    <TravelTimeline itinerary={value} onSelect={onSelect} selection={selection} />
   </ThemeProvider>,
 );
 
@@ -143,6 +144,104 @@ describe("TravelTimeline", () => {
     expect(screen.getByText("Transfer buffer is too short").closest('[role="alert"]')?.className).toContain("MuiAlert-colorError");
   });
 
+  test("render_WhenLocalDayGroupsDifferFromInstants_SortsCardsAndNowByInstant", () => {
+    const tokyoEarly: ItineraryStop = { ...warsaw, id: "tokyo-early", name: "Tokyo early", timeZoneId: "Asia/Tokyo" };
+    const tbilisiMiddle: ItineraryStop = { ...tbilisi, id: "tbilisi-middle", name: "Tbilisi middle" };
+    const tokyoLate: ItineraryStop = { ...warsaw, id: "tokyo-late", name: "Tokyo late", timeZoneId: "Asia/Tokyo" };
+    const crossZoneItinerary: TravelItinerary = {
+      ...itinerary,
+      defaultTimeZoneId: "Asia/Tokyo",
+      stops: [tokyoEarly, tbilisiMiddle, tokyoLate],
+      legs: [],
+      timeline: [
+        { kind: "Stay", start: "2026-12-10T08:00:00+09:00", end: "2026-12-10T08:15:00+09:00", stopId: tokyoEarly.id, timeZoneId: "Asia/Tokyo" },
+        { kind: "Stay", start: "2026-12-10T03:45:00+04:00", end: "2026-12-10T04:00:00+04:00", stopId: tbilisiMiddle.id, timeZoneId: "Asia/Tbilisi" },
+        { kind: "Stay", start: "2026-12-10T09:00:00+09:00", end: "2026-12-10T09:15:00+09:00", stopId: tokyoLate.id, timeZoneId: "Asia/Tokyo" },
+      ],
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-09T23:50:00Z"));
+    renderTimeline(crossZoneItinerary);
+
+    const rail = screen.getByTestId("timeline-rail");
+    const items = Array.from(rail.querySelectorAll<HTMLElement>("[data-testid^='timeline-entry-stay-'], [data-testid='timeline-now-marker']"));
+    const cards = screen.getAllByTestId(/^timeline-entry-stay-/);
+
+    expect(cards.map((card) => card.getAttribute("data-testid"))).toEqual([
+      "timeline-entry-stay-0", "timeline-entry-stay-1", "timeline-entry-stay-2",
+    ]);
+    expect(cards.map((card) => card.textContent?.match(/Tokyo early|Tbilisi middle|Tokyo late/)?.[0]))
+      .toEqual(["Tokyo early", "Tbilisi middle", "Tokyo late"]);
+    expect(cards[0].textContent).toContain("Asia/Tokyo");
+    expect(cards[0].textContent).toContain("08:00");
+    expect(cards[1].textContent).toContain("Asia/Tbilisi");
+    expect(cards[1].textContent).toContain("03:45");
+    expect(items.map((item) => item.getAttribute("data-testid"))).toEqual([
+      "timeline-entry-stay-0", "timeline-now-marker", "timeline-entry-stay-1", "timeline-entry-stay-2",
+    ]);
+  });
+
+  test("render_WhenTimelineRailIsScrollable_ExposesKeyboardAndButtonNavigation", () => {
+    renderTimeline();
+    const rail = screen.getByRole("region", { name: "Trip timeline" });
+    Object.defineProperty(rail, "clientWidth", { configurable: true, value: 120 });
+    Object.defineProperty(rail, "scrollWidth", { configurable: true, value: 600 });
+
+    expect(rail.tabIndex).toBe(0);
+    fireEvent.click(screen.getByRole("button", { name: "Scroll timeline right" }));
+    expect(rail.scrollLeft).toBe(120);
+    fireEvent.click(screen.getByRole("button", { name: "Scroll timeline left" }));
+    expect(rail.scrollLeft).toBe(0);
+  });
+
+  test("render_WhenOneActiveEntryAndNowArePresent_ExposesNavigationControls", () => {
+    const singleEntryItinerary: TravelItinerary = {
+      ...itinerary,
+      legs: [],
+      timeline: [{ kind: "Stay", start: "2026-12-10T09:00:00+01:00", end: "2026-12-10T11:00:00+01:00", stopId: warsaw.id }],
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-10T09:30:00+01:00"));
+    renderTimeline(singleEntryItinerary);
+
+    expect(screen.getByTestId("timeline-now-marker")).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Scroll timeline left" })).toBeTruthy();
+    expect(screen.getByRole("button", { name: "Scroll timeline right" })).toBeTruthy();
+  });
+
+  test("render_WhenNowSharesRailWithEntry_UsesThemeSpacingMinimumWidthForBothCards", () => {
+    const singleEntryItinerary: TravelItinerary = {
+      ...itinerary,
+      legs: [],
+      timeline: [{ kind: "Stay", start: "2026-12-10T09:00:00+01:00", end: "2026-12-10T11:00:00+01:00", stopId: warsaw.id }],
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-12-10T09:30:00+01:00"));
+    renderTimeline(singleEntryItinerary);
+
+    const wrappers = [
+      screen.getByTestId("timeline-entry-stay-0").parentElement,
+      screen.getByTestId("timeline-now-marker").parentElement,
+    ];
+
+    expect(wrappers.map((wrapper) => window.getComputedStyle(wrapper!).minWidth)).toEqual(["256px", "256px"]);
+  });
+
+  test("render_WhenOnlyOneTimelineItemIsPresent_HidesNavigationControls", () => {
+    const singleEntryItinerary: TravelItinerary = {
+      ...itinerary,
+      legs: [],
+      timeline: [{ kind: "Stay", start: "2026-12-10T09:00:00+01:00", end: "2026-12-10T11:00:00+01:00", stopId: warsaw.id }],
+    };
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-02T09:30:00+01:00"));
+    renderTimeline(singleEntryItinerary);
+
+    expect(screen.queryByTestId("timeline-now-marker")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Scroll timeline left" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Scroll timeline right" })).toBeNull();
+  });
+
   test("render_WhenMounted_DoesNotForwardLayoutPropsToDom", () => {
     const error = vi.spyOn(console, "error").mockImplementation(() => undefined);
     try {
@@ -168,6 +267,7 @@ describe("TravelTimeline", () => {
 
   test("render_WhenTotalsHaveCitiesStopsTransitAndCosts_ShowsEachWithoutCurrencyConversion", () => {
     renderTimeline();
+    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
     const totals = screen.getByTestId("timeline-totals");
 
     expect(totals.textContent).toContain("Warsaw");
@@ -193,6 +293,7 @@ describe("TravelTimeline", () => {
         { ...flight, id: "pln-flight", costAmount: 249.9, currencyCode: "PLN" },
       ],
     });
+    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
     const totalsText = screen.getByTestId("timeline-totals").textContent?.replace(/\u00a0/g, " ") ?? "";
 
     expect(totalsText).toContain("Flight: KWD 1.234");
@@ -216,6 +317,31 @@ describe("TravelTimeline", () => {
     fireEvent.click(screen.getByRole("button", { name: "Select travel to Tbilisi" }));
 
     expect(onSelect).toHaveBeenCalledWith({ type: "leg", id: flight.id });
+  });
+
+  test("selectGap_WhenNativeButtonIsFocusedAndActivated_ReportsNearestStopAndSelectedState", () => {
+    const onSelect = vi.fn();
+    renderTimeline(itinerary, onSelect, { type: "stop", id: warsaw.id });
+    const gap = screen.getByRole("button", { name: "Select nearest stop: Warsaw" });
+
+    expect(gap.tagName).toBe("BUTTON");
+    expect(gap.tabIndex).toBe(0);
+    expect(gap.getAttribute("aria-pressed")).toBe("true");
+    gap.focus();
+    fireEvent.click(gap);
+
+    expect(document.activeElement).toBe(gap);
+    expect(onSelect).toHaveBeenCalledWith({ type: "stop", id: warsaw.id });
+  });
+
+  test("render_WhenTotalsAreIncluded_StartsCollapsedAndExpandsOnRequest", () => {
+    renderTimeline();
+    const summary = screen.getByRole("button", { name: "Trip totals" });
+
+    expect(summary.getAttribute("aria-expanded")).toBe("false");
+    expect(screen.queryByTestId("timeline-totals")).toBeNull();
+    fireEvent.click(summary);
+    expect(screen.getByTestId("timeline-totals")).toBeTruthy();
   });
 
   test("render_WhenTimelineIsEmpty_ShowsEmptyState", () => {

@@ -1,11 +1,17 @@
 import { useCallback, useRef, useState } from "react";
-import { Alert, Box, Button, CircularProgress, Paper, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, CircularProgress, Paper, ToggleButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
+import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
+import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
+import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
 import PlaceIcon from "@mui/icons-material/Place";
+import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
 import StarIcon from "@mui/icons-material/Star";
 import { useTranslation } from "react-i18next";
+import { useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router";
-import { GeoPoint, GeoSearchResult, ItineraryPlaceInput, ItineraryStopInput, travelGeoApi } from "src/api/travelItinerary";
+import { travelGeoApi } from "src/api/travelItinerary";
+import type { GeoPoint, GeoSearchResult, ItineraryStop } from "src/api/travelItinerary";
 import { EditorDrawer } from "./components/EditorDrawer";
 import { GeoSearchBox } from "./components/GeoSearchBox";
 import { LegEditor } from "./components/LegEditor";
@@ -13,46 +19,23 @@ import { PlaceEditor } from "./components/PlaceEditor";
 import { PlannerHeader } from "./components/PlannerHeader";
 import { PlannerMap } from "./components/PlannerMap";
 import { PlannerPanels } from "./components/PlannerPanels";
+import { PlannerDraftEditor } from "./components/PlannerDraftEditor";
 import { StopEditor } from "./components/StopEditor";
 import { StopList } from "./components/StopList";
 import { WarningList } from "./components/WarningList";
 import { useMapVisibility } from "./hooks/useMapVisibility";
+import { usePlannerDrafts } from "./hooks/usePlannerDrafts";
 import { useTravelItinerary } from "./hooks/useTravelItinerary";
+import type { RootState } from "src/state/store";
 import { classifyLegDirections } from "./legDirection";
-import type { PickMode, PlannerSelection } from "./selection";
+import type { PickMode, PlannerDraft, PlannerSelection } from "./selection";
 import { TravelTimeline } from "./timeline/TravelTimeline";
 import { formatTripDateRange, getTripDateRange } from "./tripDates";
 
 const MOBILE_MAP_HEIGHT = 320;
 const HEADER_HEIGHT = 64;
 const ROW_SPACING = 1.5;
-
-const coordinateLabel = (point: GeoPoint) => `${point.lat.toFixed(4)}, ${point.lng.toFixed(4)}`;
-
-const stopInputFromResult = (result: GeoSearchResult): ItineraryStopInput => ({
-  name: result.name,
-  kind: result.suggestedKind,
-  location: result.location,
-  address: result.label ?? null,
-  timeZoneId: result.timeZoneId ?? null,
-  arriveAt: null,
-  departAt: null,
-  notes: null,
-  hotelRef: null,
-});
-
-const placeInputFromResult = (result: GeoSearchResult | null, point: GeoPoint): ItineraryPlaceInput => ({
-  name: result?.name ?? coordinateLabel(point),
-  location: point,
-  category: null,
-  nearStopId: null,
-  plannedStart: null,
-  plannedDurationMinutes: null,
-  isMustVisit: false,
-  isVisited: false,
-  url: null,
-  notes: null,
-});
+const EMPTY_STOPS: ItineraryStop[] = [];
 
 export default function TravelPlannerPage() {
   const { t, i18n } = useTranslation();
@@ -61,38 +44,53 @@ export default function TravelPlannerPage() {
   const { eventId = "" } = useParams();
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"), { noSsr: true });
-  const { mapVisible, toggleMap } = useMapVisibility(isDesktop);
+  const { mapVisible, toggleMap } = useMapVisibility();
   const planner = useTravelItinerary(eventId);
   const { itinerary } = planner;
+  const userId = useSelector((state: RootState) => state.session.user.id);
+  const isOwner = Boolean(itinerary && userId === itinerary.ownerUserId);
+  const drafts = usePlannerDrafts(itinerary?.stops ?? EMPTY_STOPS);
+  const { draft, mapDraft, connectingFromStopId } = drafts;
   const [selection, setSelection] = useState<PlannerSelection | null>(null);
   const [requestedPickMode, setPickMode] = useState<PickMode>(null);
-  const pickMode = mapVisible ? requestedPickMode : null;
+  const pickMode = isOwner && mapVisible && !draft && !planner.busy ? requestedPickMode : null;
   const pendingRemoveStopId = useRef<string | null>(null);
 
   const searchGeo = useCallback(
     (query: string, signal: AbortSignal) => travelGeoApi.search(query, { limit: 5, lang: i18n.language, autocomplete: true, signal }),
     [i18n.language]);
 
-  const reverseLookup = async (point: GeoPoint): Promise<GeoSearchResult | null> => {
-    try {
-      return await travelGeoApi.reverse(point);
-    } catch {
-      return null;
+  const handlePick = (point: GeoPoint) => {
+    if (!isOwner) return;
+    setSelection(null);
+    void drafts.pickLocation(point, pickMode);
+  };
+  const handlePickModeChange = (mode: PickMode) => {
+    if (!isOwner) return;
+    drafts.cancelPendingPick();
+    setPickMode(mode);
+    if (mode) setSelection(null);
+  };
+  const handleSearchSelect = (result: GeoSearchResult) => {
+    if (!isOwner) return;
+    drafts.selectSearchResult(result, requestedPickMode === "place" ? "place" : "stop");
+    setSelection(null);
+    setPickMode(null);
+  };
+  const handleConnectStop = (stopId: string) => {
+    if (!isOwner || !itinerary) return;
+    if (drafts.connectStop(stopId, pickMode, itinerary.stops)) {
+      setSelection(null);
+      setPickMode(null);
     }
   };
-
-  const handlePick = async (point: GeoPoint) => {
-    const result = await reverseLookup(point);
-    if (pickMode === "place") {
-      await planner.addPlace(placeInputFromResult(result, point));
-      return;
-    }
-    await planner.addStop(result
-      ? { ...stopInputFromResult(result), location: point }
-      : { ...stopInputFromResult({ name: coordinateLabel(point), location: point, suggestedKind: "Place", source: "" }) });
+  const discardDraft = () => {
+    drafts.discardDraft();
+    setPickMode(null);
   };
 
   const handleRemoveStop = (stopId: string) => {
+    if (!isOwner) return;
     pendingRemoveStopId.current = stopId;
     void planner.removeStop(stopId, false);
   };
@@ -110,65 +108,111 @@ export default function TravelPlannerPage() {
     );
   }
 
+  const saveDraft = async (draftToSave: PlannerDraft | null = draft) => {
+    if (!isOwner || !draftToSave || planner.busy) return;
+
+    if (draftToSave.type === "stop") {
+      const saved = await planner.addStop(draftToSave.input, draftToSave.connectToPrevious);
+      if (!saved) return;
+      const created = saved.stops.find((stop) => !itinerary.stops.some((existing) => existing.id === stop.id));
+      if (!created) return;
+      drafts.discardDraft();
+      setPickMode(null);
+      setSelection({ type: "stop", id: created.id });
+      return;
+    }
+
+    if (draftToSave.type === "place") {
+      const saved = await planner.addPlace(draftToSave.input);
+      if (!saved) return;
+      const created = saved.places.find((place) => !itinerary.places.some((existing) => existing.id === place.id));
+      if (!created) return;
+      drafts.discardDraft();
+      setPickMode(null);
+      setSelection({ type: "place", id: created.id });
+      return;
+    }
+
+    const saved = await planner.addLeg(draftToSave.input);
+    if (!saved) return;
+    const created = saved.legs.find((leg) => !itinerary.legs.some((existing) => existing.id === leg.id));
+    if (!created) return;
+    drafts.discardDraft();
+    setPickMode(null);
+    setSelection({ type: "leg", id: created.id });
+  };
+
   const selectedStop = selection?.type === "stop" ? itinerary.stops.find((stop) => stop.id === selection.id) : undefined;
   const selectedLeg = selection?.type === "leg" ? itinerary.legs.find((leg) => leg.id === selection.id) : undefined;
   const selectedPlace = selection?.type === "place" ? itinerary.places.find((place) => place.id === selection.id) : undefined;
   const selectedLegFrom = selectedLeg ? itinerary.stops.find((stop) => stop.id === selectedLeg.fromStopId) : undefined;
   const selectedLegTo = selectedLeg ? itinerary.stops.find((stop) => stop.id === selectedLeg.toStopId) : undefined;
   const closeEditor = () => setSelection(null);
+  const selectSavedItem = (next: PlannerSelection) => {
+    if (draft) return;
+    setSelection(next);
+  };
   const unscopedWarnings = itinerary.warnings.filter((warning) => warning.stopIds.length === 0 && warning.legIds.length === 0);
   const directions = classifyLegDirections(itinerary);
   const tripRange = getTripDateRange(itinerary);
   const tripDates = tripRange
     ? formatTripDateRange(tripRange, i18n.language, itinerary.defaultTimeZoneId, (start, end) => t("travelPlanner:tripDates", { start, end }))
     : null;
-  const editorOpen = Boolean(selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace);
+  const editorOpen = Boolean(draft || selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace);
   const editorDrawerTopOffset = `calc(${theme.header.height} + ${theme.spacing(1)} + ${HEADER_HEIGHT}px + ${theme.spacing(ROW_SPACING)})`;
   const panelLayout = isDesktop && mapVisible ? "tabs" : "columns";
 
   const stopsPanel = (
-    <Grid container spacing={1.5}>
-      <Grid size={12}>
-        {itinerary.stops.length === 0
-          ? <Typography variant="body2" color="text.secondary">{t("travelPlanner:stops.empty")}</Typography>
-          : <StopList
-              stops={itinerary.stops}
-              legs={itinerary.legs}
-              warnings={itinerary.warnings}
-              selection={selection}
-              directions={directions}
-              disabled={planner.busy}
-              onSelect={setSelection}
-              onReorder={(stopIds) => void planner.reorderStops(stopIds)}
-              onRemoveStop={handleRemoveStop}
-            />}
-      </Grid>
-      {itinerary.places.length > 0 && (
-        <Grid size={12} container spacing={0.5}>
-          <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:places.title")}</Typography></Grid>
-          {itinerary.places.map((place) => (
-            <Grid key={place.id} size={12}>
-              <Button
-                size="small"
-                color={selection?.type === "place" && selection.id === place.id ? "primary" : "inherit"}
-                startIcon={place.isMustVisit ? <StarIcon fontSize="small" /> : <PlaceIcon fontSize="small" />}
-                onClick={() => setSelection({ type: "place", id: place.id })}
-                sx={{ textTransform: "none" }}
-              >
-                {place.name}
-              </Button>
+    <Accordion slotProps={{ transition: { unmountOnExit: true } }}>
+      <AccordionSummary id="travel-stops-header" aria-controls="travel-stops-content" expandIcon={<ExpandMoreIcon />}>
+        <Typography variant="subtitle1">{t("travelPlanner:stops.manage")}</Typography>
+      </AccordionSummary>
+      <AccordionDetails id="travel-stops-content">
+        <Grid container spacing={1.5}>
+          <Grid size={12}>
+            {itinerary.stops.length === 0
+              ? <Typography variant="body2" color="text.secondary">{t("travelPlanner:stops.empty")}</Typography>
+              : <StopList
+                  stops={itinerary.stops}
+                  legs={itinerary.legs}
+                  warnings={itinerary.warnings}
+                  selection={selection}
+                  directions={directions}
+                  canEdit={isOwner}
+                  disabled={planner.busy || !isOwner || draft?.type === "leg"}
+                  onSelect={selectSavedItem}
+                  onReorder={(stopIds) => void planner.reorderStops(stopIds)}
+                  onRemoveStop={handleRemoveStop}
+                />}
+          </Grid>
+          {itinerary.places.length > 0 && (
+            <Grid size={12} container spacing={0.5}>
+              <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:places.title")}</Typography></Grid>
+              {itinerary.places.map((place) => (
+                <Grid key={place.id} size={12}>
+                  <Button
+                    size="small"
+                    color={selection?.type === "place" && selection.id === place.id ? "primary" : "inherit"}
+                    startIcon={place.isMustVisit ? <StarIcon fontSize="small" /> : <PlaceIcon fontSize="small" />}
+                    onClick={() => selectSavedItem({ type: "place", id: place.id })}
+                    sx={{ textTransform: "none" }}
+                  >
+                    {place.name}
+                  </Button>
+                </Grid>
+              ))}
             </Grid>
-          ))}
+          )}
         </Grid>
-      )}
-    </Grid>
+      </AccordionDetails>
+    </Accordion>
   );
 
   const errorAlert = planner.error && planner.error.kind !== "load" && (
     <Alert
       severity={planner.error.kind === "stopHasLegs" ? "warning" : "error"}
       onClose={planner.dismissError}
-      action={planner.error.kind === "stopHasLegs" && pendingRemoveStopId.current ? (
+      action={isOwner && planner.error.kind === "stopHasLegs" && pendingRemoveStopId.current ? (
         <Button color="inherit" size="small" onClick={() => void planner.removeStop(pendingRemoveStopId.current!, true)}>
           {t("travelPlanner:errors.removeWithLegs")}
         </Button>
@@ -179,11 +223,35 @@ export default function TravelPlannerPage() {
   );
 
   const toolbar = (
-    <Grid container spacing={1}>
+    <Grid container spacing={1} sx={{ alignItems: "center" }}>
       {errorAlert && <Grid size={12}>{errorAlert}</Grid>}
-      <Grid size={12}>
-        <GeoSearchBox search={searchGeo} disabled={planner.busy} onSelect={(result) => void planner.addStop(stopInputFromResult(result))} />
-      </Grid>
+      {isOwner && (
+        <>
+          <Grid size={{ xs: 12, md: 5 }}>
+            <GeoSearchBox search={searchGeo} disabled={planner.busy || Boolean(draft)} onSelect={handleSearchSelect} />
+          </Grid>
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Grid container spacing={0.5} sx={{ alignItems: "center" }}>
+              <Grid>
+                <ToggleButton size="small" value="stop" selected={requestedPickMode === "stop"} aria-label={t("travelPlanner:actions.pickStop")} aria-pressed={requestedPickMode === "stop"} disabled={planner.busy || Boolean(draft)} onChange={() => handlePickModeChange(requestedPickMode === "stop" ? null : "stop")}>
+                  <AddLocationAltOutlinedIcon fontSize="small" sx={{ mr: 0.5 }} />{t("travelPlanner:actions.pickStop")}
+                </ToggleButton>
+              </Grid>
+              <Grid>
+                <ToggleButton size="small" value="place" selected={requestedPickMode === "place"} aria-label={t("travelPlanner:actions.pickPlace")} aria-pressed={requestedPickMode === "place"} disabled={planner.busy || Boolean(draft)} onChange={() => handlePickModeChange(requestedPickMode === "place" ? null : "place")}>
+                  <PlaceIcon fontSize="small" sx={{ mr: 0.5 }} />{t("travelPlanner:actions.pickPlace")}
+                </ToggleButton>
+              </Grid>
+              <Grid>
+                <Button size="small" variant={requestedPickMode === "connect" ? "contained" : "outlined"} startIcon={<AltRouteOutlinedIcon />} aria-pressed={requestedPickMode === "connect"} disabled={planner.busy || Boolean(draft) || itinerary.stops.length < 2} onClick={() => handlePickModeChange(requestedPickMode === "connect" ? null : "connect")}>
+                  {t("travelPlanner:actions.connectStops")}
+                </Button>
+              </Grid>
+              {pickMode && <Grid size={{ xs: 12, md: "auto" }}><Typography variant="caption" color="text.secondary">{t(pickMode === "connect" ? "travelPlanner:connectHint" : "travelPlanner:pickHint")}</Typography></Grid>}
+            </Grid>
+          </Grid>
+        </>
+      )}
       {unscopedWarnings.length > 0 && <Grid size={12}><WarningList warnings={unscopedWarnings} /></Grid>}
     </Grid>
   );
@@ -206,55 +274,74 @@ export default function TravelPlannerPage() {
           distanceKm={Math.round(itinerary.totals.totalDistanceMeters / 1000)}
           transitHours={Math.round(itinerary.totals.transitSeconds / 360) / 10}
           mapVisible={mapVisible}
-          pickMode={pickMode}
           onBack={() => navigate("/travel-calendar")}
           onToggleMap={toggleMap}
-          onPickModeChange={setPickMode}
         />
       </Grid>
 
-      <Grid size={12} sx={{ height: { md: `calc(100% - ${HEADER_HEIGHT}px - ${theme.spacing(ROW_SPACING)})` } }}>
-        <Grid container spacing={1.5} wrap={isDesktop ? "nowrap" : "wrap"} sx={{ height: { md: "100%" } }}>
-          <Grid size={{ xs: 12, md: mapVisible ? 5 : 12 }} sx={{ height: { md: "100%" }, minWidth: 0, order: { xs: 1, md: 0 } }}>
-            <PlannerPanels
-              layout={panelLayout}
-              toolbar={toolbar}
-              panels={{
-                timeline: <TravelTimeline itinerary={itinerary} selection={selection} onSelect={setSelection} section="timeline" showTitle={false} />,
-                stops: stopsPanel,
-                totals: <TravelTimeline itinerary={itinerary} onSelect={setSelection} section="totals" showTitle={false} />,
-              }}
-            />
+      <Grid size={12} sx={{ height: { md: `calc(100% - ${HEADER_HEIGHT}px - ${theme.spacing(ROW_SPACING)})` }, minHeight: { md: 0 } }}>
+        <Grid container spacing={1.5} sx={{ height: { md: "100%" }, minHeight: 0, alignContent: "flex-start" }}>
+          <Grid container size={12} spacing={1} hidden={!mapVisible} data-testid="planner-map-pane" sx={{ minWidth: 0, order: 0, alignContent: "flex-start" }}>
+            {mapVisible && (isOwner || Boolean(errorAlert) || unscopedWarnings.length > 0) && (
+              <Grid size={12}>
+                <Paper elevation={3} sx={{ p: 1, maxWidth: 920, mx: "auto" }}>{toolbar}</Paper>
+              </Grid>
+            )}
+            <Grid size={12} sx={{ height: { xs: MOBILE_MAP_HEIGHT, md: "50vh" }, minHeight: { md: 280 }, minWidth: 0 }}>
+              <Box sx={{ position: "relative", height: "100%", borderRadius: 1, overflow: "hidden" }}>
+                <PlannerMap
+                  itinerary={itinerary}
+                  selection={selection}
+                  pickMode={pickMode}
+                  draft={mapDraft}
+                  connectingFromStopId={connectingFromStopId}
+                  busy={planner.busy || Boolean(draft)}
+                  visible={mapVisible}
+                  onSelect={selectSavedItem}
+                  onPick={handlePick}
+                  onConnectStop={handleConnectStop}
+                />
+              </Box>
+            </Grid>
           </Grid>
 
-          <Grid size={{ xs: 12, md: 7 }} hidden={!mapVisible} data-testid="planner-map-pane" sx={{ height: { xs: MOBILE_MAP_HEIGHT, md: "100%" }, minWidth: 0, order: { xs: 0, md: 1 } }}>
-            <Box sx={{ position: "relative", height: "100%", borderRadius: 1, overflow: "hidden" }}>
-              <PlannerMap itinerary={itinerary} selection={selection} pickMode={pickMode} visible={mapVisible} onSelect={setSelection} onPick={(point) => void handlePick(point)} />
-              {pickMode && (
-                <Paper elevation={3} sx={{ position: "absolute", top: 8, left: 56, px: 1.5, py: 0.5 }}>
-                  <Typography variant="caption">{t("travelPlanner:pickHint")}</Typography>
-                </Paper>
-              )}
-            </Box>
+          <Grid size={12} sx={{ minWidth: 0, order: 1, height: { md: mapVisible ? "30%" : "100%" }, minHeight: 0 }}>
+            <PlannerPanels
+              layout={panelLayout}
+              panels={{
+                timeline: <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} />,
+                stops: stopsPanel,
+                totals: <TravelTimeline itinerary={itinerary} onSelect={selectSavedItem} section="totals" showTitle={false} />,
+              }}
+            />
           </Grid>
         </Grid>
       </Grid>
 
       <EditorDrawer open={editorOpen} top={{ xs: theme.header.height, md: editorDrawerTopOffset }}>
-        {selectedStop && (
-          <StopEditor stop={selectedStop} busy={planner.busy} onClose={closeEditor}
+        {!draft && selectedStop && (
+          <StopEditor stop={selectedStop} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (stop) => { if (await planner.updateStop(selectedStop.id, stop)) closeEditor(); }} />
         )}
-        {selectedLeg && selectedLegFrom && selectedLegTo && (
-          <LegEditor leg={selectedLeg} fromStop={selectedLegFrom} toStop={selectedLegTo} warnings={itinerary.warnings} busy={planner.busy} onClose={closeEditor}
+        {!draft && selectedLeg && selectedLegFrom && selectedLegTo && (
+          <LegEditor key={`edit-${selectedLeg.id}`} mode="edit" leg={selectedLeg} fromStop={selectedLegFrom} toStop={selectedLegTo} warnings={itinerary.warnings} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (leg) => { if (await planner.updateLeg(selectedLeg.id, leg)) closeEditor(); }}
             onRemove={async () => { if (await planner.removeLeg(selectedLeg.id)) closeEditor(); }}
             onComputeRoute={() => void planner.computeLegRoute(selectedLeg.id)} />
         )}
-        {selectedPlace && (
-          <PlaceEditor place={selectedPlace} stops={itinerary.stops} busy={planner.busy} onClose={closeEditor}
+        {!draft && selectedPlace && (
+          <PlaceEditor place={selectedPlace} stops={itinerary.stops} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (place) => { if (await planner.updatePlace(selectedPlace.id, place)) closeEditor(); }}
             onRemove={async () => { if (await planner.removePlace(selectedPlace.id)) closeEditor(); }} />
+        )}
+        {draft?.type === "leg" && (
+          <LegEditor key="create-leg" mode="create" draft={draft.input} stops={itinerary.stops} fromStop={itinerary.stops.find((stop) => stop.id === draft.input.fromStopId)!} toStop={itinerary.stops.find((stop) => stop.id === draft.input.toStopId)!} busy={planner.busy}
+            onClose={discardDraft}
+            onDraftChange={(input) => drafts.updateDraft({ type: "leg", input })}
+            onSave={(leg) => { const nextDraft = { type: "leg" as const, input: leg }; drafts.updateDraft(nextDraft); void saveDraft(nextDraft); }} />
+        )}
+        {draft && draft.type !== "leg" && (
+          <PlannerDraftEditor key={`draft-${draft.type}`} draft={draft} stops={itinerary.stops} busy={planner.busy} onDraftChange={drafts.updateDraft} onSave={() => void saveDraft()} onDiscard={discardDraft} />
         )}
       </EditorDrawer>
     </Grid>

@@ -1,4 +1,4 @@
-import { act, fireEvent, render, screen } from "@testing-library/react";
+import { act, fireEvent, render, screen, within } from "@testing-library/react";
 
 import "src/localization/i18n";
 import ThemeProvider from "src/theme/ThemeProvider";
@@ -105,6 +105,14 @@ describe("StopList", () => {
     expect(onSelect).toHaveBeenCalledWith({ type: "leg", id: flightLeg.id });
     expect(onRemoveStop).toHaveBeenCalledWith(hotel.id);
   });
+
+  test("render_WhenOwnerIsBusy_KeepsRemoveControlVisibleAndDisabled", () => {
+    renderThemed(<StopList {...baseProps} disabled />);
+
+    const removeButton = screen.getByLabelText("Remove stop Hotel in Tbilisi");
+    expect(removeButton).toBeTruthy();
+    expect((removeButton as HTMLButtonElement).disabled).toBe(true);
+  });
 });
 
 describe("WarningList", () => {
@@ -117,6 +125,7 @@ describe("WarningList", () => {
 
 describe("LegEditor", () => {
   const props = {
+    mode: "edit" as const,
     leg: flightLeg,
     fromStop: airport,
     toStop: kutaisi,
@@ -158,5 +167,34 @@ describe("LegEditor", () => {
 
     expect(onRemove).toHaveBeenCalledTimes(1);
     expect(onComputeRoute).toHaveBeenCalledTimes(1);
+  });
+
+  test("submit_WhenCreateDraftEndpointsModeAndTimesChange_SavesUpdatedLegInput", async () => {
+    const onSave = vi.fn();
+    const createProps = {
+      ...props,
+      mode: "create",
+      draft: { fromStopId: airport.id, toStopId: kutaisi.id, mode: "Flight", status: "Idea" },
+      stops: exampleItinerary.stops,
+      onDraftChange: vi.fn(),
+    } as unknown as React.ComponentProps<typeof LegEditor>;
+    renderThemed(<LegEditor {...createProps} onSave={onSave} />);
+    const form = screen.getByRole("form", { name: "New leg" });
+
+    fireEvent.mouseDown(screen.getByRole("combobox", { name: "From stop" }));
+    fireEvent.click(await screen.findByRole("option", { name: home.name }));
+    fireEvent.change(screen.getByLabelText("Depart"), { target: { value: "2026-12-10T08:00" } });
+    fireEvent.change(screen.getByLabelText("Arrive"), { target: { value: "2026-12-10T09:00" } });
+    fireEvent.click(within(form).getByRole("button", { name: "Train" }));
+    fireEvent.click(within(form).getByRole("button", { name: "Save draft" }));
+
+    expect(onSave).toHaveBeenCalledWith(expect.objectContaining({
+      fromStopId: home.id,
+      toStopId: kutaisi.id,
+      mode: "Train",
+      status: "Idea",
+      departAt: expect.any(String),
+      arriveAt: expect.any(String),
+    }));
   });
 });

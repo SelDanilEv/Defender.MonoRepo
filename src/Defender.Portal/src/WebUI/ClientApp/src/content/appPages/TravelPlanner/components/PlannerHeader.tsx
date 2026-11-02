@@ -1,10 +1,7 @@
-import { IconButton, ToggleButton, Tooltip, Typography } from "@mui/material";
+import { IconButton, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
-import PushPinOutlinedIcon from "@mui/icons-material/PushPinOutlined";
 import { useTranslation } from "react-i18next";
-import type { PickMode } from "../selection";
 import { LegDirectionLegend } from "./LegDirectionLegend";
 import { MutedText } from "./MutedText";
 import { MapToggleButton } from "./MapToggleButton";
@@ -15,15 +12,12 @@ export interface PlannerHeaderProps {
   distanceKm: number;
   transitHours: number;
   mapVisible: boolean;
-  pickMode: PickMode;
   onBack: () => void;
   onToggleMap: () => void;
-  onPickModeChange: (mode: PickMode) => void;
 }
 
-export const PlannerHeader = ({ eventTitle, tripDates, distanceKm, transitHours, mapVisible, pickMode, onBack, onToggleMap, onPickModeChange }: PlannerHeaderProps) => {
+export const PlannerHeader = ({ eventTitle, tripDates, distanceKm, transitHours, mapVisible, onBack, onToggleMap }: PlannerHeaderProps) => {
   const { t } = useTranslation();
-  const togglePick = (mode: Exclude<PickMode, null>) => onPickModeChange(pickMode === mode ? null : mode);
 
   return (
     <Grid container spacing={1.5} sx={{ alignItems: "center" }} data-testid="planner-header">
@@ -40,24 +34,6 @@ export const PlannerHeader = ({ eventTitle, tripDates, distanceKm, transitHours,
         </Grid>
       </Grid>
       <Grid size={{ xs: 12, md: "auto" }} sx={{ order: { xs: 1, md: 0 } }}><LegDirectionLegend /></Grid>
-      {mapVisible && (
-        <>
-          <Grid>
-            <Tooltip title={t("travelPlanner:actions.pickStop")}>
-              <ToggleButton size="small" value="stop" selected={pickMode === "stop"} aria-label={t("travelPlanner:actions.pickStop")} onChange={() => togglePick("stop")}>
-                <AddLocationAltOutlinedIcon fontSize="small" />
-              </ToggleButton>
-            </Tooltip>
-          </Grid>
-          <Grid>
-            <Tooltip title={t("travelPlanner:actions.pickPlace")}>
-              <ToggleButton size="small" value="place" selected={pickMode === "place"} aria-label={t("travelPlanner:actions.pickPlace")} onChange={() => togglePick("place")}>
-                <PushPinOutlinedIcon fontSize="small" />
-              </ToggleButton>
-            </Tooltip>
-          </Grid>
-        </>
-      )}
       <Grid><MapToggleButton mapVisible={mapVisible} onToggle={onToggleMap} /></Grid>
     </Grid>
   );

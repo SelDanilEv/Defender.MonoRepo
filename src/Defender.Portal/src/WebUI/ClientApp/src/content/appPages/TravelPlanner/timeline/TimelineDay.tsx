@@ -1,4 +1,3 @@
-import { Fragment } from "react";
 import { Box, ButtonBase, Paper, Typography, useTheme } from "@mui/material";
 import type { Theme } from "@mui/material";
 import Grid from "@mui/material/Grid";
@@ -15,28 +14,24 @@ import {
   formatTimelineDate,
   formatTimelineTime,
   localDateKey,
-  type TimelineDay as TimelineDayModel,
   type TimelineEntry,
   type TimelineNowMarker,
 } from "./timelineModel";
 
-interface TimelineDayProps {
-  day: TimelineDayModel;
-  nowMarker: TimelineNowMarker | null;
-  directions: Record<string, LegDirection>;
+interface TimelineEntryCardProps {
+  entry: TimelineEntry;
+  direction: LegDirection;
   selection: PlannerSelection | null;
+  entrySelection: PlannerSelection | null;
+  entrySelectionName: string | null;
   onSelect: (selection: PlannerSelection) => void;
 }
 
-const TIME_COLUMN_WIDTH = 48;
-const RAIL_WIDTH = 28;
-const NODE_SIZE = 24;
-
 const endpointLabel = (instant: Date, timeZoneId: string, locale: string, dayKey: string) => {
-  const time = `${formatTimelineTime(instant, timeZoneId, locale)} (${timeZoneId})`;
+  const time = formatTimelineTime(instant, timeZoneId, locale) + " (" + timeZoneId + ")";
   return localDateKey(instant.getTime(), timeZoneId) === dayKey
     ? time
-    : `${formatTimelineDate(instant, timeZoneId, locale)} ${time}`;
+    : formatTimelineDate(instant, timeZoneId, locale) + " " + time;
 };
 
 const durationOptions = (entry: TimelineEntry) => {
@@ -44,48 +39,23 @@ const durationOptions = (entry: TimelineEntry) => {
   return { hours: Math.floor(totalMinutes / 60), minutes: totalMinutes % 60 };
 };
 
-const isSelected = (entry: TimelineEntry, selection: PlannerSelection | null) =>
-  Boolean(selection && entry.selection && entry.selection.type === selection.type && entry.selection.id === selection.id);
+const isSelected = (entrySelection: PlannerSelection | null, selection: PlannerSelection | null) =>
+  Boolean(selection && entrySelection && entrySelection.type === selection.type && entrySelection.id === selection.id);
 
 const entrySx = (entry: TimelineEntry, theme: Theme, selected: boolean) => {
   const base = { p: 1, borderRadius: 1, borderColor: selected ? theme.palette.primary.main : theme.palette.divider };
   if (entry.segment.kind === "Gap") {
-    return { ...base, border: `1px dashed ${theme.palette.warning.main}`, bgcolor: theme.palette.warning.light };
+    const borderColor = selected ? theme.palette.primary.main : theme.palette.warning.main;
+    return { ...base, border: "1px dashed " + borderColor, bgcolor: theme.palette.warning.light };
   }
   return base;
 };
 
-const railLineSx = (entry: TimelineEntry, theme: Theme, directions: Record<string, LegDirection>) => {
-  if (!entry.leg) return { borderLeft: `2px solid ${theme.palette.divider}` };
-  const style = getLegDirectionStyle(theme, directions[entry.leg.id] ?? "local");
-  return { borderLeft: `3px ${style.cssBorderStyle} ${style.color}` };
-};
-
-const TimelineNow = ({ marker, locale }: { marker: TimelineNowMarker; locale: string }) => {
-  const { t } = useTranslation();
-  const theme = useTheme();
-  return (
-    <Grid container spacing={1} sx={{ alignItems: "center" }} data-testid="timeline-now-marker" aria-label={t("travelPlanner:timeline.now")}>
-      <Grid>
-        <Typography variant="caption" color="secondary">{t("travelPlanner:timeline.now")}</Typography>
-      </Grid>
-      <Grid size="grow">
-        <Box aria-hidden sx={{ height: 1, bgcolor: theme.palette.secondary.main }} />
-      </Grid>
-      <Grid>
-        <Typography variant="caption" data-testid="timeline-now-time">
-          {formatTimelineTime(marker.instant, marker.timeZoneId, locale)} ({marker.timeZoneId})
-        </Typography>
-      </Grid>
-    </Grid>
-  );
-};
-
-const EntryDetails = ({ entry, dayKey, locale }: { entry: TimelineEntry; dayKey: string; locale: string }) => {
+const TimelineEntryDetails = ({ entry, locale }: { entry: TimelineEntry; locale: string }) => {
   const { t } = useTranslation();
   const range = t("travelPlanner:timeline.range", {
-    start: endpointLabel(entry.displayStart, entry.startTimeZoneId, locale, dayKey),
-    end: endpointLabel(entry.displayEnd, entry.endTimeZoneId, locale, dayKey),
+    start: endpointLabel(entry.displayStart, entry.startTimeZoneId, locale, entry.dayKey),
+    end: endpointLabel(entry.displayEnd, entry.endTimeZoneId, locale, entry.dayKey),
   });
   const continued = entry.isContinuation ? t("travelPlanner:timeline.continued") : null;
 
@@ -95,10 +65,10 @@ const EntryDetails = ({ entry, dayKey, locale }: { entry: TimelineEntry; dayKey:
       <Grid container sx={{ width: "100%" }}>
         <Grid size={12}>
           <Typography variant="subtitle2" component="span">{entry.stop?.name ?? t("travelPlanner:timeline.unlinkedStay")}</Typography>
-          {entry.stop && <MutedText component="span">{` · ${t(`travelPlanner:stopKinds.${entry.stop.kind}`)}`}</MutedText>}
+          {entry.stop && <MutedText component="span">{" · " + t("travelPlanner:stopKinds." + entry.stop.kind)}</MutedText>}
         </Grid>
         <Grid size={12}><Typography variant="body2">{stayDuration}</Typography></Grid>
-        <Grid size={12}><MutedText>{range}</MutedText></Grid>
+        <Grid size={12}><MutedText sx={{ overflowWrap: "anywhere" }}>{range}</MutedText></Grid>
         {continued && <Grid size={12}><MutedText>{continued}</MutedText></Grid>}
       </Grid>
     );
@@ -109,11 +79,9 @@ const EntryDetails = ({ entry, dayKey, locale }: { entry: TimelineEntry; dayKey:
     const to = entry.destinationStop?.name ?? t("travelPlanner:timeline.unlinkedStop");
     return (
       <Grid container sx={{ width: "100%" }}>
-        <Grid size={12}>
-          <Typography variant="subtitle2">{entry.leg ? t(`travelPlanner:modes.${entry.leg.mode}`) : t("travelPlanner:timeline.travel")}</Typography>
-        </Grid>
+        {entry.leg && <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:modes." + entry.leg.mode)}</Typography></Grid>}
         {entry.leg && <Grid size={12}><Typography variant="body2">{t("travelPlanner:timeline.travelRoute", { from, to })}</Typography></Grid>}
-        <Grid size={12}><MutedText>{range}</MutedText></Grid>
+        <Grid size={12}><MutedText sx={{ overflowWrap: "anywhere" }}>{range}</MutedText></Grid>
         {continued && <Grid size={12}><MutedText>{continued}</MutedText></Grid>}
       </Grid>
     );
@@ -121,8 +89,7 @@ const EntryDetails = ({ entry, dayKey, locale }: { entry: TimelineEntry; dayKey:
 
   return (
     <Grid container sx={{ width: "100%" }}>
-      <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:timeline.gap")}</Typography></Grid>
-      <Grid size={12}><MutedText>{range}</MutedText></Grid>
+      <Grid size={12}><MutedText sx={{ overflowWrap: "anywhere" }}>{range}</MutedText></Grid>
       {continued && <Grid size={12}><MutedText>{continued}</MutedText></Grid>}
     </Grid>
   );
@@ -135,12 +102,10 @@ const EntryNode = ({ entry, direction }: { entry: TimelineEntry; direction: LegD
     <Box
       aria-hidden
       sx={{
-        position: "relative",
-        zIndex: 1,
-        width: NODE_SIZE,
-        height: NODE_SIZE,
+        width: 24,
+        height: 24,
         borderRadius: "50%",
-        border: `2px solid ${color}`,
+        border: "2px solid " + color,
         bgcolor: theme.palette.background.paper,
         color,
         textAlign: "center",
@@ -157,82 +122,90 @@ const EntryNode = ({ entry, direction }: { entry: TimelineEntry; direction: LegD
   );
 };
 
-const TimelineEntryRow = ({ entry, day, locale, directions, selection, onSelect }: {
-  entry: TimelineEntry;
-  day: TimelineDayModel;
-  locale: string;
-  directions: Record<string, LegDirection>;
-  selection: PlannerSelection | null;
-  onSelect: (selection: PlannerSelection) => void;
-}) => {
-  const { t } = useTranslation();
+export const TimelineEntryCard = ({ entry, direction, selection, entrySelection, entrySelectionName, onSelect }: TimelineEntryCardProps) => {
+  const { t, i18n } = useTranslation();
   const theme = useTheme();
-  const direction = entry.leg ? directions[entry.leg.id] ?? "local" : "local";
-  const entrySelection = entry.selection;
-  const content = <EntryDetails entry={entry} dayKey={day.dateKey} locale={locale} />;
+  const date = formatTimelineDate(entry.displayStart, entry.timeZoneId, i18n.language);
+  const selected = isSelected(entrySelection, selection);
+  const segmentLabel = entry.segment.kind === "Stay"
+    ? t("travelPlanner:timeline.stay")
+    : entry.segment.kind === "Travel"
+      ? t("travelPlanner:timeline.travel")
+      : t("travelPlanner:timeline.gap");
+  const entryLabel = entrySelection?.type === "stop"
+    ? entry.segment.kind === "Gap"
+      ? t("travelPlanner:timeline.selectGap", { name: entrySelectionName ?? entrySelection.id })
+      : t("travelPlanner:timeline.selectStay", { name: entrySelectionName ?? t("travelPlanner:timeline.unlinkedStay") })
+    : entrySelection?.type === "leg"
+      ? t("travelPlanner:timeline.selectTravel", { name: entrySelectionName ?? t("travelPlanner:timeline.unlinkedStop") })
+      : undefined;
+  const details = (
+    <Grid container spacing={1}>
+      <Grid size={12}>
+        <Grid container spacing={1}>
+          <Grid><EntryNode entry={entry} direction={direction} /></Grid>
+          <Grid size="grow" sx={{ minWidth: 0 }}>
+            <MutedText sx={{ overflowWrap: "anywhere" }}>{date} ({entry.timeZoneId})</MutedText>
+          </Grid>
+        </Grid>
+      </Grid>
+      <Grid size={12}><Typography variant="overline">{segmentLabel}</Typography></Grid>
+      <Grid size={12}><TimelineEntryDetails entry={entry} locale={i18n.language} /></Grid>
+    </Grid>
+  );
 
   return (
-    <Grid container spacing={1} wrap="nowrap">
-      <Grid sx={{ width: TIME_COLUMN_WIDTH, textAlign: "right", pt: 0.5 }}>
-        <MutedText>{formatTimelineTime(entry.displayStart, entry.startTimeZoneId, locale)}</MutedText>
-      </Grid>
-      <Grid sx={{ width: RAIL_WIDTH, position: "relative", pt: 0.25 }}>
-        <Box aria-hidden sx={{ position: "absolute", top: 0, bottom: -8, left: NODE_SIZE / 2 + 1, ...railLineSx(entry, theme, directions) }} />
-        <EntryNode entry={entry} direction={direction} />
-      </Grid>
-      <Grid size="grow" sx={{ minWidth: 0, pb: 1 }}>
-        <Paper variant="outlined" data-direction={entry.leg ? direction : undefined} data-testid={`timeline-entry-${entry.segment.kind.toLowerCase()}-${entry.sourceIndex}`} sx={entrySx(entry, theme, isSelected(entry, selection))}>
-          {entrySelection
-            ? <ButtonBase
-                aria-label={entrySelection.type === "stop"
-                  ? t("travelPlanner:timeline.selectStay", { name: entry.stop?.name ?? t("travelPlanner:timeline.unlinkedStay") })
-                  : t("travelPlanner:timeline.selectTravel", { name: entry.destinationStop?.name ?? t("travelPlanner:timeline.unlinkedStop") })}
-                onClick={() => onSelect(entrySelection)}
-                sx={{ width: "100%", textAlign: "left", color: "text.primary" }}
-              >
-                {content}
-              </ButtonBase>
-            : content}
-          {entry.segment.kind === "Gap" && <Typography variant="caption">{t("travelPlanner:timeline.gapNote")}</Typography>}
-          {entry.warnings.length > 0 && <WarningList warnings={entry.warnings} />}
-        </Paper>
-      </Grid>
-    </Grid>
+    <Paper
+      variant="outlined"
+      data-direction={entry.leg ? direction : undefined}
+      data-testid={"timeline-entry-" + entry.segment.kind.toLowerCase() + "-" + entry.sourceIndex}
+      sx={entrySx(entry, theme, selected)}
+    >
+      {entrySelection && entryLabel
+        ? <ButtonBase
+            aria-label={entryLabel}
+            aria-pressed={selected}
+            onClick={() => onSelect(entrySelection)}
+            sx={{
+              width: "100%",
+              textAlign: "left",
+              color: "text.primary",
+              borderRadius: 1,
+              "&.Mui-focusVisible": {
+                outline: "2px solid " + theme.palette.primary.main,
+                outlineOffset: 2,
+              },
+            }}
+          >
+            {details}
+          </ButtonBase>
+        : details}
+      {entry.segment.kind === "Gap" && <Typography variant="caption">{t("travelPlanner:timeline.gapNote")}</Typography>}
+      {entry.warnings.length > 0 && <WarningList warnings={entry.warnings} />}
+    </Paper>
   );
 };
 
-export const TimelineDay = ({ day, nowMarker, directions, selection, onSelect }: TimelineDayProps) => {
-  const { t, i18n } = useTranslation();
-  const locale = i18n.language;
-  const dayMarker = nowMarker?.dayKey === day.dateKey && nowMarker.timeZoneId === day.timeZoneId ? nowMarker : null;
-
+export const TimelineNow = ({ marker, locale }: { marker: TimelineNowMarker; locale: string }) => {
+  const { t } = useTranslation();
+  const theme = useTheme();
   return (
     <Grid
       container
       spacing={0.5}
       component="section"
-      aria-label={`${formatTimelineDate(day.dateSourceValue, day.timeZoneId, locale)} (${day.timeZoneId})`}
-      data-testid={`timeline-day-${day.dateKey}-${day.timeZoneId.replaceAll("/", "-")}`}
+      aria-label={t("travelPlanner:timeline.now")}
+      data-testid="timeline-now-marker"
+      sx={{ minHeight: 120, alignContent: "center", borderLeft: "2px solid " + theme.palette.secondary.main, pl: 1 }}
     >
       <Grid size={12}>
-        <Typography variant="subtitle2" component="h3" color="text.secondary">
-          {formatTimelineDate(day.dateSourceValue, day.timeZoneId, locale)} ({day.timeZoneId})
+        <Typography variant="caption" color="secondary">{t("travelPlanner:timeline.now")}</Typography>
+      </Grid>
+      <Grid size={12}>
+        <Typography variant="caption" data-testid="timeline-now-time" sx={{ overflowWrap: "anywhere" }}>
+          {formatTimelineTime(marker.instant, marker.timeZoneId, locale)} ({marker.timeZoneId})
         </Typography>
       </Grid>
-      {day.entries.map((entry, index) => (
-        <Fragment key={`${entry.sourceIndex}-${entry.displayStart.toISOString()}`}>
-          {dayMarker && dayMarker.entryIndex === index && (
-            <Grid size={12}><TimelineNow marker={dayMarker} locale={locale} /></Grid>
-          )}
-          <Grid size={12}>
-            <TimelineEntryRow entry={entry} day={day} locale={locale} directions={directions} selection={selection} onSelect={onSelect} />
-          </Grid>
-        </Fragment>
-      ))}
-      {dayMarker && dayMarker.entryIndex === day.entries.length && (
-        <Grid size={12}><TimelineNow marker={dayMarker} locale={locale} /></Grid>
-      )}
-      {day.entries.length === 0 && !dayMarker && <Grid size={12}><Typography variant="caption" color="text.secondary">{t("travelPlanner:timeline.emptyDay")}</Typography></Grid>}
     </Grid>
   );
 };
