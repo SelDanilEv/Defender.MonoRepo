@@ -49,7 +49,7 @@ public sealed class OAuthAuthorizationController(IOptions<PortalOAuthOptions> po
         identity.SetClaim(OpenIddictConstants.Claims.Name, User.Identity.Name);
 
         var principal = new ClaimsPrincipal(identity);
-        principal.SetScopes(request.GetScopes());
+        principal.SetScopes(PortalOAuthScopes.Grant(request.GetScopes()));
         principal.SetResources(portalOAuthOptions.Value.McpAudience);
 
         return SignIn(principal, OpenIddictServerAspNetCoreDefaults.AuthenticationScheme);
