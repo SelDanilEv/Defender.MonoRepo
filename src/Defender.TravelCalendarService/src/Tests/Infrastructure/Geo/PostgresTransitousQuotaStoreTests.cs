@@ -213,20 +213,26 @@ public sealed class PostgresTransitousQuotaFixture : IAsyncLifetime
     {
         try
         {
+            var jobContainerId = FindJobContainerId();
+            var networkArguments = jobContainerId is null
+                ? new[] { "--publish", "127.0.0.1::5432" }
+                // CI jobs run in a container and cannot reach ports published on the Docker host.
+                : new[] { "--network", $"container:{jobContainerId}" };
             containerId = (await RunDockerAsync(
             [
                 "run", "--detach", "--rm", "--name", containerName,
                 "--label", "com.defender.test=travel-transitous-quota",
-                "--publish", "127.0.0.1::5432",
+                .. networkArguments,
                 "--tmpfs", "/var/lib/postgresql/data:rw,size=268435456",
                 "--env", "POSTGRES_DB=transitous_quota_tests",
                 "--env", "POSTGRES_USER=quota_test",
                 "--env", "POSTGRES_PASSWORD=quota_test",
                 "postgres:16-alpine"
             ])).Trim();
-            var portMapping = await RunDockerAsync(["port", containerId, "5432/tcp"]);
-            var hostPort = portMapping.Trim().Split(':').Last();
-            ConnectionString = $"Host=127.0.0.1;Port={hostPort};Username=quota_test;Password=quota_test;Database=transitous_quota_tests;Timeout=2;Pooling=false";
+            var port = jobContainerId is null
+                ? (await RunDockerAsync(["port", containerId, "5432/tcp"])).Trim().Split(':').Last()
+                : "5432";
+            ConnectionString = $"Host=127.0.0.1;Port={port};Username=quota_test;Password=quota_test;Database=transitous_quota_tests;Timeout=2;Pooling=false";
             await WaitUntilReadyAsync();
         }
         catch
@@ -237,6 +243,16 @@ public sealed class PostgresTransitousQuotaFixture : IAsyncLifetime
     }
 
     public async Task DisposeAsync() => await RemoveContainerAsync();
+
+    private static string? FindJobContainerId()
+    {
+        if (!File.Exists("/.dockerenv") || !File.Exists("/proc/self/mountinfo")) return null;
+        const string marker = "/containers/";
+        return File.ReadLines("/proc/self/mountinfo")
+            .Where(line => line.Contains("/hostname ", StringComparison.Ordinal) && line.Contains(marker, StringComparison.Ordinal))
+            .Select(line => line[(line.IndexOf(marker, StringComparison.Ordinal) + marker.Length)..].Split('/')[0])
+            .FirstOrDefault(id => id.Length == 64);
+    }
 
     public async Task ResetAsync()
     {
