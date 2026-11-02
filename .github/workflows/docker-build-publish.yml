@@ -344,26 +344,34 @@ jobs:
             echo "portal-mcp-changed=false" >> "$GITHUB_OUTPUT"
           fi
 
+  # Forgejo skips a needs-based dynamic-matrix job when any need skipped, so gates skip at step level.
   test-shared-libraries:
     needs: check-changes
-    if: needs.check-changes.outputs.shared-changed == 'true'
     runs-on: ubuntu-latest
     steps:
+      - name: Skip unchanged shared libraries
+        if: needs.check-changes.outputs.shared-changed != 'true'
+        run: echo "Shared libraries unchanged; shared library tests not required."
+
       - name: Checkout code
+        if: needs.check-changes.outputs.shared-changed == 'true'
         uses: actions/checkout@v4
 
       - name: Set up .NET SDK
+        if: needs.check-changes.outputs.shared-changed == 'true'
         uses: actions/setup-dotnet@v4
         with:
           dotnet-version: ${{ env.TEST_DOTNET_VERSION }}
 
       - name: Validate NuGet egress
+        if: needs.check-changes.outputs.shared-changed == 'true'
         shell: bash
         run: |
           chmod +x scripts/check-nuget-egress.sh
           ./scripts/check-nuget-egress.sh
 
       - name: Run shared library tests
+        if: needs.check-changes.outputs.shared-changed == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -433,7 +441,6 @@ jobs:
 
   portal-frontend-quality:
     needs: check-changes
-    if: needs.check-changes.outputs.src-changed == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
@@ -491,13 +498,17 @@ jobs:
 
   portal-mcp-quality:
     needs: check-changes
-    if: needs.check-changes.outputs.portal-mcp-changed == 'true'
     runs-on: ubuntu-latest
     defaults:
       run:
         working-directory: src/Defender.Portal.Mcp
 
     steps:
+      - name: Skip unchanged Portal MCP
+        if: needs.check-changes.outputs.portal-mcp-changed != 'true'
+        working-directory: .
+        run: echo "Portal MCP build inputs unchanged; MCP quality gate not required."
+
       - name: Checkout code
         if: needs.check-changes.outputs.portal-mcp-changed == 'true'
         uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
@@ -532,14 +543,8 @@ jobs:
 
   build-and-publish:
     needs: [security-gate, check-changes, test-shared-libraries, test-services, portal-frontend-quality, portal-mcp-quality]
-    if: >-
-      always()
-      && needs.check-changes.outputs.services != '[]'
-      && needs.security-gate.result == 'success'
-      && needs.test-services.result == 'success'
-      && (needs.test-shared-libraries.result == 'success' || needs.test-shared-libraries.result == 'skipped')
-      && (needs.portal-frontend-quality.result == 'success' || needs.portal-frontend-quality.result == 'skipped')
-      && (needs.portal-mcp-quality.result == 'success' || needs.portal-mcp-quality.result == 'skipped')
+    # test-services skips when no service changed, which also skips this job.
+    if: needs.check-changes.outputs.services != '[]'
     runs-on: ubuntu-latest
 
     strategy:
@@ -646,8 +651,7 @@ jobs:
   promote-portal:
     needs: [check-changes, build-and-publish]
     if: >-
-      always()
-      && github.ref == 'refs/heads/main'
+      github.ref == 'refs/heads/main'
       && github.event_name != 'pull_request'
       && needs.check-changes.outputs.portal-build == 'true'
       && needs.build-and-publish.result == 'success'
