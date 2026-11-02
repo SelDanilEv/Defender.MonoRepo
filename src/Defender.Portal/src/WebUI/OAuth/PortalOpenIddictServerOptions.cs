@@ -31,6 +31,8 @@ public sealed class PortalOpenIddictServerOptions(
         options.GrantTypes.Add(OpenIddictConstants.GrantTypes.RefreshToken);
         options.ResponseTypes.Add(OpenIddictConstants.ResponseTypes.Code);
         options.RequireProofKeyForCodeExchange = true;
+        options.Resources.Add(new Uri(portalOptions.McpResourceUri, UriKind.Absolute));
+        options.IgnoreResourcePermissions = true;
         options.Scopes.Add(PortalOAuthScopes.Read);
         options.Scopes.Add(PortalOAuthScopes.CalendarWrite);
         options.Scopes.Add(PortalOAuthScopes.CalendarDelete);

@@ -3,6 +3,7 @@ using System.Text.Json.Serialization;
 using Defender.Portal.WebUI.OAuth;
 using Microsoft.AspNetCore.RateLimiting;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Options;
 using OpenIddict.Abstractions;
 
 namespace Defender.Portal.WebUI.Controllers;
@@ -10,7 +11,8 @@ namespace Defender.Portal.WebUI.Controllers;
 [ApiExplorerSettings(IgnoreApi = true)]
 [EnableRateLimiting("oauth-registration")]
 public sealed class OAuthDynamicClientRegistrationController(
-    IOpenIddictApplicationManager applicationManager) : ControllerBase
+    IOpenIddictApplicationManager applicationManager,
+    IOptions<PortalOAuthOptions> portalOAuthOptions) : ControllerBase
 {
     [HttpPost("~/oauth/register")]
     public async Task<ActionResult<DynamicClientRegistrationResponse>> RegisterAsync(
@@ -44,6 +46,7 @@ public sealed class OAuthDynamicClientRegistrationController(
             OpenIddictConstants.Permissions.GrantTypes.RefreshToken,
             OpenIddictConstants.Permissions.ResponseTypes.Code,
             .. PortalOAuthScopes.All.Select(scope => OpenIddictConstants.Permissions.Prefixes.Scope + scope),
+            OpenIddictConstants.Permissions.Prefixes.Resource + portalOAuthOptions.Value.McpResourceUri,
         ]);
 
         await applicationManager.CreateAsync(descriptor, cancellationToken);
