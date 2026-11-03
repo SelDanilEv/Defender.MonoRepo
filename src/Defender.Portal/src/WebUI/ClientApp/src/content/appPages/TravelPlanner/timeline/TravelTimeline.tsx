@@ -1,16 +1,14 @@
-import { useEffect, useMemo, useRef, useState } from "react";
-import { Accordion, AccordionDetails, AccordionSummary, Box, IconButton, Typography } from "@mui/material";
+import { useEffect, useMemo, useState } from "react";
+import { Accordion, AccordionDetails, AccordionSummary, Box, Typography, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import ArrowBackIosNewIcon from "@mui/icons-material/ArrowBackIosNew";
-import ArrowForwardIosIcon from "@mui/icons-material/ArrowForwardIos";
 import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import { useTranslation } from "react-i18next";
 import type { PlannerSelection } from "../selection";
 import type { TravelItinerary } from "src/api/travelItinerary";
 import { classifyLegDirections } from "../legDirection";
-import { TimelineEntryCard, TimelineNow } from "./TimelineDay";
+import { TimelineEntryCard, TimelineEntryNode, TimelineNow, TimelineNowNode } from "./TimelineDay";
 import { TimelineTotals } from "./TimelineTotals";
-import { buildTimelineModel, type TimelineEntry, type TimelineNowMarker } from "./timelineModel";
+import { buildTimelineModel, formatTimelineDate, type TimelineEntry, type TimelineNowMarker } from "./timelineModel";
 
 export type TimelineSection = "timeline" | "totals" | "all";
 
@@ -22,11 +20,16 @@ export interface TravelTimelineProps {
   showTitle?: boolean;
 }
 
-const TIMELINE_CARD_MIN_WIDTH_SPACING = 32;
-
-type TimelineRailItem =
+type TimelineItem =
   | { kind: "now"; marker: TimelineNowMarker }
   | { kind: "entry"; entry: TimelineEntry; selection: PlannerSelection | null; selectionName: string | null };
+
+interface TimelineDayGroup {
+  dateKey: string;
+  timeZoneId: string;
+  labelInstant: Date;
+  items: TimelineItem[];
+}
 
 const stopAtStartOf = (entry: TimelineEntry) => {
   if (entry.segment.kind === "Stay") return entry.stop;
@@ -78,21 +81,21 @@ const nowInsertionIndex = (entries: TimelineEntry[], instant: Date): number => {
 
 export const TravelTimeline = ({ itinerary, onSelect, selection = null, section = "all", showTitle = true }: TravelTimelineProps) => {
   const { t, i18n } = useTranslation();
+  const theme = useTheme();
   const [now, setNow] = useState(() => new Date());
-  const railRef = useRef<HTMLDivElement>(null);
   const model = useMemo(() => buildTimelineModel(itinerary, now), [itinerary, now]);
   const directions = useMemo(() => classifyLegDirections(itinerary), [itinerary]);
   const orderedEntries = useMemo(() => model.days
     .flatMap((day) => day.entries)
     .sort((left, right) => left.displayStart.getTime() - right.displayStart.getTime() || left.sourceIndex - right.sourceIndex), [model.days]);
-  const items = useMemo(() => {
-    const railItems: TimelineRailItem[] = [];
+  const dayGroups = useMemo(() => {
+    const items: TimelineItem[] = [];
     const marker = model.nowMarker;
     const markerIndex = marker ? nowInsertionIndex(orderedEntries, marker.instant) : -1;
 
     orderedEntries.forEach((entry, index) => {
-      if (marker && markerIndex === index) railItems.push({ kind: "now", marker });
-      railItems.push({
+      if (marker && markerIndex === index) items.push({ kind: "now", marker });
+      items.push({
         kind: "entry",
         entry,
         selection: selectionForEntry(entry, orderedEntries, index),
@@ -100,8 +103,20 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
       });
     });
 
-    if (marker && markerIndex === orderedEntries.length) railItems.push({ kind: "now", marker });
-    return railItems;
+    if (marker && markerIndex === orderedEntries.length) items.push({ kind: "now", marker });
+
+    return items.reduce<TimelineDayGroup[]>((groups, item) => {
+      const dateKey = item.kind === "now" ? item.marker.dayKey : item.entry.dayKey;
+      const timeZoneId = item.kind === "now" ? item.marker.timeZoneId : item.entry.timeZoneId;
+      const labelInstant = item.kind === "now" ? item.marker.instant : item.entry.displayStart;
+      const previousGroup = groups[groups.length - 1];
+      if (previousGroup?.dateKey === dateKey && previousGroup.timeZoneId === timeZoneId) {
+        previousGroup.items.push(item);
+      } else {
+        groups.push({ dateKey, timeZoneId, labelInstant, items: [item] });
+      }
+      return groups;
+    }, []);
   }, [model.nowMarker, orderedEntries]);
 
   useEffect(() => {
@@ -109,15 +124,14 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
     return () => window.clearInterval(interval);
   }, []);
 
-  const moveRail = (direction: -1 | 1) => {
-    const rail = railRef.current;
-    if (!rail) return;
-    const maxScroll = Math.max(0, rail.scrollWidth - rail.clientWidth);
-    rail.scrollLeft = Math.max(0, Math.min(maxScroll, rail.scrollLeft + direction * Math.max(rail.clientWidth, 1)));
-  };
-
   return (
-    <Grid container spacing={1.5} data-testid={section === "totals" ? "travel-timeline-totals" : "travel-timeline"}>
+    <Grid
+      container
+      spacing={1.5}
+      component={section === "totals" ? "div" : "section"}
+      aria-label={section === "totals" ? undefined : t("travelPlanner:timeline.title")}
+      data-testid={section === "totals" ? "travel-timeline-totals" : "travel-timeline"}
+    >
       {section !== "totals" && (
         <>
           {showTitle && (
@@ -127,65 +141,77 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
           )}
           {orderedEntries.length === 0
             ? <Grid size={12}><Box sx={{ p: 1.5 }}><Typography color="text.secondary">{t("travelPlanner:timeline.empty")}</Typography></Box></Grid>
-            : <>
-                {items.length > 1 && (
-                  <Grid size={12}>
-                    <Grid container spacing={1}>
-                      <Grid size="grow" />
-                      <Grid>
-                        <IconButton aria-label={t("travelPlanner:timeline.scrollLeft")} aria-controls="travel-timeline-rail" onClick={() => moveRail(-1)} size="small">
-                          <ArrowBackIosNewIcon fontSize="small" />
-                        </IconButton>
+            : dayGroups.map((day, groupIndex) => {
+                const label = formatTimelineDate(day.labelInstant, day.timeZoneId, i18n.language);
+                const groupKey = day.timeZoneId + "-" + day.dateKey + "-" + groupIndex;
+                return (
+                  <Grid
+                    key={groupKey}
+                    container
+                    spacing={1}
+                    size={12}
+                    component="section"
+                    aria-label={label + " (" + day.timeZoneId + ")"}
+                    data-testid="timeline-day-group"
+                    data-date-key={day.dateKey}
+                    data-time-zone-id={day.timeZoneId}
+                    sx={{ minWidth: 0 }}
+                  >
+                    <Grid size={12}>
+                      <Grid container spacing={0.5} sx={{ alignItems: "baseline", minWidth: 0 }}>
+                        <Grid>
+                          <Typography variant="subtitle2" component="h3">{label}</Typography>
+                        </Grid>
+                        <Grid size="grow" sx={{ minWidth: 0 }}>
+                          <Typography variant="caption" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>
+                            {day.timeZoneId}
+                          </Typography>
+                        </Grid>
                       </Grid>
-                      <Grid>
-                        <IconButton aria-label={t("travelPlanner:timeline.scrollRight")} aria-controls="travel-timeline-rail" onClick={() => moveRail(1)} size="small">
-                          <ArrowForwardIosIcon fontSize="small" />
-                        </IconButton>
+                    </Grid>
+                    <Grid size={12} sx={{ position: "relative", minWidth: 0, pl: 4 }}>
+                      <Box
+                        aria-hidden
+                        sx={{
+                          position: "absolute",
+                          left: theme.spacing(1.5),
+                          top: theme.spacing(3),
+                          bottom: theme.spacing(1.5),
+                          borderLeft: "2px solid " + theme.palette.divider,
+                        }}
+                      />
+                      <Grid container spacing={1} sx={{ minWidth: 0 }}>
+                        {day.items.map((item) => (
+                          <Grid
+                            key={item.kind === "now" ? "now" : item.entry.sourceIndex + "-" + item.entry.displayStart.toISOString()}
+                            size={12}
+                            sx={{ position: "relative", minWidth: 0 }}
+                          >
+                            <Box
+                              aria-hidden
+                              sx={{ position: "absolute", left: theme.spacing(-4), top: theme.spacing(1.5), zIndex: 1 }}
+                            >
+                              {item.kind === "now"
+                                ? <TimelineNowNode />
+                                : <TimelineEntryNode entry={item.entry} direction={item.entry.leg ? directions[item.entry.leg.id] ?? "local" : "local"} />}
+                            </Box>
+                            {item.kind === "now"
+                              ? <TimelineNow marker={item.marker} locale={i18n.language} />
+                              : <TimelineEntryCard
+                                  entry={item.entry}
+                                  direction={item.entry.leg ? directions[item.entry.leg.id] ?? "local" : "local"}
+                                  selection={selection}
+                                  entrySelection={item.selection}
+                                  entrySelectionName={item.selectionName}
+                                  onSelect={onSelect}
+                                />}
+                          </Grid>
+                        ))}
                       </Grid>
                     </Grid>
                   </Grid>
-                )}
-                <Grid size={12} sx={{ minWidth: 0 }}>
-                  <Box
-                    id="travel-timeline-rail"
-                    ref={railRef}
-                    role="region"
-                    aria-label={t("travelPlanner:timeline.title")}
-                    tabIndex={0}
-                    data-testid="timeline-rail"
-                    sx={{
-                      width: "100%",
-                      minWidth: 0,
-                      maxWidth: "100%",
-                      overflowX: "auto",
-                      overflowY: "hidden",
-                      scrollBehavior: "auto",
-                      pb: 1,
-                    }}
-                  >
-                    <Grid container spacing={1} wrap="nowrap">
-                      {items.map((item, index) => item.kind === "now"
-                        ? (
-                            <Grid key="timeline-now" size={{ xs: 10, sm: 6, md: 4, lg: 3 }} sx={{ minWidth: (theme) => theme.spacing(TIMELINE_CARD_MIN_WIDTH_SPACING) }}>
-                              <TimelineNow marker={item.marker} locale={i18n.language} />
-                            </Grid>
-                          )
-                        : (
-                            <Grid key={item.entry.sourceIndex + "-" + item.entry.displayStart.toISOString()} size={{ xs: 10, sm: 6, md: 4, lg: 3 }} sx={{ minWidth: (theme) => theme.spacing(TIMELINE_CARD_MIN_WIDTH_SPACING) }}>
-                              <TimelineEntryCard
-                                entry={item.entry}
-                                direction={item.entry.leg ? directions[item.entry.leg.id] ?? "local" : "local"}
-                                selection={selection}
-                                entrySelection={item.selection}
-                                entrySelectionName={item.selectionName}
-                                onSelect={onSelect}
-                              />
-                            </Grid>
-                          ))}
-                    </Grid>
-                  </Box>
-                </Grid>
-              </>}
+                );
+              })}
         </>
       )}
       {section !== "timeline" && (

@@ -159,7 +159,7 @@ describe("TravelPlannerPage", () => {
     expect(within(stopForm).queryByRole("button", { name: "Save" })).toBeNull();
     fireEvent.click(within(stopForm).getByRole("button", { name: "Close" }));
 
-    fireEvent.click(screen.getByRole("button", { name: `Select travel to ${exampleItinerary.stops[2].name}` }));
+    fireEvent.click(screen.getByRole("button", { name: (name) => name.startsWith(`Select travel to ${exampleItinerary.stops[2].name}`) }));
     const legForm = await screen.findByRole("form", { name: "Edit leg" });
     expect((within(legForm).getByLabelText("Depart") as HTMLInputElement).disabled).toBe(true);
     expect(within(legForm).queryByRole("button", { name: "Save" })).toBeNull();
@@ -194,9 +194,9 @@ describe("TravelPlannerPage", () => {
     });
     renderPage();
 
-    const staySelection = await screen.findByRole("button", { name: `Select stay at ${stop.name}` });
-    const gapSelection = screen.getByRole("button", { name: `Select nearest stop: ${stop.name}` });
-    const travelSelection = screen.getByRole("button", { name: `Select travel to ${exampleItinerary.stops[1].name}` });
+    const staySelection = await screen.findByRole("button", { name: (name) => name.startsWith(`Select stay at ${stop.name}`) });
+    const gapSelection = screen.getByRole("button", { name: (name) => name.startsWith(`Select nearest stop: ${stop.name}`) });
+    const travelSelection = screen.getByRole("button", { name: (name) => name.startsWith(`Select travel to ${exampleItinerary.stops[1].name}`) });
     const map = screen.getByTestId("map-mock");
 
     fireEvent.click(travelSelection);

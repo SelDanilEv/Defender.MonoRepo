@@ -45,25 +45,98 @@ const horizontalOverflow = (page: Page) => page.evaluate(() => ({
   innerWidth: window.innerWidth,
 }));
 
-const assertRailScrollsInternally = async (page: Page) => {
-  const rail = page.getByTestId("timeline-rail");
-  const dimensions = await rail.evaluate((element) => ({
+const assertDesktopSpaceBalance = async (page: Page) => {
+  const header = await page.getByTestId("planner-page-header").boundingBox();
+  const title = await page.getByRole("heading", { level: 1 }).boundingBox();
+  const map = await page.getByTestId("planner-map").boundingBox();
+  const panels = await page.getByTestId("planner-panel-scroll").boundingBox();
+
+  expect(header).not.toBeNull();
+  expect(title).not.toBeNull();
+  expect(map).not.toBeNull();
+  expect(panels).not.toBeNull();
+  expect(header!.y).toBeGreaterThanOrEqual(64);
+  expect(header!.height).toBeGreaterThanOrEqual(88);
+  expect(title!.y).toBeGreaterThanOrEqual(header!.y);
+  expect(title!.y + title!.height).toBeLessThanOrEqual(header!.y + header!.height);
+  expect(map!.height).toBeGreaterThanOrEqual(315);
+  expect(panels!.height).toBeGreaterThanOrEqual(290);
+};
+
+const readConnectMapLayout = (page: Page) => page.evaluate(() => {
+  const canvas = document.querySelector("[data-testid='planner-map'] canvas");
+  const first = document.querySelector("[data-testid='stop-marker-1']");
+  const second = document.querySelector("[data-testid='stop-marker-2']");
+  if (!canvas || !first || !second) return null;
+
+  const centerOf = (element: Element) => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.x + rect.width / 2, y: rect.y + rect.height / 2 };
+  };
+  const canvasRect = canvas.getBoundingClientRect();
+  return {
+    canvas: { left: canvasRect.left, top: canvasRect.top, right: canvasRect.right, bottom: canvasRect.bottom },
+    first: centerOf(first),
+    second: centerOf(second),
+  };
+});
+
+const waitForConnectMapLayoutToSettle = async (page: Page) => {
+  let previous: Awaited<ReturnType<typeof readConnectMapLayout>> = null;
+  let stableReads = 0;
+  await expect.poll(async () => {
+    const current = await readConnectMapLayout(page);
+    if (!current) {
+      previous = null;
+      stableReads = 0;
+      return false;
+    }
+
+    const unchanged = previous && [
+      Math.abs(current.first.x - previous.first.x),
+      Math.abs(current.first.y - previous.first.y),
+      Math.abs(current.second.x - previous.second.x),
+      Math.abs(current.second.y - previous.second.y),
+    ].every((delta) => delta < 0.5);
+    stableReads = unchanged ? stableReads + 1 : 0;
+    previous = current;
+    return stableReads >= 2;
+  }, { timeout: 5000 }).toBe(true);
+};
+
+const assertVerticalTimeline = async (page: Page) => {
+  const timeline = page.getByTestId("travel-timeline");
+  const entries = timeline.locator("[data-testid^='timeline-entry-']");
+  const groups = timeline.getByTestId("timeline-day-group");
+  await expect(timeline).toBeVisible();
+  await expect(page.getByTestId("timeline-rail")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Scroll timeline left" })).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Scroll timeline right" })).toHaveCount(0);
+  await expect(entries).toHaveCount(15);
+  await expect(groups).toHaveCount(5);
+
+  const dateKeys = await groups.evaluateAll((elements) => elements.map((element) => element.getAttribute("data-date-key")));
+  expect(dateKeys).toEqual(["2026-12-10", "2026-12-11", "2026-12-12", "2026-12-13", "2026-12-14"]);
+  const cards = await entries.evaluateAll((elements) => elements.map((element) => {
+    const rect = element.getBoundingClientRect();
+    return { x: rect.x, y: rect.y, width: rect.width };
+  }));
+  expect(cards.length).toBeGreaterThan(1);
+  expect(cards[0].width).toBeGreaterThan(220);
+  for (let index = 1; index < cards.length; index += 1) {
+    expect(Math.abs(cards[index].x - cards[0].x)).toBeLessThan(1);
+    expect(Math.abs(cards[index].width - cards[0].width)).toBeLessThan(1);
+    expect(cards[index].y).toBeGreaterThan(cards[index - 1].y);
+  }
+
+  const dimensions = await timeline.evaluate((element) => ({
     clientWidth: element.clientWidth,
     scrollWidth: element.scrollWidth,
-    scrollLeft: element.scrollLeft,
+    overflowX: window.getComputedStyle(element).overflowX,
   }));
-  expect(dimensions.scrollWidth).toBeGreaterThan(dimensions.clientWidth);
-  const firstCard = await rail.locator("[data-testid^='timeline-entry-']").first().boundingBox();
-  expect(firstCard).not.toBeNull();
-  expect(firstCard!.width).toBeGreaterThanOrEqual(220);
-  await expect(page.getByRole("button", { name: "Scroll timeline left" })).toBeVisible();
-  await expect(page.getByRole("button", { name: "Scroll timeline right" })).toBeVisible();
-
-  await page.getByRole("button", { name: "Scroll timeline right" }).click();
-  await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBeGreaterThan(dimensions.scrollLeft);
-  const scrolledRight = await rail.evaluate((element) => element.scrollLeft);
-  await page.getByRole("button", { name: "Scroll timeline left" }).click();
-  await expect.poll(() => rail.evaluate((element) => element.scrollLeft)).toBeLessThan(scrolledRight);
+  expect(dimensions.scrollWidth).toBeLessThanOrEqual(dimensions.clientWidth);
+  expect(dimensions.overflowX).not.toBe("auto");
+  expect(dimensions.overflowX).not.toBe("scroll");
 };
 
 const assertDefaultCollapsedPanels = async (page: Page, layout: "tabs" | "columns") => {
@@ -100,7 +173,7 @@ test.afterEach(async ({ page, plannerHarness }, testInfo) => {
 });
 
 test.describe("travel planner responsive layout", () => {
-  test("desktop1440x900_WhenLoaded_ShowsMapAboveScrollableTimelineAndCollapsedPanels", async ({ page, plannerHarness }) => {
+  test("desktop1440x900_WhenLoaded_ShowsMapAboveVerticalTimelineAndCollapsedPanels", async ({ page, plannerHarness }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openPlanner(page);
 
@@ -114,9 +187,10 @@ test.describe("travel planner responsive layout", () => {
     expect(map).not.toBeNull();
     expect(panels).not.toBeNull();
     expect(map!.y).toBeLessThan(panels!.y);
+    await assertDesktopSpaceBalance(page);
     await waitForPlannerMapPaint(page);
     await capturePlannerScreenshot(page, plannerHarness, "desktop-1440x900");
-    await assertRailScrollsInternally(page);
+    await assertVerticalTimeline(page);
 
     const overflow = await horizontalOverflow(page);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
@@ -138,7 +212,7 @@ test.describe("travel planner responsive layout", () => {
     expect(map!.y).toBeLessThan(timeline!.y);
     await waitForPlannerMapPaint(page);
     await capturePlannerScreenshot(page, plannerHarness, "mobile-375x812");
-    await assertRailScrollsInternally(page);
+    await assertVerticalTimeline(page);
 
     const overflow = await horizontalOverflow(page);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
@@ -158,9 +232,7 @@ test.describe("travel planner responsive layout", () => {
     expect(map!.y).toBeLessThan(timeline!.y);
     await waitForPlannerMapPaint(page);
     await capturePlannerScreenshot(page, plannerHarness, "landscape-812x375");
-    await expect(page.getByRole("button", { name: "Scroll timeline left" })).toBeVisible();
-    await expect(page.getByRole("button", { name: "Scroll timeline right" })).toBeVisible();
-    await assertRailScrollsInternally(page);
+    await assertVerticalTimeline(page);
 
     const overflow = await horizontalOverflow(page);
     expect(overflow.scrollWidth).toBeLessThanOrEqual(overflow.innerWidth);
@@ -174,13 +246,19 @@ test("timelineCard_WhenActivatedByEnterAndSpace_FocusesMapWithReducedMotion", as
 
   await expect.poll(() => plannerHarness.mapStyleMockCount).toBeGreaterThan(0);
   expect(await page.evaluate(() => window.matchMedia("(prefers-reduced-motion: reduce)").matches)).toBe(true);
-  await page.getByTestId("timeline-entry-stay-1").getByRole("button").press("Enter");
+  const stayCard = page.getByTestId("timeline-entry-stay-1");
+  const detailsToggle = stayCard.getByRole("button", { name: /details/i });
+  await detailsToggle.press("Enter");
+  await expect(detailsToggle).toHaveAttribute("aria-expanded", "true");
+  await detailsToggle.press("Space");
+  await expect(detailsToggle).toHaveAttribute("aria-expanded", "false");
+  await stayCard.getByRole("button", { name: /Select stay at Warsaw Modlin Airport \(WMI\).*06:00.*2 h 30 min/ }).press("Enter");
   await expect(page.getByTestId("stop-marker-2")).toHaveAttribute("aria-pressed", "true");
   const editorDrawer = page.getByTestId("editor-drawer");
   await expect(editorDrawer).toHaveClass(/MuiDrawer-anchorRight/);
   await expect(page.getByRole("form", { name: "Edit stop" }).getByLabel("Name")).toBeVisible();
 
-  await page.getByTestId("timeline-entry-stay-3").getByRole("button").press("Space");
+  await page.getByTestId("timeline-entry-stay-3").getByRole("button", { name: /Select stay at Rome Ciampino Airport \(CIA\).*10:55.*0 h 35 min/ }).press("Space");
   await expect(page.getByTestId("stop-marker-3")).toHaveAttribute("aria-pressed", "true");
 
   await page.setViewportSize({ width: 375, height: 812 });
@@ -253,7 +331,7 @@ test("map_WhenPlaceDraftIsEditedAndSaved_WritesOnceAfterSave", async ({ page, pl
   expect(plannerHarness.itinerary.places).toHaveLength(2);
 });
 
-test("connect_WhenEndpointsChangeAndDraftIsSaved_UpdatesPreviewAndWritesOnce", async ({ page, plannerHarness }) => {
+test("connect_WhenEndpointsChangeByPointerAndKeyboard_UpdatesPreviewAndWritesOnce", async ({ page, plannerHarness }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });
   await openPlanner(page);
@@ -280,14 +358,24 @@ test("connect_WhenEndpointsChangeAndDraftIsSaved_UpdatesPreviewAndWritesOnce", a
   await page.mouse.down();
   await page.mouse.move(dragEnd.x, dragEnd.y, { steps: 8 });
   await page.mouse.up();
-  await page.getByRole("button", { name: "Zoom in" }).click();
-  await page.getByRole("button", { name: "Zoom in" }).click();
-  await expect.poll(async () => {
-    const firstBox = await firstStop.boundingBox();
-    const secondBox = await secondStop.boundingBox();
-    if (!firstBox || !secondBox) return 0;
-    return Math.hypot(firstBox.x - secondBox.x, firstBox.y - secondBox.y);
-  }).toBeGreaterThan(34);
+  await waitForConnectMapLayoutToSettle(page);
+  const zoomIn = page.getByRole("button", { name: "Zoom in" });
+  for (let zoomStep = 0; zoomStep < 4; zoomStep += 1) {
+    const layout = await readConnectMapLayout(page);
+    expect(layout).not.toBeNull();
+    if (Math.hypot(layout!.first.x - layout!.second.x, layout!.first.y - layout!.second.y) > 34) break;
+    await zoomIn.click();
+    await waitForConnectMapLayoutToSettle(page);
+  }
+  const finalLayout = await readConnectMapLayout(page);
+  expect(finalLayout).not.toBeNull();
+  expect(Math.hypot(finalLayout!.first.x - finalLayout!.second.x, finalLayout!.first.y - finalLayout!.second.y)).toBeGreaterThan(34);
+  for (const markerCenter of [finalLayout!.first, finalLayout!.second]) {
+    expect(markerCenter.x).toBeGreaterThanOrEqual(finalLayout!.canvas.left);
+    expect(markerCenter.x).toBeLessThanOrEqual(finalLayout!.canvas.right);
+    expect(markerCenter.y).toBeGreaterThanOrEqual(finalLayout!.canvas.top);
+    expect(markerCenter.y).toBeLessThanOrEqual(finalLayout!.canvas.bottom);
+  }
   await firstStop.click();
   await secondStop.click();
   const draft = page.getByRole("form", { name: "New leg" });
@@ -310,7 +398,9 @@ test("connect_WhenEndpointsChangeAndDraftIsSaved_UpdatesPreviewAndWritesOnce", a
 
   await page.getByRole("button", { name: "Connect stops" }).click();
   await page.getByTestId("stop-marker-3").click();
-  await page.getByTestId("stop-marker-4").click();
+  const fourthStop = page.getByTestId("stop-marker-4");
+  await fourthStop.focus();
+  await fourthStop.press("Enter");
   const savedDraft = page.getByRole("form", { name: "New leg" });
   await expect(savedDraft).toBeVisible();
   await savedDraft.getByRole("button", { name: "Save draft" }).click();

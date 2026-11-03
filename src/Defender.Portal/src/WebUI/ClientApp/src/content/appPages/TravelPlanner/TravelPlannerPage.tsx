@@ -33,7 +33,7 @@ import { TravelTimeline } from "./timeline/TravelTimeline";
 import { formatTripDateRange, getTripDateRange } from "./tripDates";
 
 const MOBILE_MAP_HEIGHT = 320;
-const HEADER_HEIGHT = 64;
+const HEADER_MIN_HEIGHT = 88;
 const ROW_SPACING = 1.5;
 const EMPTY_STOPS: ItineraryStop[] = [];
 
@@ -159,7 +159,7 @@ export default function TravelPlannerPage() {
     ? formatTripDateRange(tripRange, i18n.language, itinerary.defaultTimeZoneId, (start, end) => t("travelPlanner:tripDates", { start, end }))
     : null;
   const editorOpen = Boolean(draft || selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace);
-  const editorDrawerTopOffset = `calc(${theme.header.height} + ${theme.spacing(1)} + ${HEADER_HEIGHT}px + ${theme.spacing(ROW_SPACING)})`;
+  const editorDrawerTopOffset = `calc(${theme.header.height} + ${theme.spacing(1)} + ${HEADER_MIN_HEIGHT}px + ${theme.spacing(ROW_SPACING)})`;
   const panelLayout = isDesktop && mapVisible ? "tabs" : "columns";
 
   const stopsPanel = (
@@ -267,7 +267,7 @@ export default function TravelPlannerPage() {
         alignContent: "flex-start",
       }}
     >
-      <Grid size={12} sx={{ height: { md: HEADER_HEIGHT } }}>
+      <Grid size={12} data-testid="planner-page-header" sx={{ minHeight: { md: HEADER_MIN_HEIGHT }, alignContent: "center" }}>
         <PlannerHeader
           eventTitle={eventTitle}
           tripDates={tripDates}
@@ -279,7 +279,7 @@ export default function TravelPlannerPage() {
         />
       </Grid>
 
-      <Grid size={12} sx={{ height: { md: `calc(100% - ${HEADER_HEIGHT}px - ${theme.spacing(ROW_SPACING)})` }, minHeight: { md: 0 } }}>
+      <Grid size={12} sx={{ height: { md: `calc(100% - ${HEADER_MIN_HEIGHT}px - ${theme.spacing(ROW_SPACING)})` }, minHeight: { md: 0 } }}>
         <Grid container spacing={1.5} sx={{ height: { md: "100%" }, minHeight: 0, alignContent: "flex-start" }}>
           <Grid container size={12} spacing={1} hidden={!mapVisible} data-testid="planner-map-pane" sx={{ minWidth: 0, order: 0, alignContent: "flex-start" }}>
             {mapVisible && (isOwner || Boolean(errorAlert) || unscopedWarnings.length > 0) && (
@@ -287,7 +287,7 @@ export default function TravelPlannerPage() {
                 <Paper elevation={3} sx={{ p: 1, maxWidth: 920, mx: "auto" }}>{toolbar}</Paper>
               </Grid>
             )}
-            <Grid size={12} sx={{ height: { xs: MOBILE_MAP_HEIGHT, md: "50vh" }, minHeight: { md: 280 }, minWidth: 0 }}>
+            <Grid size={12} sx={{ height: { xs: MOBILE_MAP_HEIGHT, md: "35vh" }, minHeight: { md: 280 }, minWidth: 0 }}>
               <Box sx={{ position: "relative", height: "100%", borderRadius: 1, overflow: "hidden" }}>
                 <PlannerMap
                   itinerary={itinerary}
@@ -305,7 +305,7 @@ export default function TravelPlannerPage() {
             </Grid>
           </Grid>
 
-          <Grid size={12} sx={{ minWidth: 0, order: 1, height: { md: mapVisible ? "30%" : "100%" }, minHeight: 0 }}>
+          <Grid size={12} sx={{ minWidth: 0, order: 1, height: { md: mapVisible ? "42%" : "100%" }, minHeight: 0 }}>
             <PlannerPanels
               layout={panelLayout}
               panels={{
