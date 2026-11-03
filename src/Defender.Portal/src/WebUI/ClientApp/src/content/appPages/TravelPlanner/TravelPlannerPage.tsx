@@ -1,5 +1,5 @@
 import { useCallback, useRef, useState } from "react";
-import { Alert, Box, Button, CircularProgress, Paper, ToggleButton, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, FormControlLabel, Paper, Switch, ToggleButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
@@ -55,6 +55,7 @@ export default function TravelPlannerPage() {
   const drafts = usePlannerDrafts(itinerary?.stops ?? EMPTY_STOPS);
   const { draft, mapDraft, connectingFromStopId } = drafts;
   const [selection, setSelection] = useState<PlannerSelection | null>(null);
+  const [gapsVisible, setGapsVisible] = useState(true);
   const [requestedPickMode, setPickMode] = useState<PickMode>(null);
   const pickMode = isOwner && mapVisible && !draft && !planner.busy ? requestedPickMode : null;
   const pendingRemoveStopId = useRef<string | null>(null);
@@ -214,8 +215,17 @@ export default function TravelPlannerPage() {
 
   const timelinePanel = (
     <PlannerPanel testId="planner-timeline-panel">
-      <PanelSection title={t("travelPlanner:timeline.title")}>
-        <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} />
+      <PanelSection
+        title={t("travelPlanner:timeline.title")}
+        action={(
+          <FormControlLabel
+            control={<Switch size="small" checked={gapsVisible} onChange={(event) => setGapsVisible(event.target.checked)} />}
+            label={<Typography variant="caption">{t("travelPlanner:timeline.showGaps")}</Typography>}
+            sx={{ m: 0 }}
+          />
+        )}
+      >
+        <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} showGaps={gapsVisible} />
       </PanelSection>
     </PlannerPanel>
   );

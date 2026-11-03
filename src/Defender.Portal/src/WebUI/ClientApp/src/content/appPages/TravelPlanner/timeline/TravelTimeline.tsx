@@ -18,6 +18,7 @@ export interface TravelTimelineProps {
   selection?: PlannerSelection | null;
   section?: TimelineSection;
   showTitle?: boolean;
+  showGaps?: boolean;
 }
 
 type TimelineItem =
@@ -79,7 +80,7 @@ const nowInsertionIndex = (entries: TimelineEntry[], instant: Date): number => {
   return nextIndex >= 0 ? nextIndex : entries.length;
 };
 
-export const TravelTimeline = ({ itinerary, onSelect, selection = null, section = "all", showTitle = true }: TravelTimelineProps) => {
+export const TravelTimeline = ({ itinerary, onSelect, selection = null, section = "all", showTitle = true, showGaps = true }: TravelTimelineProps) => {
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const [now, setNow] = useState(() => new Date());
@@ -95,6 +96,7 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
 
     orderedEntries.forEach((entry, index) => {
       if (marker && markerIndex === index) items.push({ kind: "now", marker });
+      if (!showGaps && entry.segment.kind === "Gap") return;
       items.push({
         kind: "entry",
         entry,
@@ -117,7 +119,7 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
       }
       return groups;
     }, []);
-  }, [model.nowMarker, orderedEntries]);
+  }, [model.nowMarker, orderedEntries, showGaps]);
 
   useEffect(() => {
     const interval = window.setInterval(() => setNow(new Date()), 60_000);

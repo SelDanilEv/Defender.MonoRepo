@@ -214,6 +214,31 @@ describe("TravelPlannerPage", () => {
     expect(map.getAttribute("data-selection")).toBe(`stop:${exampleItinerary.stops[3].id}`);
   });
 
+  test("gapToggle_WhenSwitchedOff_HidesUnplannedTimeAndKeepsOtherEntries", async () => {
+    const stop = exampleItinerary.stops[0];
+    const leg = exampleItinerary.legs[0];
+    api.get.mockResolvedValueOnce({
+      ...exampleItinerary,
+      timeline: [
+        { kind: "Stay", start: "2026-12-10T04:00:00Z", end: "2026-12-10T04:30:00Z", stopId: stop.id },
+        { kind: "Gap", start: "2026-12-10T04:30:00Z", end: "2026-12-10T05:00:00Z" },
+        { kind: "Travel", start: "2026-12-10T05:00:00Z", end: "2026-12-10T05:35:00Z", legId: leg.id },
+      ],
+    });
+    renderPage();
+
+    const gapToggle = await screen.findByRole("switch", { name: "Unplanned time" });
+    const isGapEntry = (name: string) => name.startsWith(`Select nearest stop: ${stop.name}`);
+    expect(screen.getByRole("button", { name: isGapEntry })).toBeTruthy();
+
+    fireEvent.click(gapToggle);
+    expect(screen.queryByRole("button", { name: isGapEntry })).toBeNull();
+    expect(screen.getByRole("button", { name: (name) => name.startsWith(`Select stay at ${stop.name}`) })).toBeTruthy();
+
+    fireEvent.click(gapToggle);
+    expect(screen.getByRole("button", { name: isGapEntry })).toBeTruthy();
+  });
+
   test("search_WhenDebouncedPlannerLookupRuns_RequestsAutocomplete", async () => {
     geo.search.mockResolvedValue([]);
     renderPage();

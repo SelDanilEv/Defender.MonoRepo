@@ -144,6 +144,7 @@
     "stayDuration": "Stay duration: {{duration}}",
     "travel": "Travel",
     "gap": "Unplanned time",
+    "showGaps": "Unplanned time",
     "gapNote": "No stop or travel segment is planned for this interval.",
     "unlinkedStay": "Unlinked stay",
     "unlinkedStop": "Unlinked stop",

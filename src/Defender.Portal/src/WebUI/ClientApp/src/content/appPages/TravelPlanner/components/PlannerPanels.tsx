@@ -9,6 +9,7 @@ export interface PlannerPanelProps {
 
 export interface PanelSectionProps {
   title: string;
+  action?: ReactNode;
   children: ReactNode;
 }
 
@@ -18,9 +19,12 @@ export const PlannerPanel = ({ testId, children }: PlannerPanelProps) => (
   </Paper>
 );
 
-export const PanelSection = ({ title, children }: PanelSectionProps) => (
+export const PanelSection = ({ title, action, children }: PanelSectionProps) => (
   <Grid size={12} container spacing={1}>
-    <Grid size={12}><Typography variant="subtitle1" component="h2">{title}</Typography></Grid>
+    <Grid size={12} container spacing={1.5} sx={{ alignItems: "center" }}>
+      <Grid><Typography variant="subtitle1" component="h2">{title}</Typography></Grid>
+      {action && <Grid>{action}</Grid>}
+    </Grid>
     <Grid size={12}>{children}</Grid>
   </Grid>
 );
