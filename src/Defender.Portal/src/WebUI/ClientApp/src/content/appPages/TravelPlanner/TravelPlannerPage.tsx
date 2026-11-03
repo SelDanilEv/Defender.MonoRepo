@@ -24,6 +24,7 @@ import { StopList } from "./components/StopList";
 import { WarningList } from "./components/WarningList";
 import { useElementHeight } from "./hooks/useElementHeight";
 import { useMapVisibility } from "./hooks/useMapVisibility";
+import { GAP_VISIBILITY_STORAGE_KEY, useStoredVisibility } from "./hooks/useStoredVisibility";
 import { usePlannerDrafts } from "./hooks/usePlannerDrafts";
 import { useTravelItinerary } from "./hooks/useTravelItinerary";
 import type { RootState } from "src/state/store";
@@ -55,7 +56,7 @@ export default function TravelPlannerPage() {
   const drafts = usePlannerDrafts(itinerary?.stops ?? EMPTY_STOPS);
   const { draft, mapDraft, connectingFromStopId } = drafts;
   const [selection, setSelection] = useState<PlannerSelection | null>(null);
-  const [gapsVisible, setGapsVisible] = useState(true);
+  const { visible: gapsVisible, setVisible: setGapsVisible } = useStoredVisibility(GAP_VISIBILITY_STORAGE_KEY);
   const [requestedPickMode, setPickMode] = useState<PickMode>(null);
   const pickMode = isOwner && mapVisible && !draft && !planner.busy ? requestedPickMode : null;
   const pendingRemoveStopId = useRef<string | null>(null);

@@ -9,6 +9,7 @@ import { ItineraryApiError, TravelItinerary, VERSION_CONFLICT_CODE, travelGeoApi
 import { exampleItinerary, exampleSearchResults } from "./mocks/exampleItinerary";
 import { MAP_VISIBILITY_STORAGE_KEY } from "./hooks/useMapVisibility";
 import TravelPlannerPage from "./TravelPlannerPage";
+import { GAP_VISIBILITY_STORAGE_KEY } from "./hooks/useStoredVisibility";
 
 vi.mock("./components/PlannerMap", () => ({
   PlannerMap: ({ itinerary, pickMode, selection, draft, connectingFromStopId, onPick, onSelect, onConnectStop }: {
@@ -237,6 +238,16 @@ describe("TravelPlannerPage", () => {
 
     fireEvent.click(gapToggle);
     expect(screen.getByRole("button", { name: isGapEntry })).toBeTruthy();
+  });
+
+  test("gapToggle_WhenSwitchedOff_RemembersTheChoiceForTheNextVisit", async () => {
+    const view = renderPage();
+    fireEvent.click(await screen.findByRole("switch", { name: "Unplanned time" }));
+    expect(window.localStorage.getItem(GAP_VISIBILITY_STORAGE_KEY)).toBe("false");
+    view.unmount();
+
+    renderPage();
+    expect((await screen.findByRole("switch", { name: "Unplanned time" }) as HTMLInputElement).checked).toBe(false);
   });
 
   test("search_WhenDebouncedPlannerLookupRuns_RequestsAutocomplete", async () => {
