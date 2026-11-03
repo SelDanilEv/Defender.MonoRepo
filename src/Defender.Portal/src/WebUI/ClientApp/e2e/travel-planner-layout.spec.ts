@@ -49,7 +49,7 @@ const assertDesktopSpaceBalance = async (page: Page) => {
   const header = await page.getByTestId("planner-page-header").boundingBox();
   const title = await page.getByRole("heading", { level: 1 }).boundingBox();
   const map = await page.getByTestId("planner-map").boundingBox();
-  const panels = await page.getByTestId("planner-panel-scroll").boundingBox();
+  const panels = await page.getByTestId("planner-details-panel").boundingBox();
 
   expect(header).not.toBeNull();
   expect(title).not.toBeNull();
@@ -59,8 +59,8 @@ const assertDesktopSpaceBalance = async (page: Page) => {
   expect(header!.height).toBeGreaterThanOrEqual(88);
   expect(title!.y).toBeGreaterThanOrEqual(header!.y);
   expect(title!.y + title!.height).toBeLessThanOrEqual(header!.y + header!.height);
-  expect(map!.height).toBeGreaterThanOrEqual(315);
-  expect(panels!.height).toBeGreaterThanOrEqual(290);
+  expect(map!.height).toBeGreaterThanOrEqual(340);
+  expect(panels!.height).toBeGreaterThanOrEqual(200);
 };
 
 const readConnectMapLayout = (page: Page) => page.evaluate(() => {
@@ -139,20 +139,11 @@ const assertVerticalTimeline = async (page: Page) => {
   expect(dimensions.overflowX).not.toBe("scroll");
 };
 
-const assertDefaultCollapsedPanels = async (page: Page, layout: "tabs" | "columns") => {
-  if (layout === "tabs") {
-    await page.getByRole("tab", { name: "Stops" }).click();
-  }
-  await expect(page.getByRole("button", { name: "Manage stops" })).toHaveAttribute("aria-expanded", "false");
-
-  if (layout === "tabs") {
-    await page.getByRole("tab", { name: "Trip totals" }).click();
-  }
-  await expect(page.getByRole("button", { name: "Trip totals" })).toHaveAttribute("aria-expanded", "false");
-
-  if (layout === "tabs") {
-    await page.getByRole("tab", { name: "Trip timeline" }).click();
-  }
+const assertCombinedStopsAndTotals = async (page: Page) => {
+  const details = page.getByTestId("planner-details-panel");
+  await expect(details.getByRole("heading", { name: "Stops" })).toBeVisible();
+  await expect(details.getByRole("heading", { name: "Trip totals" })).toBeAttached();
+  await expect(page.getByRole("tab")).toHaveCount(0);
 };
 
 const assertNoUnexpectedBrowserEffects = async (page: Page, harness: PlannerBrowserHarness, testInfo: TestInfo) => {
@@ -173,20 +164,24 @@ test.afterEach(async ({ page, plannerHarness }, testInfo) => {
 });
 
 test.describe("travel planner responsive layout", () => {
-  test("desktop1440x900_WhenLoaded_ShowsMapAboveVerticalTimelineAndCollapsedPanels", async ({ page, plannerHarness }) => {
+  test("desktop1440x900_WhenLoaded_ShowsFullHeightTimelineBesideMapAboveCombinedStopsAndTotals", async ({ page, plannerHarness }) => {
     await page.setViewportSize({ width: 1440, height: 900 });
     await openPlanner(page);
 
     await expect(page.getByRole("button", { name: "Hide map" })).toBeVisible();
     await expect(page.getByTestId("planner-map-pane")).toBeVisible();
     await expect.poll(() => plannerHarness.mapStyleMockCount).toBeGreaterThan(0);
-    await assertDefaultCollapsedPanels(page, "tabs");
+    await assertCombinedStopsAndTotals(page);
 
     const map = await page.getByTestId("planner-map-pane").boundingBox();
-    const panels = await page.getByTestId("planner-panel-scroll").boundingBox();
+    const panels = await page.getByTestId("planner-details-panel").boundingBox();
     expect(map).not.toBeNull();
     expect(panels).not.toBeNull();
     expect(map!.y).toBeLessThan(panels!.y);
+    const timelinePanel = await page.getByTestId("planner-timeline-panel").boundingBox();
+    expect(timelinePanel).not.toBeNull();
+    expect(timelinePanel!.x).toBeLessThan(map!.x);
+    expect(timelinePanel!.height).toBeGreaterThan(map!.height + panels!.height);
     await assertDesktopSpaceBalance(page);
     await waitForPlannerMapPaint(page);
     await capturePlannerScreenshot(page, plannerHarness, "desktop-1440x900");
@@ -203,10 +198,10 @@ test.describe("travel planner responsive layout", () => {
     await expect(page.getByRole("button", { name: "Hide map" })).toBeVisible();
     await expect(page.getByTestId("planner-map-pane")).toBeVisible();
     await expect.poll(() => plannerHarness.mapStyleMockCount).toBeGreaterThan(0);
-    await assertDefaultCollapsedPanels(page, "columns");
+    await assertCombinedStopsAndTotals(page);
 
     const map = await page.getByTestId("planner-map-pane").boundingBox();
-    const timeline = await page.getByTestId("planner-column-timeline").boundingBox();
+    const timeline = await page.getByTestId("planner-timeline-panel").boundingBox();
     expect(map).not.toBeNull();
     expect(timeline).not.toBeNull();
     expect(map!.y).toBeLessThan(timeline!.y);
@@ -226,7 +221,7 @@ test.describe("travel planner responsive layout", () => {
     await expect(page.getByTestId("planner-map-pane")).toBeVisible();
     await expect.poll(() => plannerHarness.mapStyleMockCount).toBeGreaterThan(0);
     const map = await page.getByTestId("planner-map-pane").boundingBox();
-    const timeline = await page.getByTestId("planner-column-timeline").boundingBox();
+    const timeline = await page.getByTestId("planner-timeline-panel").boundingBox();
     expect(map).not.toBeNull();
     expect(timeline).not.toBeNull();
     expect(map!.y).toBeLessThan(timeline!.y);

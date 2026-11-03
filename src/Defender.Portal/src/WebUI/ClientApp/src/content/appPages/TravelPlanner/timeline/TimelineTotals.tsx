@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { Paper, Typography } from "@mui/material";
 import Grid from "@mui/material/Grid";
 import { useTranslation } from "react-i18next";
@@ -6,7 +7,11 @@ import type { TimelineTotals as TimelineTotalsModel } from "./timelineModel";
 interface TimelineTotalsProps {
   totals: TimelineTotalsModel;
   showTitle?: boolean;
+  framed?: boolean;
 }
+
+const TotalsFrame = ({ framed, children }: { framed: boolean; children: ReactNode }) =>
+  framed ? <Paper variant="outlined" sx={{ p: 1.5 }}>{children}</Paper> : <>{children}</>;
 
 const formatDuration = (seconds: number, translate: (key: string, options: { hours: number; minutes: number }) => string) => {
   const totalMinutes = Math.max(0, Math.round(seconds / 60));
@@ -16,7 +21,7 @@ const formatDuration = (seconds: number, translate: (key: string, options: { hou
   });
 };
 
-export const TimelineTotals = ({ totals, showTitle = true }: TimelineTotalsProps) => {
+export const TimelineTotals = ({ totals, showTitle = true, framed = true }: TimelineTotalsProps) => {
   const { t, i18n } = useTranslation();
   const formatAmount = (amount: number, currencyCode: string) => new Intl.NumberFormat(i18n.language, {
     style: "currency",
@@ -27,7 +32,7 @@ export const TimelineTotals = ({ totals, showTitle = true }: TimelineTotalsProps
   return (
     <Grid container spacing={1} component="section" aria-label={t("travelPlanner:timeline.totalsTitle")} data-testid="timeline-totals">
       <Grid size={12}>
-        <Paper variant="outlined" sx={{ p: 1.5 }}>
+        <TotalsFrame framed={framed}>
           <Grid container spacing={1}>
             {showTitle && <Grid size={12}><Typography variant="h6" component="h3">{t("travelPlanner:timeline.totalsTitle")}</Typography></Grid>}
             <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:timeline.cityTitle")}</Typography></Grid>
@@ -59,7 +64,7 @@ export const TimelineTotals = ({ totals, showTitle = true }: TimelineTotalsProps
                   </Grid>
                 ))}
           </Grid>
-        </Paper>
+        </TotalsFrame>
       </Grid>
     </Grid>
   );

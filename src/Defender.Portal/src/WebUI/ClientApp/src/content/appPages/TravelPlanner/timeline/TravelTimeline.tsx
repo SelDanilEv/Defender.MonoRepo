@@ -214,7 +214,10 @@ export const TravelTimeline = ({ itinerary, onSelect, selection = null, section 
               })}
         </>
       )}
-      {section !== "timeline" && (
+      {section === "totals" && (
+        <Grid size={12}><TimelineTotals totals={model.totals} showTitle={false} framed={false} /></Grid>
+      )}
+      {section === "all" && (
         <Grid size={12}>
           <Accordion slotProps={{ transition: { unmountOnExit: true } }}>
             <AccordionSummary id="travel-totals-header" aria-controls="travel-totals-content" expandIcon={<ExpandMoreIcon />}>

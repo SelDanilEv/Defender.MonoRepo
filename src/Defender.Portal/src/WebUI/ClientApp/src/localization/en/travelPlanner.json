@@ -49,7 +49,6 @@
   },
   "stops": {
     "title": "Stops",
-    "manage": "Manage stops",
     "create": "New stop",
     "empty": "No stops yet. Search for a place or click the map.",
     "edit": "Edit stop",

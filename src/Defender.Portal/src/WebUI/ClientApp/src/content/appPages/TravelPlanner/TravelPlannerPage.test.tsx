@@ -95,8 +95,6 @@ const renderPage = (state?: { eventTitle: string }, userId = exampleItinerary.ow
 };
 
 const findStopName = async (row: number, name: string) => {
-  const manageStops = await screen.findByRole("button", { name: "Manage stops" });
-  if (manageStops.getAttribute("aria-expanded") === "false") fireEvent.click(manageStops);
   const stopRow = await screen.findByTestId(`stop-row-${row}`);
   return within(stopRow).findByText(name);
 };
@@ -107,6 +105,12 @@ const selectSearchResult = async (query = "Tbilisi") => {
   fireEvent.focus(input);
   fireEvent.change(input, { target: { value: query } });
   fireEvent.click(await screen.findByText("Tbilisi, Georgia"));
+};
+
+const isPaneDisplayed = () => {
+  const pane = screen.getByTestId("planner-map-pane");
+  expect(pane.hasAttribute("hidden")).toBe(false);
+  return window.getComputedStyle(pane).display !== "none";
 };
 
 const stubDesktopViewport = () => {
@@ -596,12 +600,11 @@ describe("TravelPlannerPage", () => {
   test("mapToggle_WhenClicked_HidesAndShowsMapAndRemembersTheChoice", async () => {
     const { unmount } = renderPage();
     await findStopName(4, "Hotel in Tbilisi");
-    const pane = screen.getByTestId("planner-map-pane");
-    expect(pane.hasAttribute("hidden")).toBe(false);
+    expect(isPaneDisplayed()).toBe(true);
 
     fireEvent.click(screen.getByRole("button", { name: "Hide map" }));
 
-    expect(pane.hasAttribute("hidden")).toBe(true);
+    expect(isPaneDisplayed()).toBe(false);
     expect(screen.getByRole("button", { name: "Show map" }).getAttribute("aria-pressed")).toBe("false");
     expect(screen.queryByLabelText("Add stop on map")).toBeNull();
     expect(window.localStorage.getItem(MAP_VISIBILITY_STORAGE_KEY)).toBe("false");
@@ -609,11 +612,11 @@ describe("TravelPlannerPage", () => {
     unmount();
     renderPage();
     await findStopName(4, "Hotel in Tbilisi");
-    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(true);
+    expect(isPaneDisplayed()).toBe(false);
 
     fireEvent.click(screen.getByRole("button", { name: "Show map" }));
 
-    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(false);
+    expect(isPaneDisplayed()).toBe(true);
     expect(window.localStorage.getItem(MAP_VISIBILITY_STORAGE_KEY)).toBe("true");
   });
 
@@ -622,7 +625,7 @@ describe("TravelPlannerPage", () => {
     renderPage();
     await findStopName(4, "Hotel in Tbilisi");
 
-    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(false);
+    expect(isPaneDisplayed()).toBe(true);
     expect(screen.getByRole("button", { name: "Hide map" })).toBeTruthy();
   });
 
@@ -630,48 +633,37 @@ describe("TravelPlannerPage", () => {
     window.localStorage.clear();
     stubDesktopViewport();
     renderPage();
-    await screen.findByRole("tab", { name: "Stops" });
+    await findStopName(4, "Hotel in Tbilisi");
 
-    expect(screen.getByTestId("planner-map-pane").hasAttribute("hidden")).toBe(false);
+    expect(isPaneDisplayed()).toBe(true);
     expect(screen.getByRole("button", { name: "Hide map" })).toBeTruthy();
   });
 
-  test("render_WhenDesktopWithMap_ShowsPanelsAsTabsAndSwitchesBetweenThem", async () => {
+  test.each([["shown", "true"], ["hidden", "false"]])("render_WhenDesktopWithMap%s_ShowsStopsAboveTotalsInOnePanelBesideTimeline", async (_label, stored) => {
+    window.localStorage.setItem(MAP_VISIBILITY_STORAGE_KEY, stored);
     stubDesktopViewport();
     renderPage();
 
-    expect(await screen.findByTestId("travel-timeline")).toBeTruthy();
-    expect(screen.queryByTestId("stop-row-1")).toBeNull();
-
-    fireEvent.click(screen.getByRole("tab", { name: "Stops" }));
+    const timelinePanel = await screen.findByTestId("planner-timeline-panel");
+    const detailsPanel = screen.getByTestId("planner-details-panel");
     expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
-
-    fireEvent.click(screen.getByRole("tab", { name: "Trip totals" }));
-    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
-    expect(screen.getByTestId("timeline-totals")).toBeTruthy();
-  });
-
-  test("render_WhenStopsPanelIsShown_CollapsesManagementByDefault", async () => {
-    window.localStorage.setItem(MAP_VISIBILITY_STORAGE_KEY, "false");
-    renderPage();
-
-    const summary = await screen.findByRole("button", { name: "Manage stops" });
-    expect(summary.getAttribute("aria-expanded")).toBe("false");
-    expect(screen.queryByTestId("stop-row-1")).toBeNull();
-    fireEvent.click(summary);
-    expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
-  });
-
-  test("render_WhenDesktopWithoutMap_ShowsStopsTimelineAndTotalsSideBySide", async () => {
-    window.localStorage.setItem(MAP_VISIBILITY_STORAGE_KEY, "false");
-    stubDesktopViewport();
-    renderPage();
-
-    expect(await findStopName(4, "Hotel in Tbilisi")).toBeTruthy();
-    expect(screen.getByTestId("travel-timeline")).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Trip totals" }));
-    expect(screen.getByTestId("timeline-totals")).toBeTruthy();
+    expect(within(timelinePanel).getByTestId("travel-timeline")).toBeTruthy();
+    expect(within(detailsPanel).queryByTestId("travel-timeline")).toBeNull();
+    const stopsHeading = within(detailsPanel).getByRole("heading", { name: "Stops" });
+    const totalsHeading = within(detailsPanel).getByRole("heading", { name: "Trip totals" });
+    expect(stopsHeading.compareDocumentPosition(totalsHeading) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(detailsPanel).getByTestId("timeline-totals")).toBeTruthy();
     expect(screen.queryByRole("tab")).toBeNull();
+    expect(isPaneDisplayed()).toBe(stored === "true");
+  });
+
+  test("render_WhenMobile_StacksMapTimelineAndCombinedPanelInOrder", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    const order = [screen.getByTestId("planner-map-pane"), screen.getByTestId("planner-timeline-panel"), screen.getByTestId("planner-details-panel")];
+    expect(order[0].compareDocumentPosition(order[1]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(order[1].compareDocumentPosition(order[2]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   test("render_WhenLoaded_ShowsOutboundReturnAndLocalLegend", async () => {
@@ -700,7 +692,6 @@ describe("TravelPlannerPage", () => {
   test("editStop_WhenDesktopStopSelected_AnchorsInspectorOnRight", async () => {
     stubDesktopViewport();
     renderPage();
-    fireEvent.click(await screen.findByRole("tab", { name: "Stops" }));
     await findStopName(4, "Hotel in Tbilisi");
     fireEvent.click(await findStopName(4, "Hotel in Tbilisi"));
 

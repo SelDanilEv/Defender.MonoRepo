@@ -1,7 +1,6 @@
 import { useCallback, useRef, useState } from "react";
-import { Accordion, AccordionDetails, AccordionSummary, Alert, Box, Button, CircularProgress, Paper, ToggleButton, Typography, useMediaQuery, useTheme } from "@mui/material";
+import { Alert, Box, Button, CircularProgress, Paper, ToggleButton, Typography, useMediaQuery, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
-import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import AddLocationAltOutlinedIcon from "@mui/icons-material/AddLocationAltOutlined";
 import AltRouteOutlinedIcon from "@mui/icons-material/AltRouteOutlined";
 import PlaceIcon from "@mui/icons-material/Place";
@@ -18,11 +17,12 @@ import { LegEditor } from "./components/LegEditor";
 import { PlaceEditor } from "./components/PlaceEditor";
 import { PlannerHeader } from "./components/PlannerHeader";
 import { PlannerMap } from "./components/PlannerMap";
-import { PlannerPanels } from "./components/PlannerPanels";
+import { PanelSection, PlannerPanel } from "./components/PlannerPanels";
 import { PlannerDraftEditor } from "./components/PlannerDraftEditor";
 import { StopEditor } from "./components/StopEditor";
 import { StopList } from "./components/StopList";
 import { WarningList } from "./components/WarningList";
+import { useElementHeight } from "./hooks/useElementHeight";
 import { useMapVisibility } from "./hooks/useMapVisibility";
 import { usePlannerDrafts } from "./hooks/usePlannerDrafts";
 import { useTravelItinerary } from "./hooks/useTravelItinerary";
@@ -33,6 +33,8 @@ import { TravelTimeline } from "./timeline/TravelTimeline";
 import { formatTripDateRange, getTripDateRange } from "./tripDates";
 
 const MOBILE_MAP_HEIGHT = 320;
+const DESKTOP_MAP_SHARE = "60%";
+const DESKTOP_MAP_MIN_HEIGHT = 400;
 const HEADER_MIN_HEIGHT = 88;
 const ROW_SPACING = 1.5;
 const EMPTY_STOPS: ItineraryStop[] = [];
@@ -45,6 +47,7 @@ export default function TravelPlannerPage() {
   const theme = useTheme();
   const isDesktop = useMediaQuery(theme.breakpoints.up("md"), { noSsr: true });
   const { mapVisible, toggleMap } = useMapVisibility();
+  const toolbarSlot = useElementHeight();
   const planner = useTravelItinerary(eventId);
   const { itinerary } = planner;
   const userId = useSelector((state: RootState) => state.session.user.id);
@@ -160,52 +163,61 @@ export default function TravelPlannerPage() {
     : null;
   const editorOpen = Boolean(draft || selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace);
   const editorDrawerTopOffset = `calc(${theme.header.height} + ${theme.spacing(1)} + ${HEADER_MIN_HEIGHT}px + ${theme.spacing(ROW_SPACING)})`;
-  const panelLayout = isDesktop && mapVisible ? "tabs" : "columns";
 
-  const stopsPanel = (
-    <Accordion slotProps={{ transition: { unmountOnExit: true } }}>
-      <AccordionSummary id="travel-stops-header" aria-controls="travel-stops-content" expandIcon={<ExpandMoreIcon />}>
-        <Typography variant="subtitle1">{t("travelPlanner:stops.manage")}</Typography>
-      </AccordionSummary>
-      <AccordionDetails id="travel-stops-content">
-        <Grid container spacing={1.5}>
-          <Grid size={12}>
-            {itinerary.stops.length === 0
-              ? <Typography variant="body2" color="text.secondary">{t("travelPlanner:stops.empty")}</Typography>
-              : <StopList
-                  stops={itinerary.stops}
-                  legs={itinerary.legs}
-                  warnings={itinerary.warnings}
-                  selection={selection}
-                  directions={directions}
-                  canEdit={isOwner}
-                  disabled={planner.busy || !isOwner || draft?.type === "leg"}
-                  onSelect={selectSavedItem}
-                  onReorder={(stopIds) => void planner.reorderStops(stopIds)}
-                  onRemoveStop={handleRemoveStop}
-                />}
-          </Grid>
-          {itinerary.places.length > 0 && (
-            <Grid size={12} container spacing={0.5}>
-              <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:places.title")}</Typography></Grid>
-              {itinerary.places.map((place) => (
-                <Grid key={place.id} size={12}>
-                  <Button
-                    size="small"
-                    color={selection?.type === "place" && selection.id === place.id ? "primary" : "inherit"}
-                    startIcon={place.isMustVisit ? <StarIcon fontSize="small" /> : <PlaceIcon fontSize="small" />}
-                    onClick={() => selectSavedItem({ type: "place", id: place.id })}
-                    sx={{ textTransform: "none" }}
-                  >
-                    {place.name}
-                  </Button>
-                </Grid>
-              ))}
+  const stopsContent = (
+    <Grid container spacing={1.5}>
+      <Grid size={12}>
+        {itinerary.stops.length === 0
+          ? <Typography variant="body2" color="text.secondary">{t("travelPlanner:stops.empty")}</Typography>
+          : <StopList
+              stops={itinerary.stops}
+              legs={itinerary.legs}
+              warnings={itinerary.warnings}
+              selection={selection}
+              directions={directions}
+              canEdit={isOwner}
+              disabled={planner.busy || !isOwner || draft?.type === "leg"}
+              onSelect={selectSavedItem}
+              onReorder={(stopIds) => void planner.reorderStops(stopIds)}
+              onRemoveStop={handleRemoveStop}
+            />}
+      </Grid>
+      {itinerary.places.length > 0 && (
+        <Grid size={12} container spacing={0.5}>
+          <Grid size={12}><Typography variant="subtitle2">{t("travelPlanner:places.title")}</Typography></Grid>
+          {itinerary.places.map((place) => (
+            <Grid key={place.id} size={12}>
+              <Button
+                size="small"
+                color={selection?.type === "place" && selection.id === place.id ? "primary" : "inherit"}
+                startIcon={place.isMustVisit ? <StarIcon fontSize="small" /> : <PlaceIcon fontSize="small" />}
+                onClick={() => selectSavedItem({ type: "place", id: place.id })}
+                sx={{ textTransform: "none" }}
+              >
+                {place.name}
+              </Button>
             </Grid>
-          )}
+          ))}
         </Grid>
-      </AccordionDetails>
-    </Accordion>
+      )}
+    </Grid>
+  );
+
+  const detailsPanel = (
+    <PlannerPanel testId="planner-details-panel">
+      <PanelSection title={t("travelPlanner:stops.title")}>{stopsContent}</PanelSection>
+      <PanelSection title={t("travelPlanner:timeline.totalsTitle")}>
+        <TravelTimeline itinerary={itinerary} onSelect={selectSavedItem} section="totals" showTitle={false} />
+      </PanelSection>
+    </PlannerPanel>
+  );
+
+  const timelinePanel = (
+    <PlannerPanel testId="planner-timeline-panel">
+      <PanelSection title={t("travelPlanner:timeline.title")}>
+        <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} />
+      </PanelSection>
+    </PlannerPanel>
   );
 
   const errorAlert = planner.error && planner.error.kind !== "load" && (
@@ -256,6 +268,44 @@ export default function TravelPlannerPage() {
     </Grid>
   );
 
+  const desktopMapPaneHeight = `max(${DESKTOP_MAP_MIN_HEIGHT + toolbarSlot.height}px, ${DESKTOP_MAP_SHARE})`;
+
+  const mapPane = (
+    <Grid
+      container
+      size={12}
+      data-testid="planner-map-pane"
+      sx={{
+        display: mapVisible ? undefined : "none",
+        minWidth: 0,
+        height: isDesktop ? desktopMapPaneHeight : undefined,
+        alignContent: "flex-start",
+      }}
+    >
+      {mapVisible && (isOwner || Boolean(errorAlert) || unscopedWarnings.length > 0) && (
+        <Grid size={12} ref={toolbarSlot.ref} sx={{ pb: 1 }}>
+          <Paper elevation={3} sx={{ p: 1, maxWidth: 920, mx: "auto" }}>{toolbar}</Paper>
+        </Grid>
+      )}
+      <Grid size={12} sx={{ height: isDesktop ? `calc(100% - ${toolbarSlot.height}px)` : MOBILE_MAP_HEIGHT, minWidth: 0, position: "relative" }}>
+        <Box sx={{ position: "absolute", inset: 0, borderRadius: 1, overflow: "hidden" }}>
+          <PlannerMap
+            itinerary={itinerary}
+            selection={selection}
+            pickMode={pickMode}
+            draft={mapDraft}
+            connectingFromStopId={connectingFromStopId}
+            busy={planner.busy || Boolean(draft)}
+            visible={mapVisible}
+            onSelect={selectSavedItem}
+            onPick={handlePick}
+            onConnectStop={handleConnectStop}
+          />
+        </Box>
+      </Grid>
+    </Grid>
+  );
+
   return (
     <Grid
       container
@@ -280,42 +330,21 @@ export default function TravelPlannerPage() {
       </Grid>
 
       <Grid size={12} sx={{ height: { md: `calc(100% - ${HEADER_MIN_HEIGHT}px - ${theme.spacing(ROW_SPACING)})` }, minHeight: { md: 0 } }}>
-        <Grid container spacing={1.5} sx={{ height: { md: "100%" }, minHeight: 0, alignContent: "flex-start" }}>
-          <Grid container size={12} spacing={1} hidden={!mapVisible} data-testid="planner-map-pane" sx={{ minWidth: 0, order: 0, alignContent: "flex-start" }}>
-            {mapVisible && (isOwner || Boolean(errorAlert) || unscopedWarnings.length > 0) && (
-              <Grid size={12}>
-                <Paper elevation={3} sx={{ p: 1, maxWidth: 920, mx: "auto" }}>{toolbar}</Paper>
-              </Grid>
-            )}
-            <Grid size={12} sx={{ height: { xs: MOBILE_MAP_HEIGHT, md: "35vh" }, minHeight: { md: 280 }, minWidth: 0 }}>
-              <Box sx={{ position: "relative", height: "100%", borderRadius: 1, overflow: "hidden" }}>
-                <PlannerMap
-                  itinerary={itinerary}
-                  selection={selection}
-                  pickMode={pickMode}
-                  draft={mapDraft}
-                  connectingFromStopId={connectingFromStopId}
-                  busy={planner.busy || Boolean(draft)}
-                  visible={mapVisible}
-                  onSelect={selectSavedItem}
-                  onPick={handlePick}
-                  onConnectStop={handleConnectStop}
-                />
-              </Box>
+        {isDesktop ? (
+          <Grid container spacing={1.5} sx={{ height: "100%", minHeight: 0 }}>
+            <Grid size={4} sx={{ height: "100%", minWidth: 0 }}>{timelinePanel}</Grid>
+            <Grid size={8} container spacing={1.5} sx={{ height: "100%", minHeight: 0, minWidth: 0, alignContent: "flex-start" }}>
+              {mapPane}
+              <Grid size={12} sx={{ height: mapVisible ? `calc(100% - ${desktopMapPaneHeight} - ${theme.spacing(ROW_SPACING)})` : "100%", minHeight: 0, minWidth: 0 }}>{detailsPanel}</Grid>
             </Grid>
           </Grid>
-
-          <Grid size={12} sx={{ minWidth: 0, order: 1, height: { md: mapVisible ? "42%" : "100%" }, minHeight: 0 }}>
-            <PlannerPanels
-              layout={panelLayout}
-              panels={{
-                timeline: <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} />,
-                stops: stopsPanel,
-                totals: <TravelTimeline itinerary={itinerary} onSelect={selectSavedItem} section="totals" showTitle={false} />,
-              }}
-            />
+        ) : (
+          <Grid container spacing={1.5}>
+            {mapPane}
+            <Grid size={12} sx={{ minWidth: 0 }}>{timelinePanel}</Grid>
+            <Grid size={12} sx={{ minWidth: 0 }}>{detailsPanel}</Grid>
           </Grid>
-        </Grid>
+        )}
       </Grid>
 
       <EditorDrawer open={editorOpen} top={{ xs: theme.header.height, md: editorDrawerTopOffset }}>
