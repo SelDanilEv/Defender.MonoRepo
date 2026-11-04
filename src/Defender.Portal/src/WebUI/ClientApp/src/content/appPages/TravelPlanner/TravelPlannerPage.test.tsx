@@ -164,7 +164,9 @@ describe("TravelPlannerPage", () => {
     expect(within(stopForm).queryByRole("button", { name: "Save" })).toBeNull();
     fireEvent.click(within(stopForm).getByRole("button", { name: "Close" }));
 
-    fireEvent.click(screen.getByRole("button", { name: (name) => name.startsWith(`Select travel to ${exampleItinerary.stops[2].name}`) }));
+    const timelineTravel = screen.getByRole("button", { name: (name) => name.startsWith(`Select travel to ${exampleItinerary.stops[2].name}`) });
+    fireEvent.click(timelineTravel);
+    fireEvent.click(timelineTravel);
     const legForm = await screen.findByRole("form", { name: "Edit leg" });
     expect((within(legForm).getByLabelText("Depart") as HTMLInputElement).disabled).toBe(true);
     expect(within(legForm).queryByRole("button", { name: "Save" })).toBeNull();
@@ -723,6 +725,30 @@ describe("TravelPlannerPage", () => {
 
     fireEvent.click(within(drawer).getByText("Close"));
     await waitFor(() => expect(screen.queryByLabelText("Edit stop")).toBeNull());
+  });
+
+  test("timelineSelect_WhenFirstClick_SelectsWithoutEditorAndSecondClickOpensEditor", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    const timelineStop = within(screen.getByTestId("planner-timeline-panel")).getAllByRole("button", { name: /^Select stay at Hotel in Tbilisi/ })[0];
+
+    fireEvent.click(timelineStop);
+    expect(screen.getByTestId("map-mock").getAttribute("data-selection")).toMatch(/^stop:/);
+    expect(screen.queryByLabelText("Edit stop")).toBeNull();
+
+    fireEvent.click(timelineStop);
+    expect(within(screen.getByTestId("editor-drawer")).getByLabelText("Edit stop")).toBeTruthy();
+  });
+
+  test("timelineSelect_WhenMapClickedAfterTimelineSelect_OpensEditor", async () => {
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+    fireEvent.click(within(screen.getByTestId("planner-timeline-panel")).getAllByRole("button", { name: /^Select stay at Hotel in Tbilisi/ })[0]);
+    expect(screen.getByTestId("map-mock").getAttribute("data-selection")).toMatch(/^stop:/);
+    expect(screen.queryByLabelText("Edit stop")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Select stop Hotel in Tbilisi" }));
+    expect(within(screen.getByTestId("editor-drawer")).getByLabelText("Edit stop")).toBeTruthy();
   });
 
   test("editStop_WhenDesktopStopSelected_AnchorsInspectorOnRight", async () => {

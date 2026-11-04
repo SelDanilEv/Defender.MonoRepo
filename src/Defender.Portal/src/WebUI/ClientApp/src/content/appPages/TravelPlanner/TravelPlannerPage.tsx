@@ -56,6 +56,7 @@ export default function TravelPlannerPage() {
   const drafts = usePlannerDrafts(itinerary?.stops ?? EMPTY_STOPS);
   const { draft, mapDraft, connectingFromStopId } = drafts;
   const [selection, setSelection] = useState<PlannerSelection | null>(null);
+  const [previewItem, setPreviewItem] = useState<PlannerSelection | null>(null);
   const { visible: gapsVisible, setVisible: setGapsVisible } = useStoredVisibility(GAP_VISIBILITY_STORAGE_KEY);
   const [requestedPickMode, setPickMode] = useState<PickMode>(null);
   const pickMode = isOwner && mapVisible && !draft && !planner.busy ? requestedPickMode : null;
@@ -153,9 +154,21 @@ export default function TravelPlannerPage() {
   const selectedLegFrom = selectedLeg ? itinerary.stops.find((stop) => stop.id === selectedLeg.fromStopId) : undefined;
   const selectedLegTo = selectedLeg ? itinerary.stops.find((stop) => stop.id === selectedLeg.toStopId) : undefined;
   const closeEditor = () => setSelection(null);
+  const isSelected = (item: PlannerSelection | null) => Boolean(item && selection?.type === item.type && selection.id === item.id);
+  const previewOnly = isSelected(previewItem);
   const selectSavedItem = (next: PlannerSelection) => {
     if (draft) return;
     setSelection(next);
+    setPreviewItem(null);
+  };
+  const selectTimelineItem = (next: PlannerSelection) => {
+    if (draft) return;
+    if (isSelected(next)) {
+      setPreviewItem(null);
+      return;
+    }
+    setSelection(next);
+    setPreviewItem(next);
   };
   const unscopedWarnings = itinerary.warnings.filter((warning) => warning.stopIds.length === 0 && warning.legIds.length === 0);
   const directions = classifyLegDirections(itinerary);
@@ -163,7 +176,8 @@ export default function TravelPlannerPage() {
   const tripDates = tripRange
     ? formatTripDateRange(tripRange, i18n.language, itinerary.defaultTimeZoneId, (start, end) => t("travelPlanner:tripDates", { start, end }))
     : null;
-  const editorOpen = Boolean(draft || selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace);
+  const showSelectedEditor = !draft && !previewOnly;
+  const editorOpen = Boolean(draft || (showSelectedEditor && (selectedStop || (selectedLeg && selectedLegFrom && selectedLegTo) || selectedPlace)));
   const editorDrawerTopOffset = `calc(${theme.header.height} + ${theme.spacing(1)} + ${HEADER_MIN_HEIGHT}px + ${theme.spacing(ROW_SPACING)})`;
 
   const stopsContent = (
@@ -226,7 +240,7 @@ export default function TravelPlannerPage() {
           />
         )}
       >
-        <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectSavedItem} section="timeline" showTitle={false} showGaps={gapsVisible} />
+        <TravelTimeline itinerary={itinerary} selection={selection} onSelect={selectTimelineItem} section="timeline" showTitle={false} showGaps={gapsVisible} />
       </PanelSection>
     </PlannerPanel>
   );
@@ -359,17 +373,17 @@ export default function TravelPlannerPage() {
       </Grid>
 
       <EditorDrawer open={editorOpen} top={{ xs: theme.header.height, md: editorDrawerTopOffset }}>
-        {!draft && selectedStop && (
+        {showSelectedEditor && selectedStop && (
           <StopEditor stop={selectedStop} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (stop) => { if (await planner.updateStop(selectedStop.id, stop)) closeEditor(); }} />
         )}
-        {!draft && selectedLeg && selectedLegFrom && selectedLegTo && (
+        {showSelectedEditor && selectedLeg && selectedLegFrom && selectedLegTo && (
           <LegEditor key={`edit-${selectedLeg.id}`} mode="edit" leg={selectedLeg} fromStop={selectedLegFrom} toStop={selectedLegTo} warnings={itinerary.warnings} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (leg) => { if (await planner.updateLeg(selectedLeg.id, leg)) closeEditor(); }}
             onRemove={async () => { if (await planner.removeLeg(selectedLeg.id)) closeEditor(); }}
             onComputeRoute={() => void planner.computeLegRoute(selectedLeg.id)} />
         )}
-        {!draft && selectedPlace && (
+        {showSelectedEditor && selectedPlace && (
           <PlaceEditor place={selectedPlace} stops={itinerary.stops} busy={planner.busy} readOnly={!isOwner} onClose={closeEditor}
             onSave={async (place) => { if (await planner.updatePlace(selectedPlace.id, place)) closeEditor(); }}
             onRemove={async () => { if (await planner.removePlace(selectedPlace.id)) closeEditor(); }} />
