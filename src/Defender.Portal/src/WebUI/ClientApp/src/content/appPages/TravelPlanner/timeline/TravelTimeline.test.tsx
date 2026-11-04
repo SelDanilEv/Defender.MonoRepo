@@ -141,11 +141,10 @@ describe("TravelTimeline", () => {
     expect(gapRow.textContent).toContain("0 h 55 min");
     expect(gapRow.textContent).toContain("No stop or travel segment is planned for this interval.");
     expect(gapRow.textContent).not.toContain("Stop has no time zone");
-    expect(screen.getByText("Stop has no time zone")).toBeTruthy();
-    expect(screen.getByText("Transfer buffer is too short")).toBeTruthy();
-    expect(screen.getAllByRole("alert")).toHaveLength(2);
+    expect(screen.getByRole("img", { name: "Stop has no time zone" })).toBeTruthy();
+    expect(screen.getAllByTestId("warning-indicator")).toHaveLength(2);
     expect(window.getComputedStyle(gapRow).borderStyle).toBe("dashed");
-    expect(screen.getByText("Transfer buffer is too short").closest('[role="alert"]')?.className).toContain("MuiAlert-colorError");
+    expect(screen.getByRole("img", { name: "Transfer buffer is too short" }).getAttribute("data-severity")).toBe("Error");
 
     const details = within(travelRow).getByRole("button", { name: "Show details" });
     expect(details.getAttribute("aria-expanded")).toBe("false");

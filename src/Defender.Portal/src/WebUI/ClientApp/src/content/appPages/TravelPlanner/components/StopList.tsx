@@ -10,7 +10,7 @@ import type { LegDirection } from "../legDirection";
 import { getLegDirectionStyle } from "../legDirectionStyle";
 import type { PlannerSelection } from "../selection";
 import { MutedText } from "./MutedText";
-import { WarningList, warningsFor } from "./WarningList";
+import { WarningIndicator, warningsFor } from "./WarningIndicator";
 
 export const reorderIds = (ids: string[], fromId: string, toId: string): string[] => {
   const from = ids.indexOf(fromId);
@@ -75,6 +75,7 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, ca
                 <Typography variant="body2" noWrap>{stop.name}</Typography>
                 <MutedText>{t(`travelPlanner:stopKinds.${stop.kind}`)}</MutedText>
               </Grid>
+              {stopWarnings.length > 0 && <Grid><WarningIndicator warnings={stopWarnings} /></Grid>}
               {canEdit && <Grid>
                 <Tooltip title={t("travelPlanner:stops.remove")}>
                   <span>
@@ -85,7 +86,6 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, ca
                 </Tooltip>
               </Grid>}
             </Grid>
-            {stopWarnings.length > 0 && <WarningList warnings={stopWarnings} />}
             {outgoing.length > 0 && (
               <Grid container spacing={0.5} sx={{ pl: 4, py: 0.25 }}>
                 {outgoing.map((leg) => {
@@ -93,7 +93,7 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, ca
                   const style = getLegDirectionStyle(theme, directions[leg.id] ?? "local");
                   const selected = selection?.type === "leg" && selection.id === leg.id;
                   return (
-                    <Grid key={leg.id} container size={legWarnings.length > 0 ? 12 : "auto"}>
+                    <Grid key={leg.id} container spacing={0.25} size="auto" sx={{ alignItems: "center" }}>
                       <Grid>
                         <Chip
                           size="small"
@@ -105,7 +105,7 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, ca
                           sx={{ borderColor: style.color, borderStyle: style.cssBorderStyle, borderWidth: 2 }}
                         />
                       </Grid>
-                      {legWarnings.length > 0 && <Grid size={12}><WarningList warnings={legWarnings} /></Grid>}
+                      {legWarnings.length > 0 && <Grid><WarningIndicator warnings={legWarnings} /></Grid>}
                     </Grid>
                   );
                 })}

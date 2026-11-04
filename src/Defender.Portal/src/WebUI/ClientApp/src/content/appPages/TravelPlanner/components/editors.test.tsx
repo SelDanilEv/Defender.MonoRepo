@@ -8,7 +8,7 @@ import { GEO_SEARCH_DEBOUNCE_MS, GeoSearchBox } from "./GeoSearchBox";
 import { LegEditor } from "./LegEditor";
 import { MapAttribution } from "./MapAttribution";
 import { StopList, reorderIds } from "./StopList";
-import { WarningList } from "./WarningList";
+import { WarningIndicator } from "./WarningIndicator";
 
 const renderThemed = (node: React.ReactNode) => render(<ThemeProvider>{node}</ThemeProvider>);
 const [home, airport, kutaisi, hotel] = exampleItinerary.stops;
@@ -88,10 +88,11 @@ describe("StopList", () => {
     expect(onReorder).toHaveBeenCalledWith([airport.id, kutaisi.id, home.id, hotel.id]);
   });
 
-  test("render_WhenStopHasWarning_ShowsLocalizedWarningUnderThatStop", () => {
+  test("render_WhenStopHasWarning_ShowsWarningIconInsideThatStopRow", () => {
     renderThemed(<StopList {...baseProps} />);
 
-    expect(screen.getByText("No leg to the next stop")).toBeTruthy();
+    expect(screen.getAllByRole("img", { name: "No leg to the next stop" }).length).toBeGreaterThan(0);
+    expect(screen.queryByText("No leg to the next stop")).toBeNull();
   });
 
   test("click_WhenLegChipAndRemoveButton_ReportSelectionAndRemoval", () => {
@@ -115,11 +116,33 @@ describe("StopList", () => {
   });
 });
 
-describe("WarningList", () => {
-  test("render_WhenWarningsGiven_ShowsLocalizedMessagePerWarning", () => {
-    renderThemed(<WarningList warnings={[{ code: "TransferBufferTooShort", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] }]} />);
+describe("WarningIndicator", () => {
+  test("render_WhenWarningsGiven_ShowsIconLabelledWithLocalizedMessages", () => {
+    renderThemed(<WarningIndicator warnings={[
+      { code: "TransferBufferTooShort", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] },
+      { code: "MissingTimeZone", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] },
+    ]} />);
 
-    expect(screen.getByText("Transfer buffer is too short")).toBeTruthy();
+    const indicator = screen.getByRole("img", { name: "Transfer buffer is too short; Stop has no time zone" });
+    expect(indicator.getAttribute("data-severity")).toBe("Warning");
+    expect(screen.queryByText("Transfer buffer is too short")).toBeNull();
+  });
+
+  test("hover_WhenWarningsGiven_ShowsReasonsInTooltip", async () => {
+    renderThemed(<WarningIndicator warnings={[{ code: "TransferBufferTooShort", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] }]} />);
+
+    fireEvent.mouseOver(screen.getByTestId("warning-indicator"));
+
+    expect(await screen.findByText("Transfer buffer is too short")).toBeTruthy();
+  });
+
+  test("render_WhenSeveritiesMixed_UsesHighestSeverity", () => {
+    renderThemed(<WarningIndicator warnings={[
+      { code: "MissingTimeZone", severity: "Warning", messageKey: "k", stopIds: [], legIds: [] },
+      { code: "LegOverlap", severity: "Error", messageKey: "k", stopIds: [], legIds: [] },
+    ]} />);
+
+    expect(screen.getByTestId("warning-indicator").getAttribute("data-severity")).toBe("Error");
   });
 });
 

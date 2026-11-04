@@ -11,7 +11,7 @@ import { TransportModeIcon } from "../TransportModeIcon";
 import type { LegDirection } from "../legDirection";
 import { getLegDirectionStyle } from "../legDirectionStyle";
 import { MutedText } from "../components/MutedText";
-import { WarningList } from "../components/WarningList";
+import { WarningIndicator } from "../components/WarningIndicator";
 import {
   formatTimelineDate,
   formatTimelineTime,
@@ -216,8 +216,8 @@ export const TimelineEntryCard = ({ entry, direction, selection, entrySelection,
       data-testid={"timeline-entry-" + entry.segment.kind.toLowerCase() + "-" + entry.sourceIndex}
       sx={entrySx(entry, theme, selected)}
     >
-      <Grid container spacing={0.75} sx={{ minWidth: 0 }}>
-        <Grid size={12}>
+      <Grid container spacing={0.75} sx={{ minWidth: 0, alignItems: "flex-start" }}>
+        <Grid size="grow" sx={{ minWidth: 0 }}>
           {entrySelection && entryLabel
             ? <ButtonBase
                 aria-label={accessibleLabel}
@@ -239,8 +239,8 @@ export const TimelineEntryCard = ({ entry, direction, selection, entrySelection,
               </ButtonBase>
             : rowSummary}
         </Grid>
+        {entry.warnings.length > 0 && <Grid><WarningIndicator warnings={entry.warnings} /></Grid>}
         {entry.segment.kind === "Gap" && <Grid size={12}><Typography variant="caption">{t("travelPlanner:timeline.gapNote")}</Typography></Grid>}
-        {entry.warnings.length > 0 && <Grid size={12}><WarningList warnings={entry.warnings} /></Grid>}
         <Grid size={12}>
           <Accordion
             disableGutters

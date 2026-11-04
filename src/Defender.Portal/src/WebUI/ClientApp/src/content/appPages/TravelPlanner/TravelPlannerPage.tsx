@@ -21,7 +21,7 @@ import { PanelSection, PlannerPanel } from "./components/PlannerPanels";
 import { PlannerDraftEditor } from "./components/PlannerDraftEditor";
 import { StopEditor } from "./components/StopEditor";
 import { StopList } from "./components/StopList";
-import { WarningList } from "./components/WarningList";
+import { WarningIndicator } from "./components/WarningIndicator";
 import { useElementHeight } from "./hooks/useElementHeight";
 import { useMapVisibility } from "./hooks/useMapVisibility";
 import { GAP_VISIBILITY_STORAGE_KEY, useStoredVisibility } from "./hooks/useStoredVisibility";
@@ -275,7 +275,7 @@ export default function TravelPlannerPage() {
           </Grid>
         </>
       )}
-      {unscopedWarnings.length > 0 && <Grid size={12}><WarningList warnings={unscopedWarnings} /></Grid>}
+      {unscopedWarnings.length > 0 && <Grid size={12}><WarningIndicator warnings={unscopedWarnings} /></Grid>}
     </Grid>
   );
 

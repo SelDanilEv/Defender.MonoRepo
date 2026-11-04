@@ -14,7 +14,7 @@ import {
   toLegInput,
 } from "src/api/travelItinerary";
 import { TransportModeIcon } from "../TransportModeIcon";
-import { WarningList, warningsFor } from "./WarningList";
+import { WarningIndicator, warningsFor } from "./WarningIndicator";
 import { ZonedDateTimeField } from "./ZonedDateTimeField";
 
 interface LegEditorCommonProps {
@@ -84,8 +84,10 @@ export const LegEditor = (props: LegEditorProps) => {
           </Grid>
         </>
       )}
-      <Grid size={12}><Typography variant="subtitle2">{fromStop.name} → {toStop.name}</Typography></Grid>
-      {props.mode === "edit" && <Grid size={12}><WarningList warnings={warningsFor(props.warnings, { legId: props.leg.id })} /></Grid>}
+      <Grid size={12} container spacing={0.5} sx={{ alignItems: "center" }}>
+        <Grid><Typography variant="subtitle2">{fromStop.name} → {toStop.name}</Typography></Grid>
+        {props.mode === "edit" && <Grid><WarningIndicator warnings={warningsFor(props.warnings, { legId: props.leg.id })} /></Grid>}
+      </Grid>
       <Grid size={12} container spacing={0.5} role="group" aria-label={t("travelPlanner:fields.mode")}>
         {TRANSPORT_MODES.map((mode) => (
           <Grid key={mode}>
