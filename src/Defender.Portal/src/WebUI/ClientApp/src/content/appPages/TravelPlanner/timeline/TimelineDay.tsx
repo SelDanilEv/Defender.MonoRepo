@@ -6,6 +6,7 @@ import ExpandMoreIcon from "@mui/icons-material/ExpandMore";
 import HotelOutlinedIcon from "@mui/icons-material/HotelOutlined";
 import HourglassEmptyIcon from "@mui/icons-material/HourglassEmpty";
 import { useTranslation } from "react-i18next";
+import { TOUCH_TARGET_SIZE_PX } from "src/components/Buttons/buttonLayouts";
 import type { PlannerSelection } from "../selection";
 import { TransportModeIcon } from "../TransportModeIcon";
 import type { LegDirection } from "../legDirection";
@@ -19,6 +20,8 @@ import {
   type TimelineEntry,
   type TimelineNowMarker,
 } from "./timelineModel";
+
+const TIME_COLUMN_MIN_WIDTH_SPACING = 6;
 
 interface TimelineEntryCardProps {
   entry: TimelineEntry;
@@ -189,7 +192,7 @@ export const TimelineEntryCard = ({ entry, direction, selection, entrySelection,
   const detailsId = "travel-entry-details-" + entry.sourceIndex + "-" + entry.displayStart.getTime();
   const rowSummary = (
     <Grid container spacing={1} sx={{ width: "100%", minWidth: 0, alignItems: "baseline" }}>
-      <Grid size={{ xs: 2, sm: 1 }}>
+      <Grid size="auto" sx={{ minWidth: theme.spacing(TIME_COLUMN_MIN_WIDTH_SPACING) }}>
         <Typography variant="caption">{startTime}</Typography>
       </Grid>
       <Grid size="grow" sx={{ minWidth: 0 }}>
@@ -254,7 +257,7 @@ export const TimelineEntryCard = ({ entry, direction, selection, entrySelection,
               id={detailsId + "-header"}
               aria-controls={detailsId}
               expandIcon={<ExpandMoreIcon />}
-              sx={{ minHeight: 32, px: 0, "&.Mui-expanded": { minHeight: 32 }, "& .MuiAccordionSummary-content": { my: 0 }, "& .MuiAccordionSummary-content.Mui-expanded": { my: 0 } }}
+              sx={{ minHeight: { xs: TOUCH_TARGET_SIZE_PX, sm: 32 }, px: 0, "&.Mui-expanded": { minHeight: { xs: TOUCH_TARGET_SIZE_PX, sm: 32 } }, "& .MuiAccordionSummary-content": { my: 0 }, "& .MuiAccordionSummary-content.Mui-expanded": { my: 0 } }}
             >
               <Typography variant="caption">
                 {t(detailsExpanded ? "travelCalendar:budget.hideDetails" : "travelCalendar:budget.showDetails")}
@@ -272,6 +275,7 @@ export const TimelineEntryCard = ({ entry, direction, selection, entrySelection,
 
 export const TimelineNow = ({ marker, locale }: { marker: TimelineNowMarker; locale: string }) => {
   const { t } = useTranslation();
+  const theme = useTheme();
   return (
     <Grid
       container
@@ -281,7 +285,7 @@ export const TimelineNow = ({ marker, locale }: { marker: TimelineNowMarker; loc
       data-testid="timeline-now-marker"
       sx={{ minHeight: 40, alignItems: "center", p: 1, borderRadius: 1, bgcolor: "action.hover" }}
     >
-      <Grid size={{ xs: 2, sm: 1 }}>
+      <Grid size="auto" sx={{ minWidth: theme.spacing(TIME_COLUMN_MIN_WIDTH_SPACING) }}>
         <Typography variant="caption" color="secondary">{t("travelPlanner:timeline.now")}</Typography>
       </Grid>
       <Grid size="grow" sx={{ minWidth: 0 }}>

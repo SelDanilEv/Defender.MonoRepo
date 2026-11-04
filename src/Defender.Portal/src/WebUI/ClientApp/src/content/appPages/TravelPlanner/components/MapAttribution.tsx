@@ -1,6 +1,8 @@
 import { Box, Link, Typography } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
+const MAP_CONTROLS_RESERVED_SPACING = 8;
+
 export const MapAttribution = () => {
   const { t } = useTranslation();
   return (
@@ -8,14 +10,14 @@ export const MapAttribution = () => {
       data-testid="map-attribution"
       sx={(theme) => ({
         position: "absolute",
-        right: 0,
+        left: 0,
         bottom: 0,
-        maxWidth: "100%",
+        maxWidth: `calc(100% - ${theme.spacing(MAP_CONTROLS_RESERVED_SPACING)})`,
         px: 1,
         py: 0.25,
         bgcolor: theme.palette.background.paper,
         opacity: 0.9,
-        borderTopLeftRadius: theme.shape.borderRadius,
+        borderTopRightRadius: theme.shape.borderRadius,
         zIndex: 1,
       })}
     >

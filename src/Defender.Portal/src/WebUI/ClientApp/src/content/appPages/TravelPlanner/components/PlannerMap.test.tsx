@@ -6,6 +6,7 @@ import { exampleItinerary } from "../mocks/exampleItinerary";
 import { PlannerMap } from "./PlannerMap";
 
 const mapLayers = vi.hoisted(() => [] as Array<Record<string, unknown>>);
+const geolocateControls = vi.hoisted(() => [] as Array<Record<string, unknown>>);
 const mapCamera = vi.hoisted(() => ({ fitBounds: vi.fn(), flyTo: vi.fn(), resize: vi.fn() }));
 
 vi.mock("@vis.gl/react-maplibre", async () => {
@@ -21,6 +22,7 @@ vi.mock("@vis.gl/react-maplibre", async () => {
     Layer: (props: Record<string, unknown>) => { mapLayers.push(props); return null; },
     Marker: ({ children }: { children?: React.ReactNode }) => React.createElement("div", { "data-testid": "mock-marker" }, children),
     NavigationControl: () => null,
+    GeolocateControl: (props: Record<string, unknown>) => { geolocateControls.push(props); return null; },
     Source: ({ children }: { children?: React.ReactNode }) => children ?? null,
   };
 });
@@ -50,7 +52,7 @@ const renderPlannerMap = (selection: PlannerSelection | null, visible = true) =>
 );
 
 describe("PlannerMap", () => {
-  beforeEach(() => { vi.clearAllMocks(); mapLayers.length = 0; });
+  beforeEach(() => { vi.clearAllMocks(); mapLayers.length = 0; geolocateControls.length = 0; });
 
   test("PlannerMap_WhenStopSelectionChanges_FliesToSelectedStop", () => {
     const { rerender } = renderPlannerMap(null);
@@ -119,6 +121,18 @@ describe("PlannerMap", () => {
     expect(offsetOf("legs-outbound")).toBe(4);
     expect(offsetOf("legs-return")).toBe(4);
     expect(offsetOf("legs-local")).toBe(0);
+  });
+
+  test("PlannerMap_WhenRendered_ShowsGeolocateControlThatTracksUserLocationOnDemand", () => {
+    renderPlannerMap(null);
+
+    expect(geolocateControls).toHaveLength(1);
+    expect(geolocateControls[0]).toMatchObject({
+      position: "top-right",
+      trackUserLocation: true,
+      showAccuracyCircle: true,
+      positionOptions: { enableHighAccuracy: true },
+    });
   });
 
   test("PlannerMap_WhenMapClickedInPickMode_ReportsClickedCoordinates", () => {

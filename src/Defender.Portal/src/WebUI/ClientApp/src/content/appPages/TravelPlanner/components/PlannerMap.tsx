@@ -2,10 +2,11 @@ import { useEffect, useMemo, useRef } from "react";
 import { Box, useMediaQuery, useTheme } from "@mui/material";
 import PlaceIcon from "@mui/icons-material/Place";
 import StarIcon from "@mui/icons-material/Star";
-import { Layer, Map, Marker, NavigationControl, Source } from "@vis.gl/react-maplibre";
+import { GeolocateControl, Layer, Map, Marker, NavigationControl, Source } from "@vis.gl/react-maplibre";
 import type { MapLayerMouseEvent, MapRef } from "@vis.gl/react-maplibre";
 import type { FeatureCollection, LineString } from "geojson";
 import type { TravelItinerary } from "src/api/travelItinerary";
+import { TOUCH_TARGET_SIZE_PX } from "src/components/Buttons/buttonLayouts";
 import { boundsOf } from "../geometry";
 import { buildLegFeatures } from "../legFeatures";
 import { OPEN_FREE_MAP_STYLE_URL, configureMapWorker } from "../mapStyle";
@@ -16,6 +17,8 @@ import { MapAttribution } from "./MapAttribution";
 const LEG_LAYER_IDS = ["legs-outbound", "legs-return", "legs-local"];
 const FIT_OPTIONS = { padding: 60, maxZoom: 12 };
 const LINE_LAYOUT = { "line-cap": "butt", "line-join": "round" } as const;
+const STOP_MARKER_SIZE = 28;
+const GEOLOCATE_POSITION_OPTIONS = { enableHighAccuracy: true };
 const DEFAULT_VIEW = { longitude: 21.0122, latitude: 52.2297, zoom: 4 };
 
 configureMapWorker();
@@ -137,7 +140,18 @@ export const PlannerMap = ({ itinerary, selection, pickMode, draft, connectingFr
   };
 
   return (
-    <Box data-testid="planner-map" sx={{ position: "relative", width: "100%", height: "100%", minHeight: 240 }}>
+    <Box
+      data-testid="planner-map"
+      sx={{
+        position: "relative",
+        width: "100%",
+        height: "100%",
+        minHeight: 240,
+        [theme.breakpoints.down("sm")]: {
+          "& .maplibregl-ctrl-group button": { width: TOUCH_TARGET_SIZE_PX, height: TOUCH_TARGET_SIZE_PX },
+        },
+      }}
+    >
       <Map
         ref={mapRef}
         mapStyle={OPEN_FREE_MAP_STYLE_URL}
@@ -149,6 +163,7 @@ export const PlannerMap = ({ itinerary, selection, pickMode, draft, connectingFr
         style={{ width: "100%", height: "100%" }}
       >
         <NavigationControl position="bottom-right" />
+        <GeolocateControl position="top-right" trackUserLocation showAccuracyCircle positionOptions={GEOLOCATE_POSITION_OPTIONS} />
         <Source id="legs" type="geojson" data={legs}>
           <Layer id="legs-outbound" type="line" filter={["==", ["get", "direction"], "outbound"]} layout={LINE_LAYOUT}
             paint={{ "line-color": ["get", "color"], "line-width": ["get", "width"], "line-offset": LEG_LINE_OFFSETS.outbound }} />
@@ -177,22 +192,30 @@ export const PlannerMap = ({ itinerary, selection, pickMode, draft, connectingFr
                 data-testid={`stop-marker-${index + 1}`}
                 onClick={(event) => { event.stopPropagation(); activateStop(stop.id); }}
                 onKeyDown={(event) => handleMarkerKeyDown(event, stop.id)}
-                sx={{
-                  width: 28,
-                  height: 28,
-                  borderRadius: "50%",
-                  bgcolor: connecting ? theme.palette.info.main : selected ? theme.palette.secondary.main : theme.palette.primary.main,
-                  color: connecting ? theme.palette.info.contrastText : selected ? theme.palette.secondary.contrastText : theme.palette.primary.contrastText,
-                  border: `2px solid ${theme.palette.background.paper}`,
-                  boxShadow: theme.shadows[3],
-                  textAlign: "center",
-                  lineHeight: "24px",
-                  fontWeight: theme.typography.fontWeightBold,
-                  fontSize: theme.typography.caption.fontSize,
-                  cursor: "pointer",
-                }}
+                sx={{ position: "relative", width: TOUCH_TARGET_SIZE_PX, height: TOUCH_TARGET_SIZE_PX, cursor: "pointer" }}
               >
-                {index + 1}
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: "50%",
+                    left: "50%",
+                    width: STOP_MARKER_SIZE,
+                    height: STOP_MARKER_SIZE,
+                    transform: "translate(-50%, -50%)",
+                    borderRadius: "50%",
+                    bgcolor: connecting ? theme.palette.info.main : selected ? theme.palette.secondary.main : theme.palette.primary.main,
+                    color: connecting ? theme.palette.info.contrastText : selected ? theme.palette.secondary.contrastText : theme.palette.primary.contrastText,
+                    border: `2px solid ${theme.palette.background.paper}`,
+                    boxShadow: theme.shadows[3],
+                    textAlign: "center",
+                    lineHeight: "24px",
+                    fontWeight: theme.typography.fontWeightBold,
+                    fontSize: theme.typography.caption.fontSize,
+                    boxSizing: "border-box",
+                  }}
+                >
+                  {index + 1}
+                </Box>
               </Box>
             </Marker>
           );
@@ -216,7 +239,7 @@ export const PlannerMap = ({ itinerary, selection, pickMode, draft, connectingFr
                   event.stopPropagation();
                   if (!busy) onSelect({ type: "place", id: place.id });
                 }}
-                sx={{ cursor: busy ? "default" : "pointer", lineHeight: 0 }}
+                sx={{ cursor: busy ? "default" : "pointer", lineHeight: 0, px: 0.5, pt: 1 }}
               >
                 <PinIcon
                   aria-hidden="true"

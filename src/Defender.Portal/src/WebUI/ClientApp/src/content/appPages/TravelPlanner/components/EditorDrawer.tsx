@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { Drawer, useMediaQuery, useTheme } from "@mui/material";
 import Grid from "@mui/material/Grid";
+import { touchTargetLayout } from "src/components/Buttons/buttonLayouts";
 
 export interface EditorDrawerProps {
   open: boolean;
@@ -29,6 +30,7 @@ export const EditorDrawer = ({ open, top, children }: EditorDrawerProps) => {
             p: 2,
             overflowY: "auto",
             boxSizing: "border-box",
+            ...touchTargetLayout(theme),
           },
         },
       }}

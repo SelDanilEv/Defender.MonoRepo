@@ -21,7 +21,7 @@ export const MonthGrid = ({ year, month, events, holidays, onDate, onEvent }: { 
   };
 
   return (
-    <Paper elevation={0} sx={{ p: 2, borderRadius: "20px", background: "var(--tc-panel)", border: "1px solid var(--tc-border)", backdropFilter: "blur(18px)" }}>
+    <Paper elevation={0} sx={{ p: { xs: 1, sm: 2 }, borderRadius: "20px", background: "var(--tc-panel)", border: "1px solid var(--tc-border)", backdropFilter: "blur(18px)" }}>
       <Typography
         component="h2"
         variant="h5"
@@ -90,12 +90,12 @@ export const MonthGrid = ({ year, month, events, holidays, onDate, onEvent }: { 
                   component="span"
                   sx={{
                     fontSize: 12,
-                    ml: .4
+                    ml: .5
                   }}>{holiday.flag}</Typography>}
                 {event && <>
                   <Box sx={{ width: 6, height: 6, borderRadius: "50%", bgcolor: invitationStatus ? invitationColor : colors[event.type], position: "absolute", top: 7, right: 7 }} />
                   {invitationStatus && <Typography component="span" sx={{ display: "block", color: invitationColor, fontSize: 8, fontWeight: 900, lineHeight: 1.1 }}>{invitationStatus === "Pending" ? "!" : "−"}</Typography>}
-                  <Typography sx={{ display: { xs: "none", sm: "-webkit-box" }, WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", fontSize: 9.5, lineHeight: 1.15, mt: .25 }}>{event.title}</Typography>
+                  <Typography sx={{ display: { xs: "none", sm: "-webkit-box" }, WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere", fontSize: 9.5, lineHeight: 1.15, mt: .25 }}>{event.title}</Typography>
                 </>}
               </Box>
             </Tooltip>

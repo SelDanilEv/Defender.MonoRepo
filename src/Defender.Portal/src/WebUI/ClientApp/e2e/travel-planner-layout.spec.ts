@@ -1,4 +1,12 @@
 import { expect, test as base, type Page, type TestInfo } from "@playwright/test";
+import {
+  AUDIT_VIEWPORTS,
+  captureAuditScreenshot,
+  captureScrolledScreenshot,
+  formatDefects,
+  runLayoutAudit,
+  type AuditViewport,
+} from "./fixtures/layoutAssertions";
 import { romeItinerary } from "./fixtures/romeTrip";
 import {
   capturePlannerScreenshot,
@@ -17,10 +25,10 @@ type PlannerFixtures = {
 
 const test = base.extend<PlannerFixtures>({
   plannerUserId: [romeItinerary.ownerUserId, { option: true }],
-  plannerHarness: async ({ context, page, plannerUserId }, use) => {
+  plannerHarness: [async ({ context, page, plannerUserId }, use) => {
     const harness = await installPlannerBrowserHarness(context, page, plannerUserId);
     await use(harness);
-  },
+  }, { auto: true }],
 });
 
 const readerUserId = "cccccccc-0000-4000-8000-000000000002";
@@ -247,14 +255,19 @@ test("timelineCard_WhenActivatedByEnterAndSpace_FocusesMapWithReducedMotion", as
   await expect(detailsToggle).toHaveAttribute("aria-expanded", "true");
   await detailsToggle.press("Space");
   await expect(detailsToggle).toHaveAttribute("aria-expanded", "false");
-  await stayCard.getByRole("button", { name: /Select stay at Warsaw Modlin Airport \(WMI\).*06:00.*2 h 30 min/ }).press("Enter");
+  const stayButton = stayCard.getByRole("button", { name: /Select stay at Warsaw Modlin Airport \(WMI\).*06:00.*2 h 30 min/ });
+  await stayButton.press("Enter");
   await expect(page.getByTestId("stop-marker-2")).toHaveAttribute("aria-pressed", "true");
+  await expect(page.getByRole("form", { name: "Edit stop" })).toHaveCount(0);
+  await stayButton.press("Enter");
   const editorDrawer = page.getByTestId("editor-drawer");
   await expect(editorDrawer).toHaveClass(/MuiDrawer-anchorRight/);
   await expect(page.getByRole("form", { name: "Edit stop" }).getByLabel("Name")).toBeVisible();
 
-  await page.getByTestId("timeline-entry-stay-3").getByRole("button", { name: /Select stay at Rome Ciampino Airport \(CIA\).*10:55.*0 h 35 min/ }).press("Space");
+  const ciampinoButton = page.getByTestId("timeline-entry-stay-3").getByRole("button", { name: /Select stay at Rome Ciampino Airport \(CIA\).*10:55.*0 h 35 min/ });
+  await ciampinoButton.press("Space");
   await expect(page.getByTestId("stop-marker-3")).toHaveAttribute("aria-pressed", "true");
+  await ciampinoButton.press("Space");
 
   await page.setViewportSize({ width: 375, height: 812 });
   await expect(editorDrawer).toHaveClass(/MuiDrawer-anchorBottom/);
@@ -451,7 +464,9 @@ test.describe("reader access", () => {
     await expect(page.getByRole("button", { name: "Add stop on map" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Add place on map" })).toHaveCount(0);
     await expect(page.getByRole("button", { name: "Connect stops" })).toHaveCount(0);
-    await page.getByTestId("timeline-entry-stay-1").click();
+    const stayButton = page.getByTestId("timeline-entry-stay-1").getByRole("button", { name: /Select stay at Warsaw Modlin Airport/ });
+    await stayButton.click();
+    await stayButton.click();
 
     const form = page.getByRole("form", { name: "Edit stop" });
     await expect(form).toBeVisible();
@@ -462,3 +477,57 @@ test.describe("reader access", () => {
     expect(plannerHarness.apiRequests.some((request) => request.method !== "GET")).toBe(false);
   });
 });
+
+const PLANNER_PAGE_SCOPE = "[data-testid='travel-planner-page']";
+const FLYOUT_SCOPE = "[data-testid='editor-drawer'] .MuiDrawer-paper";
+const TOOLTIP_SCOPE = ".MuiTooltip-popper";
+
+const auditPlannerState = async (page: Page, viewport: AuditViewport, state: string, scope: string, scrollContainer?: string) => {
+  const identity = { page: "travel-planner", state, viewport };
+  await captureAuditScreenshot(page, identity);
+  const report = await runLayoutAudit(page, identity, { scope, checkTouchTargets: viewport.isMobile });
+  if (scrollContainer) await captureScrolledScreenshot(page, identity, scrollContainer);
+  expect(formatDefects(report.defects)).toEqual([]);
+};
+
+for (const viewport of AUDIT_VIEWPORTS) {
+  test.describe(`travel planner geometry audit ${viewport.name} ${viewport.width}x${viewport.height}`, () => {
+    test.use({ viewport: { width: viewport.width, height: viewport.height }, isMobile: viewport.isMobile, hasTouch: viewport.hasTouch });
+
+    test("mapView_WhenLoaded_HasNoTouchingElementsOrOverflow", async ({ page }) => {
+      await openPlanner(page);
+      await waitForPlannerMapPaint(page);
+      await expect(page.locator(".maplibregl-ctrl-geolocate")).toBeVisible();
+      await expect(page.locator(".maplibregl-ctrl-group").first()).toBeVisible();
+      await auditPlannerState(page, viewport, "map-view", PLANNER_PAGE_SCOPE);
+    });
+
+    test("flyout_WhenTimelineEntryClickedTwice_HasNoTouchingElementsOrOverflow", async ({ page }) => {
+      await openPlanner(page);
+      const entryButton = page.getByTestId("timeline-entry-stay-1").getByRole("button", { name: /Select stay at Warsaw Modlin Airport/ });
+      await entryButton.click();
+      await entryButton.click();
+      await expect(page.getByRole("form", { name: "Edit stop" })).toBeVisible();
+      await page.waitForTimeout(400);
+      await auditPlannerState(page, viewport, "flyout-stop", FLYOUT_SCOPE, FLYOUT_SCOPE);
+    });
+
+    test("flyout_WhenLegChipSelected_HasNoTouchingElementsOrOverflow", async ({ page }) => {
+      await openPlanner(page);
+      await page.getByTestId("stop-row-1").locator("xpath=..").getByRole("button", { name: /Car/ }).click();
+      await expect(page.getByRole("form", { name: "Edit leg" })).toBeVisible();
+      await page.waitForTimeout(400);
+      await auditPlannerState(page, viewport, "flyout-leg", FLYOUT_SCOPE, FLYOUT_SCOPE);
+    });
+
+    test("warningsTooltip_WhenIndicatorHovered_ShowsTooltipInsideViewport", async ({ page }) => {
+      await openPlanner(page);
+      const indicator = page.getByTestId("planner-details-panel").getByTestId("warning-indicator").first();
+      await indicator.scrollIntoViewIfNeeded();
+      await indicator.hover();
+      await expect(page.getByRole("tooltip")).toBeVisible();
+      await auditPlannerState(page, viewport, "warnings-tooltip", TOOLTIP_SCOPE);
+      await runLayoutAudit(page, { page: "travel-planner", state: "warnings-page", viewport }, { scope: PLANNER_PAGE_SCOPE, checkTouchTargets: viewport.isMobile });
+    });
+  });
+}

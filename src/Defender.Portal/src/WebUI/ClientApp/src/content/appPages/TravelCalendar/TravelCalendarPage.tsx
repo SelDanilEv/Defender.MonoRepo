@@ -30,6 +30,7 @@ import NavigateNextIcon from "@mui/icons-material/NavigateNext";
 import KeyboardDoubleArrowLeftIcon from "@mui/icons-material/KeyboardDoubleArrowLeft";
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 
+import { touchTargetLayout } from "src/components/Buttons/buttonLayouts";
 import { MonthGrid } from "./components/MonthGrid";
 import { EventDrawer } from "./components/EventDrawer";
 import { InvitationPanel } from "./components/InvitationPanel";
@@ -188,9 +189,11 @@ export default function TravelCalendarPage() {
 
   return (
     <Box
+      data-testid="travel-calendar-page"
       data-calendar-theme={dark ? "dark" : "light"}
       sx={{
         ...variables,
+        ...touchTargetLayout(theme),
         minHeight: "100%",
         bgcolor: "var(--tc-bg)",
         color: "var(--tc-text)",
@@ -306,7 +309,7 @@ export default function TravelCalendarPage() {
         <Box
           sx={{
             display: "grid",
-            gridTemplateColumns: { xs: "1fr", lg: "360px minmax(0,1fr)" },
+            gridTemplateColumns: { xs: "minmax(0,1fr)", lg: "360px minmax(0,1fr)" },
             gap: 2.5,
             alignItems: "start",
           }}
@@ -353,7 +356,7 @@ export default function TravelCalendarPage() {
                       bgcolor: "var(--tc-accent-soft)",
                     }}
                   >
-                    <Stack direction="row" sx={{
+                    <Stack direction="row" spacing={1} sx={{
                       alignItems: "center"
                     }}>
                       <Box sx={{
@@ -525,11 +528,11 @@ export default function TravelCalendarPage() {
               }}>
                 {t("travelCalendar:packing.title")}
               </Typography>
-              <Stack spacing={0.4} sx={{
+              <Stack spacing={0.5} sx={{
                 my: 1
               }}>
                 {calendar.packingItems.map((item) => (
-                  <Stack key={item.id} direction="row" sx={{
+                  <Stack key={item.id} direction="row" spacing={0.5} sx={{
                     alignItems: "center"
                   }}>
                     <Checkbox
@@ -558,7 +561,7 @@ export default function TravelCalendarPage() {
                   </Stack>
                 ))}
               </Stack>
-              <Stack direction="row">
+              <Stack direction="row" spacing={0.5}>
                 <TextField
                   size="small"
                   fullWidth
@@ -665,7 +668,7 @@ export default function TravelCalendarPage() {
                   justifyContent: "space-between",
                   gridColumn: "1 / -1"
                 }}>
-                <Stack direction="row">
+                <Stack direction="row" spacing={0.5}>
                   <IconButton aria-label={t("travelCalendar:navigation.previousPage")} onClick={() => moveMonths(-1, visibleMonthCount)}>
                     <KeyboardDoubleArrowLeftIcon />
                   </IconButton>
@@ -680,7 +683,7 @@ export default function TravelCalendarPage() {
                   }}>
                   {new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(new Date(firstMonth.year, firstMonth.month, 1))}
                 </Typography>
-                <Stack direction="row">
+                <Stack direction="row" spacing={0.5}>
                   <IconButton aria-label={t("travelCalendar:navigation.next")} onClick={() => moveMonths(1)}>
                     <NavigateNextIcon />
                   </IconButton>

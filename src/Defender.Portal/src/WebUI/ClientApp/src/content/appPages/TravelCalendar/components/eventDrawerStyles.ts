@@ -1,5 +1,6 @@
 import { alpha } from "@mui/material/styles";
 import type { Theme } from "@mui/material/styles";
+import { touchTargetLayout } from "src/components/Buttons/buttonLayouts";
 
 export const getEventDrawerPaperSx = (theme: Theme) => ({
   width: 480,
@@ -8,6 +9,7 @@ export const getEventDrawerPaperSx = (theme: Theme) => ({
   backgroundColor: theme.palette.background.paper,
   color: theme.palette.text.primary,
   backgroundImage: "none",
+  ...touchTargetLayout(theme),
   "--tc-drawer": theme.palette.background.paper,
   "--tc-text": theme.palette.text.primary,
   "--tc-muted": theme.palette.text.secondary,

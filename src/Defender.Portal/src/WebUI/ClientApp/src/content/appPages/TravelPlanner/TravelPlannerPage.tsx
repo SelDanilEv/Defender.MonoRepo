@@ -10,6 +10,7 @@ import { useTranslation } from "react-i18next";
 import { useSelector } from "react-redux";
 import { useLocation, useNavigate, useParams } from "react-router";
 import { travelGeoApi } from "src/api/travelItinerary";
+import { touchTargetLayout } from "src/components/Buttons/buttonLayouts";
 import type { GeoPoint, GeoSearchResult, ItineraryStop } from "src/api/travelItinerary";
 import { EditorDrawer } from "./components/EditorDrawer";
 import { GeoSearchBox } from "./components/GeoSearchBox";
@@ -235,7 +236,7 @@ export default function TravelPlannerPage() {
         action={(
           <FormControlLabel
             control={<Switch size="small" checked={gapsVisible} onChange={(event) => setGapsVisible(event.target.checked)} />}
-            label={<Typography variant="caption">{t("travelPlanner:timeline.showGaps")}</Typography>}
+            label={<Typography variant="caption" sx={{ ml: 0.5 }}>{t("travelPlanner:timeline.showGaps")}</Typography>}
             sx={{ m: 0 }}
           />
         )}
@@ -293,7 +294,8 @@ export default function TravelPlannerPage() {
     </Grid>
   );
 
-  const desktopMapPaneHeight = `max(${DESKTOP_MAP_MIN_HEIGHT + toolbarSlot.height}px, ${DESKTOP_MAP_SHARE})`;
+  const toolbarOffset = toolbarSlot.height > 0 ? `${toolbarSlot.height}px + ${theme.spacing(ROW_SPACING)}` : "0px";
+  const desktopMapPaneHeight = `max(${DESKTOP_MAP_MIN_HEIGHT}px + ${toolbarOffset}, ${DESKTOP_MAP_SHARE})`;
 
   const mapPane = (
     <Grid
@@ -312,7 +314,7 @@ export default function TravelPlannerPage() {
           <Paper elevation={3} sx={{ p: 1, maxWidth: 920, mx: "auto" }}>{toolbar}</Paper>
         </Grid>
       )}
-      <Grid size={12} sx={{ height: isDesktop ? `calc(100% - ${toolbarSlot.height}px)` : MOBILE_MAP_HEIGHT, minWidth: 0, position: "relative" }}>
+      <Grid size={12} sx={{ height: isDesktop ? `calc(100% - (${toolbarOffset}))` : MOBILE_MAP_HEIGHT, minWidth: 0, position: "relative" }}>
         <Box sx={{ position: "absolute", inset: 0, borderRadius: 1, overflow: "hidden" }}>
           <PlannerMap
             itinerary={itinerary}
@@ -340,6 +342,7 @@ export default function TravelPlannerPage() {
         height: { md: `calc(100vh - ${theme.header.height} - ${theme.spacing(2)})` },
         overflow: { md: "hidden" },
         alignContent: "flex-start",
+        ...touchTargetLayout(theme),
       }}
     >
       <Grid size={12} data-testid="planner-page-header" sx={{ minHeight: { md: HEADER_MIN_HEIGHT }, alignContent: "center" }}>

@@ -1,3 +1,5 @@
+import type { Theme } from "@mui/material/styles";
+
 export const compactIconButtonLayout = {
   width: 30,
   height: 30,
@@ -12,3 +14,23 @@ export const compactIconButtonLayout = {
     outlineOffset: 2,
   },
 };
+
+export const TOUCH_TARGET_SIZE_PX = 40;
+
+const TOUCH_TARGET_SELECTORS = [
+  "& .MuiButton-root",
+  "& .MuiIconButton-root",
+  "& .MuiToggleButton-root",
+  "& .MuiTab-root",
+  "& .MuiChip-clickable",
+  "& .MuiAccordionSummary-root",
+].join(", ");
+
+export const touchTargetLayout = (theme: Theme) => ({
+  [theme.breakpoints.down("sm")]: {
+    [TOUCH_TARGET_SELECTORS]: {
+      minWidth: TOUCH_TARGET_SIZE_PX,
+      minHeight: TOUCH_TARGET_SIZE_PX,
+    },
+  },
+});

@@ -1221,18 +1221,6 @@
     },
     {
       "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
-      "rule": "box-layout",
-      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
-      "rule": "flex-property",
-      "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
       "rule": "flex-property",
       "fingerprint": "be9c6ba09ce1279001870d528c2299f28af8b259d681d573e39242cde0cebf8e",
       "count": 1
@@ -1247,7 +1235,7 @@
       "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
       "rule": "flex-property",
       "fingerprint": "edad314bd93bec01f79135af54823a157238d92cb3a2c40a58ea385201c3f84d",
-      "count": 2
+      "count": 1
     },
     {
       "file": "content/appPages/TravelCalendar/components/EventDrawer.tsx",
@@ -1314,12 +1302,6 @@
       "rule": "flex-property",
       "fingerprint": "728da324fbc9761a0944514e643c09559f32759e0038a0fcd73225ed6859ee02",
       "count": 2
-    },
-    {
-      "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",
-      "rule": "flex-property",
-      "fingerprint": "ae5b7671a6f926bc0c46a3602e10240e6d5f9077b69e9d326197a4a9c14828a7",
-      "count": 1
     },
     {
       "file": "content/appPages/TravelCalendar/components/InvitationPanel.tsx",

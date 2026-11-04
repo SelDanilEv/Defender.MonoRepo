@@ -14,6 +14,7 @@ import {
   ToggleButtonGroup,
   Typography,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import PersonOutlineIcon from "@mui/icons-material/PersonOutlineOutlined";
 import PendingOutlinedIcon from "@mui/icons-material/PendingOutlined";
 import CheckCircleOutlineIcon from "@mui/icons-material/CheckCircleOutlined";
@@ -21,7 +22,7 @@ import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
 import CloseIcon from "@mui/icons-material/Close";
 
 import type { TravelEvent, TravelParticipantStatus } from "src/api/travelCalendar";
-import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
+import { compactIconButtonLayout, TOUCH_TARGET_SIZE_PX } from "src/components/Buttons/buttonLayouts";
 import { toLocalDate } from "../calendarMath";
 import { compareByRelevance, isPast, participantSummary, receivedInvitations, sentInvitations } from "./invitationFeed";
 import { participantColor } from "./participantStatus";
@@ -107,7 +108,7 @@ export const InvitationPanel = ({
   const activeCount = direction === "Received" ? visibleReceived.length : visibleSent.length;
 
   return (
-    <Box>
+    <Box data-testid="invitation-panel">
       <Stack direction="row" spacing={1} sx={{ alignItems: "center", justifyContent: "space-between", mb: 1 }}>
         <Box>
           <Typography component="h3" sx={{ fontWeight: 900 }}>
@@ -127,7 +128,7 @@ export const InvitationPanel = ({
         textColor="primary"
         indicatorColor="primary"
         aria-label={t("travelCalendar:invitations.title")}
-        sx={{ minHeight: 36, mb: 1, "& .MuiTab-root": { minHeight: 36 } }}
+        sx={{ minHeight: { xs: TOUCH_TARGET_SIZE_PX, sm: 36 }, mb: 1, "& .MuiTab-root": { minHeight: { xs: TOUCH_TARGET_SIZE_PX, sm: 36 } } }}
       >
         <Tab value="Received" label={t("travelCalendar:invitations.tabs.received")} />
         <Tab value="Sent" label={t("travelCalendar:invitations.tabs.sent")} />
@@ -194,14 +195,18 @@ export const InvitationPanel = ({
                 </Stack>
               </ButtonBase>
               {event.canRespond && (
-                <Stack direction="row" spacing={1} sx={{ px: 1.15, pb: 1.15, flexWrap: "wrap" }}>
-                  <Button variant="contained" color="success" disabled={busy} onClick={() => onRespond(event.id, "Accepted")}>
-                    {t("travelCalendar:drawer.accept")}
-                  </Button>
-                  <Button variant="outlined" color="warning" disabled={busy} onClick={() => onRespond(event.id, "Declined")}>
-                    {t("travelCalendar:drawer.decline")}
-                  </Button>
-                </Stack>
+                <Grid container spacing={1} sx={{ px: 1.15, pt: 0.5, pb: 1.15 }}>
+                  <Grid>
+                    <Button variant="contained" color="success" disabled={busy} onClick={() => onRespond(event.id, "Accepted")}>
+                      {t("travelCalendar:drawer.accept")}
+                    </Button>
+                  </Grid>
+                  <Grid>
+                    <Button variant="outlined" color="warning" disabled={busy} onClick={() => onRespond(event.id, "Declined")}>
+                      {t("travelCalendar:drawer.decline")}
+                    </Button>
+                  </Grid>
+                </Grid>
               )}
             </Box>
           );
@@ -246,7 +251,7 @@ export const InvitationPanel = ({
                 </Stack>
               </ButtonBase>
               {summary.pending > 0 && (
-                <Box sx={{ px: 1.15, pb: 0.75 }}>
+                <Box sx={{ px: 1.15, pt: 0.5, pb: 0.75 }}>
                   <Chip size="small" color="warning" label={t("travelCalendar:invitations.awaiting", { count: summary.pending })} />
                 </Box>
               )}

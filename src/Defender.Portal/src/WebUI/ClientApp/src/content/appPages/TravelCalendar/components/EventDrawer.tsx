@@ -15,6 +15,7 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import CloseIcon from "@mui/icons-material/Close";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import AddIcon from "@mui/icons-material/Add";
@@ -256,14 +257,15 @@ export const EventDrawer = ({
               mb: 1
             }}>📍 {t("travelCalendar:drawer.points")}</Typography>
           <TextField fullWidth label={t("travelCalendar:drawer.fields.mainPoint")} value={draft.mainPoint} disabled={!event.canEdit} onChange={(e) => set("mainPoint", e.target.value)} />
-          {event.points.map((item) => <Stack key={item.id} direction="row" sx={{
-            alignItems: "center"
+          {event.points.map((item) => <Stack key={item.id} direction="row" spacing={0.5} sx={{
+            alignItems: "center",
+            mt: 0.5
           }}>
             <Checkbox checked={item.isChecked} disabled={!event.canEdit} onChange={(e) => onUpdatePoint(item.id, { isChecked: e.target.checked })} />
             <Typography sx={{ flex: 1, textDecoration: item.isChecked ? "line-through" : "none" }}>{item.text}</Typography>
             {event.canEdit && <IconButton size="small" aria-label={t("travelCalendar:drawer.removePoint")} onClick={() => onRemovePoint(item.id)}><CloseIcon fontSize="small" /></IconButton>}
           </Stack>)}
-          {event.canEdit && <Stack direction="row" sx={{
+          {event.canEdit && <Stack direction="row" spacing={0.5} sx={{
             mt: 1
           }}>
             <TextField size="small" fullWidth placeholder={t("travelCalendar:drawer.addPointPlaceholder")} value={point} onChange={(e) => setPoint(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && point.trim()) { onAddPoint(point); setPoint(""); } }} />
@@ -296,21 +298,17 @@ export const EventDrawer = ({
             }}>{formatMoney(total)} PLN</Typography></Stack>
         </Box>
 
-        <Stack direction="row" spacing={1} sx={{
-          flexWrap: "wrap"
-        }}>
-          {!isDraft && onOpenPlanner && <Button variant="outlined" startIcon={<MapOutlinedIcon />} onClick={onOpenPlanner}>{t("travelCalendar:drawer.openPlanner")}</Button>}
-          {event.canEdit && !isDraft && <Button color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</Button>}
+        <Grid container spacing={1} sx={{ alignItems: "center" }}>
+          {!isDraft && onOpenPlanner && <Grid><Button variant="outlined" startIcon={<MapOutlinedIcon />} onClick={onOpenPlanner}>{t("travelCalendar:drawer.openPlanner")}</Button></Grid>}
+          {event.canEdit && !isDraft && <Grid><Button color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</Button></Grid>}
           {!event.canEdit && event.canRespond && <>
-            <Button variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</Button>
-            <Button variant="outlined" color="warning" onClick={() => onRespond("Declined")}>{t("travelCalendar:drawer.decline")}</Button>
+            <Grid><Button variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</Button></Grid>
+            <Grid><Button variant="outlined" color="warning" onClick={() => onRespond("Declined")}>{t("travelCalendar:drawer.decline")}</Button></Grid>
           </>}
-          <Box sx={{
-            flex: 1
-          }} />
-          <Button onClick={onClose}>{t("travelCalendar:drawer.close")}</Button>
-          {event.canEdit && <Button disabled={busy || !draft.title.trim() || !draft.startDate || !draft.endDate} variant="contained" onClick={async () => { const result = await onSave(toUpdateEventRequest(draft)); if (result) { onClose(); } }}>{t("travelCalendar:drawer.save")}</Button>}
-        </Stack>
+          <Grid size="grow" />
+          <Grid><Button onClick={onClose}>{t("travelCalendar:drawer.close")}</Button></Grid>
+          {event.canEdit && <Grid><Button disabled={busy || !draft.title.trim() || !draft.startDate || !draft.endDate} variant="contained" onClick={async () => { const result = await onSave(toUpdateEventRequest(draft)); if (result) { onClose(); } }}>{t("travelCalendar:drawer.save")}</Button></Grid>}
+        </Grid>
       </Stack>
     </Drawer>
   );
