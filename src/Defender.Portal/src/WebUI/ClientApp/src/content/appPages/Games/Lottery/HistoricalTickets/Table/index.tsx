@@ -1,6 +1,5 @@
 import { ChangeEvent, useRef, useState } from "react";
 import {
-  Tooltip,
   Divider,
   Box,
   Card,
@@ -16,6 +15,7 @@ import {
   useTheme,
   CardHeader,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 
 import InfoIcon from "@mui/icons-material/Info";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
@@ -84,7 +84,7 @@ const HistoricalTicketsTable = (props: HistoricalTicketsTableProps) => {
             {mapTicketStatusLabel(u, ticket.status)}
           </TableCell>
           <TableCell align="center">
-            <Tooltip title={u.t("lottery:ticket_info_table_action_info")} arrow>
+            <AppTooltip title={u.t("lottery:ticket_info_table_action_info")} arrow>
               <IconButton
                 aria-label={u.t("lottery:ticket_info_table_action_info")}
                 sx={{
@@ -100,7 +100,7 @@ const HistoricalTicketsTable = (props: HistoricalTicketsTableProps) => {
               >
                 <InfoIcon fontSize="small" />
               </IconButton>
-            </Tooltip>
+            </AppTooltip>
           </TableCell>
         </TableRow>
       );

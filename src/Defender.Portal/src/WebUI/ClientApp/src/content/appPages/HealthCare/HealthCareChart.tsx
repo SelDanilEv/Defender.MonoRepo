@@ -1,4 +1,5 @@
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { LineChart } from "@mui/x-charts/LineChart";
 import { HealthEvent } from "src/api/healthCare";
 import useUtils from "src/appUtils";
@@ -104,7 +105,7 @@ const HealthCareChart = ({
           const right = eventPercent(end, chartData.minTime, chartData.maxTime);
 
           return (
-            <Tooltip
+            <AppTooltip
               key={event.id}
               enterTouchDelay={tooltipTouchDelayMs}
               leaveTouchDelay={3000}
@@ -127,7 +128,7 @@ const HealthCareChart = ({
                   borderRadius: 1,
                   pointerEvents: "auto"
                 }} />
-            </Tooltip>
+            </AppTooltip>
           );
         })}
 
@@ -139,7 +140,7 @@ const HealthCareChart = ({
           );
 
           return (
-            <Tooltip
+            <AppTooltip
               key={event.id}
               enterTouchDelay={tooltipTouchDelayMs}
               leaveTouchDelay={3000}
@@ -159,7 +160,7 @@ const HealthCareChart = ({
                   borderRadius: 999,
                   pointerEvents: "auto"
                 }} />
-            </Tooltip>
+            </AppTooltip>
           );
         })}
       </Box>

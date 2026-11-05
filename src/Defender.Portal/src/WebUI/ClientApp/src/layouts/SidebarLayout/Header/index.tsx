@@ -3,9 +3,9 @@ import {
   alpha,
   lighten,
   IconButton,
-  Tooltip,
   styled,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { useContext } from "react";
 import MenuTwoToneIcon from "@mui/icons-material/MenuTwoTone";
 import CloseTwoToneIcon from "@mui/icons-material/CloseTwoTone";
@@ -78,7 +78,7 @@ function Header() {
             display: { lg: "none", xs: "inline-block" },
           }}
         >
-          <Tooltip arrow title="Toggle Menu">
+          <AppTooltip arrow title="Toggle Menu">
             <IconButton color="primary" onClick={toggleSidebar}>
               {!sidebarToggle ? (
                 <MenuTwoToneIcon fontSize="small" />
@@ -86,7 +86,7 @@ function Header() {
                 <CloseTwoToneIcon fontSize="small" />
               )}
             </IconButton>
-          </Tooltip>
+          </AppTooltip>
         </Box>
       </Box>
     </HeaderWrapper>

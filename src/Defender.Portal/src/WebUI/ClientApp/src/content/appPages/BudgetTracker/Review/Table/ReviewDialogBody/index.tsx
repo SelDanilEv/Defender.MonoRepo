@@ -5,9 +5,9 @@ import {
   Grid,
   MenuItem,
   Paper,
-  Tooltip,
   Typography,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { format } from "date-fns";
@@ -223,7 +223,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                 xs: 2,
                 sm: 2
               }}>
-              <Tooltip title={u.t("double_click_tooltip")}>
+              <AppTooltip title={u.t("double_click_tooltip")}>
                 <LockedButton
                   color="error"
                   disabled={dialogMode === DialogMode.Delete}
@@ -234,7 +234,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                 >
                   {u.t("X")}
                 </LockedButton>
-              </Tooltip>
+              </AppTooltip>
             </Grid>
           </>
         )}

@@ -1,4 +1,5 @@
-import { Button, Stack, Tooltip, Typography } from "@mui/material";
+import { Button, Stack, Typography } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { wellbeingScoreToEmoji } from "./chartData";
 
 interface WellbeingSelectorProps {
@@ -26,7 +27,7 @@ const WellbeingSelector = ({
       flexWrap: "wrap"
     }}>
       {wellbeingScores.map((value) => (
-        <Tooltip
+        <AppTooltip
           key={value}
           title={descriptions[value - 1] || `${value}/5`}
         >
@@ -38,7 +39,7 @@ const WellbeingSelector = ({
           >
             {wellbeingScoreToEmoji(value)}
           </Button>
-        </Tooltip>
+        </AppTooltip>
       ))}
     </Stack>
   </Stack>

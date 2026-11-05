@@ -1202,12 +1202,15 @@ export const NebulaFighterTheme = createTheme({
     MuiTooltip: {
       styleOverrides: {
         tooltip: {
-          backgroundColor: alpha(colors.alpha.black["100"], 0.95),
+          backgroundColor: colors.alpha.white["100"],
+          color: colors.alpha.black["100"],
+          border: `1px solid ${alpha(colors.alpha.black["100"], 0.12)}`,
+          boxShadow: colors.shadows.cardSm,
           padding: "6px 12px",
           fontSize: 12,
         },
         arrow: {
-          color: alpha(colors.alpha.black["100"], 0.95),
+          color: colors.alpha.white["100"],
         },
       },
     },

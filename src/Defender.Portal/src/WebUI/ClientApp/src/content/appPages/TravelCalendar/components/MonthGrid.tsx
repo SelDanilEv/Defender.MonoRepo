@@ -1,4 +1,5 @@
-import { Box, Paper, Tooltip, Typography } from "@mui/material";
+import { Box, Paper, Typography } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { alpha, useTheme } from "@mui/material/styles";
 import { useTranslation } from "react-i18next";
 import { TravelEvent } from "src/api/travelCalendar";
@@ -57,7 +58,7 @@ export const MonthGrid = ({ year, month, events, holidays, onDate, onEvent }: { 
           const label = `${date}${today ? `, ${t("travelCalendar:monthGrid.today")}` : ""}${event ? `, ${event.title}, ${event.type}` : ""}${invitationLabel ? `, ${invitationLabel}` : ""}${holiday ? `, ${holiday.flag}` : ""}`;
 
           return (
-            <Tooltip key={date} title={event?.title ?? (holiday ? holiday.flag : t("travelCalendar:monthGrid.addEvent"))}>
+            <AppTooltip key={date} title={event?.title ?? (holiday ? holiday.flag : t("travelCalendar:monthGrid.addEvent"))}>
               <Box
                 component="button"
                 type="button"
@@ -98,7 +99,7 @@ export const MonthGrid = ({ year, month, events, holidays, onDate, onEvent }: { 
                   <Typography sx={{ display: { xs: "none", sm: "-webkit-box" }, WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden", overflowWrap: "anywhere", fontSize: 9.5, lineHeight: 1.15, mt: .25 }}>{event.title}</Typography>
                 </>}
               </Box>
-            </Tooltip>
+            </AppTooltip>
           );
         })}
       </Box>

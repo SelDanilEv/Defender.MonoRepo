@@ -1,7 +1,8 @@
 import { useContext } from "react";
 import DarkModeTwoToneIcon from "@mui/icons-material/DarkModeTwoTone";
 import LightModeTwoToneIcon from "@mui/icons-material/LightModeTwoTone";
-import { IconButton, Tooltip } from "@mui/material";
+import { IconButton } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 
 import { ThemeContext } from "src/theme/ThemeProvider";
 import { isLightTheme } from "src/theme/themeMode";
@@ -11,7 +12,7 @@ const ThemeModeToggle = () => {
   const lightThemeActive = isLightTheme(themeName);
 
   return (
-    <Tooltip
+    <AppTooltip
       arrow
       title={lightThemeActive ? "Switch to dark theme" : "Switch to light theme"}
     >
@@ -22,7 +23,7 @@ const ThemeModeToggle = () => {
           <LightModeTwoToneIcon fontSize="small" />
         )}
       </IconButton>
-    </Tooltip>
+    </AppTooltip>
   );
 };
 

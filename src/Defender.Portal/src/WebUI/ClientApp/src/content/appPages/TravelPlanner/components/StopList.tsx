@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Chip, IconButton, Tooltip, Typography, useTheme } from "@mui/material";
+import { Chip, IconButton, Typography, useTheme } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import Grid from "@mui/material/Grid";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import DragIndicatorIcon from "@mui/icons-material/DragIndicator";
@@ -77,13 +78,13 @@ export const StopList = ({ stops, legs, warnings, selection, directions = {}, ca
               </Grid>
               {stopWarnings.length > 0 && <Grid><WarningIndicator warnings={stopWarnings} /></Grid>}
               {canEdit && <Grid>
-                <Tooltip title={t("travelPlanner:stops.remove")}>
+                <AppTooltip title={t("travelPlanner:stops.remove")}>
                   <span>
                     <IconButton size="small" disabled={disabled} aria-label={t("travelPlanner:stops.removeNamed", { name: stop.name })} onClick={() => onRemoveStop(stop.id)}>
                       <DeleteOutlineIcon fontSize="small" />
                     </IconButton>
                   </span>
-                </Tooltip>
+                </AppTooltip>
               </Grid>}
             </Grid>
             {outgoing.length > 0 && (

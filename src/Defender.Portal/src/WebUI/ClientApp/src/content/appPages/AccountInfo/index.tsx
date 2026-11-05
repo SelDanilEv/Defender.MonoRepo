@@ -1,12 +1,12 @@
 import {
   Box,
   Typography,
-  Tooltip,
   IconButton,
   Grid,
   Divider,
   Card,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import ArrowBackTwoToneIcon from "@mui/icons-material/ArrowBackTwoTone";
 import { connect } from "react-redux";
 import { Helmet } from "react-helmet-async";
@@ -47,7 +47,7 @@ export const AccountInfoPage = ({ currentUser }: { currentUser?: { nickname?: st
           display: "flex",
           mb: 3
         }}>
-        <Tooltip arrow placement="top" title="Go back">
+        <AppTooltip arrow placement="top" title="Go back">
           <IconButton
             onClick={() => u.react.navigate("/home")}
             color="primary"
@@ -55,7 +55,7 @@ export const AccountInfoPage = ({ currentUser }: { currentUser?: { nickname?: st
           >
             <ArrowBackTwoToneIcon />
           </IconButton>
-        </Tooltip>
+        </AppTooltip>
         <Grid container sx={{
           alignContent: "center"
         }}>

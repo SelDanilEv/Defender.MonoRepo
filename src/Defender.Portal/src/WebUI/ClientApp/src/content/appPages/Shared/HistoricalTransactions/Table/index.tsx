@@ -1,7 +1,6 @@
 import { ChangeEvent, useRef, useState } from "react";
 import { format } from "date-fns";
 import {
-  Tooltip,
   Divider,
   Box,
   Card,
@@ -17,6 +16,7 @@ import {
   useTheme,
   CardHeader,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 
 import InfoIcon from "@mui/icons-material/Info";
 import { CurrentPagination } from "src/models/base/CurrentPagination";
@@ -135,7 +135,7 @@ const HistoricalTransactionsTable = (
             {mapTransactionStatusLabel(u, transaction.transactionStatus)}
           </TableCell>
           <TableCell align="center">
-            <Tooltip
+            <AppTooltip
               title={u.t("banking_page__trans_info_table_action_info")}
               arrow
             >
@@ -154,7 +154,7 @@ const HistoricalTransactionsTable = (
               >
                 <InfoIcon fontSize="small" />
               </IconButton>
-            </Tooltip>
+            </AppTooltip>
           </TableCell>
         </TableRow>
       );

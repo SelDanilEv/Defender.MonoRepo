@@ -19,9 +19,9 @@ import {
   TablePagination,
   TableRow,
   TextField,
-  Tooltip,
   Typography,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { DateTimePicker } from "@mui/x-date-pickers/DateTimePicker";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditIcon from "@mui/icons-material/Edit";
@@ -387,7 +387,7 @@ const HealthCarePage = () => {
               readOnly: true,
               endAdornment: (
                 <InputAdornment position="end">
-                  <Tooltip title={u.t("healthCare:copy_share_link")}>
+                  <AppTooltip title={u.t("healthCare:copy_share_link")}>
                     <IconButton
                       aria-label={u.t("healthCare:copy_share_link")}
                       edge="end"
@@ -396,7 +396,7 @@ const HealthCarePage = () => {
                     >
                       <ContentCopyIcon fontSize="small" />
                     </IconButton>
-                  </Tooltip>
+                  </AppTooltip>
                 </InputAdornment>
               ),
             }
@@ -588,16 +588,16 @@ const HealthCarePage = () => {
                       <TableCell>{formatHealthEventValue(event, u.t, currentLanguage)}</TableCell>
                       <TableCell>{event.notes || ""}</TableCell>
                       <TableCell align="right">
-                        <Tooltip title={u.t("healthCare:edit")}>
+                        <AppTooltip title={u.t("healthCare:edit")}>
                           <IconButton size="small" onClick={() => editEvent(event)}>
                             <EditIcon fontSize="small" />
                           </IconButton>
-                        </Tooltip>
-                        <Tooltip title={u.t("healthCare:delete")}>
+                        </AppTooltip>
+                        <AppTooltip title={u.t("healthCare:delete")}>
                           <IconButton size="small" onClick={() => deleteEvent(event.id)}>
                             <DeleteIcon fontSize="small" />
                           </IconButton>
-                        </Tooltip>
+                        </AppTooltip>
                       </TableCell>
                     </TableRow>
                   ))}

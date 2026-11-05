@@ -7,9 +7,9 @@ import {
   List,
   ListItem,
   Popover,
-  Tooltip,
   Typography,
 } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import { useRef, useState } from "react";
 import NotificationsActiveTwoToneIcon from "@mui/icons-material/NotificationsActiveTwoTone";
 import { styled } from "@mui/material/styles";
@@ -61,7 +61,7 @@ function HeaderNotifications() {
 
   return (
     <>
-      <Tooltip arrow title="Notifications">
+      <AppTooltip arrow title="Notifications">
         <IconButton color="primary" ref={ref} onClick={handleOpen}>
           <NotificationsBadge
             badgeContent={notificationList.length}
@@ -73,7 +73,7 @@ function HeaderNotifications() {
             <NotificationsActiveTwoToneIcon />
           </NotificationsBadge>
         </IconButton>
-      </Tooltip>
+      </AppTooltip>
       <Popover
         anchorEl={ref.current}
         onClose={handleClose}

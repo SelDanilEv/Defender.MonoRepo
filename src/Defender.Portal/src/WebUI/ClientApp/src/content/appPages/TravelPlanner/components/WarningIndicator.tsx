@@ -1,4 +1,5 @@
-import { Box, Tooltip, Typography } from "@mui/material";
+import { Box, Typography } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import InfoOutlinedIcon from "@mui/icons-material/InfoOutlined";
 import WarningAmberIcon from "@mui/icons-material/WarningAmber";
@@ -36,7 +37,7 @@ export const WarningIndicator = ({ warnings }: { warnings: ItineraryWarning[] })
   const Icon = SEVERITY_ICON[severity];
   const messages = [...new Set(warnings.map((warning) => t(`travelPlanner:warnings.${warning.code}`, { defaultValue: warning.messageKey })))];
   return (
-    <Tooltip
+    <AppTooltip
       title={messages.map((message) => <Typography key={message} variant="caption" component="div">{message}</Typography>)}
     >
       <Box
@@ -50,6 +51,6 @@ export const WarningIndicator = ({ warnings }: { warnings: ItineraryWarning[] })
       >
         <Icon fontSize="small" color={SEVERITY_COLOR[severity]} />
       </Box>
-    </Tooltip>
+    </AppTooltip>
   );
 };

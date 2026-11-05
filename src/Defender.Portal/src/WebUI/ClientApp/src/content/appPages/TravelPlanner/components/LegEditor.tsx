@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
-import { Button, MenuItem, TextField, ToggleButton, Tooltip, Typography } from "@mui/material";
+import { Button, MenuItem, TextField, ToggleButton, Typography } from "@mui/material";
+import AppTooltip from "src/components/AppTooltip";
 import Grid from "@mui/material/Grid";
 import { useTranslation } from "react-i18next";
 import {
@@ -91,11 +92,11 @@ export const LegEditor = (props: LegEditorProps) => {
       <Grid size={12} container spacing={0.5} role="group" aria-label={t("travelPlanner:fields.mode")}>
         {TRANSPORT_MODES.map((mode) => (
           <Grid key={mode}>
-            <Tooltip title={t(`travelPlanner:modes.${mode}`)}>
+            <AppTooltip title={t(`travelPlanner:modes.${mode}`)}>
               <ToggleButton size="small" disabled={fieldsDisabled} value={mode} selected={draft.mode === mode} aria-label={t(`travelPlanner:modes.${mode}`)} aria-pressed={draft.mode === mode} onChange={() => patch({ mode })}>
                 <TransportModeIcon mode={mode} fontSize="small" />
               </ToggleButton>
-            </Tooltip>
+            </AppTooltip>
           </Grid>
         ))}
       </Grid>
