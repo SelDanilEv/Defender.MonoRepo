@@ -156,6 +156,7 @@ export const EventDrawer = ({
       </Stack>
       <Divider sx={{ my: 2, borderColor: "var(--tc-border)" }} />
       <Stack spacing={2}>
+        {!isDraft && onOpenPlanner && <Button variant="outlined" startIcon={<MapOutlinedIcon />} onClick={onOpenPlanner}>{t("travelCalendar:drawer.openPlanner")}</Button>}
         <Box>
           <Stack direction="row" spacing={1} sx={{
             flexWrap: "wrap"
@@ -299,7 +300,6 @@ export const EventDrawer = ({
         </Box>
 
         <Grid container spacing={1} sx={{ alignItems: "center" }}>
-          {!isDraft && onOpenPlanner && <Grid><Button variant="outlined" startIcon={<MapOutlinedIcon />} onClick={onOpenPlanner}>{t("travelCalendar:drawer.openPlanner")}</Button></Grid>}
           {event.canEdit && !isDraft && <Grid><Button color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</Button></Grid>}
           {!event.canEdit && event.canRespond && <>
             <Grid><Button variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</Button></Grid>

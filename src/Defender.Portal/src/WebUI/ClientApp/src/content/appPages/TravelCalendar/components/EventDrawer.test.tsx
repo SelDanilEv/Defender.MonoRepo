@@ -187,3 +187,24 @@ describe("EventDrawer budget fields", () => {
     expect(document.body.textContent).toContain("175 PLN");
   });
 });
+
+describe("EventDrawer planner action", () => {
+  test("PlannerAction_WhenEventIsSaved_RendersBelowHeaderAndKeepsDeleteInFooter", () => {
+    const onOpenPlanner = vi.fn();
+    render(<EventDrawer {...props} event={event} onOpenPlanner={onOpenPlanner} />);
+
+    const plannerButton = screen.getByRole("button", { name: "Open trip planner" });
+    const titleInput = screen.getByRole("textbox", { name: "Title" });
+    const content = document.querySelector(".MuiDrawer-paper .MuiDivider-root")?.nextElementSibling;
+    const deleteButton = screen.getByRole("button", { name: "Delete" });
+    const lastBudgetField = screen.getByRole("spinbutton", { name: "Other, PLN" });
+
+    expect(content?.firstElementChild).toBe(plannerButton);
+    expect(plannerButton.compareDocumentPosition(titleInput) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    fireEvent.click(plannerButton);
+    expect(onOpenPlanner).toHaveBeenCalledOnce();
+
+    expect(lastBudgetField.compareDocumentPosition(deleteButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
