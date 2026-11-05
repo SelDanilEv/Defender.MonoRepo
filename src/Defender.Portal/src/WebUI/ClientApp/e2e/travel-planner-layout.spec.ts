@@ -242,6 +242,35 @@ test.describe("travel planner responsive layout", () => {
   });
 });
 
+test("unplannedTimeToggle_WhenRendered_CentersThumbTrackAndLabel", async ({ page, plannerHarness }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await openPlanner(page);
+
+  const toggle = page.getByRole("switch", { name: "Unplanned time" });
+  await toggle.uncheck();
+  await expect(toggle).not.toBeChecked();
+
+  const centers = await toggle.evaluate((input) => {
+    const switchRoot = input.closest(".MuiSwitch-root");
+    const labelRoot = input.closest(".MuiFormControlLabel-root");
+    const centerY = (element: Element) => {
+      const bounds = element.getBoundingClientRect();
+      return bounds.y + bounds.height / 2;
+    };
+    const track = switchRoot?.querySelector(".MuiSwitch-track");
+    const thumb = switchRoot?.querySelector(".MuiSwitch-thumb");
+    const label = labelRoot?.lastElementChild;
+
+    if (!track || !thumb || !label) return null;
+    return { track: centerY(track), thumb: centerY(thumb), label: centerY(label) };
+  });
+
+  expect(centers).not.toBeNull();
+  expect(Math.abs(centers!.thumb - centers!.track)).toBeLessThanOrEqual(0.5);
+  expect(Math.abs(centers!.label - centers!.track)).toBeLessThanOrEqual(0.5);
+  await capturePlannerScreenshot(page, plannerHarness, "unplanned-time-toggle-alignment");
+});
+
 test("timelineCard_WhenActivatedByEnterAndSpace_FocusesMapWithReducedMotion", async ({ page, plannerHarness }) => {
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.emulateMedia({ reducedMotion: "reduce" });

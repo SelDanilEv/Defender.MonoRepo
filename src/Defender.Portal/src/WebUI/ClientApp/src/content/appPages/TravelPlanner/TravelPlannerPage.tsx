@@ -235,7 +235,14 @@ export default function TravelPlannerPage() {
         title={t("travelPlanner:timeline.title")}
         action={(
           <FormControlLabel
-            control={<Switch size="small" checked={gapsVisible} onChange={(event) => setGapsVisible(event.target.checked)} />}
+            control={(
+              <Switch
+                size="small"
+                checked={gapsVisible}
+                onChange={(event) => setGapsVisible(event.target.checked)}
+                sx={(theme) => ({ "& .MuiSwitch-switchBase": { top: theme.spacing(0.25) } })}
+              />
+            )}
             label={<Typography variant="caption" sx={{ ml: 0.5 }}>{t("travelPlanner:timeline.showGaps")}</Typography>}
             sx={{ m: 0 }}
           />
