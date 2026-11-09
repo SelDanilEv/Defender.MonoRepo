@@ -17,6 +17,7 @@ import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
 import HeadsetMicIcon from "@mui/icons-material/HeadsetMic";
 import RestaurantMenuIcon from "@mui/icons-material/RestaurantMenu";
 import TravelExploreIcon from "@mui/icons-material/TravelExplore";
+import SwapHorizIcon from "@mui/icons-material/SwapHoriz";
 
 const quickLinks = [
   {
@@ -60,6 +61,12 @@ const quickLinks = [
     labelKey: "home:quick_menu_smart_note",
     href: "https://chat.coded-by-danil.dev/",
     icon: HeadsetMicIcon,
+  },
+  {
+    key: "exchange",
+    labelKey: "home:quick_menu_exchange",
+    href: "https://exchange.coded-by-danil.dev/",
+    icon: SwapHorizIcon,
   },
 ];
 
