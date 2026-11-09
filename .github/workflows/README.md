@@ -29,6 +29,7 @@ The workflow automatically builds the following services:
 - `Defender.IdentityService` (uses Dockerfile.Service)
 - `Defender.BudgetTracker` (uses Dockerfile.Service)
 - `Defender.HealthCareService` (uses Dockerfile.Service)
+- `Defender.ExchangeService` (uses Defender.ExchangeService/Dockerfile; publishes `defender.exchange`)
 - `Defender.TravelCalendarService` (uses Dockerfile.Service)
 - `Defender.CarService` (uses Dockerfile.Service; publishes `defendersd/defender.car`)
 

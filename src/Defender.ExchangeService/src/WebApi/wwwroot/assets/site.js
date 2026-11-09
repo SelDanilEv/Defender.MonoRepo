@@ -1,0 +1,205 @@
+const sendForm = document.querySelector("#send-form");
+const receiveForm = document.querySelector("#receive-form");
+const sendStatus = document.querySelector("#send-status");
+const receiveStatus = document.querySelector("#receive-status");
+const textPanel = document.querySelector("#text-panel");
+const filePanel = document.querySelector("#file-panel");
+const createdResult = document.querySelector("#created-result");
+const receivedResult = document.querySelector("#received-result");
+const textPayload = document.querySelector("#text-payload");
+const filePayload = document.querySelector("#file-payload");
+
+function updatePayloadKind() {
+    const sendFile = sendForm.elements.kind.value === "file";
+    textPanel.hidden = sendFile;
+    filePanel.hidden = !sendFile;
+    textPayload.disabled = sendFile;
+    filePayload.disabled = !sendFile;
+}
+
+document.querySelectorAll('input[name="kind"]').forEach((input) => {
+    input.addEventListener("change", () => {
+        updatePayloadKind();
+        sendStatus.textContent = "";
+        sendStatus.removeAttribute("data-tone");
+    });
+});
+updatePayloadKind();
+
+sendForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    createdResult.hidden = true;
+    setStatus(sendStatus, "Sending…");
+
+    const kind = sendForm.elements.kind.value;
+    const formData = new FormData();
+    formData.append("kind", kind);
+    formData.append("mode", sendForm.elements.mode.value);
+    formData.append("ttlMinutes", sendForm.elements.ttlMinutes.value);
+
+    if (kind === "file") {
+        const file = filePayload.files[0];
+        if (!file) {
+            setStatus(sendStatus, "Choose a file first.", true);
+            filePayload.focus();
+            return;
+        }
+        if (file.size > 5_000_000) {
+            setStatus(sendStatus, "File must be 5 MB or smaller.", true);
+            filePayload.focus();
+            return;
+        }
+        formData.append("payload", file, file.name);
+    } else {
+        formData.append("payload", new Blob([textPayload.value], { type: "text/plain;charset=utf-8" }), "text.txt");
+    }
+
+    try {
+        const response = await fetch("/api/transfers", {
+            method: "POST",
+            body: formData,
+            cache: "no-store",
+            credentials: "omit",
+            headers: { Accept: "application/json" },
+        });
+
+        if (!response.ok) {
+            setStatus(sendStatus, messageForStatus(response.status), true);
+            return;
+        }
+
+        const result = await response.json();
+        document.querySelector("#created-code").textContent = result.code;
+        document.querySelector("#created-expiry").textContent = `Expires ${formatExpiry(result.expiresAt)}`;
+        createdResult.hidden = false;
+        setStatus(sendStatus, "Transfer ready.");
+        createdResult.querySelector("#created-heading").focus({ preventScroll: false });
+    } catch {
+        setStatus(sendStatus, "Could not reach the service. Try again.", true);
+    }
+});
+
+document.querySelector("#copy-code").addEventListener("click", async () => {
+    const code = document.querySelector("#created-code").textContent;
+    const status = document.querySelector("#copy-status");
+    await copyText(code, status);
+});
+
+receiveForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    receivedResult.hidden = true;
+    const code = receiveForm.elements.code.value;
+    if (!/^[0-9]{4}$/.test(code)) {
+        setStatus(receiveStatus, "Enter all four digits.", true);
+        receiveForm.elements.code.focus();
+        return;
+    }
+
+    setStatus(receiveStatus, "Checking code…");
+    try {
+        const response = await fetch("/api/transfers/redeem", {
+            method: "POST",
+            cache: "no-store",
+            credentials: "omit",
+            headers: {
+                "Accept": "text/plain, application/octet-stream",
+                "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ code }),
+        });
+
+        if (!response.ok) {
+            setStatus(receiveStatus, messageForStatus(response.status), true);
+            return;
+        }
+
+        const contentType = response.headers.get("Content-Type") || "";
+        if (contentType.toLowerCase().startsWith("text/plain")) {
+            const text = await response.text();
+            document.querySelector("#received-text").textContent = text;
+            receivedResult.hidden = false;
+            setStatus(receiveStatus, "Text received.");
+            return;
+        }
+
+        const blob = await response.blob();
+        const fileName = safeDownloadName(response.headers.get("Content-Disposition"));
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement("a");
+        link.href = url;
+        link.download = fileName;
+        link.hidden = true;
+        document.body.append(link);
+        link.click();
+        link.remove();
+        window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+        setStatus(receiveStatus, `File downloaded: ${fileName}`);
+    } catch {
+        setStatus(receiveStatus, "Could not reach the service. Try again.", true);
+    }
+});
+
+document.querySelector("#copy-text").addEventListener("click", async () => {
+    await copyText(
+        document.querySelector("#received-text").textContent,
+        document.querySelector("#received-copy-status"),
+    );
+});
+
+function setStatus(element, message, isError = false) {
+    element.textContent = message;
+    if (isError) {
+        element.dataset.tone = "error";
+    } else {
+        element.removeAttribute("data-tone");
+    }
+}
+
+function messageForStatus(status) {
+    if (status === 400) return "Check the fields and try again.";
+    if (status === 404) return "No active transfer matches that code.";
+    if (status === 413) return "The transfer is larger than 5 MB.";
+    if (status === 429) return "Service is busy. Try again later.";
+    if (status === 503) return "Service is unavailable. Try again later.";
+    return "Transfer failed. Try again.";
+}
+
+function formatExpiry(value) {
+    const date = new Date(value);
+    return Number.isNaN(date.valueOf()) ? "at the time shown by the service" : date.toLocaleString();
+}
+
+function safeDownloadName(contentDisposition) {
+    if (!contentDisposition) return "download";
+    const encoded = contentDisposition.match(/filename\*=UTF-8''([^;]+)/i)?.[1];
+    const quoted = contentDisposition.match(/filename="((?:\\.|[^"])*)"/i)?.[1];
+    const plain = contentDisposition.match(/filename=([^;]+)/i)?.[1]?.trim();
+    let name = quoted || plain || "download";
+    if (encoded) {
+        try {
+            name = decodeURIComponent(encoded);
+        } catch {
+            name = quoted || plain || "download";
+        }
+    }
+    name = name.replace(/[\\/:*?"<>|\u0000-\u001f\u007f]/g, "_").replace(/^\.+$/, "");
+    return name.slice(0, 180) || "download";
+}
+
+async function copyText(value, status) {
+    try {
+        await navigator.clipboard.writeText(value);
+        status.textContent = "Copied.";
+    } catch {
+        const temporary = document.createElement("textarea");
+        temporary.value = value;
+        temporary.setAttribute("readonly", "");
+        temporary.style.position = "fixed";
+        temporary.style.opacity = "0";
+        document.body.append(temporary);
+        temporary.select();
+        const copied = document.execCommand("copy");
+        temporary.remove();
+        status.textContent = copied ? "Copied." : "Copy failed. Select and copy the text.";
+    }
+}

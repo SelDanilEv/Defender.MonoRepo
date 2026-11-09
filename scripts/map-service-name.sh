@@ -49,6 +49,9 @@ case "$SERVICE_NAME" in
     "Defender.CarService")
         echo "car"
         ;;
+    "Defender.ExchangeService")
+        echo "exchange"
+        ;;
     "Defender.PersonalFoodAdvisor")
         echo "personal-food-advisor"
         ;;

@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
+    <title>Exchange</title>
+    <link rel="stylesheet" href="/assets/site.css">
+    <script src="/assets/site.js" defer></script>
+</head>
+<body>
+    <main class="page-shell">
+        <header class="page-header">
+            <p class="eyebrow">Transfer</p>
+            <h1>Exchange</h1>
+            <p class="intro">Send text or a file with a four-digit code.</p>
+        </header>
+
+        <div class="workspace">
+            <section class="panel" aria-labelledby="send-heading">
+                <h2 id="send-heading">Send</h2>
+                <form id="send-form" novalidate>
+                    <fieldset class="choice-group">
+                        <legend>What do you want to send?</legend>
+                        <label class="choice-card">
+                            <input type="radio" name="kind" value="text" checked>
+                            <span>Text</span>
+                        </label>
+                        <label class="choice-card">
+                            <input type="radio" name="kind" value="file">
+                            <span>File</span>
+                        </label>
+                    </fieldset>
+
+                    <div id="text-panel" class="field-block">
+                        <label for="text-payload">Text</label>
+                        <textarea id="text-payload" name="textPayload" rows="6" maxlength="5000000" autocomplete="off"></textarea>
+                    </div>
+
+                    <div id="file-panel" class="field-block" hidden>
+                        <label for="file-payload">File</label>
+                        <input id="file-payload" name="filePayload" type="file">
+                        <p class="field-hint">Maximum file size: 5 MB.</p>
+                    </div>
+
+                    <div class="field-row">
+                        <div class="field-block">
+                            <label for="mode">Use</label>
+                            <select id="mode" name="mode">
+                                <option value="single" selected>Once</option>
+                                <option value="multi">More than once</option>
+                            </select>
+                        </div>
+                        <div class="field-block">
+                            <label for="ttl-minutes">Expires after</label>
+                            <input id="ttl-minutes" name="ttlMinutes" type="number" min="1" max="60" value="15" required>
+                            <span class="field-suffix">minutes</span>
+                        </div>
+                    </div>
+
+                    <button class="primary-button" type="submit">Create code</button>
+                    <p id="send-status" class="status" role="status" aria-live="polite"></p>
+                </form>
+
+                <section id="created-result" class="result-card" aria-labelledby="created-heading" hidden>
+                    <h3 id="created-heading" tabindex="-1">Your code</h3>
+                    <div class="code-row">
+                        <output id="created-code" class="code-value" aria-label="Transfer code"></output>
+                        <button id="copy-code" class="secondary-button" type="button">Copy code</button>
+                    </div>
+                    <p id="created-expiry" class="field-hint"></p>
+                    <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+                </section>
+            </section>
+
+            <section class="panel" aria-labelledby="receive-heading">
+                <h2 id="receive-heading">Receive</h2>
+                <form id="receive-form" novalidate>
+                    <div class="field-block">
+                        <label for="receive-code">Four-digit code</label>
+                        <input id="receive-code" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" required>
+                    </div>
+                    <button class="primary-button" type="submit">Get transfer</button>
+                    <p id="receive-status" class="status" role="status" aria-live="polite"></p>
+                </form>
+
+                <section id="received-result" class="result-card" aria-labelledby="received-heading" hidden>
+                    <div class="result-heading-row">
+                        <h3 id="received-heading">Received text</h3>
+                        <button id="copy-text" class="secondary-button" type="button">Copy text</button>
+                    </div>
+                    <pre id="received-text" class="text-preview"></pre>
+                    <p id="received-copy-status" class="visually-hidden" role="status" aria-live="polite"></p>
+                </section>
+            </section>
+        </div>
+    </main>
+</body>
+</html>

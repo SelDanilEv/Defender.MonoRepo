@@ -1,6 +1,6 @@
 # Defender.MonoRepo
 
-Last updated: 2026-11-01
+Last updated: 2026-11-09
 
 ## AI Agent Maintenance Rules
 
@@ -126,6 +126,7 @@ Defender.MonoRepo/
 |   |-- Defender.PersonalFoodAdvisor/
 |   |-- Defender.GeneralTestingService/
 |   |-- Defender.CarService/       # My Garage vehicle, maintenance, history, insurance API
+|   |-- Defender.ExchangeService/  # Short-lived text/file transfers by code
 |   |-- Defender.Common/
 |   |-- Defender.Kafka/
 |   |-- Defender.DistributedCache/
@@ -425,6 +426,8 @@ docker ps --filter "name=Local" --format "table {{.Names}}\t{{.Status}}\t{{.Port
 
 - `src/Dockerfile.Service` for API services
 - `src/Dockerfile.Portal` for Portal
+- `src/Defender.ExchangeService/Dockerfile` for the .NET 10 Exchange API.
+- Exchange offline Compose and Traefik templates live in `src/Defender.ExchangeService/deploy/README.md`. They stage HomeServer topology files in this repo and do not edit HomeServer.
 
 #### Kubernetes Deployment
 
@@ -508,6 +511,7 @@ CarService.
 10. Defender.HealthCareService - Personal health timeline
 11. Defender.TravelCalendarService - Travel calendar and trip planning
 12. Defender.CarService - User-owned My Garage vehicles and service records
+13. Defender.ExchangeService - Short-lived text and file transfers by code
 
 ### Supporting Services
 

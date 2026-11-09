@@ -10,6 +10,7 @@
   {"name": "defender.identity", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.IdentityService"},
   {"name": "defender.budget-tracker", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.BudgetTracker"},
   {"name": "defender.health-care", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.HealthCareService"},
+  {"name": "defender.exchange", "dockerfile": "Defender.ExchangeService/Dockerfile", "project_type": "WebApi", "service_dir": "Defender.ExchangeService"},
   {"name": "defender.travel-calendar", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.TravelCalendarService"},
   {"name": "defender.car", "dockerfile": "Dockerfile.Service", "project_type": "WebApi", "service_dir": "Defender.CarService"}
 ]

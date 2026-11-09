@@ -1,0 +1,80 @@
+http:
+  routers:
+    exchange-upload:
+      entryPoints:
+        - exchange-tunnel
+      rule: "Host(`exchange.coded-by-danil.dev`) && Method(`POST`) && Path(`/api/transfers`)"
+      middlewares:
+        - exchange-no-store
+        - exchange-upload-client-rate
+        - exchange-upload-global-rate
+      service: exchange-green
+      observability:
+        accessLogs: false
+        metrics: true
+    exchange-redeem:
+      entryPoints:
+        - exchange-tunnel
+      rule: "Host(`exchange.coded-by-danil.dev`) && Method(`POST`) && Path(`/api/transfers/redeem`)"
+      middlewares:
+        - exchange-no-store
+        - exchange-redeem-client-rate
+        - exchange-redeem-global-rate
+      service: exchange-green
+      observability:
+        accessLogs: false
+        metrics: true
+    exchange-ui:
+      entryPoints:
+        - exchange-tunnel
+      rule: "Host(`exchange.coded-by-danil.dev`) && Method(`GET`) && (Path(`/`) || PathPrefix(`/assets/`))"
+      middlewares:
+        - exchange-no-store
+      service: exchange-green
+      observability:
+        accessLogs: false
+        metrics: true
+  middlewares:
+    exchange-no-store:
+      headers:
+        customResponseHeaders:
+          Cache-Control: "no-store, max-age=0"
+          Pragma: "no-cache"
+    exchange-upload-client-rate:
+      rateLimit:
+        average: 2
+        period: 1m
+        burst: 2
+        sourceCriterion:
+          requestHeaderName: CF-Connecting-IP
+    exchange-upload-global-rate:
+      rateLimit:
+        average: 8
+        period: 1m
+        burst: 4
+        sourceCriterion:
+          requestHost: true
+    exchange-redeem-client-rate:
+      rateLimit:
+        average: 3
+        period: 1m
+        burst: 5
+        sourceCriterion:
+          requestHeaderName: CF-Connecting-IP
+    exchange-redeem-global-rate:
+      rateLimit:
+        average: 30
+        period: 1m
+        burst: 10
+        sourceCriterion:
+          requestHost: true
+  services:
+    exchange-green:
+      loadBalancer:
+        passHostHeader: true
+        healthCheck:
+          path: /health/ready
+          interval: 15s
+          timeout: 3s
+        servers:
+          - url: "http://192.168.1.40:8092"

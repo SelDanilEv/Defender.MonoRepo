@@ -17,6 +17,7 @@ on:
           - "ALL"
           - "Defender.BudgetTracker"
           - "Defender.CarService"
+          - "Defender.ExchangeService"
           - "Defender.HealthCareService"
           - "Defender.TravelCalendarService"
           - "Defender.IdentityService"

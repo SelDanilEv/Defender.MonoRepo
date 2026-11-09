@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "node": {
+    "id": "defender-exchange",
+    "type": "docker",
+    "layer": "docker",
+    "x": 1780,
+    "y": -245,
+    "w": 225,
+    "h": 104,
+    "title": "Defender Exchange",
+    "subtitle": "Blue/green API slots",
+    "meta": "Ubuntu Docker VM 200",
+    "details": [
+      "Compose runs blue and green slots with a 256 MiB limit per slot.",
+      "Host ports 8091 and 8092 accept forwarded traffic only from Traefik LXC 192.168.1.32.",
+      "The exchange-egress bridge allows DNS to 192.168.1.31 and PostgreSQL TLS to 192.168.1.33:5432.",
+      "Traefik exposes the public route through its loopback-only 127.0.0.1:8088 entrypoint."
+    ]
+  },
+  "groupId": "g-docker",
+  "position": [1780, -245],
+  "edges": [
+    ["cf-tunnel", "traefik", "exchange tunnel to 127.0.0.1:8088"],
+    ["traefik", "defender-exchange", "exchange to 192.168.1.40:8091 or :8092"],
+    ["defender-exchange", "postgres", "VerifyFull TLS to 192.168.1.33:5432"],
+    ["ubuntu", "defender-exchange", "Docker Compose blue/green slots"]
+  ]
+}

@@ -1,0 +1,26 @@
+entryPoints:
+  exchange-tunnel:
+    address: "127.0.0.1:8088"
+    forwardedHeaders:
+      trustedIPs:
+        - "127.0.0.1/32"
+    observability:
+      accessLogs: false
+      metrics: true
+  exchange-metrics:
+    address: "127.0.0.1:8089"
+    observability:
+      accessLogs: false
+      metrics: false
+
+metrics:
+  prometheus:
+    entryPoint: exchange-metrics
+    addEntryPointsLabels: false
+    addRoutersLabels: true
+    addServicesLabels: true
+
+providers:
+  file:
+    filename: /config/dynamic.yml
+    watch: false

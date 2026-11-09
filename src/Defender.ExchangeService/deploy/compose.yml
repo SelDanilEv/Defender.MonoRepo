@@ -1,0 +1,137 @@
+services:
+  exchange-blue:
+    image: ${EXCHANGE_BLUE_IMAGE:?Set a digest-pinned image}
+    container_name: defender-exchange-blue
+    restart: unless-stopped
+    init: true
+    user: "10001:10001"
+    read_only: true
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+    dns:
+      - 192.168.1.31
+    env_file:
+      - ${EXCHANGE_RUNTIME_ENV_FILE:-./runtime.env}
+    ports:
+      - target: 8080
+        published: "8091"
+        host_ip: ${EXCHANGE_HOST_IP:?Set the Docker host LAN address}
+        protocol: tcp
+    mem_limit: 268435456
+    pids_limit: 128
+    stop_grace_period: 75s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=/dev/null", "http://127.0.0.1:8080/health/ready"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 75s
+    volumes:
+      - type: bind
+        source: ${EXCHANGE_POSTGRES_CA_FILE:?Set the PostgreSQL CA path}
+        target: /run/secrets/postgres-ca.pem
+        read_only: true
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      exchange-egress:
+        ipv4_address: 172.29.240.2
+
+  exchange-green:
+    image: ${EXCHANGE_GREEN_IMAGE:?Set a digest-pinned image}
+    container_name: defender-exchange-green
+    restart: unless-stopped
+    init: true
+    user: "10001:10001"
+    read_only: true
+    environment:
+      ASPNETCORE_HTTP_PORTS: "8080"
+    dns:
+      - 192.168.1.31
+    env_file:
+      - ${EXCHANGE_RUNTIME_ENV_FILE:-./runtime.env}
+    ports:
+      - target: 8080
+        published: "8092"
+        host_ip: ${EXCHANGE_HOST_IP:?Set the Docker host LAN address}
+        protocol: tcp
+    mem_limit: 268435456
+    pids_limit: 128
+    stop_grace_period: 75s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "wget", "--quiet", "--output-document=/dev/null", "http://127.0.0.1:8080/health/ready"]
+      interval: 15s
+      timeout: 3s
+      retries: 3
+      start_period: 75s
+    volumes:
+      - type: bind
+        source: ${EXCHANGE_POSTGRES_CA_FILE:?Set the PostgreSQL CA path}
+        target: /run/secrets/postgres-ca.pem
+        read_only: true
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      exchange-egress:
+        ipv4_address: 172.29.240.3
+
+  exchange-migrate:
+    profiles:
+      - ops
+    image: ${EXCHANGE_MIGRATION_IMAGE:?Set a digest-pinned migration image}
+    container_name: defender-exchange-migrate
+    command: ["migrate"]
+    restart: "no"
+    init: true
+    user: "10001:10001"
+    read_only: true
+    dns:
+      - 192.168.1.31
+    env_file:
+      - ${EXCHANGE_MIGRATION_ENV_FILE:-./migration.env}
+    mem_limit: 268435456
+    pids_limit: 128
+    stop_grace_period: 75s
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    volumes:
+      - type: bind
+        source: ${EXCHANGE_POSTGRES_CA_FILE:?Set the PostgreSQL CA path}
+        target: /run/secrets/postgres-ca.pem
+        read_only: true
+    logging:
+      driver: local
+      options:
+        max-size: 10m
+        max-file: "3"
+    networks:
+      exchange-egress:
+        ipv4_address: 172.29.240.4
+
+networks:
+  exchange-egress:
+    name: defender-exchange-egress
+    driver: bridge
+    driver_opts:
+      com.docker.network.bridge.name: br-exchange
+      com.docker.network.bridge.enable_icc: "false"
+    ipam:
+      config:
+        - subnet: 172.29.240.0/29
+          gateway: 172.29.240.1

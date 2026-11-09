@@ -1,91 +1,91 @@
-# Graph Report - Defender.MonoRepo  (2026-09-15)
+# Graph Report - Defender.MonoRepo  (2026-11-09)
 
 ## Corpus Check
-- 2126 files · ~584,703 words
+- 2380 files · ~689,629 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 40505 nodes · 67710 edges · 2697 communities (2630 shown, 50 thin omitted)
-- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 3976 edges (avg confidence: 0.84)
+- 44203 nodes · 77108 edges · 2807 communities (2724 shown, 64 thin omitted)
+- Extraction: 94% EXTRACTED · 6% INFERRED · 0% AMBIGUOUS · INFERRED: 4958 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `833ecd85`
+- Built from commit: `eeebc22c`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
 ## Community Hubs (Navigation)
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - dependencies
-- SessionDto
-- PortalWalletInfoDto
+- TravelItinerary
+- PortalTransactionDto
 - Generated/GeneratedCode.cs
 - dependencies
 - Defender.Common.DB.Pagination
 - BudgetReview
-- Defender.RiskGamesService.Domain.Enums
+- Defender.Common.DB.SharedStorage.Enums
 - AccessCode
 - ApiException
 - Microsoft.IdentityModel.Tokens
 - Defender.Common.Errors
-- WalletManagementService
-- IAccessCodeService
-- dependencies
+- Wallet
+- ICurrentAccountAccessor
+- Google.Apis.Core
 - net10.0
-- Portal/GeneratedCode.cs
-- TransactionManagementService
+- .RechargeAsync
+- .Stop
 - net10.0
 - AccountInfo
 - net10.0
 - sessionActions.tsx
 - Defender.Common.Consts
-- useUtils
+- LockedButton.tsx
 - LotteryModel
 - travelCalendar.ts
-- Defender.Portal.Application.Common.Interfaces.Wrappers
+- Defender.Portal.Application.Modules.Telegram
 - LotteryDrawDto
-- ScheduledJob
+- IAccessCodeService
 - FluentValidation.AspNetCore
 - dependencies
 - net10.0
 - net10.0
 - dependencies
 - dependencies
-- APICallWrapper
+- Review/Table/index.tsx
 - net10.0
 - dependencies
 - src/docker-compose.yml Local & Dev Stack
 - net10.0
 - net10.0
 - Group
-- AuthPageShell.tsx
-- MainDiagram/index.tsx
+- WelcomeLayout/index.tsx
+- Currency
 - net10.0
 - Defender.PersonalFoodAdvisor.Domain.Entities
 - IdentityServiceClient
 - net10.0
 - net10.0
 - DateTime
-- Sessions/index.tsx
+- router.tsx
 - .SetAuthCookie
-- Defender.TravelCalendarService.Domain.Entities
-- PagedResult
-- IUtils
+- Defender.TravelCalendarService.Application.Geo
+- Position
+- useUtils
 - dependencies
 - net10.0
 - net10.0
-- TravelCalendarController
+- TravelCalendarMutationResultDto
 - Moq
-- DistributedCacheTests
+- CacheController
 - Microsoft.TestPlatform.TestHost
 - dependencies
 - BaseMappingProfile
-- DiagramSetup
+- Fact
 - ErrorCode
 - MenuSession
 - dependencies
 - Microsoft.Extensions.Logging.Abstractions
-- IIdentityWrapper
+- SessionDto
 - net10.0
 - dependencies
 - dependencies
@@ -96,13 +96,13 @@
 - UserManagementServiceClient
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Configuration.Binder
-- config.ts
+- src/index.ts
 - DishRating
-- Login/Form/index.tsx
+- travelPlannerBrowser.ts
 - dependencies
 - xunit.core
 - dependencies
-- RequestMenuSessionParsingCommand
+- MenuSessionService
 - dependencies
 - Wallet/GeneratedCode.cs
 - net10.0
@@ -113,50 +113,50 @@
 - BudgetTrackerApplicationCoverageSmokeTests
 - net10.0
 - net10.0
-- BudgetTrackerSupportedCurrency
-- BaseSwaggerWrapper
+- PortalBudgetPosition
+- ServiceWrapper
 - FluentValidation.AspNetCore
 - RiskGames/GeneratedCode.cs
 - OpenIddict.Validation
 - TestInstance
 - BaseMongoRepository
 - FluentValidation.AspNetCore
-- Defender.GeneralTestingService.Application.Models
+- IPortalWrapper
 - dependencies
-- PortalAccountDto
+- Portal/GeneratedCode.cs
 - ExceptionsAndWrappersTests
 - PortalBudgetGroup
-- dependencies
-- TravelCalendarMutationResultDto
-- .AddPostgresDistributedCache
+- travelItinerary.ts
+- TravelCalendarService
+- GeoSearchRequest
 - UserTicket
 - MenuParsingOutboxMessage
 - net10.0
-- CancellationToken
+- timelineModel.ts
 - dependencies
 - TelegramWebhookService
-- .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
+- ItineraryServiceFixture
 - PortalUserActivity
-- Shared/WalletAccountsInfo/index.tsx
+- dependencies
 - Serilog
 - dependencies
 - net10.0
-- Currency
+- HistoricalExchangeRates
 - TransactionProcessingService
 - CancellationToken
 - Microsoft.Extensions.Logging.Abstractions
 - net10.0
 - dependencies
-- RatesModelBaseCurrency
+- GeoSearchResultDto
 - CarModels.ts
 - VehicleDto
 - Defender.CarService.Domain.Entities
 - Microsoft.IdentityModel.JsonWebTokens
-- AGENTS Guide: Defender.IdentityService
+- MongoDB (Data Store)
 - PortalMenuSessionDto
 - TravelCalendarController
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
-- BudgetTrackerWrapper
+- RecordingHandler
 - RecommendationsRequestedEvent
 - TransactionToTrack
 - GeminiClientTests
@@ -186,38 +186,38 @@
 - Defender.PersonalFoodAdvisor/src/WebApi/WebApi.csproj
 - dependencies
 - PostgresDistributedCacheUnitTests
-- Microsoft.Extensions.Options
+- Microsoft.Extensions.DependencyInjection.Abstractions
 - OpenIddict.Server.AspNetCore
-- UserManagementServiceTests
+- UpdateUserInfoRequest
 - devDependencies
-- CarDomainException
+- .Create
 - PortalBudgetReview
 - Swashbuckle.AspNetCore.Swagger
 - IAccountManagementService
 - net10.0
 - Microsoft.Extensions.Logging.Abstractions
 - RecommendationsOutboxMessage
-- PortalHealthChartShareDto
+- PortalHealthEventDto
 - AutoMapper
 - TransactionModel
-- DomainModel
+- Defender.GeneralTestingService/src/Infrastructure/ConfigureServices.cs
 - MenuIntelligenceClientHelper
 - ServiceRegistrationAndModelsTests
-- Defender.Core.sln
+- Defender.TravelCalendarService.Tests.csproj
 - compilerOptions
-- src
+- service-template/src/WebApi/WebApi.csproj
 - net10.0
 - dependencies
-- Microsoft.Extensions.Logging.Abstractions
+- MediatR
 - TelegramAccountLink
 - ThemeProvider.tsx
-- .LotteryHelpers_Methods_ReturnExpectedValues
+- FakeGeoClock
 - TravelEvent
 - net10.0
 - Microsoft.Extensions.Logging.Abstractions
 - TravelEventRepository
-- MenuSessionServiceTests
-- OpenIddict.Validation
+- PortalReviewedRegularExpense
+- OpenIddict.Client.AspNetCore
 - dependencies
 - Serilog
 - Serilog
@@ -228,16 +228,16 @@
 - .CreateShare
 - AccessorsAndBehaviorsTests
 - TravelCalendar
-- ThrowingProducer
+- AccountDto
 - Microsoft.Extensions.Logging.Abstractions
 - Castle.Core
 - Serilog
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Configuration.Abstractions
-- dependencies
+- Microsoft.Extensions.Configuration.Binder
 - Serilog
 - BaseMigrator
-- UserController
+- UserDto
 - Defender.UserManagementService.Domain.Entities
 - DefaultKafkaConsumer
 - HealthChartShareDto
@@ -245,22 +245,22 @@
 - xunit.extensibility.core
 - net10.0
 - net10.0
-- HealthChartShare
+- Task
 - AutoMapper
 - Microsoft.IdentityModel.JsonWebTokens
 - AutoMapper
 - MediatR
 - net10.0
-- .ConsumeAsync_WhenCodeIsUsedOnce_LinksValidatedTelegramUserToCurrentAccount
+- NotSupportedException
 - UserInfo
-- Wallet
+- GetWalletInfoByNumberQuery
 - Microsoft.Extensions.Logging.Abstractions
 - HealthEventsController
 - PortalPreferencesDto
-- ActivateLotteryCommand
-- .Exchange_WhenMcpSubjectIsPresent_IssuesBffTokenWithUserRole
+- StopKind
+- JwtSecurityTokenHandler
 - dependencies
-- net10.0
+- Dapper
 - dependencies
 - AutoMapper
 - dependencies
@@ -269,8 +269,8 @@
 - dependencies
 - PersonalFoodAdvisorClient
 - MenuParsingRequestedEvent
-- MongoMappings
-- dependencies
+- ServiceHistoryRecord
+- Microsoft.Extensions.Options
 - BudgetTrackerController
 - AutoMapper
 - net10.0
@@ -281,23 +281,23 @@
 - AGENTS Guide: Defender.Portal
 - PortalMainDiagramSetup
 - .RegisterApiClients
+- TravelItineraryDto
 - Notification
-- BasePosition
-- TransactionStatusUpdatedEvent
+- UpdateModelRequest
 - FluentValidation.AspNetCore
 - net10.0
 - Microsoft.Extensions.Logging.Abstractions
 - net10.0
 - UserPreferences
-- Microsoft.Extensions.Primitives
-- .SendAsync
-- dateRange.ts
+- net10.0
+- TravelCalendarDto
+- HealthCare/index.tsx
 - net10.0
 - MediatR
 - Helm Base Values (service-template)
 - .UploadAsync
 - ServiceException
-- ClientAndDtoCoverageSmokeTests
+- HttpMessageHandler
 - Defender.SecretManagementService/src/WebApi/WebApi.csproj
 - WebApi
 - MongoDbOptions
@@ -307,12 +307,12 @@
 - HuggingFaceDishExtractionTests
 - net10.0
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- GetUsersQuery
-- dependencies
+- PagedResult
+- net10.0
 - net10.0
 - ServiceHistoryRecordDto
-- HealthChartShareTests
-- GoogleUser
+- HealthChartShare
+- dependencies
 - dependencies
 - net10.0
 - AutoMapper
@@ -326,17 +326,17 @@
 - Microsoft.Extensions.Logging.Abstractions
 - HuggingFaceClient
 - Serilog
-- Defender.RiskGamesService/src/WebApi/WebApi.csproj
+- Defender.Core.sln
 - Serilog
 - AutoMapper
 - Serilog
 - Defender.WalletService/src/WebApi/WebApi.csproj
 - Microsoft.Extensions.Logging.Abstractions
 - Serilog
-- Role
+- BaseAccountInfo
 - CarController
-- IIdentityWrapper
-- WalletDto
+- DistributedCacheOptions
+- JsonConverter
 - MaintenanceItemDto
 - net10.0
 - AutoMapper
@@ -352,17 +352,17 @@
 - FakeGeminiModelLoopStateRepository
 - net10.0
 - AutoMapper
-- IPersonalFoodAdvisorWrapper
+- TravelItineraryDto
 - IPersonalFoodAdvisorClient
 - Polly.Extensions
 - HealthCareController
-- MediatR
+- AutoMapper
 - net10.0
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - net10.0
+- ItineraryStop
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- Microsoft.Extensions.Logging.Abstractions
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- dependencies
 - AutoMapper
 - Defender.UserManagementService/src/WebApi/WebApi.csproj
 - MediatR
@@ -371,65 +371,65 @@
 - AutoMapper
 - net10.0
 - Microsoft.Extensions.Logging.Abstractions
-- TelegramController
+- .CreateController
 - service-template Helm Chart (.NET API chart)
-- BaseApiController
-- .RegisterApiClients
+- GeoPointDto
+- buttonLayouts.ts
 - PortalRegularExpense
 - .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
 - IKafkaEnvPrefixer
 - Defender.Portal.Mcp/package.json
-- HealthCareClient
+- PostgresTransferStore
 - Defender.GeneralTestingService/src/WebApi/WebApi.csproj
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.Logging.Abstractions
 - MaintenanceItem
-- PortalTransactionDto
+- .DeleteAsync_WhenReferenceCountFails_WrapsDatabaseFailure
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - PersonalFoodAdvisorWrapper
 - Microsoft.Extensions.Http.Diagnostics
-- SearchAvailableTicketsQuery
+- Microsoft.Extensions.DependencyInjection.Abstractions
 - LotteryDto
-- Microsoft.Extensions.Logging.Abstractions
+- net10.0
 - net10.0
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.Logging.Abstractions
-- dependencies
-- Notifications
+- Microsoft.Extensions.Configuration.Abstractions
+- TravelRequestJsonContractTests
 - service-template/src/Application/Modules/Module/Commands/BlockUserCommand.cs
 - Defender.DistributedCache.Configuration.Options
 - GetMenuSessionByIdQuery
 - Microsoft.Extensions.Logging.Abstractions
 - CapturingHandler
 - .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
-- HealthCare/index.tsx
+- RoutePreviewRequest
 - net10.0
 - Secret
 - Defender.HealthCareService/src/WebApi/WebApi.csproj
 - net10.0
 - Microsoft.IdentityModel.JsonWebTokens
-- .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
+- StopList.tsx
 - net10.0
 - net10.0
 - Microsoft.IdentityModel.JsonWebTokens
 - net10.0
 - net10.0
-- ResetPassword/Form/index.tsx
+- APICallWrapper
 - net10.0
-- HealthCare/chartData.ts
+- TransferEndpoints
 - net10.0
-- Microsoft.IdentityModel.JsonWebTokens
-- Microsoft.IdentityModel.JsonWebTokens
+- System.IdentityModel.Tokens.Jwt
+- System.IdentityModel.Tokens.Jwt
 - net10.0
+- Microsoft.Extensions.DependencyInjection.Abstractions
 - dependencies
-- dependencies
-- MediatR
-- CheckIsEmailTakenQuery
-- AutoMapper
+- Microsoft.IdentityModel.JsonWebTokens
+- Task
+- Microsoft.Extensions.Logging.Abstractions
 - Microsoft.IdentityModel.JsonWebTokens
 - Transaction
 - RegularExpenseDiagramSetup
@@ -439,9 +439,9 @@
 - dependencies
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - dependencies
-- VehicleSummaryDto
+- IBudgetTrackerWrapper
 - SubmitUserRatingCommand
-- Defender.HealthCareService/src/Application/Modules/Module/Commands/BlockUserCommand.cs
+- IService
 - Swashbuckle.AspNetCore
 - dependencies
 - System.IdentityModel.Tokens.Jwt
@@ -455,67 +455,67 @@
 - Microsoft.Extensions.Primitives
 - Microsoft.Extensions.Options
 - Microsoft.Extensions.Options
-- Microsoft.Extensions.Options
+- Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.IdentityModel.JsonWebTokens
 - dependencies
-- System.IdentityModel.Tokens.Jwt
-- Microsoft.Extensions.Primitives
+- Microsoft.IdentityModel.JsonWebTokens
+- Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.IdentityModel.JsonWebTokens
 - scripts
 - PortalAccountDto
-- Currency
+- HistoricalTickets/Table/index.tsx
 - VerificationController
-- Microsoft.Extensions.Options
-- Microsoft.Extensions.Options
-- Microsoft.Extensions.Configuration.Abstractions
+- Microsoft.Extensions.Logging.Abstractions
+- Microsoft.Extensions.Logging.Abstractions
+- BlockingWriteStream
 - Serilog
 - .CreateEventAsync
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.Extensions.Primitives
+- GetUserByLoginQuery
+- InMemoryDistributedCache
 - IUserManagementService
-- CreateUserCommand
-- GetUserByIdQuery
-- Microsoft.Extensions.Configuration.Abstractions
-- Microsoft.Extensions.Configuration.Abstractions
-- Microsoft.Extensions.Primitives
+- AppHostConfigurationTests
+- Microsoft.Extensions.Options
+- Microsoft.Extensions.DependencyInjection.Abstractions
 - dependencies
 - System.IdentityModel.Tokens.Jwt
 - Microsoft.IdentityModel.JsonWebTokens
 - JobRunningBackgroundService
 - .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
-- PostgresCacheCleanupService
-- DeletePositionCommand
-- PaginationRequest
+- legDirection.ts
+- .Actions_WhenCalled_ForwardPathsBodiesQueriesAndStatuses
+- ReviewedRegularExpense
 - .RegisterServices
 - dependencies
-- PortalRegularExpenseDiagramSetup
+- BudgetTrackerWrapper
 - net10.0
-- Microsoft.Extensions.Primitives
-- TelegramInitDataValidator
+- TravelPlannerPage.tsx
+- TelegramOptions
 - net10.0
 - Microsoft.IdentityModel.JsonWebTokens
 - CreateServiceHistoryRequest
 - LotteryDraw
-- CreateServiceHistoryRequest
+- ServiceHistoryRecordDto
 - dependencies
 - Microsoft.Extensions.Logging.Abstractions
 - net10.0
 - net10.0
 - GetExtendedCampaignOverview
-- MongoDB (Data Store)
-- BaseLotteryRequest
+- Defender.Portal README (Defender Ecosystem Overview)
+- GeoPoint
 - AccessCodeService
-- CarWebApplicationFactory
+- GetVehiclesQuery
 - .Log
 - KafkaEvent
 - WhatsappCampTemplate
 - .GetSecretAsync
-- JobManagementService
-- IAccountAccessor
+- IBaseModel
+- SendVerificationCodeCommand
 - PortalOAuthOptions
 - FakeHostEnvironment
-- .RegisterServices
-- GetConfigurationQuery
+- ItineraryStop
+- AdvancedCommonTests
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Defender.Utils
 - MediatR
@@ -523,14 +523,14 @@
 - MediatR
 - .CreateController
 - Confluent.Kafka
-- Microsoft.Extensions.Logging.Abstractions
+- AutoMapper
 - dependencies
-- Microsoft.Extensions.Configuration.Abstractions
-- IBudgetTrackerWrapper
+- Microsoft.Extensions.Configuration.Binder
+- GeoProviderException
 - .RegisterAsync
 - WebUI
 - Event2
-- TicketPrize
+- ProviderRateLimiter
 - net10.0
 - EventListenerService
 - CreateEmailCampaign
@@ -538,11 +538,11 @@
 - TestController
 - KafkaEvent
 - TravelCalendarDto
-- Defender.Common.DB.SharedStorage.Enums
+- TelegramSessionService
 - CarServiceClient
 - my-garage.local.spec.ts
-- EventListenerService
-- RiskGamesConfigurationAndBackgroundTests
+- Defender.Portal.Application.DTOs.RiskGames.Lottery
+- .Deserialize
 - Microsoft.Extensions.Options
 - net10.0
 - AutoMapper
@@ -559,7 +559,7 @@
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
-- Microsoft.Extensions.Logging.Abstractions
+- AutoMapper
 - KafkaOptions
 - net10.0
 - AutoMapper
@@ -571,48 +571,48 @@
 - net10.0
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
-- VehicleDto
-- Microsoft.Extensions.Logging.Abstractions
+- InsurancePolicyDto
+- Microsoft.IdentityModel.Tokens
 - Microsoft.Extensions.Logging.Abstractions
 - AutoMapper
 - TelegramAccountLinkRepository
 - CheckBoxButton/index.tsx
 - AutoMapper
 - Microsoft.Extensions.Logging.Abstractions
-- Microsoft.Extensions.Logging.Abstractions
-- Microsoft.Extensions.Logging.Abstractions
-- PurchaseLotteryTicketsRequest
+- AutoMapper
+- AutoMapper
+- HealthCareClient
 - net10.0
 - Microsoft.Extensions.Options
 - dependencies
 - AutoMapper
 - Microsoft.Extensions.Logging.Abstractions
-- MediatR
-- net10.0
-- AutoMapper
-- Microsoft.Extensions.Logging.Abstractions
-- AutoMapper
-- Microsoft.Extensions.Logging.Abstractions
-- AutoMapper
 - Microsoft.Extensions.Logging.Abstractions
 - net10.0
 - AutoMapper
 - Microsoft.Extensions.Logging.Abstractions
 - AutoMapper
 - Microsoft.Extensions.Logging.Abstractions
-- Defender.NotificationService/src/Infrastructure/ConfigureServices.cs
-- .CreateShareAsync_WhenRangeModeAndAnalysisAreReturned_PreservesContractMetadata
+- AutoMapper
+- Microsoft.Extensions.Logging.Abstractions
+- net10.0
+- AutoMapper
+- Microsoft.Extensions.Logging.Abstractions
+- AutoMapper
+- Microsoft.Extensions.Logging.Abstractions
+- .ConfigureProblemDetails
+- .WithAppHostAsync
 - TelegramLinkHandoffService
-- Microsoft.Extensions.Hosting
+- Defender.Kafka.Configuration.Options
 - dependencies
-- .AddApplicationOptions
+- TravelItineraryControllerTests
 - Defender.DistributedCache.csproj
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Configuration.Binder
-- AbstractValidator
-- Notification
+- ItineraryValidatorTests
+- .ByIdAsync
 - Microsoft.Extensions.DependencyInjection
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
@@ -622,35 +622,35 @@
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.Configuration.Binder
 - AutoMapper
+- FluentValidation.DependencyInjectionExtensions
+- Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- AutoMapper
-- Microsoft.Extensions.DependencyInjection.Abstractions
-- EmailExportRecipientsRecipientsType
+- CreateRegularExpenseCommand
 - Serilog
-- MediatR
+- Microsoft.Extensions.Logging.Abstractions
 - dependencies
 - FluentValidation.AspNetCore
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.Logging.Abstractions
 - .CreateTelegramContext
 - UIErrorCodes
+- Microsoft.IdentityModel.Tokens
+- .ReplaceItinerary_WhenVersionConflict_ReturnsUpstreamCodeAndCurrentVersion
 - Microsoft.Extensions.Logging.Abstractions
-- Microsoft.Extensions.DependencyInjection.Abstractions
-- Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Configuration.Binder
-- .ExecuteWithAuthCheckAsync
-- WebApi
+- PlannerMap.tsx
+- Defender.CarService.WebApi
 - dependencies
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- dependencies
 - Microsoft.Extensions.Configuration.Binder
 - Brevo/GeneratedCode.cs
 - .AllActions_WhenCalled_DelegateEveryRouteAndPreserveStatuses
 - TravelCalendarClient
-- .ExecuteAsync_WhenCreateTopicsFails_ThrowsCreateTopicsException
+- EnsureTopicsCreatedService
 - net10.0
 - xunit.core
-- Defender.Portal.Application.Modules.FoodAdvisor.Commands
+- DeleteSessionCommand
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - dependencies
 - xunit.core
@@ -662,10 +662,10 @@
 - dependencies
 - net10.0
 - Google.Apis.Core
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.Logging.Abstractions
 - xunit.core
 - dependencies
-- PublicPortalWalletInfoDto
+- IPersonalFoodAdvisorWrapper
 - KafkaHelpersTests
 - xunit.core
 - dependencies
@@ -678,27 +678,27 @@
 - GeminiClient
 - dependencies
 - dependencies
-- Microsoft.Extensions.Logging.Abstractions
-- dependencies
+- Microsoft.Extensions.Options
+- Microsoft.Extensions.Primitives
 - xunit.core
 - UpdateUserCommand
 - net10.0
 - xunit.core
 - dependencies
 - Google.Apis.Core
-- AutoMapper
-- dependencies
+- Microsoft.Extensions.Logging.Abstractions
+- Google.Apis.Core
 - xunit.core
-- WalletManagementServiceTests
+- CacheForService
 - Microsoft.Extensions.Options
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.Extensions.Options
 - dependencies
-- PortalTransactionDto
+- PortalWrapper
 - dependencies
-- Plan: Run the whole platform locally with .NET Aspire
+- UpdateUserInfoCommand
 - dependencies
-- Defender.Kafka.csproj
+- LoginRecord
 - compilerOptions
 - Microsoft.IdentityModel.JsonWebTokens
 - dependencies
@@ -720,7 +720,7 @@
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
-- Microsoft.Extensions.Options
+- review-ui.mjs
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - xunit.core
@@ -728,33 +728,32 @@
 - System.IdentityModel.Tokens.Jwt
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
-- IBaseModel
+- .RegisterRepositories
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - Serilog
 - PortalDishRatingDto
-- Share.tsx
-- Microsoft.IdentityModel.JsonWebTokens
+- System.IdentityModel.Tokens.Jwt
 - Microsoft.IdentityModel.JsonWebTokens
 - TelegramLinkHandoffRepository
 - Microsoft.IdentityModel.JsonWebTokens
 - net10.0
-- Microsoft.Extensions.Options
+- StopKind
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
-- UpdateUserInfoCommand
+- ExchangeMigrationTests
 - Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.IdentityModel.JsonWebTokens
 - System.IdentityModel.Tokens.Jwt
 - Microsoft.IdentityModel.JsonWebTokens
 - Microsoft.IdentityModel.JsonWebTokens
 - System.IdentityModel.Tokens.Jwt
-- Microsoft.Extensions.Configuration.Abstractions
+- Currency
 - Microsoft.IdentityModel.JsonWebTokens
-- Microsoft.IdentityModel.JsonWebTokens
+- System.IdentityModel.Tokens.Jwt
 - Microsoft.IdentityModel.JsonWebTokens
 - Google.Apis.Core
 - Microsoft.IdentityModel.JsonWebTokens
@@ -764,10 +763,10 @@
 - System.IdentityModel.Tokens.Jwt
 - AbTestCampaignResult
 - docker-build-publish.yml Workflow
-- dependencies
+- FakeTransferStore
 - AutoMapper
 - FluentValidation.AspNetCore
-- UpdateUserInfoRequest
+- UpdateUserInfoRequestTests.cs
 - dependencies
 - dependencies
 - dependencies
@@ -780,7 +779,7 @@
 - dependencies
 - net10.0
 - dependencies
-- UserDto
+- dependencies
 - dependencies
 - dependencies
 - dependencies
@@ -788,14 +787,14 @@
 - dependencies
 - dependencies
 - .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
-- BudgetReviewDto
-- HealthCareChart.tsx
+- IIdentityWrapper
+- TelegramController
 - dependencies
 - dependencies
 - TelegramWebhookReceiptRepository
 - dependencies
 - react-app-env.d.ts
-- TelegramSessionCookieHelper
+- .ResolveAndForward
 - net10.0
 - dependencies
 - dependencies
@@ -818,44 +817,44 @@
 - LogLevel
 - .AddApplicationOptions
 - dependencies
-- AccountDto
+- travel-tools.ts
 - AnonymousTransactionDto
-- .AddApplicationOptions
+- DeleteBudgetReviewCommand
 - .Log
-- Defender.Portal.Application.DTOs.HealthCare
+- Defender.Common.Interfaces
 - PortalApplicationCoverageSmokeTests
 - .Log
-- GetJobsQuery
-- DeleteBudgetReviewCommand
-- Defender.PersonalFoodAdvisor/src/Application/Modules/Module/Commands/BlockUserCommand.cs
+- TransportMode
+- Microsoft.Extensions.Diagnostics.HealthChecks
+- PersonalFoodAdvisorApplicationCoverageSmokeTests
 - JobSchedulerApplicationCoverageSmokeTests
 - Microsoft.Extensions.Logging.Abstractions
 - .Log
 - .Log
 - NotificationApplicationCoverageSmokeTests
-- UserManagement/GeneratedCode.cs
+- IAuthenticationHeaderAccessor
 - .ConfigureProblems
 - Microsoft.Extensions.Primitives
 - CustomContactFilter
 - development
 - dependencies
-- .AuthorizationCheckAsync
+- GetConfigurationQuery
 - dependencies
-- AuthCheckQuery
-- ROSecretRepository
+- ConfigurationLevel
+- dependencies
 - xunit
 - xunit
-- BasePortalPosition
+- Microsoft.Extensions.FileProviders.Abstractions
 - xunit
 - xunit
 - dependencies
+- Defender.Common.csproj
+- Defender.ExchangeService.Application
+- DomainModel
+- xunit
 - .ConfigureProblemDetails
-- dependencies
-- dependencies
 - xunit
-- .ConfigureProblemDetails
-- xunit
-- RegularExpenseDto
+- BaseApiController
 - dependencies
 - xunit
 - .ConfigureProblemDetails
@@ -867,35 +866,35 @@
 - Roslynator.Analyzers
 - .Get_WhenCalendarContainsSharedEvent_AddsOrganizerDisplayNameBeforeCaching
 - xunit
-- IRequest
-- dependencies
-- dependencies
+- Microsoft.Extensions.Primitives
+- ControlledHandler
+- .ProcessApiCallAsync_WhenRequestIsNonNull_DispatchesAndMapsResponse
 - Microsoft.Extensions.ObjectPool
 - .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
 - dependencies
 - xunit
-- .ConfigureProblemDetails
+- Microsoft.Extensions.Http
 - xunit
 - xunit
-- BaseApiController
-- WebApi.Controllers
+- ProblemDetails
+- TestController
 - xunit
-- TravelCalendarDto
 - dependencies
-- .ConfigureProblemDetails
+- dependencies
+- IdentityClient
 - .ConfigureProblemDetails
 - Roslynator.Analyzers
 - net10.0
-- AGENTS Guide: Defender.DistributedCache
+- BasePortalPosition
 - KafkaExtensionsTests
 - RiskGamesCommonExtensionsTests
 - .Log
-- Microsoft.Extensions.Logging.Abstractions
+- Microsoft.Extensions.Options
 - dependencies
 - dependencies
 - Microsoft.NET.Test.Sdk
 - ICarServiceWrapper
-- Currency
+- dependencies
 - Microsoft.NET.Test.Sdk
 - Microsoft.NET.Test.Sdk
 - dependencies
@@ -919,32 +918,32 @@
 - dependencies
 - Microsoft.NET.Test.Sdk
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- UpdateMainDiagramSetupRequest
+- SendPasswordResetCodeCommand
 - Microsoft.NET.Test.Sdk
 - dependencies
 - dependencies
 - Microsoft.NET.Test.Sdk
 - dependencies
 - dependencies
-- .ConfigureProblemDetails
-- MenuSessionController
+- .FromModelState
+- .NotFound
 - dependencies
 - ReviewedRegularExpenseDto
-- TravelCalendar/TravelCalendarRequests.cs
-- UpdateModelRequest
+- RegularExpenseDtoCurrency
+- CreateInsurancePolicyRequest
 - dependencies
-- Microsoft.Extensions.Configuration.Abstractions
-- Microsoft.Extensions.Configuration.Abstractions
+- dependencies
+- dependencies
 - portal-tools.ts
-- OpenIddict.Client
-- PositionToPublish
+- stage-home-server-map.mjs
+- PositionToPublishCurrency
 - UserTicketDto
 - .ReplaceAsync_WhenExpectedVersionDoesNotMatch_ReturnsFalse
 - RegularExpenseReviewItemRequest
 - dependencies
 - MediatR
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- ReviewedPosition
+- TransportMode
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Defender.Utils
 - Microsoft.AspNetCore.Authentication.JwtBearer
@@ -955,14 +954,14 @@
 - dependencies
 - dependencies
 - .RegisterNotificationClient
-- IHealthCareWrapper
+- OffsetRequiredDateTimeOffsetConverterTests
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Swashbuckle.AspNetCore.Swagger
 - Npgsql
 - dependencies
-- CreateRegularExpenseCommand
+- AppHostConfiguration
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - MaintenanceItemDto
 - Microsoft.AspNetCore.Authentication.JwtBearer
@@ -972,7 +971,7 @@
 - Moq
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Defender.Utils
-- CacheController
+- Travel Planner Extension Plan (TravelCalendarService)
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Swashbuckle.AspNetCore.Swagger
 - Swashbuckle.AspNetCore.SwaggerGen
@@ -1010,7 +1009,7 @@
 - dependencies
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Confluent.Kafka
-- MediatR
+- AutoMapper
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Confluent.Kafka
 - Microsoft.AspNetCore.Authentication.JwtBearer
@@ -1028,23 +1027,23 @@
 - dependencies
 - dependencies
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- .Create
+- PublishRegularExpenseReviewRequest
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- ControllerBase
-- Defender.Common.csproj
+- WebApi.Controllers
+- .ConfigureProblemDetails
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Swashbuckle.AspNetCore.Swagger
 - prometheus-net.AspNetCore
 - Swashbuckle.AspNetCore.SwaggerGen
 - dependencies
-- UpdateJobCommand
+- RatesModelBaseCurrency
 - Events3
 - Confluent.Kafka
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.IdentityModel.Tokens
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- dependencies
+- Microsoft.Extensions.Configuration.Binder
 - Confluent.Kafka
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - dependencies
@@ -1068,10 +1067,10 @@
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - prometheus-net.AspNetCore
 - Swashbuckle.AspNetCore.SwaggerGen
-- RegularExpenseDiagramSetupDto
+- ChangeUserPasswordCommand
 - Confluent.Kafka
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- Confluent.Kafka
+- travel-tools.test.ts
 - MediatR
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Confluent.Kafka
@@ -1092,8 +1091,8 @@
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Moq
 - dependencies
-- Swashbuckle.AspNetCore.Swagger
-- Swashbuckle.AspNetCore.SwaggerGen
+- Travel Planner Contract (M0, frozen)
+- PostgresExchangeFixture
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - Swashbuckle.AspNetCore.Swagger
 - Swashbuckle.AspNetCore.SwaggerGen
@@ -1136,7 +1135,7 @@
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - dependencies
 - Microsoft.AspNetCore.Authentication.JwtBearer
-- MediatR
+- Microsoft.Extensions.Logging.Abstractions
 - Microsoft.Extensions.Configuration.Binder
 - Microsoft.AspNetCore.Authentication.JwtBearer
 - dependencies
@@ -1158,7 +1157,7 @@
 - Microsoft.IdentityModel.Logging
 - xunit.extensibility.core
 - Microsoft.IdentityModel.Logging
-- DistributedCacheOptions
+- Microsoft.Extensions.Primitives
 - xunit.extensibility.core
 - Microsoft.IdentityModel.Logging
 - Microsoft.IdentityModel.Logging
@@ -1173,7 +1172,7 @@
 - Microsoft.IdentityModel.Logging
 - dependencies
 - Microsoft.IdentityModel.Logging
-- GetUserTicketsQuery
+- TravelItineraryClient
 - Microsoft.IdentityModel.Logging
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Serilog.Settings.Configuration
@@ -1225,17 +1224,17 @@
 - Microsoft.IdentityModel.Logging
 - Serilog.Extensions.Hosting
 - FluentValidation.AspNetCore
-- .RegisterServices
-- PortalHealthEventDto
+- Exception
+- PortalHealthEventType
 - Microsoft.IdentityModel.Logging
-- Microsoft.Extensions.Logging.Abstractions
+- AutoMapper
 - dependencies
 - Microsoft.IdentityModel.Logging
-- Microsoft.Extensions.Options
+- dependencies
 - Microsoft.IdentityModel.Logging
-- Castle.Core
+- dependencies
 - Microsoft.IdentityModel.Logging
-- OpenIddict.MongoDb.Models
+- Defender Portal Frontend README (ClientApp)
 - dependencies
 - OpenIddict.MongoDb.Models
 - Microsoft.IdentityModel.Logging
@@ -1264,7 +1263,7 @@
 - Microsoft.IdentityModel.Logging
 - Serilog.Extensions.Hosting
 - Microsoft.IdentityModel.Logging
-- Microsoft.Extensions.Logging.Abstractions
+- Microsoft.IdentityModel.Tokens
 - Microsoft.IdentityModel.Logging
 - deploy-portal.ps1
 - dependencies
@@ -1288,7 +1287,7 @@
 - Microsoft.IdentityModel.Logging
 - Serilog.Extensions.Hosting
 - Microsoft.Extensions.Primitives
-- GetMainDiagramSetupQuery
+- DiagramSetup
 - Defender.IdentityService/src/Application/Modules/ValidationConstants.cs
 - Defender.SecretManagementService/src/Application/Common/Interfaces/Wrapper/IServiceWrapper.cs
 - Defender.GeneralTestingService/src/Application/Common/Interfaces/Wrapper/IServiceWrapper.cs
@@ -1301,7 +1300,7 @@
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - FluentValidation
-- PublishRegularExpenseReviewRequest
+- CancellationToken
 - dependencies
 - dependencies
 - Serilog
@@ -1317,10 +1316,10 @@
 - FluentValidation
 - Newtonsoft.Json
 - Roslynator.Analyzers
-- CreateJobCommand
+- UpdateMenuSessionImageRefsCommand
 - Swashbuckle.AspNetCore.SwaggerUI
 - FluentValidation
-- dependencies
+- site.js
 - coverlet.collector
 - FluentValidation
 - Microsoft.NET.Test.Sdk
@@ -1344,7 +1343,7 @@
 - Serilog
 - FluentValidation
 - UpdateSmtpTemplate
-- portal-tools.test.ts
+- GeminiOptions
 - Roslynator.Analyzers
 - Serilog
 - xunit.runner.visualstudio
@@ -1353,7 +1352,7 @@
 - Newtonsoft.Json
 - Serilog
 - Swashbuckle.AspNetCore.SwaggerUI
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- .CreateHost
 - dependencies
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Roslynator.Analyzers
@@ -1370,7 +1369,7 @@
 - Serilog
 - Swashbuckle.AspNetCore.SwaggerUI
 - xunit.runner.visualstudio
-- .RechargeAsync
+- .GetSecretAsync
 - Microsoft.Extensions.Options
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.OpenApi
@@ -1379,7 +1378,7 @@
 - Roslynator.Analyzers
 - Serilog
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- dependencies
+- Microsoft.Extensions.Diagnostics
 - xunit.core
 - Microsoft.Extensions.Options
 - ProblemDetails
@@ -1394,7 +1393,7 @@
 - dependencies
 - Newtonsoft.Json
 - Roslynator.Analyzers
-- SendVerificationCodeCommand
+- Notification
 - FluentValidation
 - dependencies
 - Newtonsoft.Json
@@ -1404,7 +1403,7 @@
 - FluentValidation
 - Hellang.Middleware.ProblemDetails
 - CreateChild
-- UpdateMainDiagramSetupCommand
+- LogLevel
 - Microsoft.Extensions.Http.Polly
 - Newtonsoft.Json
 - CreateKafkaTopicsService
@@ -1416,15 +1415,15 @@
 - Newtonsoft.Json
 - dependencies
 - Serilog
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.Logging.Abstractions
 - Swashbuckle.AspNetCore.SwaggerUI
-- FluentValidation
+- Microsoft.Extensions.Compliance.Abstractions
 - Microsoft.Extensions.Options
 - dependencies
 - Roslynator.Analyzers
 - Serilog
 - FluentValidation
-- Defender.IdentityService.Application.Common.Interfaces.Services
+- GoogleUser
 - dependencies
 - Newtonsoft.Json
 - dependencies
@@ -1460,7 +1459,7 @@
 - dependencies
 - Newtonsoft.Json
 - Roslynator.Analyzers
-- SessionDto
+- .Calculate
 - coverlet.collector
 - FluentValidation
 - dependencies
@@ -1481,7 +1480,7 @@
 - dependencies
 - FluentValidation
 - dependencies
-- dependencies
+- Microsoft.Extensions.Http
 - dependencies
 - Newtonsoft.Json
 - dependencies
@@ -1514,7 +1513,7 @@
 - Microsoft.IdentityModel.JsonWebTokens
 - Serilog
 - Microsoft.Extensions.Primitives
-- Microsoft.Extensions.DependencyInjection.Abstractions
+- Notifications
 - aspnetcore-https.js
 - aspnetcore-react.js
 - Hellang.Middleware.ProblemDetails
@@ -1524,8 +1523,8 @@
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - Serilog
-- dependencies
-- Roslynator.Analyzers
+- CalculatedTotalsCurrency
+- FluentValidation.AspNetCore
 - FluentValidation
 - Microsoft.IdentityModel.JsonWebTokens
 - Newtonsoft.Json
@@ -1533,13 +1532,13 @@
 - FluentValidation
 - dependencies
 - Newtonsoft.Json
-- dependencies
-- Serilog
+- UserDtoPagedResult
+- .RegisterApiClients
 - coverlet.collector
 - FluentValidation
 - Microsoft.IdentityModel.JsonWebTokens
 - Newtonsoft.Json
-- Roslynator.Analyzers
+- dependencies
 - Serilog
 - xunit.runner.visualstudio
 - Microsoft.IdentityModel.JsonWebTokens
@@ -1549,8 +1548,8 @@
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - Serilog
-- Microsoft.Extensions.Diagnostics.Abstractions
 - dependencies
+- AuthCheckQuery
 - Microsoft.IdentityModel.JsonWebTokens
 - Swashbuckle.AspNetCore.SwaggerUI
 - FluentValidation
@@ -1559,7 +1558,7 @@
 - Roslynator.Analyzers
 - ProblemDetailsDto
 - FluentValidation
-- CalculatedTotalsCurrency
+- dependencies
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - FluentValidation
@@ -1569,12 +1568,12 @@
 - coverlet.collector
 - FluentValidation
 - GetTransacAggregatedSmsReport
-- Microsoft.OpenApi
-- dependencies
-- Newtonsoft.Json
+- Defender.AppHost
+- Microsoft.Extensions.Hosting.Abstractions
+- BlockUserCommand
 - Roslynator.Analyzers
-- Serilog
-- src/index.ts
+- .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
+- .PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage
 - PortalBffClient
 - Hellang.Middleware.ProblemDetails
 - dependencies
@@ -1613,10 +1612,10 @@
 - Serilog
 - dependencies
 - Swashbuckle.AspNetCore.SwaggerUI
-- Dapper
+- xunit.core
 - FluentValidation
 - Microsoft.NET.Test.Sdk
-- .RegisterApiClients
+- Npgsql
 - Serilog
 - FluentValidation
 - Microsoft.NET.Test.Sdk
@@ -1632,7 +1631,7 @@
 - Hellang.Middleware.ProblemDetails
 - Microsoft.OpenApi
 - dependencies
-- Newtonsoft.Json
+- VehicleDto
 - MediatR
 - xunit.runner.visualstudio
 - Dapper
@@ -1644,7 +1643,7 @@
 - Npgsql
 - Roslynator.Analyzers
 - Serilog
-- ReasonCode
+- .CheckHealthAsync
 - BaseTransactionCommand
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - dependencies
@@ -1700,7 +1699,6 @@
 - Defender.JobSchedulerService/src/Application/Modules/ValidationConstants.cs
 - Defender.PersonalFoodAdvisor/src/Application/Modules/ValidationConstants.cs
 - Defender.BudgetTracker/src/Application/Modules/ValidationConstants.cs
-- HealthCarePage
 - Microsoft.IdentityModel.Tokens
 - DnsClient
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
@@ -1764,7 +1762,7 @@
 - MongoDB.Bson
 - Microsoft.IdentityModel.Tokens
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
-- Templates
+- .AuthorizationCheckAsync
 - DnsClient
 - UpdateCampaignStatusStatus
 - Microsoft.Bcl.Cryptography
@@ -1784,7 +1782,7 @@
 - Microsoft.IdentityModel.Tokens
 - MongoDB.Bson
 - SharpCompress
-- DeleteRegularExpenseCommand
+- .AuthorizationCheckAsync
 - ZstdSharp.Port
 - Microsoft.Bcl.Cryptography
 - Microsoft.CodeCoverage
@@ -1792,7 +1790,7 @@
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Tokens
 - Microsoft.TestPlatform.ObjectModel
-- DeleteRegularExpenseReviewCommand
+- WalletManagementServiceTests
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - System.ComponentModel.Annotations
 - System.Diagnostics.EventLog
@@ -1823,7 +1821,7 @@
 - Microsoft.Bcl.Cryptography
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
-- dependencies
+- DateTimeOffset
 - dependencies
 - Microsoft.IdentityModel.Tokens
 - MongoDB.Bson
@@ -1901,46 +1899,46 @@
 - Swashbuckle.AspNetCore.SwaggerGen
 - SharpCompress
 - System.ComponentModel.Annotations
-- Rates
+- Templates
 - DnsClient
 - MediatR.Contracts
-- NotificationWrapper
+- TravelItineraryRequests.cs
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Microsoft.IdentityModel.Tokens
 - MediatR
 - Moq
-- Snappier
+- .ConfigureProblemDetails
 - DnsClient
-- Microsoft.Bcl.Cryptography
+- .ConfigureProblemDetails
 - MediatR
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Microsoft.IdentityModel.Tokens
 - Moq
 - Snappier
-- ZstdSharp.Port
+- src
 - librdkafka.redist
 - MediatR.Contracts
-- Microsoft.Bcl.Cryptography
+- Grpc.AspNetCore.Server
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Primitives
 - dependencies
-- Microsoft.Extensions.Logging.Abstractions
+- Microsoft.IdentityModel.Tokens
 - .Log
-- SharpCompress
-- Snappier
+- Grpc.AspNetCore.Server
+- xunit
 - ZstdSharp.Port
 - DnsClient
 - Microsoft.Bcl.Cryptography
-- Microsoft.CodeCoverage
+- Microsoft.AspNetCore.Mvc.Testing
 - FluentValidation.DependencyInjectionExtensions
 - Google.Apis.Core
 - Microsoft.IdentityModel.Abstractions
-- Microsoft.IdentityModel.Protocols.OpenIdConnect
+- dependencies
 - Microsoft.IdentityModel.Tokens
-- Microsoft.TestPlatform.ObjectModel
+- xunit
 - FluentValidation.DependencyInjectionExtensions
 - Microsoft.Extensions.Options
 - Snappier
@@ -1948,7 +1946,7 @@
 - xunit.abstractions
 - xunit.analyzers
 - xunit.assert
-- ZstdSharp.Port
+- Microsoft.Extensions.DependencyInjection
 - DnsClient
 - MediatR.Contracts
 - Microsoft.Extensions.DependencyModel
@@ -1966,9 +1964,9 @@
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Tokens
 - Moq
-- KafkaHealthCheck
+- .AuthorizationCheckAsync
 - Snappier
-- .SendTransacSmsAsync
+- SendTransacSms
 - DnsClient
 - MediatR.Contracts
 - Microsoft.Bcl.Cryptography
@@ -1995,10 +1993,10 @@
 - executePortalTool
 - ZstdSharp.Port
 - Microsoft.Bcl.Cryptography
-- CreateMaintenanceItemRequest
+- WarningCode
 - dependencies
 - Microsoft.IdentityModel.Tokens
-- UpdateMaintenanceItemRequest
+- DeleteBudgetGroupCommand
 - DnsClient
 - GetRecommendationsQuery
 - Microsoft.Bcl.Cryptography
@@ -2008,26 +2006,26 @@
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - ClientApp/package.json
 - Moq
-- Microsoft.AspNetCore.Authentication.JwtBearer
+- Microsoft.AspNetCore.Mvc.Testing
 - DnsClient
 - librdkafka.redist
-- MediatR.Contracts
-- Microsoft.Bcl.Cryptography
-- Microsoft.Extensions.Options
-- Microsoft.Extensions.Primitives
-- FluentValidation.DependencyInjectionExtensions
+- Defender.AppHost
+- UpdateAccountInfoAsAdminCommand
+- Microsoft.Extensions.Logging.Abstractions
+- DeletePositionCommand
+- DeleteRegularExpenseCommand
 - dependencies
 - Moq
-- SharpCompress
+- dependencies
 - FluentValidation.DependencyInjectionExtensions
 - Swashbuckle.AspNetCore.SwaggerGen
 - Confluent.Kafka
-- librdkafka.redist
-- Microsoft.Bcl.Cryptography
-- Microsoft.CodeCoverage
+- DeleteRegularExpenseReviewCommand
+- Microsoft.NET.Test.Sdk
+- .AuthorizationCheckAsync
 - Npgsql
-- Microsoft.Extensions.Primitives
-- .AddWebUIServices_WhenCalled_RegistersExpectedWebServices
+- Microsoft.NET.Test.Sdk
+- Defender.WalletService.Application.Common.Interfaces.Services
 - Swashbuckle.AspNetCore.Swagger
 - Microsoft.IdentityModel.Tokens
 - Swashbuckle.AspNetCore.SwaggerGen
@@ -2045,13 +2043,13 @@
 - Env
 - dependencies
 - .GetConfigurationAsync
-- IdentityServiceApplicationCoverageSmokeTests
+- MediatR
 - Microsoft.IdentityModel.Logging
 - DnsClient
 - Serilog.Settings.Configuration
-- Microsoft.Bcl.Cryptography
+- .AuthorizationCheckAsync
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- Microsoft.Extensions.Primitives
+- IRequest
 - Microsoft.IdentityModel.Tokens
 - Serilog.Extensions.Hosting
 - Snappier
@@ -2061,23 +2059,23 @@
 - Microsoft.IdentityModel.Logging
 - Microsoft.Bcl.Cryptography
 - Microsoft.Extensions.DependencyInjection.Abstractions
-- ServiceHistoryRecord
+- .AuthorizationCheckAsync
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - SharpCompress
 - ZstdSharp.Port
-- Microsoft.Extensions.Configuration
+- Microsoft.Extensions.Configuration.Abstractions
 - Microsoft.IdentityModel.Logging
 - Microsoft.IdentityModel.Logging
 - Microsoft.TestPlatform.TestHost
 - xunit.extensibility.core
-- librdkafka.redist
+- TravelParticipant
 - Serilog.Settings.Configuration
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Primitives
-- Microsoft.IdentityModel.Abstractions
+- .AuthorizationCheckAsync
 - Microsoft.IdentityModel.Logging
 - MongoDB.Bson
-- SharpCompress
+- MessagePack
 - ZstdSharp.Port
 - DnsClient
 - Serilog.Extensions.Hosting
@@ -2092,18 +2090,18 @@
 - dependencies
 - DnsClient
 - Castle.Core
-- MediatR.Contracts
+- Grpc.AspNetCore
 - Microsoft.TestPlatform.TestHost
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - SharpCompress
-- ZstdSharp.Port
-- librdkafka.redist
-- MediatR.Contracts
+- MessagePack
 - .AuthorizationCheckAsync
-- Currency
+- MediatR.Contracts
+- HistoricalExchangeRatesResponse
+- .AuthorizationCheckAsync
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Logging
@@ -2114,8 +2112,8 @@
 - Microsoft.IdentityModel.Logging
 - Castle.Core
 - xunit.abstractions
-- xunit.assert
-- ZstdSharp.Port
+- Microsoft.IdentityModel.Protocols.OpenIdConnect
+- portal-bff-client.ts
 - DnsClient
 - Microsoft.TestPlatform.TestHost
 - MediatR.Contracts
@@ -2137,7 +2135,7 @@
 - Microsoft.IdentityModel.Tokens
 - MongoDB.Bson
 - SharpCompress
-- AccountManagementServiceTests
+- Rates
 - DnsClient
 - Microsoft.TestPlatform.TestHost
 - Microsoft.Bcl.Cryptography
@@ -2148,38 +2146,38 @@
 - Serilog.Settings.Configuration
 - SharpCompress
 - Serilog.Extensions.Hosting
-- .CreateAsync
+- dependencies
 - Defender.TravelCalendarService.Domain
 - DnsClient
-- EnsureTopicsCreatedService
+- CreateKafkaTopicsService
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Microsoft.IdentityModel.Tokens
 - BaseApiController
-- SharpCompress
+- dependencies
 - .AuthorizationCheckAsync
 - Defender.TravelCalendarService.Domain
 - DnsClient
-- MediatR.Contracts
-- UpdateInsurancePolicyRequest
+- VerifyEmailCommand
+- TopicExtensionsTests
 - Microsoft.CodeCoverage
 - dependencies
-- Microsoft.Extensions.Primitives
+- BaseApiController
 - Microsoft.TestPlatform.TestHost
 - Microsoft.IdentityModel.Tokens
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Snappier
 - Microsoft.IdentityModel.Logging
-- xunit.abstractions
+- AutoMapper
 - xunit.analyzers
-- dependencies
-- ZstdSharp.Port
+- FluentValidation.DependencyInjectionExtensions
+- ItineraryRuleExtensions
 - Defender.TravelCalendarService.Domain
 - DnsClient
-- MediatR.Contracts
+- GetUserByIdQuery
 - Microsoft.IdentityModel.Tokens
-- Microsoft.Extensions.Diagnostics.Abstractions
+- FluentValidation.DependencyInjectionExtensions
 - Castle.Core
 - Defender.UserManagementService.Domain
 - Microsoft.Bcl.Cryptography
@@ -2234,10 +2232,10 @@
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - MongoDB.Bson
 - Microsoft.IdentityModel.Logging
-- .AuthorizationCheckAsync
+- AspNetCore.HealthChecks.Kafka
 - Snappier
 - ZstdSharp.Port
-- DnsClient
+- AspNetCore.HealthChecks.MongoDb
 - librdkafka.redist
 - BaseApiController
 - Microsoft.IdentityModel.Logging
@@ -2250,38 +2248,38 @@
 - SharpCompress
 - Unit-test audit and cleanup
 - DnsClient
-- .AuthorizationCheckAsync
+- AspNetCore.HealthChecks.NpgSql
 - Microsoft.Bcl.Cryptography
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Abstractions
 - Microsoft.IdentityModel.Tokens
-- .AuthorizationCheckAsync
+- KubernetesClient
 - SharpCompress
 - Microsoft.Extensions.Logging.Abstractions
 - MongoDB.Driver
 - librdkafka.redist
 - Microsoft.Extensions.Primitives
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
-- Microsoft.Extensions.Logging.Abstractions
-- .AuthorizationCheckAsync
+- Microsoft.IdentityModel.Tokens
+- Grpc.AspNetCore.Server.ClientFactory
 - Roslynator.Analyzers
-- Snappier
-- ZstdSharp.Port
-- DnsClient
-- librdkafka.redist
-- MediatR.Contracts
+- Grpc.AspNetCore
+- Grpc.Net.Common
+- Grpc.Net.ClientFactory
+- JsonPointer.Net
+- JsonPatch.Net
 - Serilog
 - Serilog
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.OpenApi
-- Microsoft.Extensions.ObjectPool
+- dependencies
 - CarService Agent Guide
 - FluentValidation
-- Microsoft.TestPlatform.ObjectModel
+- Local Aspire stack
 - Npgsql
 - prometheus-net
-- Google.Apis.Core
+- dependencies
 - Snappier
 - Newtonsoft.Json
 - xunit.abstractions
@@ -2296,9 +2294,9 @@
 - Microsoft.IdentityModel.Protocols.OpenIdConnect
 - Microsoft.IdentityModel.Tokens
 - MongoDB.Bson
-- defender.carservice.domain
+- KubernetesClient
 - ZstdSharp.Port
-- FluentValidation
+- Grpc.AspNetCore.Server.ClientFactory
 - Microsoft.Bcl.Cryptography
 - Newtonsoft.Json
 - Roslynator.Analyzers
@@ -2369,9 +2367,10 @@
 - xunit.runner.visualstudio
 - coverlet.collector
 - dependencies
-- ConfirmMenuRequest
+- Grpc.Net.Common
 - Hellang.Middleware.ProblemDetails
 - RoleBinding argocd-ci-binding
+- rebuild-and-deploy-all.ps1
 - FluentValidation
 - Footer/index.tsx
 - Newtonsoft.Json
@@ -2400,38 +2399,38 @@
 - xunit.runner.visualstudio
 - GeminiModelFallbackService
 - FluentValidation
-- .CheckHealthAsync
+- JsonPointer.Net
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - Microsoft.OpenApi
 - Newtonsoft.Json
-- .LoginAsync
-- FluentValidation
+- JsonPatch.Net
+- BaseApiController
 - Newtonsoft.Json
 - Roslynator.Analyzers
 - Roslynator.Analyzers
-- Serilog
+- Microsoft.Extensions.Logging
 - PortalRegularExpenseReview
 - Defender.Portal.Domain
-- .AuthorizationCheckAsync
+- Microsoft.TestPlatform.TestHost
 - FluentValidation
-- DiagramSetupCurrency
+- BaseCurrency
 - Newtonsoft.Json
 - Roslynator.Analyzers
-- xunit.runner.visualstudio
+- xunit.extensibility.core
 - Dapper
 - Microsoft.OpenApi
-- Swashbuckle.AspNetCore.SwaggerUI
+- BaseApiController
 - Defender.RiskGamesService.Common
-- Microsoft.Extensions.Configuration.Abstractions
+- GeoUserAgent
 - .ConfigureProblemDetails
-- Newtonsoft.Json
+- AuthAttribute
 - Defender.RiskGamesService.Common
 - Defender.RiskGamesService.Common
 - Defender.RiskGamesService.Common
 - Newtonsoft.Json
 - FluentValidation
-- Serilog
+- Microsoft.Extensions.Logging
 - Newtonsoft.Json
 - Dapper
 - Newtonsoft.Json
@@ -2450,7 +2449,7 @@
 - MongoDB.Bson
 - SharpCompress
 - Snappier
-- DeleteJobCommand
+- .RegisterPortalClient
 - Microsoft.IdentityModel.Abstractions
 - System.Diagnostics.EventLog
 - MongoDB.Bson
@@ -2469,20 +2468,20 @@
 - DnsClient
 - Microsoft.Extensions.DependencyInjection.Abstractions
 - Microsoft.Extensions.Primitives
-- ProblemDetails
-- IdentityClient
-- Microsoft.IdentityModel.Abstractions
-- .PrepareRequest
-- SharpCompress
+- CreateKafkaTopicsService
+- BaseApiController
+- dependencies
+- dependencies
+- dependencies
 - DnsClient
-- MediatR.Contracts
-- Microsoft.AspNetCore.TestHost
-- Microsoft.Bcl.Cryptography
-- Microsoft.Extensions.Primitives
+- dependencies
+- dependencies
+- .CreateAsync
+- dependencies
 - Microsoft.TestPlatform.ObjectModel
 - MongoDB.Bson
 - SharpCompress
-- xunit.assert
+- BaseApiController
 - Microsoft.Bcl.Cryptography
 - MongoDB.Bson
 - Snappier
@@ -2532,11 +2531,11 @@
 - Microsoft.Extensions.DependencyModel
 - System.ComponentModel.Annotations
 - librdkafka.redist
-- Microsoft.Bcl.Cryptography
+- stop-aspire.ps1
 - ZstdSharp.Port
 - librdkafka.redist
-- MediatR.Contracts
-- librdkafka.redist
+- .EmailAsync
+- Microsoft.Extensions.Logging.Abstractions
 - librdkafka.redist
 - Microsoft.TestPlatform.ObjectModel
 - System.Diagnostics.EventLog
@@ -2561,12 +2560,12 @@
 - FoodAdvisorController
 - MongoDB.Bson
 - ZstdSharp.Port
-- DnsClient
-- Microsoft.Bcl.Cryptography
+- find-yarn-workspace-root/package.json
+- MenuSessionStatus
 - Microsoft.IdentityModel.Abstractions
 - MongoDB.Bson
-- SharpCompress
-- ZstdSharp.Port
+- MappingProfileTests
+- BaseApiController
 - SharpCompress
 - MediatR.Contracts
 - MongoDB.Bson
@@ -2582,33 +2581,33 @@
 - SharpCompress
 - Snappier
 - MakeIdFromGuidToStringMigrator
-- DnsClient
-- Microsoft.AspNetCore.Cryptography.Internal
-- Microsoft.AspNetCore.DataProtection.Abstractions
+- BaseApiController
+- CreateKafkaTopicsService
+- BaseApiController
 - Microsoft.CodeCoverage
-- Microsoft.IdentityModel.Abstractions
-- Polly.Core
-- Microsoft.Extensions.AmbientMetadata.Application
-- Microsoft.Extensions.Compliance.Abstractions
+- Aspire.Hosting.AppHost
+- Aspire.Hosting.JavaScript
+- Aspire.Hosting.Kafka
+- Aspire.Hosting.MongoDB
 - Microsoft.Extensions.DependencyModel
-- Microsoft.Extensions.Diagnostics.ExceptionSummarization
-- Microsoft.IdentityModel.Abstractions
-- MongoDB.Bson
+- Aspire.Hosting.PostgreSQL
+- AspNetCore.HealthChecks.Uris
+- Microsoft.Extensions.Diagnostics.Abstractions
 - SharpCompress
 - Snappier
-- Microsoft.Extensions.DependencyInjection.Abstractions
-- Microsoft.Extensions.Primitives
+- MongoKeyFileInitializerTests
+- Microsoft.Extensions.Options.ConfigurationExtensions
 - Snappier
 - xunit.analyzers
 - MongoDB.Bson
 - Microsoft.Extensions.Primitives
-- Microsoft.Extensions.Primitives
+- .AddDefenderCors
 - Microsoft.Extensions.DependencyModel
 - Microsoft.TestPlatform.ObjectModel
 - Microsoft.Bcl.Cryptography
-- Microsoft.Extensions.DependencyModel
-- Microsoft.IdentityModel.Abstractions
-- Snappier
+- xunit.runner.visualstudio
+- Newtonsoft.Json
+- Roslynator.Analyzers
 - DnsClient
 - MediatR.Contracts
 - Snappier
@@ -2617,10 +2616,10 @@
 - Snappier
 - Microsoft.Bcl.Cryptography
 - librdkafka.redist
-- Microsoft.Extensions.Primitives
-- MediatR.Contracts
+- ControllerBase
+- FluentValidation
 - Microsoft.Bcl.Cryptography
-- Microsoft.IdentityModel.Abstractions
+- Newtonsoft.Json
 - SharpCompress
 - Snappier
 - MediatR.Contracts
@@ -2662,17 +2661,139 @@
 - Application/AssemblyMarker.cs
 - clsx
 - @emotion/styled
-- i18next
+- Serilog
 - @mui/icons-material
-- @mui/x-charts
-- @mui/x-date-pickers
+- Serilog
+- Microsoft.Extensions.DependencyInjection
 - react-helmet-async
-- react-router
-- redux
-- redux-logger
+- FluentValidation
+- coverlet.collector
+- Roslynator.Analyzers
 - promote-image-tag.sh
 - test-my-garage-delivery.sh
-- translate
+- ClientApp Agent Guide
+- .EmailVerificationAsync
+- CreateCurrencyAccountCommandCurrency
+- PointOfInterest
+- Defender.BudgetTracker/src/Application/Configuration/Extension/ServiceOptionsExtensions.cs
+- Aspire local orchestration roadmap
+- FluentValidation
+- .ChangeAsync
+- PortalTransactionDto
+- .LoginAsync
+- .RegisterServices
+- CalculatedTotals
+- ConfigurationLevel
+- FluentValidation
+- UpdateMyAccountSensitiveInfoCommand
+- Roslynator.Analyzers
+- Dapper
+- Microsoft.Extensions.Options
+- AutoMapper
+- .ReadObjectResponseAsync
+- Hellang.Middleware.ProblemDetails
+- Dapper
+- generate-main-sln.sh
+- Microsoft.OpenApi
+- Npgsql
+- validate-release.sh
+- Swashbuckle.AspNetCore.SwaggerUI
+- Roslynator.Analyzers
+- Roslynator.Analyzers
+- detect-changed-services.sh
+- Aspire.Hosting
+- Grpc.Core.Api
+- MessagePack.Annotations
+- Microsoft.Extensions.AI.Abstractions
+- .ToDictionary
+- MediatR.Contracts
+- Microsoft.Bcl.Cryptography
+- Microsoft.CodeCoverage
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.DependencyModel
+- Snappier
+- System.Diagnostics.EventLog
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.FileSystemGlobbing
+- Microsoft.Extensions.Logging.Configuration
+- Microsoft.Extensions.Logging.EventLog
+- Microsoft.Extensions.Primitives
+- xunit.assert
+- 001_initial.sql
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- SharpCompress
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- MongoDB.Bson
+- DnsClient
+- MongoDB.Bson
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.Primitives
+- SharpCompress
+- System.Diagnostics.EventLog
+- librdkafka.redist
+- MediatR.Contracts
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.Extensions.Primitives
+- MongoDB.Bson
+- ZstdSharp.Port
+- DnsClient
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.IdentityModel.Abstractions
+- Microsoft.TestPlatform.ObjectModel
+- xunit.analyzers
+- MediatR.Contracts
+- MediatR.Contracts
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.TestPlatform.ObjectModel
+- DnsClient
+- MediatR.Contracts
+- Microsoft.Bcl.Cryptography
+- Polly.Core
+- ZstdSharp.Port
+- MediatR.Contracts
+- Microsoft.Bcl.Cryptography
+- Snappier
+- librdkafka.redist
+- Microsoft.Bcl.Cryptography
+- Microsoft.CodeCoverage
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- MongoDB.Bson
+- Snappier
+- System.Diagnostics.EventLog
+- MediatR.Contracts
+- Microsoft.Extensions.Configuration
+- Fact
+- Microsoft.Extensions.FileSystemGlobbing
+- Microsoft.Extensions.Logging
+- MongoDB.Bson
+- System.Diagnostics.EventLog
+- xunit.assert
+- SharpCompress
+- ZstdSharp.Port
+- Microsoft.Bcl.Cryptography
+- ZstdSharp.Port
+- Microsoft.Extensions.DependencyInjection.Abstractions
+- Microsoft.IdentityModel.Abstractions
+- MongoDB.Bson
+- SharpCompress
+- Microsoft.Bcl.Cryptography
+- Microsoft.Extensions.DependencyModel
+- Microsoft.Extensions.Primitives
+- MongoDB.Bson
+- SharpCompress
+- xunit.analyzers
+- ZstdSharp.Port
+- @emotion/react
+- maplibre-gl
+- @mui/material
+- react-i18next
+- react-redux
+- @reduxjs/toolkit
+- commit-promotion.sh
+- MongoKeyFileInitializer.cs
+- MongoReplicaSetInitializer.cs
+- react
+- InvalidOperationException
 - {
   getVehicles,
   createVehicle,
@@ -2691,36 +2812,24 @@
   getInsurancePolicies,
   createInsurancePolicy,
   updateInsurancePolicy,
+  deleteInsurancePolicy,
 }
-- DiagramSetupServiceTests
-- .Create
-- PortalTransactionDtoTransactionStatus
-- telegramSignInHandoff.ts
-- .RegisterServices
-- .RegisterServices
-- Schedule
-- MenuSessionStatus
-- UpdateVehicleRequest
-- TemperatureSlider.tsx
-- BaseApiController
-- CreateKafkaTopicsService
-- BaseApiController
-- .ReadObjectResponseAsync
-- CreateCurrencyAccountCommandCurrency
-- PortalTransactionDtoPagedResult
-- generate-main-sln.sh
-- PublicUserInfoDto
-- TransactionTypeActionMapper
-- ObjectResponseResult
-- .SetAuthorizationHeader
+- getTimeRangeBounds
+- PostgresException
+- CancellationToken
+- DateTime
+- Func
+- NpgsqlConnection
+- NpgsqlDataSource
+- NpgsqlTransaction
 
 ## God Nodes (most connected - your core abstractions)
 1. `ApiException` - 259 edges
 2. `PagedResult` - 210 edges
-3. `useUtils()` - 192 edges
-4. `Defender.Common.Errors` - 151 edges
+3. `useUtils()` - 194 edges
+4. `Defender.Common.Errors` - 153 edges
 5. `Defender.Common.DB.Pagination` - 136 edges
-6. `ServiceException` - 130 edges
+6. `ServiceException` - 134 edges
 7. `SendinBlueClient` - 124 edges
 8. `PaginationRequest` - 122 edges
 9. `ErrorCode` - 117 edges
@@ -2733,10 +2842,10 @@
   .claude/agents/create-new-service.md → docs/DEVELOPMENT-GUIDE.md
 - `FoodAdvisorController (Portal BFF)` --implements--> `Backend-For-Frontend (BFF) Pattern`  [INFERRED]
   src/Defender.Portal/src/WebUI/Controllers/V1/FoodAdvisorController.cs → README.md
-- `PostgresDistributedCache` --references--> `PostgreSQL / Npgsql (Relational Store)`  [INFERRED]
-  src/Defender.DistributedCache/src/Defender.DistributedCache/Postgres/PostgresDistributedCache.cs → src/Defender.DistributedCache/AGENTS.md
 - `GeminiModelFallbackService` --implements--> `Gemini Model Fallback / Rate-Limit Loop`  [INFERRED]
   src/Defender.PersonalFoodAdvisor/src/Infrastructure/Clients/Gemini/GeminiModelFallbackService.cs → src/Defender.PersonalFoodAdvisor/AGENTS.md
+- `AGENTS Guide: Defender.DistributedCache` --semantically_similar_to--> `AGENTS Guide: Defender.IdentityService`  [AMBIGUOUS] [semantically similar]
+  src/Defender.DistributedCache/AGENTS.md → src/Defender.IdentityService/AGENTS.md
 
 ## Import Cycles
 - None detected.
@@ -2760,7 +2869,7 @@
 - **Shared Swagger Landing Page Template Across Defender Services** — src_defender_personalfoodadvisor_src_webapi_wwwroot_index, src_defender_riskgamesservice_src_webapi_wwwroot_index, src_defender_usermanagementservice_src_webapi_wwwroot_index, src_defender_walletservice_src_webapi_wwwroot_index, swagger_ui [INFERRED 0.95]
 - **Shared Swagger wwwroot Landing Page Template** — src_defender_generaltestingservice_src_webapi_wwwroot_index, src_defender_healthcareservice_src_webapi_wwwroot_index, src_defender_identityservice_src_webapi_wwwroot_index, src_defender_jobschedulerservice_src_webapi_wwwroot_index, src_defender_notificationservice_src_webapi_wwwroot_index, swagger_ui [INFERRED 0.95]
 
-## Communities (2697 total, 50 thin omitted)
+## Communities (2807 total, 64 thin omitted)
 
 ### Community 0 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
@@ -2770,17 +2879,17 @@ Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, M
 Cohesion: 0.15
 Nodes (13): dependencies, AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, AutoMapper (+5 more)
 
-### Community 2 - "SessionDto"
-Cohesion: 0.09
-Nodes (30): Task, IAuthorizationService, SessionDto, IsAuthenticated, Language, Token, User, CancellationToken (+22 more)
+### Community 2 - "TravelItinerary"
+Cohesion: 0.03
+Nodes (78): Amount, CancellationToken, Guid, Task, ITravelItineraryRepository, Currency, DateTimeOffset, Guid (+70 more)
 
-### Community 3 - "PortalWalletInfoDto"
-Cohesion: 0.05
-Nodes (41): Guid, Task, IAdminWalletManagementService, Currency, Task, IWalletManagementService, Guid, Task (+33 more)
+### Community 3 - "PortalTransactionDto"
+Cohesion: 0.02
+Nodes (149): Defender.Portal.Application.Modules.Wallet.Commands, MappingHelper, Currency, Task, IAdminTransactionManagementService, Guid, Task, IAdminWalletManagementService (+141 more)
 
 ### Community 4 - "Generated/GeneratedCode.cs"
 Cohesion: 0.01
-Nodes (413): Collection, IsoDateTimeConverter, ICollection, IDictionary, AbTestVersionClicks, Address, City, Country (+405 more)
+Nodes (437): Collection, IsoDateTimeConverter, ICollection, IDictionary, AbTestVersionClicks, Address, City, Country (+429 more)
 
 ### Community 5 - "dependencies"
 Cohesion: 0.12
@@ -2788,23 +2897,23 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 
 ### Community 6 - "Defender.Common.DB.Pagination"
 Cohesion: 0.03
-Nodes (63): Defender.BudgetTracker.Application.Common.Interfaces.Repositories, Defender.BudgetTracker.Domain.Entities.DiagramSetup, Defender.BudgetTracker.Application.Mappings, Defender.Common.DB.Model, Defender.BudgetTracker.Application.Modules.RegularExpenses, Defender.BudgetTracker.Tests.Infrastructure, Defender.BudgetTracker.Application.Models.DiagramSetups, Defender.BudgetTracker.Tests.Domain (+55 more)
+Nodes (65): Defender.BudgetTracker.Application.Common.Interfaces.Repositories, Defender.BudgetTracker.Domain.Entities.DiagramSetup, Defender.BudgetTracker.Application.Mappings, Defender.Common.DB.Model, Defender.BudgetTracker.Application.Modules.RegularExpenses, Defender.JobSchedulerService.Application.Common.Interfaces.Repositories, Defender.BudgetTracker.Tests.Infrastructure, Defender.BudgetTracker.Application.Models.DiagramSetups (+57 more)
 
 ### Community 7 - "BudgetReview"
-Cohesion: 0.04
-Nodes (62): List, Task, IBudgetReviewRepository, Guid, List, Task, IBudgetReviewService, CancellationToken (+54 more)
+Cohesion: 0.02
+Nodes (114): ReviewedPosition, List, Task, IBudgetReviewRepository, Guid, List, Task, IBudgetReviewService (+106 more)
 
-### Community 8 - "Defender.RiskGamesService.Domain.Enums"
-Cohesion: 0.04
-Nodes (58): Defender.RiskGamesService.Domain.Entities.Lottery.TicketsSettings, Defender.RiskGamesService.Application.Models.Lottery, Defender.RiskGamesService.Application.Services.Transaction, WebApi.Controllers.V1.Lottery, Defender.RiskGamesService.Domain.Helpers, Defender.RiskGamesService.Application.Common.Interfaces.Wrapper, Defender.RiskGamesService.Application.Models.Transaction, Defender.RiskGamesService.Application.Handlers.Transaction (+50 more)
+### Community 8 - "Defender.Common.DB.SharedStorage.Enums"
+Cohesion: 0.03
+Nodes (82): Defender.RiskGamesService.Domain.Entities.Lottery.TicketsSettings, Defender.RiskGamesService.Application.Models.Lottery, Defender.RiskGamesService.Application.Services.Transaction, Defender.RiskGamesService.Domain.Helpers, Defender.RiskGamesService.Application.Common.Interfaces.Wrapper, Defender.RiskGamesService.Application.Models.Transaction, Defender.Kafka.Default, Defender.RiskGamesService.Application.Handlers.Transaction (+74 more)
 
 ### Community 9 - "AccessCode"
 Cohesion: 0.06
-Nodes (43): NotFoundException, Guid, Task, IAccessCodeRepository, Guid, Task, IAccessCodeService, Guid (+35 more)
+Nodes (42): NotFoundException, Guid, Task, IAccessCodeRepository, Guid, Task, Guid, Task (+34 more)
 
 ### Community 10 - "ApiException"
 Cohesion: 0.02
-Nodes (223): ObjectResponseResult, Obsolete, Exception, IEnumerable, IReadOnlyDictionary, ApiException, Headers, Response (+215 more)
+Nodes (238): ObjectResponseResult, Obsolete, Exception, IEnumerable, IReadOnlyDictionary, ApiException, Headers, Response (+230 more)
 
 ### Community 11 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
@@ -2812,75 +2921,75 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 
 ### Community 12 - "Defender.Common.Errors"
 Cohesion: 0.02
-Nodes (65): Defender.RiskGamesService.Application.Common.Exceptions, Defender.WalletService.Application.Modules.Transactions.Commands, Defender.SecretManagementService.Application.Common.Interfaces.Services, Defender.GeneralTestingService.Application.Common.Exceptions, Defender.BudgetTracker.Application.Configuration.Exstension, Defender.CarService.Tests.Infrastructure, Defender.TravelCalendarService.WebApi, Defender.IdentityService.Application.Common.Exceptions (+57 more)
+Nodes (82): Defender.RiskGamesService.Application.Common.Exceptions, Defender.CarService.Application.Common.Interfaces.Repositories, Defender.IdentityService.Domain.Entities, Defender.SecretManagementService.Application.Common.Interfaces.Services, Defender.IdentityService.Tests.Services, Defender.GeneralTestingService.Application.Common.Exceptions, Defender.IdentityService.Application.Models.ApiRequests, Defender.IdentityService.Application.Common.Interfaces.Wrapper (+74 more)
 
-### Community 13 - "WalletManagementService"
-Cohesion: 0.12
-Nodes (19): Guid, HashSet, IClientSessionHandle, Task, IWalletRepository, Currency, CurrencyAccount, Guid (+11 more)
+### Community 13 - "Wallet"
+Cohesion: 0.08
+Nodes (35): Guid, HashSet, IClientSessionHandle, Task, IWalletRepository, Currency, Guid, HashSet (+27 more)
 
-### Community 14 - "IAccessCodeService"
-Cohesion: 0.07
-Nodes (35): Defender.Portal.Application.Modules.Verification.Commands, Guid, Task, IAccessCodeService, CancellationToken, Task, Unit, SendEmailVerificationCodeCommand (+27 more)
-
-### Community 15 - "dependencies"
+### Community 14 - "ICurrentAccountAccessor"
 Cohesion: 0.09
-Nodes (22): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.Extensions.Hosting.Abstractions, MongoDB.Driver (+14 more)
+Nodes (25): Func, Guid, Task, IAuthorizationCheckingService, ICurrentAccountAccessor, Token, CancellationToken, Guid (+17 more)
+
+### Community 15 - "Google.Apis.Core"
+Cohesion: 0.15
+Nodes (13): dependencies, type, Confluent.Kafka, Newtonsoft.Json, contentHash, dependencies, requested, resolved (+5 more)
 
 ### Community 16 - "net10.0"
 Cohesion: 0.04
-Nodes (47): type, dependencies, net10.0, contentHash, resolved, type, contentHash, requested (+39 more)
+Nodes (47): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+39 more)
 
-### Community 17 - "Portal/GeneratedCode.cs"
-Cohesion: 0.04
-Nodes (51): AccountVerificationDto, IsVerified, AuthCheckDto, HighestRole, UserId, AuthCheckDtoHighestRole, Admin, Guest (+43 more)
+### Community 17 - ".RechargeAsync"
+Cohesion: 0.18
+Nodes (10): StartRechargeTransactionCommand, Amount, Currency, WalletNumber, StartRechargeTransactionCommandCurrency, EUR, GEL, PLN (+2 more)
 
-### Community 18 - "TransactionManagementService"
-Cohesion: 0.13
-Nodes (13): Task, ITransactionRepository, CreateTransactionRequest, Task, TransactionStatus, TransactionManagementService, IHostEnvironment, IOptions (+5 more)
+### Community 18 - ".Stop"
+Cohesion: 0.06
+Nodes (24): DateTimeOffset, Guid, IReadOnlyList, ItineraryTestData, Fact, Guid, ItineraryTimelineAndTotalsTests, Fact (+16 more)
 
 ### Community 19 - "net10.0"
 Cohesion: 0.05
 Nodes (37): dependencies, net10.0, contentHash, resolved, type, contentHash, resolved, type (+29 more)
 
 ### Community 20 - "AccountInfo"
-Cohesion: 0.09
-Nodes (28): HashAlgorithmName, Guid, Task, IAccountInfoRepository, Guid, Task, IAccountManagementService, Task (+20 more)
+Cohesion: 0.07
+Nodes (38): HashAlgorithmName, Guid, Task, IAccountInfoRepository, Guid, Task, IAccountManagementService, Task (+30 more)
 
 ### Community 21 - "net10.0"
 Cohesion: 0.04
-Nodes (53): contentHash, requested, resolved, type, dependencies, net10.0, contentHash, resolved (+45 more)
+Nodes (55): dependencies, net10.0, contentHash, resolved, type, contentHash, resolved, type (+47 more)
 
 ### Community 22 - "sessionActions.tsx"
 Cohesion: 0.03
-Nodes (92): logout(), LoadingBarProps, WarningToast(), mapDispatchToProps(), getProtectedRedirectPath(), isBoolean(), logoutPortal(), HeaderUserbox() (+84 more)
+Nodes (89): App(), LoadingBarProps, AppToastContainer(), SidebarContext, SidebarProvider(), rootElement, getProtectedRedirectPath(), isBoolean() (+81 more)
 
 ### Community 23 - "Defender.Common.Consts"
 Cohesion: 0.04
-Nodes (33): AuthorizeAttribute, Defender.PersonalFoodAdvisor.Application.DTOs, Defender.Common.Modules.Home.Queries, Defender.Portal.Application.Modules.Admin.Users.Queries, Defender.HealthCareService.Domain.Entities, Defender.HealthCareService.Tests.Domain, Defender.Portal.WebUI.Controllers.V1.Admin, WebApi.Controllers.V1 (+25 more)
+Nodes (39): ActionExecutingContext, ActionFilterAttribute, Defender.PersonalFoodAdvisor.Application.DTOs, Defender.Portal.Application.Modules.FoodAdvisor.Queries, WebApi.Controllers.V1.Lottery, Defender.Common.Modules.Home.Queries, Defender.Portal.Application.Modules.Admin.Users.Queries, Defender.HealthCareService.Domain.Entities (+31 more)
 
-### Community 24 - "useUtils"
-Cohesion: 0.03
-Nodes (88): useUtils(), Label(), LabelProps, LabelWrapper, AdminRoleLable(), SuperAdminRoleLable(), UserRoleLable(), ErrorStatusLabel() (+80 more)
+### Community 24 - "LockedButton.tsx"
+Cohesion: 0.04
+Nodes (58): login(), updateWalletInfo(), LockedButtonProps, WalletNumberMaskRegex, WalletNumberRegex, BankingSupportedCurrencies, BudgetTrackerSupportedCurrencies, AdminUsersPage() (+50 more)
 
 ### Community 25 - "LotteryModel"
-Cohesion: 0.05
-Nodes (48): Guid, List, Task, ILotteryRepository, Guid, Task, ILotteryManagementService, Guid (+40 more)
+Cohesion: 0.02
+Nodes (119): Defender.RiskGamesService.Application.Modules.Lottery.Commands, Guid, List, Task, ILotteryRepository, Guid, Task, ILotteryManagementService (+111 more)
 
 ### Community 26 - "travelCalendar.ts"
 Cohesion: 0.06
-Nodes (65): CalendarTheme, call(), HotelDetails, MutationResult, PackingItem, PointOfInterest, TravelCalendar, travelCalendarApi (+57 more)
+Nodes (64): CalendarTheme, call(), HotelDetails, MutationResult, PackingItem, PointOfInterest, TravelCalendar, travelCalendarApi (+56 more)
 
-### Community 27 - "Defender.Portal.Application.Common.Interfaces.Wrappers"
-Cohesion: 0.02
-Nodes (77): Defender.Portal.Application.Modules.Telegram, Defender.Portal.Infrastructure.Clients.CarService, Defender.Portal.Application.DTOs.Auth, Defender.Portal.Infrastructure.Clients.PersonalFoodAdvisor, Defender.Portal.Application.Models.ApiRequests.BugetTracker.BudgetReviews, Defender.Portal.Application.DTOs.BudgetTracking.DiagramSetup, Defender.Portal.Infrastructure.Clients.BudgetTracker, Defender.Portal.Application.Models.ApiRequests.MyGarage (+69 more)
+### Community 27 - "Defender.Portal.Application.Modules.Telegram"
+Cohesion: 0.06
+Nodes (17): Defender.Portal.Application.Modules.Telegram, Defender.Portal.Domain.Entities, Defender.Portal.Tests.Domain, Defender.Portal.WebUI.Telegram, Defender.Portal.Application.Common.Interfaces.Repositories, Defender.Portal.WebUI.OAuth, Defender.Portal.Infrastructure.Repositories, Defender.Portal.Domain.Enums (+9 more)
 
 ### Community 28 - "LotteryDrawDto"
-Cohesion: 0.02
-Nodes (106): Defender.Portal.Application.Models.ApiRequests.RiskGames.Lottery, Defender.Portal.Application.Enums.RiskGames.Lottery, Defender.Portal.Application.Modules.RiskGames.Lottery.Queries, Defender.Portal.Application.Modules.RiskGames.Lottery.Commands, Guid, List, Task, ILotteryService (+98 more)
+Cohesion: 0.03
+Nodes (93): Guid, List, Task, ILotteryService, HashSet, List, Task, IRiskGamesWrapper (+85 more)
 
-### Community 29 - "ScheduledJob"
-Cohesion: 0.10
-Nodes (20): Defender.JobSchedulerService.Tests.Domain, Guid, Task, IScheduledJobRepository, DateTime, Guid, ScheduledJob, Event (+12 more)
+### Community 29 - "IAccessCodeService"
+Cohesion: 0.06
+Nodes (41): Guid, Task, IAccessCodeService, AccessCodeType, Default, EmailVerification, ResetPassword, UpdateAccount (+33 more)
 
 ### Community 30 - "FluentValidation.AspNetCore"
 Cohesion: 0.09
@@ -2896,7 +3005,7 @@ Nodes (21): contentHash, resolved, type, type, dependencies, net10.0, contentHas
 
 ### Community 33 - "net10.0"
 Cohesion: 0.06
-Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
+Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, requested (+22 more)
 
 ### Community 34 - "dependencies"
 Cohesion: 0.11
@@ -2906,21 +3015,21 @@ Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Sett
 Cohesion: 0.06
 Nodes (31): dependencies, type, dependencies, type, Defender.Common, Defender.HealthCareService.Domain, FluentValidation.DependencyInjectionExtensions, MediatR (+23 more)
 
-### Community 36 - "APICallWrapper"
-Cohesion: 0.03
-Nodes (87): setMainDiagramGroups(), APIEndpoints, myGarageApiUrls, APICallWrapper(), createRequestSignal(), getErrorDetail(), getRequestOptions(), parseFailure() (+79 more)
+### Community 36 - "Review/Table/index.tsx"
+Cohesion: 0.04
+Nodes (66): setMainDiagramGroups(), CustomDialog(), DialogProps, Transition, DishRatingDialogProps, LockedIconButtonProps, DefaultTableConsts, UserList() (+58 more)
 
 ### Community 37 - "net10.0"
 Cohesion: 0.07
 Nodes (27): type, dependencies, net10.0, contentHash, resolved, type, contentHash, requested (+19 more)
 
 ### Community 38 - "dependencies"
-Cohesion: 0.06
-Nodes (37): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.Common, Defender.WalletService.Common (+29 more)
+Cohesion: 0.12
+Nodes (16): dependencies, type, dependencies, type, Defender.Common, Defender.WalletService.Common, Defender.WalletService.Domain, Google.Apis.Core (+8 more)
 
 ### Community 39 - "src/docker-compose.yml Local & Dev Stack"
 Cohesion: 0.05
-Nodes (74): AGENTS.md Guide Template Structure, Docker Compose local/dev Profile Split, Defender Port Allocation Scheme (47050-47064 local / 49050-49064 dev), Shared external-network Docker Network, Local Observability Pipeline (Prometheus + Loki + Promtail + Grafana), Local JWT Secret Bootstrap Workflow, Environment-Prefixed Mongo Database Migration (local_/dev_/prod_), Swagger Landing Page Convention for WebApi wwwroot (+66 more)
+Nodes (72): AGENTS.md Guide Template Structure, Docker Compose local/dev Profile Split, Defender Port Allocation Scheme (47050-47064 local / 49050-49064 dev), Shared external-network Docker Network, Local Observability Pipeline (Prometheus + Loki + Promtail + Grafana), Local JWT Secret Bootstrap Workflow, Environment-Prefixed Mongo Database Migration (local_/dev_/prod_), Swagger Landing Page Convention for WebApi wwwroot (+64 more)
 
 ### Community 40 - "net10.0"
 Cohesion: 0.09
@@ -2934,13 +3043,13 @@ Nodes (49): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.04
 Nodes (81): Guid, Task, IGroupRepository, Guid, Task, IGroupService, Guid, List (+73 more)
 
-### Community 43 - "AuthPageShell.tsx"
-Cohesion: 0.04
-Nodes (38): updateLanguage(), HeaderPreferences(), LanguageSwitcher(), mapDispatchToProps(), Logo(), LogoInnerStyled, LogoWrapper, Scrollbar() (+30 more)
+### Community 43 - "WelcomeLayout/index.tsx"
+Cohesion: 0.06
+Nodes (29): logout(), updateLanguage(), HeaderPreferences(), LanguageSwitcher(), mapDispatchToProps(), mapDispatchToProps(), HeaderButtons(), HeaderNotifications() (+21 more)
 
-### Community 44 - "MainDiagram/index.tsx"
-Cohesion: 0.05
-Nodes (46): setMainDiagramSetup(), LockedDatePickerProps, LockedSelectProps, DiagramConfig(), DiagramConfigProps, getNewStartDate(), mapDispatchToProps(), getMainDiagramLayout() (+38 more)
+### Community 44 - "Currency"
+Cohesion: 0.04
+Nodes (66): setMainDiagramSetup(), LockedDatePickerProps, LockedSelectProps, LockedTextFieldProps, DiagramConfig(), DiagramConfigProps, getNewStartDate(), mapDispatchToProps() (+58 more)
 
 ### Community 45 - "net10.0"
 Cohesion: 0.11
@@ -2951,8 +3060,8 @@ Cohesion: 0.07
 Nodes (21): Defender.PersonalFoodAdvisor.Infrastructure.Repositories, Defender.PersonalFoodAdvisor.Infrastructure.Configuration.Options, Defender.PersonalFoodAdvisor.Application.Helpers.LocalSecretHelper, Defender.PersonalFoodAdvisor.Tests, Defender.PersonalFoodAdvisor.Infrastructure.Clients.HuggingFace, Defender.PersonalFoodAdvisor.Application.Services, Defender.PersonalFoodAdvisor.Infrastructure.Clients.Service, Defender.PersonalFoodAdvisor.Domain.Enums (+13 more)
 
 ### Community 47 - "IdentityServiceClient"
-Cohesion: 0.02
-Nodes (118): Action, HttpClient, IServiceCollection, IServiceProvider, ConfigureIdentityClient, CancellationToken, CultureInfo, DateTime (+110 more)
+Cohesion: 0.03
+Nodes (114): Guid, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo, DateTime (+106 more)
 
 ### Community 48 - "net10.0"
 Cohesion: 0.09
@@ -2964,27 +3073,27 @@ Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 
 ### Community 50 - "DateTime"
 Cohesion: 0.01
-Nodes (200): DateTime, AdminUnsubscription, AdminUnsubscription2, EventTime, Ip, EventTime, Ip, Clicked2 (+192 more)
+Nodes (177): DateTime, AdminUnsubscription, AdminUnsubscription2, EventTime, Ip, EventTime, Ip, Clicked2 (+169 more)
 
-### Community 51 - "Sessions/index.tsx"
-Cohesion: 0.07
-Nodes (27): DishRatingDto, foodAdvisorApi, MenuSessionDto, PreferencesDto, DishRatingDialog(), DishRatingDialogProps, LockedChipListProps, TagChip() (+19 more)
+### Community 51 - "router.tsx"
+Cohesion: 0.03
+Nodes (65): DishRatingDto, foodAdvisorApi, MenuSessionDto, PreferencesDto, DishRatingDialog(), ErrorBoundary, ErrorBoundaryFallbackProps, ErrorBoundaryProps (+57 more)
 
 ### Community 52 - ".SetAuthCookie"
 Cohesion: 0.16
 Nodes (13): CookieOptions, HttpRequest, HttpResponse, AuthCookieHelper, Fact, AuthCookieHelperTests, ActionResult, HttpPost (+5 more)
 
-### Community 53 - "Defender.TravelCalendarService.Domain.Entities"
+### Community 53 - "Defender.TravelCalendarService.Application.Geo"
 Cohesion: 0.04
-Nodes (45): Defender.TravelCalendarService.Domain.Exceptions, Defender.TravelCalendarService.Application.Services, Defender.TravelCalendarService.Domain.ValueObjects, Defender.TravelCalendarService.Application.DTOs, Defender.TravelCalendarService.Domain.Entities, Defender.TravelCalendarService.Application.Common.Interfaces.Services, Defender.TravelCalendarService.Domain.Services, Defender.TravelCalendarService.Tests.Domain (+37 more)
+Nodes (40): Defender.TravelCalendarService.Domain.Exceptions, Defender.TravelCalendarService.Application, Defender.TravelCalendarService.Tests.Controllers, Defender.TravelCalendarService.WebApi, Defender.TravelCalendarService.Application.Services, Defender.TravelCalendarService.Application.DTOs.Itinerary, Defender.TravelCalendarService.Domain.ValueObjects, Defender.TravelCalendarService.Application.Geo (+32 more)
 
-### Community 54 - "PagedResult"
-Cohesion: 0.03
-Nodes (93): Guid, Task, IPositionRepository, Guid, Task, Currency, List, CreatePositionRequest (+85 more)
+### Community 54 - "Position"
+Cohesion: 0.04
+Nodes (74): Guid, Task, IPositionRepository, Guid, Task, IPositionService, Currency, List (+66 more)
 
-### Community 55 - "IUtils"
-Cohesion: 0.08
-Nodes (31): APICallProps, IUtils, DateLocales, HistoricalTransactions(), HistoricalTransactionsProps, HistoricalTransactionsTable(), HistoricalTransactionsTableProps, HorizontalDivider() (+23 more)
+### Community 55 - "useUtils"
+Cohesion: 0.05
+Nodes (46): useUtils(), Label(), LabelProps, LabelWrapper, AdminRoleLable(), SuperAdminRoleLable(), UserRoleLable(), ErrorStatusLabel() (+38 more)
 
 ### Community 56 - "dependencies"
 Cohesion: 0.12
@@ -2998,17 +3107,17 @@ Nodes (17): type, dependencies, net10.0, contentHash, resolved, type, defender.d
 Cohesion: 0.14
 Nodes (13): type, dependencies, net10.0, contentHash, resolved, type, defender.kafka, Microsoft.CodeCoverage (+5 more)
 
-### Community 59 - "TravelCalendarController"
-Cohesion: 0.14
-Nodes (20): Guid, AddPackingItemRequest, AddParticipantRequest, AddPointRequest, CreateEventFromDateRequest, CreateQueuedTripRequest, SetThemeRequest, UpdateMyParticipationRequest (+12 more)
+### Community 59 - "TravelCalendarMutationResultDto"
+Cohesion: 0.13
+Nodes (25): CancellationToken, Guid, Task, ITravelCalendarService, TravelCalendarMutationResultDto, Guid, AddPackingItemRequest, AddParticipantRequest (+17 more)
 
 ### Community 60 - "Moq"
 Cohesion: 0.25
 Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resolved, type, Moq
 
-### Community 61 - "DistributedCacheTests"
-Cohesion: 0.11
-Nodes (18): ExitCode, IAsyncLifetime, Expression, Func, List, Task, TimeSpan, IDistributedCache (+10 more)
+### Community 61 - "CacheController"
+Cohesion: 0.20
+Nodes (11): Defender.DistributedCacheTestWebApi.Controllers, Defender.DistributedCacheTestWebApi.Model, HttpDelete, HttpGet, HttpPost, IActionResult, Task, CacheController (+3 more)
 
 ### Community 62 - "Microsoft.TestPlatform.TestHost"
 Cohesion: 0.29
@@ -3019,20 +3128,20 @@ Cohesion: 0.06
 Nodes (34): dependencies, type, dependencies, type, dependencies, type, Defender.Common, Defender.Kafka (+26 more)
 
 ### Community 64 - "BaseMappingProfile"
-Cohesion: 0.04
-Nodes (48): Defender.UserManagementService.Application.Mappings, Defender.Common.Mapping, Defender.JobSchedulerService.Application.Mappings, Defender.GeneralTestingService.Infrastructure.Mappings, Defender.Portal.Application.Mappings, Defender.SecretManagementService.Infrastructure.Mappings, Defender.WalletService.Infrastructure.Mappings, Defender.PersonalFoodAdvisor.Infrastructure.Mappings (+40 more)
+Cohesion: 0.03
+Nodes (56): Defender.NotificationService.Application.Mappings, Defender.UserManagementService.Application.Mappings, Defender.Common.Mapping, Defender.JobSchedulerService.Application.Mappings, Defender.GeneralTestingService.Infrastructure.Mappings, Defender.Portal.Application.Mappings, Defender.SecretManagementService.Infrastructure.Mappings, Defender.WalletService.Infrastructure.Mappings (+48 more)
 
-### Community 65 - "DiagramSetup"
-Cohesion: 0.18
-Nodes (13): Guid, Task, IDiagramSetupRepository, Guid, DiagramSetup, EndDate, Id, LastMonths (+5 more)
+### Community 65 - "Fact"
+Cohesion: 0.06
+Nodes (26): FormatException, GeneratedRegex, IReadOnlyList, Regex, TimeSpan, GeoCacheKeys, GeoPointDto, GeoMath (+18 more)
 
 ### Community 66 - "ErrorCode"
 Cohesion: 0.02
 Nodes (101): ErrorCode, BR_ACC, BR_ACC_AccessCodeWasAlreadyUsed, BR_ACC_AccessCodeWasExpired, BR_ACC_AdminCannotBlockAdmins, BR_ACC_AdminCannotChangeAdminPassword, BR_ACC_CodeTypeMismatch, BR_ACC_CodeWasNotVerified (+93 more)
 
 ### Community 67 - "MenuSession"
-Cohesion: 0.06
-Nodes (55): CancellationToken, Guid, IReadOnlyList, Task, IMenuSessionRepository, CancellationToken, Guid, IReadOnlyList (+47 more)
+Cohesion: 0.07
+Nodes (40): CancellationToken, Guid, IReadOnlyList, Task, IMenuSessionRepository, CancellationToken, Guid, Task (+32 more)
 
 ### Community 68 - "dependencies"
 Cohesion: 0.06
@@ -3042,9 +3151,9 @@ Nodes (37): OpenIddict.Client, OpenIddict.Client.SystemIntegration, OpenIddict.C
 Cohesion: 0.10
 Nodes (22): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+14 more)
 
-### Community 70 - "IIdentityWrapper"
-Cohesion: 0.10
-Nodes (16): Guid, Task, IIdentityWrapper, AccessCodeType, Default, EmailVerification, ResetPassword, UpdateAccount (+8 more)
+### Community 70 - "SessionDto"
+Cohesion: 0.06
+Nodes (42): Task, IAuthorizationService, Guid, Task, IIdentityWrapper, SessionDto, IsAuthenticated, Language (+34 more)
 
 ### Community 71 - "net10.0"
 Cohesion: 0.09
@@ -3072,11 +3181,11 @@ Nodes (28): Defender.ServiceTemplate.Application, dependencies, dependencies, ty
 
 ### Community 77 - "BudgetTracker/GeneratedCode.cs"
 Cohesion: 0.01
-Nodes (256): AuthenticationHeaderValue, BudgetTrackerServiceClient, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo (+248 more)
+Nodes (269): AuthenticationHeaderValue, BudgetTrackerServiceClient, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo (+261 more)
 
 ### Community 78 - "UserManagementServiceClient"
-Cohesion: 0.06
-Nodes (54): JsonSerializerSettings&gt;, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo, DateTime (+46 more)
+Cohesion: 0.04
+Nodes (70): Defender.Common.Clients.Base, JsonSerializerSettings&gt;, IBaseServiceClient, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken (+62 more)
 
 ### Community 79 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.09
@@ -3086,21 +3195,21 @@ Nodes (31): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Depe
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
-### Community 81 - "config.ts"
-Cohesion: 0.23
-Nodes (8): loadConfig(), McpConfig, requireHttpsIssuer(), requireHttpsOrigin(), createPortalReadinessProbe(), mapHealthRoutes(), PortalReadinessProbe, config
+### Community 81 - "src/index.ts"
+Cohesion: 0.14
+Nodes (16): isLoopback(), loadConfig(), McpConfig, requireHttpsIssuer(), requireHttpsOrigin(), validateProtocol(), createPortalReadinessProbe(), mapHealthRoutes() (+8 more)
 
 ### Community 82 - "DishRating"
-Cohesion: 0.09
-Nodes (30): CancellationToken, Guid, IReadOnlyList, Task, IDishRatingRepository, CancellationToken, Guid, ILogger (+22 more)
+Cohesion: 0.06
+Nodes (44): Defender.PersonalFoodAdvisor.Application.Modules.Ratings.Queries, CancellationToken, Guid, IReadOnlyList, Task, IDishRatingRepository, CancellationToken, Guid (+36 more)
 
-### Community 83 - "Login/Form/index.tsx"
-Cohesion: 0.11
-Nodes (23): login(), LoginByGoogle(), mapDispatchToProps(), CreateForm(), mapDispatchToProps(), LoginForm(), mapDispatchToProps(), googleLoginButtonLayout (+15 more)
+### Community 83 - "travelPlannerBrowser.ts"
+Cohesion: 0.04
+Nodes (65): AUDIT_VIEWPORTS, auditInPage(), auditLayout(), AuditRules, AuditViewport, captureAuditScreenshot(), captureScrolledScreenshot(), COMPOSITE_WIDGET_SELECTORS (+57 more)
 
 ### Community 84 - "dependencies"
-Cohesion: 0.06
-Nodes (33): chroma-js, date-fns, dayjs, @emotion/react, @mui/material, nprogress, prop-types, react (+25 more)
+Cohesion: 0.05
+Nodes (37): chroma-js, date-fns, dayjs, i18next, @mui/x-charts, @mui/x-date-pickers, nprogress, prop-types (+29 more)
 
 ### Community 85 - "xunit.core"
 Cohesion: 0.14
@@ -3110,9 +3219,9 @@ Nodes (14): xunit.extensibility.core, xunit.extensibility.execution, xunit.exten
 Cohesion: 0.18
 Nodes (11): dependencies, type, Defender.DistributedCache, Defender.Portal.Domain, FluentValidation.DependencyInjectionExtensions, Serilog, Defender.DistributedCache, Defender.Portal.Domain (+3 more)
 
-### Community 87 - "RequestMenuSessionParsingCommand"
-Cohesion: 0.27
-Nodes (8): CancellationToken, Guid, Task, RequestMenuSessionParsingCommand, SessionId, UserId, RequestMenuSessionParsingCommandHandler, RequestMenuSessionParsingCommandValidator
+### Community 87 - "MenuSessionService"
+Cohesion: 0.10
+Nodes (28): CancellationToken, Guid, IReadOnlyList, Task, IMenuSessionService, CancellationToken, Guid, Task (+20 more)
 
 ### Community 88 - "dependencies"
 Cohesion: 0.10
@@ -3120,23 +3229,23 @@ Nodes (21): Defender.WalletService.Infrastructure, dependencies, type, Defender.
 
 ### Community 89 - "Wallet/GeneratedCode.cs"
 Cohesion: 0.01
-Nodes (199): Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo, DateTime, Guid (+191 more)
+Nodes (200): Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo, DateTime, Guid (+192 more)
 
 ### Community 90 - "net10.0"
 Cohesion: 0.07
 Nodes (29): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+21 more)
 
 ### Community 91 - "CancellationToken"
-Cohesion: 0.06
-Nodes (45): Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken, CultureInfo, HttpClient, HttpRequestMessage (+37 more)
+Cohesion: 0.07
+Nodes (40): CancellationToken, CultureInfo, HttpClient, HttpRequestMessage, IDictionary, StringBuilder, Task, CheckAccountVerificationQuery (+32 more)
 
 ### Community 92 - "dependencies"
 Cohesion: 0.08
 Nodes (25): dependencies, type, dependencies, type, Defender.Common, Defender.IdentityService.Domain, Defender.Utils, Google.Apis.Core (+17 more)
 
 ### Community 93 - "dependencies"
-Cohesion: 0.09
-Nodes (23): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.TravelCalendarService.Application, Defender.TravelCalendarService.Domain (+15 more)
+Cohesion: 0.08
+Nodes (24): dependencies, dependencies, type, AutoMapper, Defender.DistributedCache, Defender.TravelCalendarService.Application, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer (+16 more)
 
 ### Community 94 - "net10.0"
 Cohesion: 0.07
@@ -3147,20 +3256,20 @@ Cohesion: 0.43
 Nodes (4): Fact, Task, Type, BudgetTrackerApplicationCoverageSmokeTests
 
 ### Community 96 - "net10.0"
-Cohesion: 0.07
-Nodes (27): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+19 more)
+Cohesion: 0.06
+Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
 
 ### Community 97 - "net10.0"
 Cohesion: 0.07
 Nodes (27): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+19 more)
 
-### Community 98 - "BudgetTrackerSupportedCurrency"
+### Community 98 - "PortalBudgetPosition"
 Cohesion: 0.08
-Nodes (22): BudgetTrackerSupportedCurrency, ALL, BYN, EUR, GEL, PLN, RUB, USD (+14 more)
+Nodes (28): Guid, PortalBudgetPosition, Id, UserId, List, CreatePositionRequest, Currency, Name (+20 more)
 
-### Community 99 - "BaseSwaggerWrapper"
-Cohesion: 0.15
-Nodes (12): Func, Task, BaseSwaggerWrapper, Task, IServiceWrapper, IMapper, Task, ServiceWrapper (+4 more)
+### Community 99 - "ServiceWrapper"
+Cohesion: 0.11
+Nodes (16): Defender.HealthCareService.Application.Configuration.Options, Defender.HealthCareService.Application.Configuration.Extension, Task, IServiceWrapper, IConfiguration, IServiceCollection, ServiceOptionsExtensions, ServiceOptions (+8 more)
 
 ### Community 100 - "FluentValidation.AspNetCore"
 Cohesion: 0.12
@@ -3168,91 +3277,91 @@ Nodes (16): FluentValidation, FluentValidation.DependencyInjectionExtensions, co
 
 ### Community 101 - "RiskGames/GeneratedCode.cs"
 Cohesion: 0.01
-Nodes (242): Guid&gt;, Guid, IBaseServiceClient, SendPasswordResetCodeCommand, Email, Action, HttpClient, IServiceCollection (+234 more)
+Nodes (240): Guid&gt;, SendPasswordResetCodeCommand, Email, Action, HttpClient, IServiceCollection, IServiceProvider, CancellationToken (+232 more)
 
 ### Community 102 - "OpenIddict.Validation"
 Cohesion: 0.08
-Nodes (27): Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Resilience, OpenIddict.Validation, Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Resilience, OpenIddict.Validation, OpenIddict.Client.SystemNetHttp, OpenIddict.Validation.AspNetCore (+19 more)
+Nodes (27): Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Resilience, OpenIddict.Validation, Microsoft.Extensions.Http.Resilience, OpenIddict.Validation, OpenIddict.Client.SystemNetHttp, OpenIddict.Validation.AspNetCore (+19 more)
 
 ### Community 103 - "TestInstance"
 Cohesion: 0.08
-Nodes (27): List, Currency, List, Task, IPortalWrapper, Task, Task, List (+19 more)
+Nodes (21): Currency, Task, LocalSecret, Testing_Email, Testing_Password, Testing_TransferWalletNumber, Task, Task (+13 more)
 
 ### Community 104 - "BaseMongoRepository"
-Cohesion: 0.10
-Nodes (27): FilterType, Eq, Gt, Gte, Lt, Lte, Ne, Expression (+19 more)
+Cohesion: 0.08
+Nodes (29): FilterType, Eq, Gt, Gte, Lt, Lte, Ne, Expression (+21 more)
 
 ### Community 105 - "FluentValidation.AspNetCore"
 Cohesion: 0.12
 Nodes (16): FluentValidation, FluentValidation.DependencyInjectionExtensions, contentHash, dependencies, requested, resolved, type, contentHash (+8 more)
 
-### Community 106 - "Defender.GeneralTestingService.Application.Models"
-Cohesion: 0.08
-Nodes (23): Defender.GeneralTestingService.Application.Services, Defender.GeneralTestingService.Application.Helpers.LocalSecretHelper, Defender.GeneralTestingService.Application.Steps, Defender.Common.Clients.Portal, Defender.GeneralTestingService.Application.Steps.Interfaces, Defender.GeneralTestingService.Infrastructure, Defender.GeneralTestingService.Application.Clients.Portal, Defender.GeneralTestingService.Application (+15 more)
+### Community 106 - "IPortalWrapper"
+Cohesion: 0.07
+Nodes (37): Defender.GeneralTestingService.Application.Services, Defender.GeneralTestingService.Application.Helpers.LocalSecretHelper, Defender.GeneralTestingService.Application.Steps, Defender.Common.Clients.Portal, Defender.GeneralTestingService.Application.Steps.Interfaces, Defender.GeneralTestingService.Application.Clients.Portal, Defender.GeneralTestingService.Application, Defender.GeneralTestingService.WebApi.Controllers.V1 (+29 more)
 
 ### Community 107 - "dependencies"
 Cohesion: 0.09
 Nodes (23): dependencies, AutoMapper, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, contentHash, dependencies (+15 more)
 
-### Community 108 - "PortalAccountDto"
-Cohesion: 0.05
-Nodes (43): DateTime, Guid, ICollection, FullUserInfoForAdminDto, User, Wallet, PortalAccountDto, CreatedDate (+35 more)
+### Community 108 - "Portal/GeneratedCode.cs"
+Cohesion: 0.03
+Nodes (76): DateTime, Guid, ICollection, AccountVerificationDto, IsVerified, AuthCheckDto, HighestRole, UserId (+68 more)
 
 ### Community 109 - "ExceptionsAndWrappersTests"
-Cohesion: 0.10
-Nodes (19): BaseSwaggerWrapper, AuthenticationHeaderValue, AuthenticationHeaderValue, Task, AuthorizationType, Service, User, WithoutAuthorization (+11 more)
+Cohesion: 0.14
+Nodes (11): Func, Task, BaseSwaggerWrapper, AuthenticationHeaderValue, Fact, Func, InvalidOperationException, Task (+3 more)
 
 ### Community 110 - "PortalBudgetGroup"
-Cohesion: 0.04
-Nodes (54): Defender.Portal.Application.Modules.BudgetTracking.Groups.Queries, Defender.Portal.Application.Modules.BudgetTracking.Groups.Commands, Defender.Portal.Application.Models.ApiRequests.BugetTracker.BudgetGroups, Guid, List, PortalBudgetGroup, Id, IsActive (+46 more)
+Cohesion: 0.06
+Nodes (41): Defender.Portal.Application.Modules.BudgetTracking.Groups.Commands, Defender.Portal.Application.Models.ApiRequests.BugetTracker.BudgetGroups, Guid, List, PortalBudgetGroup, Id, IsActive, MainColor (+33 more)
 
-### Community 111 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 111 - "travelItinerary.ts"
+Cohesion: 0.06
+Nodes (39): call(), CurrencyTotal, ItineraryApiError, ItineraryLegInput, ItineraryTotals, LEG_STATUSES, LegStatus, ModeTotal (+31 more)
 
-### Community 112 - "TravelCalendarMutationResultDto"
-Cohesion: 0.13
-Nodes (20): EventId, ItemId, CancellationToken, Guid, Task, ITravelCalendarService, TravelCalendarMutationResultDto, VersionedRequest (+12 more)
+### Community 112 - "TravelCalendarService"
+Cohesion: 0.20
+Nodes (11): ItemId, Action, CancellationToken, DateTimeOffset, Func, Guid, IReadOnlyList, Task (+3 more)
 
-### Community 113 - ".AddPostgresDistributedCache"
-Cohesion: 0.13
-Nodes (13): PostgresHealthCheck, Action, CancellationToken, HealthCheckContext, HealthCheckResult, IDistributedCache, IOptions, IPostgresCacheCleanupService (+5 more)
+### Community 113 - "GeoSearchRequest"
+Cohesion: 0.09
+Nodes (28): GeoSearchRequest, IReadOnlyList, GeoSearchService, InlineData, Theory, Fact, Handler, HttpStatusCode (+20 more)
 
 ### Community 114 - "UserTicket"
-Cohesion: 0.07
-Nodes (31): IList, Task, Guid, List, Task, ILotteryUserTicketRepository, Task, HandleGameTransactionResult (+23 more)
+Cohesion: 0.04
+Nodes (63): Guid, List, Task, ILotteryUserTicketRepository, IEnumerable, List, Task, IUserTicketManagementService (+55 more)
 
 ### Community 115 - "MenuParsingOutboxMessage"
-Cohesion: 0.09
-Nodes (29): CancellationToken, DateTime, Guid, Task, TimeSpan, IMenuParsingOutboxRepository, CancellationToken, Task (+21 more)
+Cohesion: 0.07
+Nodes (36): CancellationToken, DateTime, Guid, Task, TimeSpan, IMenuParsingOutboxRepository, CancellationToken, Task (+28 more)
 
 ### Community 116 - "net10.0"
 Cohesion: 0.20
 Nodes (9): dependencies, net10.0, type, migratorlib, ZstdSharp.Port, version, contentHash, resolved (+1 more)
 
-### Community 117 - "CancellationToken"
-Cohesion: 0.31
-Nodes (6): CancellationToken, Task, ChangeUserPasswordCommand, AccountId, NewPassword, IIdentityClient
+### Community 117 - "timelineModel.ts"
+Cohesion: 0.05
+Nodes (61): PlannerBrowserHarness, TimelineSegment, TravelItinerary, PlannerSelection, durationOptions(), endpointLabel(), entrySx(), isSelected() (+53 more)
 
 ### Community 118 - "dependencies"
-Cohesion: 0.08
-Nodes (26): Microsoft.Extensions.AmbientMetadata.Application, Microsoft.Extensions.DependencyInjection.AutoActivation, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Diagnostics.ExceptionSummarization, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Telemetry.Abstractions, Polly.Extensions, Polly.RateLimiting (+18 more)
+Cohesion: 0.09
+Nodes (22): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Diagnostics.ExceptionSummarization, Microsoft.Extensions.Options.ConfigurationExtensions, Polly.Extensions, Polly.RateLimiting, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Diagnostics.Abstractions (+14 more)
 
 ### Community 119 - "TelegramWebhookService"
-Cohesion: 0.10
-Nodes (27): CancellationToken, Task, ITelegramWebhookReceiptRepository, CancellationToken, Task, ITelegramBotClient, TelegramBotMessage, DateTimeOffset (+19 more)
+Cohesion: 0.08
+Nodes (30): CancellationToken, Task, ITelegramWebhookReceiptRepository, CancellationToken, Task, ITelegramBotClient, CancellationToken, Task (+22 more)
 
-### Community 120 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
-Cohesion: 0.29
-Nodes (5): Fact, MethodInfo, Task, Type, PortalApplicationSurfaceCoverageTests
+### Community 120 - "ItineraryServiceFixture"
+Cohesion: 0.12
+Nodes (25): ComputeLegRouteRequest, UpsertStopRequest, TravelCalendarNotFoundException, TravelItineraryVersionConflictException, CurrentVersion, DateTimeOffset, Guid, Mock (+17 more)
 
 ### Community 121 - "PortalUserActivity"
 Cohesion: 0.07
 Nodes (31): FilterDefinition, SortDefinition, PaginationSettings, Filter, Sort, Task, IUserActivityRepository, Guid (+23 more)
 
-### Community 122 - "Shared/WalletAccountsInfo/index.tsx"
-Cohesion: 0.27
-Nodes (8): updateWalletInfo(), mapDispatchToProps(), WalletAccountsInfo(), AvatarAddWrapper, CardAddAction, CardCc, CardLogo, setWalletInfoActionName
+### Community 122 - "dependencies"
+Cohesion: 0.08
+Nodes (72): AspNetCore.HealthChecks.Kafka, AspNetCore.HealthChecks.MongoDb, AspNetCore.HealthChecks.NpgSql, dependencies, dependencies, dependencies, dependencies, dependencies (+64 more)
 
 ### Community 123 - "Serilog"
 Cohesion: 0.05
@@ -3263,100 +3372,100 @@ Cohesion: 0.07
 Nodes (30): dependencies, dependencies, type, AutoMapper, Defender.UserManagementService.Domain, FluentValidation, FluentValidation.DependencyInjectionExtensions, MediatR (+22 more)
 
 ### Community 125 - "net10.0"
-Cohesion: 0.06
-Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
+Cohesion: 0.08
+Nodes (25): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+17 more)
 
-### Community 126 - "Currency"
-Cohesion: 0.04
-Nodes (56): DictionarySerializerBase, Task, IHistoricalExchangeRatesRepository, Task, IExchangeRatesApiWrapper, ExchangeRatesApiOptions, AccessKey, BaseUrl (+48 more)
+### Community 126 - "HistoricalExchangeRates"
+Cohesion: 0.14
+Nodes (16): Task, IHistoricalExchangeRatesRepository, Task, IExchangeRatesApiWrapper, IMapper, Task, RatesModelService, Guid (+8 more)
 
 ### Community 127 - "TransactionProcessingService"
-Cohesion: 0.13
-Nodes (21): TransactionStatus, Func, IClientSessionHandle, Task, TransactionProcessingService, Currency, HashSet, BaseWallet (+13 more)
+Cohesion: 0.11
+Nodes (26): TransactionStatus, Func, IClientSessionHandle, Task, TransactionType, TransactionTypeActionMapper, Func, IClientSessionHandle (+18 more)
 
 ### Community 128 - "CancellationToken"
-Cohesion: 0.21
-Nodes (10): CancellationToken, Task, INotificationServiceClient, SendPureEmailCommand, Body, RecipientEmail, Subject, SendVerificationCodeCommand (+2 more)
+Cohesion: 0.32
+Nodes (6): CancellationToken, Task, INotificationServiceClient, SendVerificationCodeCommand, Code, RecipientEmail
 
 ### Community 129 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 130 - "net10.0"
-Cohesion: 0.20
-Nodes (9): type, dependencies, net10.0, contentHash, resolved, type, defender.distributedcache, Microsoft.Extensions.DependencyInjection.Abstractions (+1 more)
+Cohesion: 0.33
+Nodes (5): type, dependencies, net10.0, defender.distributedcache, version
 
 ### Community 131 - "dependencies"
 Cohesion: 0.06
 Nodes (37): Defender.HealthCareService.Infrastructure, dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.HealthCareService.Application (+29 more)
 
-### Community 132 - "RatesModelBaseCurrency"
-Cohesion: 0.17
-Nodes (12): RatesModel, BaseCurrency, Date, Rates, RatesModelBaseCurrency, BYN, EUR, GEL (+4 more)
+### Community 132 - "GeoSearchResultDto"
+Cohesion: 0.09
+Nodes (27): JsonDocument, GeoSearchResultDto, CancellationToken, HttpClient, Task, GeoHttp, GeoSearchResultDto, GeoResultFactory (+19 more)
 
 ### Community 133 - "CarModels.ts"
 Cohesion: 0.04
-Nodes (98): APICallFailure, myGarageApi, requestJson(), requestVoid(), wrapper, SuccessToast(), GarageTable(), GarageTableProps (+90 more)
+Nodes (103): myGarageApi, requestJson(), requestVoid(), wrapper, SuccessToast(), ConfirmDialog(), ConfirmDialogProps, GarageTable() (+95 more)
 
 ### Community 134 - "VehicleDto"
-Cohesion: 0.03
-Nodes (105): CancellationToken, Guid, IReadOnlyList, Task, Unit, IMyGarageApplicationService, Guid, InsuranceStatus (+97 more)
+Cohesion: 0.02
+Nodes (112): CancellationToken, Guid, IReadOnlyList, Task, Unit, IMyGarageApplicationService, Guid, InsuranceStatus (+104 more)
 
 ### Community 135 - "Defender.CarService.Domain.Entities"
-Cohesion: 0.04
-Nodes (56): Defender.CarService.Application.Common.Interfaces.Repositories, Defender.CarService.Application.Requests.Vehicles, Defender.CarService.Application.Mappings, Defender.CarService.Application.Handlers.Insurance, Defender.CarService.Application.Requests.Maintenance, Defender.CarService.Domain.Entities, Defender.CarService.Tests.Domain.Calculations, Defender.CarService.Application.Common.Exceptions (+48 more)
+Cohesion: 0.05
+Nodes (43): Defender.CarService.Application.Requests.Vehicles, Defender.CarService.Application.Mappings, Defender.CarService.Application.Handlers.Insurance, Defender.CarService.Application.Requests.Maintenance, Defender.CarService.Domain.Entities, Defender.CarService.Tests.Domain.Calculations, Defender.CarService.Application.Common.Exceptions, Defender.CarService.Tests.Application.Validators (+35 more)
 
 ### Community 136 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.06
 Nodes (39): contentHash, dependencies, requested, resolved, type, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols, OpenIddict.Abstractions (+31 more)
 
-### Community 137 - "AGENTS Guide: Defender.IdentityService"
-Cohesion: 0.13
-Nodes (26): Health Chart Share RangeMode (Rolling / Absolute / All), HomeController + Swagger Landing Convention, Defender.Portal (BFF Service), Google-Based Auth Integration, Why Public Share Range Is Server-Authorized, Why RangeMode Is Persisted Nullable, SendinBlue (Email Delivery Provider), AGENTS Guide: Defender.GeneralTestingService (+18 more)
+### Community 137 - "MongoDB (Data Store)"
+Cohesion: 0.10
+Nodes (36): Clean Architecture Four-Layer Service Structure, Health Chart Share RangeMode (Rolling / Absolute / All), HomeController + Swagger Landing Convention, Defender.Portal (BFF Service), Google-Based Auth Integration, MongoDB (Data Store), Why Public Share Range Is Server-Authorized, Why RangeMode Is Persisted Nullable (+28 more)
 
 ### Community 138 - "PortalMenuSessionDto"
 Cohesion: 0.06
 Nodes (36): DateTime, Guid, List, PortalMenuSessionDto, ConfirmedItems, CreatedAtUtc, Id, ImageRefs (+28 more)
 
 ### Community 139 - "TravelCalendarController"
-Cohesion: 0.22
-Nodes (16): VersionedRequest, StatusCode, Auth, CancellationToken, Guid, HttpDelete, HttpMethod, HttpPatch (+8 more)
+Cohesion: 0.14
+Nodes (28): Guid, AddPackingItemRequest, AddParticipantRequest, AddPointRequest, CreateEventFromDateRequest, CreateQueuedTripRequest, CreateTravelEventRequest, SetThemeRequest (+20 more)
 
 ### Community 140 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.10
 Nodes (21): dependencies, type, dependencies, type, Defender.Common, Defender.RiskGamesService.Application, Microsoft.IdentityModel.Protocols, MongoDB.Driver (+13 more)
 
-### Community 141 - "BudgetTrackerWrapper"
-Cohesion: 0.10
-Nodes (13): MappingHelper, IAuthenticationHeaderAccessor, Guid, IMapper, List, Task, BudgetTrackerWrapper, Fact (+5 more)
+### Community 141 - "RecordingHandler"
+Cohesion: 0.15
+Nodes (19): RecordingHandler, AuthenticationHeaderValue, CancellationToken, Fact, HttpMethod, HttpRequestMessage, HttpResponseMessage, HttpStatusCode (+11 more)
 
 ### Community 142 - "RecommendationsRequestedEvent"
-Cohesion: 0.07
-Nodes (40): CancellationToken, DishName, IReadOnlyList, Rating, Task, IMenuIntelligenceClient, CancellationToken, Task (+32 more)
+Cohesion: 0.05
+Nodes (50): CancellationToken, DishName, IReadOnlyList, Rating, Task, IMenuIntelligenceClient, CancellationToken, Task (+42 more)
 
 ### Community 143 - "TransactionToTrack"
-Cohesion: 0.08
-Nodes (27): Defender.RiskGamesService.Application.Configuration.Options, GameType, List, Task, ITransactionToTrackRepository, IConfiguration, IServiceCollection, ServiceOptionsExtensions (+19 more)
+Cohesion: 0.06
+Nodes (34): GameType, List, Task, ITransactionToTrackRepository, GameType, Task, ITransactionManagementService, TransactionPurpose (+26 more)
 
 ### Community 144 - "GeminiClientTests"
 Cohesion: 0.14
 Nodes (18): IGeminiModelLoopStateRepository, Queue, Action, CancellationToken, Fact, HttpRequestException, HttpRequestMessage, HttpResponseMessage (+10 more)
 
 ### Community 145 - "Vehicle"
-Cohesion: 0.03
-Nodes (77): CountOptions, DateTimeOffset, Guid, TimeProvider, InsurancePolicy, CoverageType, CreatedAtUtc, EndDate (+69 more)
+Cohesion: 0.04
+Nodes (49): Guid, TimeProvider, DateTimeOffset, Guid, TimeProvider, DomainClock, DomainValidation, Vehicle (+41 more)
 
 ### Community 146 - "NotificationResponse"
-Cohesion: 0.03
-Nodes (81): Defender.NotificationService.Application.Mappings, Defender.NotificationService.Application.Common.Interfaces.Services, Defender.NotificationService.Application.Services, Defender.NotificationService.Tests.Domain, Defender.NotificationService.Application.Models, Defender.NotificationService.Application, Defender.NotificationService.Domain.Enum, Defender.NotificationService.Domain.Entities (+73 more)
+Cohesion: 0.02
+Nodes (113): Defender.NotificationService.Application.Common.Interfaces.Services, Defender.NotificationService.Application.Services, Defender.NotificationService.Application.Modules.Notifications.Commands, Defender.NotificationService.Application.Helpers.LocalSecretHelper, Defender.NotificationService.Tests.Domain, Defender.NotificationService.Application.Models, Defender.NotificationService.Application, Defender.NotificationService.Domain.Enum (+105 more)
 
 ### Community 147 - "api.ts"
-Cohesion: 0.04
-Nodes (100): compactIconButtonLayout, CustomDialog(), DialogProps, Transition, LockedIconButtonProps, DefaultTableConsts, BankingSupportedCurrencies, BudgetTrackerSupportedCurrencies (+92 more)
+Cohesion: 0.05
+Nodes (87): GroupDialogBodyProps, PositionsTable(), PositionDialogBodyProps, createRegularExpense(), deleteRegularExpense(), deleteRegularExpenseReview(), Failure, getRegularExpenseDiagramSetup() (+79 more)
 
 ### Community 148 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.06
-Nodes (36): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Options, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Options (+28 more)
+Cohesion: 0.05
+Nodes (46): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Primitives (+38 more)
 
 ### Community 149 - "Defender.IdentityService/src/WebApi/WebApi.csproj"
 Cohesion: 0.07
@@ -3375,8 +3484,8 @@ Cohesion: 0.07
 Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, contentHash (+19 more)
 
 ### Community 153 - ".GetAccountId"
-Cohesion: 0.08
-Nodes (38): CarApplicationException, Code, CancellationToken, Func, Task, ICarTransactionCoordinator, CancellationToken, Guid (+30 more)
+Cohesion: 0.10
+Nodes (29): CarApplicationException, Code, CancellationToken, Func, Task, ICarTransactionCoordinator, CancellationToken, Guid (+21 more)
 
 ### Community 154 - "Serilog"
 Cohesion: 0.07
@@ -3392,15 +3501,15 @@ Nodes (27): dependencies, type, Defender.SecretManagementService.Domain, Serilog
 
 ### Community 157 - "Defender.MonoRepo README"
 Cohesion: 0.09
-Nodes (28): AGENTS.md Repository Guidelines, create-new-service Agent Definition, ArgoCD GitOps Auto-Sync from Pinned Image Tag, Clean Architecture Four-Layer Service Structure, Explicit User Approval Gate for Production Actions, Image Build/Publish vs ArgoCD Deploy Separation, Defender Development Guide, Defender Operations Guide (+20 more)
+Nodes (27): AGENTS.md Repository Guidelines, create-new-service Agent Definition, ArgoCD GitOps Auto-Sync from Pinned Image Tag, Explicit User Approval Gate for Production Actions, Image Build/Publish vs ArgoCD Deploy Separation, Defender Development Guide, Defender Operations Guide, Defender Platform Project Overview (+19 more)
 
 ### Community 158 - "MongoMigrator"
 Cohesion: 0.36
 Nodes (6): MongoClient, BsonDocument, IConfiguration, IMongoDatabase, Task, MongoMigrator
 
 ### Community 159 - "MongoSecret"
-Cohesion: 0.07
-Nodes (27): SecretManagementService, Guid, MongoSecret, Id, SecretName, Value, Task, Task (+19 more)
+Cohesion: 0.04
+Nodes (53): SecretManagementService, Guid, MongoSecret, Id, SecretName, Value, Task, Task (+45 more)
 
 ### Community 160 - "AutoMapper"
 Cohesion: 0.09
@@ -3419,8 +3528,8 @@ Cohesion: 0.08
 Nodes (26): FakeGeminiModelLoopStateRepository, DateTime, List, GeminiModelLoopState, ActiveModelIndex, CreatedAtUtc, Id, LastResetDateUtc (+18 more)
 
 ### Community 164 - "LotteryDrawDto"
-Cohesion: 0.09
-Nodes (26): Currency, DateTime, List, LotteryDrawDto, AllowedBets, AllowedCurrencies, Coefficients, DrawNumber (+18 more)
+Cohesion: 0.07
+Nodes (38): Currency, DateTime, List, LotteryDrawDto, AllowedBets, AllowedCurrencies, Coefficients, DrawNumber (+30 more)
 
 ### Community 165 - "Microsoft.Extensions.Configuration.Abstractions"
 Cohesion: 0.07
@@ -3436,35 +3545,35 @@ Nodes (13): DnsClient, Microsoft.Extensions.Logging.Abstractions, MongoDB.Bson, 
 
 ### Community 168 - "Defender.PersonalFoodAdvisor/src/WebApi/WebApi.csproj"
 Cohesion: 0.07
-Nodes (29): Microsoft.Extensions.Logging.Abstractions, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Serilog, System.IdentityModel.Tokens.Jwt, Microsoft.NET.Sdk, MediatR (+21 more)
+Nodes (29): Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Serilog, System.IdentityModel.Tokens.Jwt, Microsoft.NET.Sdk (+21 more)
 
 ### Community 169 - "dependencies"
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
 ### Community 170 - "PostgresDistributedCacheUnitTests"
-Cohesion: 0.19
-Nodes (7): Fact, Task, PostgresDistributedCacheUnitTests, TestModel, Age, Name, TargetInvocationException
+Cohesion: 0.07
+Nodes (28): ExitCode, IsAnyType, Expression, Func, List, Task, TimeSpan, IDistributedCache (+20 more)
 
-### Community 171 - "Microsoft.Extensions.Options"
+### Community 171 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.05
-Nodes (51): Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Caching.Memory, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Logging, Microsoft.Extensions.Options, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols (+43 more)
+Nodes (54): Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options (+46 more)
 
 ### Community 172 - "OpenIddict.Server.AspNetCore"
 Cohesion: 0.11
 Nodes (18): OpenIddict.Server, OpenIddict.Server, OpenIddict.Server.AspNetCore, OpenIddict.Server.DataProtection, OpenIddict.Validation.ServerIntegration, contentHash, dependencies, requested (+10 more)
 
-### Community 173 - "UserManagementServiceTests"
-Cohesion: 0.14
-Nodes (10): Guid, Task, UserInfo, UserManagementService, Fact, Guid, Mock, Task (+2 more)
+### Community 173 - "UpdateUserInfoRequest"
+Cohesion: 0.12
+Nodes (17): Guid, UserInfo, UpdateUserInfoRequest, Email, Id, Nickname, PhoneNumber, Guid (+9 more)
 
 ### Community 174 - "devDependencies"
 Cohesion: 0.06
-Nodes (33): axe-core, eslint, eslint-plugin-react-hooks, jsdom, patch-package, @playwright/test, devDependencies, axe-core (+25 more)
+Nodes (35): axe-core, eslint, eslint-plugin-react-hooks, find-yarn-workspace-root, jsdom, patch-package, @playwright/test, devDependencies (+27 more)
 
-### Community 175 - "CarDomainException"
-Cohesion: 0.08
-Nodes (34): CarDomainException, Code, CancellationToken, EffectiveBaseline, Fact, Func, Guid, InvalidOperationException (+26 more)
+### Community 175 - ".Create"
+Cohesion: 0.21
+Nodes (19): Guid, Unit, DeleteInsurancePolicyCommand, InsuranceId, VehicleId, DeleteInsurancePolicyCommandValidator, CancellationToken, EffectiveBaseline (+11 more)
 
 ### Community 176 - "PortalBudgetReview"
 Cohesion: 0.09
@@ -3475,8 +3584,8 @@ Cohesion: 0.25
 Nodes (8): Microsoft.OpenApi, Microsoft.OpenApi, Swashbuckle.AspNetCore.Swagger, contentHash, dependencies, requested, resolved, type
 
 ### Community 178 - "IAccountManagementService"
-Cohesion: 0.10
-Nodes (18): Guid, PublicUserInfoDto, Task, IAccountManagementService, Guid, PublicUserInfoDto, Task, IUserManagementWrapper (+10 more)
+Cohesion: 0.08
+Nodes (25): Guid, PublicUserInfoDto, Task, IAccountManagementService, Guid, PublicUserInfoDto, Task, IUserManagementWrapper (+17 more)
 
 ### Community 179 - "net10.0"
 Cohesion: 0.04
@@ -3490,21 +3599,21 @@ Nodes (34): contentHash, dependencies, requested, resolved, type, MediatR.Contra
 Cohesion: 0.08
 Nodes (31): CancellationToken, DateTime, Guid, Task, TimeSpan, IRecommendationsOutboxRepository, CancellationToken, Task (+23 more)
 
-### Community 182 - "PortalHealthChartShareDto"
-Cohesion: 0.16
-Nodes (15): DateTimeOffset, IReadOnlyList, PortalHealthChartShareDto, CancellationToken, DateTimeOffset, Guid, IReadOnlyList, Task (+7 more)
+### Community 182 - "PortalHealthEventDto"
+Cohesion: 0.06
+Nodes (43): CancellationToken, DateTimeOffset, Guid, IReadOnlyList, Task, IHealthCareWrapper, HealthChartShareRangeMode, Absolute (+35 more)
 
 ### Community 183 - "AutoMapper"
 Cohesion: 0.12
 Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options, Microsoft.IdentityModel.JsonWebTokens, Microsoft.Extensions.Options (+8 more)
 
 ### Community 184 - "TransactionModel"
-Cohesion: 0.05
-Nodes (58): IGameTransactionHandler, Task, IStartTransactionHandler, Currency, GameType, Guid, Task, IWalletWrapper (+50 more)
+Cohesion: 0.04
+Nodes (67): Task, IGameTransactionHandler, Task, IStartTransactionHandler, Currency, GameType, Guid, Task (+59 more)
 
-### Community 185 - "DomainModel"
-Cohesion: 0.10
-Nodes (20): Defender.GeneralTestingService.Application.Configuration.Extension, Defender.GeneralTestingService.Application.Configuration.Options, Guid, Task, IDomainModelRepository, IConfiguration, IServiceCollection, ServiceOptionsExtensions (+12 more)
+### Community 185 - "Defender.GeneralTestingService/src/Infrastructure/ConfigureServices.cs"
+Cohesion: 0.08
+Nodes (24): Defender.GeneralTestingService.Application.Configuration.Extension, Defender.GeneralTestingService.Application.Configuration.Options, Defender.GeneralTestingService.Domain.Entities, Defender.GeneralTestingService.Application.Common.Interfaces.Repositories, Defender.GeneralTestingService.Infrastructure.Clients.Portal, Defender.GeneralTestingService.Infrastructure.Repositories.DomainModels, Guid, Task (+16 more)
 
 ### Community 186 - "MenuIntelligenceClientHelper"
 Cohesion: 0.16
@@ -3514,16 +3623,16 @@ Nodes (9): Defender.PersonalFoodAdvisor.Infrastructure.Clients, DishName, IEnume
 Cohesion: 0.09
 Nodes (22): CorsOptions, HealthCheckService, ICorsService, IWebHostEnvironment, RouteEndpoint, Fact, Guid, HealthCheckServiceOptions (+14 more)
 
-### Community 188 - "Defender.Core.sln"
-Cohesion: 0.07
-Nodes (19): FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Microsoft.NET.Sdk, Microsoft.NET.Sdk, MongoDB.Driver, Microsoft.NET.Sdk, coverlet.collector (+11 more)
+### Community 188 - "Defender.TravelCalendarService.Tests.csproj"
+Cohesion: 0.10
+Nodes (20): FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Microsoft.NET.Sdk, Microsoft.NET.Sdk, MongoDB.Driver, Microsoft.NET.Sdk, coverlet.collector (+12 more)
 
 ### Community 189 - "compilerOptions"
 Cohesion: 0.07
 Nodes (27): DOM, DOM.Iterable, ES2022, node, ./src/*, vite/client, vitest/globals, compilerOptions (+19 more)
 
-### Community 190 - "src"
-Cohesion: 0.09
+### Community 190 - "service-template/src/WebApi/WebApi.csproj"
+Cohesion: 0.10
 Nodes (19): FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Serilog, System.IdentityModel.Tokens.Jwt, Microsoft.NET.Sdk, MediatR, Microsoft.NET.Sdk (+11 more)
 
 ### Community 191 - "net10.0"
@@ -3534,45 +3643,45 @@ Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.10
 Nodes (21): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.Common, Defender.JobSchedulerService.Domain (+13 more)
 
-### Community 193 - "Microsoft.Extensions.Logging.Abstractions"
+### Community 193 - "MediatR"
 Cohesion: 0.12
-Nodes (18): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+10 more)
+Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 194 - "TelegramAccountLink"
-Cohesion: 0.10
-Nodes (27): CancellationToken, Guid, Task, ITelegramAccountLinkRepository, DateTimeOffset, ITelegramInitDataValidator, DateTimeOffset, Guid (+19 more)
+Cohesion: 0.19
+Nodes (15): DateTimeOffset, Guid, TelegramAccountLink, TelegramInitData, CancellationToken, DateTimeOffset, Fact, Guid (+7 more)
 
 ### Community 195 - "ThemeProvider.tsx"
-Cohesion: 0.05
-Nodes (36): session, draws, fulfillJson(), mockLotteryApi(), session, tickets, App(), ErrorBoundary (+28 more)
+Cohesion: 0.10
+Nodes (23): session, draws, fulfillJson(), mockLotteryApi(), session, tickets, ThemeModeToggle(), DARK (+15 more)
 
-### Community 196 - ".LotteryHelpers_Methods_ReturnExpectedValues"
-Cohesion: 0.24
-Nodes (4): IEnumerable, LotteryHelpers, Fact, LotteryHelpersTests
+### Community 196 - "FakeGeoClock"
+Cohesion: 0.05
+Nodes (63): ILoggerProvider, Provider, Quota, GeoConfigurationException, CancellationToken, Task, IGeoRouteService, HttpClient (+55 more)
 
 ### Community 197 - "TravelEvent"
 Cohesion: 0.08
-Nodes (37): HotelDetails, PointOfInterest, DateTimeOffset, Guid, IEnumerable, List, TravelEvent, CreatedAtUtc (+29 more)
+Nodes (36): HotelDetails, PointOfInterest, DateTimeOffset, Guid, IEnumerable, List, TravelEvent, CreatedAtUtc (+28 more)
 
 ### Community 198 - "net10.0"
 Cohesion: 0.04
-Nodes (51): contentHash, requested, resolved, type, type, dependencies, net10.0, contentHash (+43 more)
+Nodes (52): contentHash, requested, resolved, type, type, dependencies, net10.0, contentHash (+44 more)
 
 ### Community 199 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.10
 Nodes (22): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+14 more)
 
 ### Community 200 - "TravelEventRepository"
-Cohesion: 0.21
+Cohesion: 0.20
 Nodes (11): CancellationToken, Guid, IReadOnlyList, Task, ITravelEventRepository, CancellationToken, Guid, IReadOnlyList (+3 more)
 
-### Community 201 - "MenuSessionServiceTests"
-Cohesion: 0.13
-Nodes (19): CancellationToken, Guid, IReadOnlyList, Task, IImageBlobRepository, CancellationToken, Guid, IEnumerable (+11 more)
+### Community 201 - "PortalReviewedRegularExpense"
+Cohesion: 0.20
+Nodes (10): Currency, Guid, PortalReviewedRegularExpense, Amount, Currency, MonthlyContribution, Name, OrderPriority (+2 more)
 
-### Community 202 - "OpenIddict.Validation"
-Cohesion: 0.08
-Nodes (28): Microsoft.AspNetCore.DataProtection, Microsoft.AspNetCore.DataProtection, OpenIddict.Server, OpenIddict.Validation, System.Security.Cryptography.Xml, OpenIddict.Server, OpenIddict.Validation, OpenIddict.Client.DataProtection (+20 more)
+### Community 202 - "OpenIddict.Client.AspNetCore"
+Cohesion: 0.12
+Nodes (16): Microsoft.AspNetCore.DataProtection, Microsoft.AspNetCore.DataProtection, OpenIddict.Client, System.Security.Cryptography.Xml, OpenIddict.Client, OpenIddict.Client.AspNetCore, OpenIddict.Client.DataProtection, contentHash (+8 more)
 
 ### Community 203 - "dependencies"
 Cohesion: 0.11
@@ -3588,35 +3697,35 @@ Nodes (36): Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Logging, 
 
 ### Community 206 - "net10.0"
 Cohesion: 0.06
-Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
+Nodes (33): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+25 more)
 
 ### Community 207 - "Microsoft.Extensions.Http.Diagnostics"
-Cohesion: 0.07
-Nodes (28): Microsoft.Extensions.Http, Microsoft.Extensions.Telemetry, Polly, Polly.Extensions.Http, Microsoft.Extensions.Http, Microsoft.Extensions.Telemetry, Polly, Polly.Extensions.Http (+20 more)
+Cohesion: 0.11
+Nodes (18): Microsoft.Extensions.Http, Microsoft.Extensions.Telemetry, Polly, Polly.Extensions.Http, Microsoft.Extensions.Http, Microsoft.Extensions.Telemetry, Polly, Polly.Extensions.Http (+10 more)
 
 ### Community 208 - "MediatR"
 Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+Nodes (16): MediatR.Contracts, Microsoft.Extensions.DependencyInjection.Abstractions, MediatR.Contracts, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 209 - "Serilog"
-Cohesion: 0.06
-Nodes (36): Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Logging, Serilog, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Logging, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact (+28 more)
+Cohesion: 0.07
+Nodes (29): Microsoft.Extensions.DependencyModel, Serilog, Microsoft.Extensions.DependencyModel, Serilog, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug (+21 more)
 
 ### Community 210 - ".CreateShare"
 Cohesion: 0.14
-Nodes (19): From, To, HealthChartShareRangeMode, Absolute, All, Rolling, ActionResult, Auth (+11 more)
+Nodes (18): DateTimeOffset, Guid, IReadOnlyList, Task, IHealthChartShareRepository, IHealthEventRepository, ActionResult, Auth (+10 more)
 
 ### Community 211 - "AccessorsAndBehaviorsTests"
 Cohesion: 0.06
-Nodes (41): Claim, Defender.Common.Behaviors, HttpContextAccessor, IPipelineBehavior, IValidator, AuthenticationHeaderValue, IConfiguration, Task (+33 more)
+Nodes (35): Claim, Defender.Common.Behaviors, HttpContextAccessor, IPipelineBehavior, Guid, IHttpContextAccessor, List, CurrentAccountAccessor (+27 more)
 
 ### Community 212 - "TravelCalendar"
-Cohesion: 0.06
-Nodes (38): PackingItem, CancellationToken, Guid, Task, ITravelCalendarRepository, Guid, PackingItem, Id (+30 more)
+Cohesion: 0.05
+Nodes (42): PackingItem, CancellationToken, Guid, Task, ITravelCalendarRepository, DateTimeOffset, Guid, TravelCalendarDefaultsFactory (+34 more)
 
-### Community 213 - "ThrowingProducer"
-Cohesion: 0.15
-Nodes (7): IConsumerGroupMetadata, IProducer, IEnumerable, TimeSpan, ThrowingProducer, Handle, Name
+### Community 213 - "AccountDto"
+Cohesion: 0.06
+Nodes (39): AccountDto, IsBlocked, IsEmailVerified, IsPhoneVerified, Guid, Task, IAdminAccountManagementService, FullUserInfoForAdminDto (+31 more)
 
 ### Community 214 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.09
@@ -3638,9 +3747,9 @@ Nodes (38): contentHash, dependencies, requested, resolved, type, MediatR.Contra
 Cohesion: 0.07
 Nodes (31): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions (+23 more)
 
-### Community 219 - "dependencies"
+### Community 219 - "Microsoft.Extensions.Configuration.Binder"
 Cohesion: 0.12
-Nodes (17): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+9 more)
+Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
 ### Community 220 - "Serilog"
 Cohesion: 0.07
@@ -3650,25 +3759,25 @@ Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Com
 Cohesion: 0.28
 Nodes (6): BsonDocument, IMongoClient, IMongoCollection, Task, BaseMigrator, IMigrator
 
-### Community 222 - "UserController"
-Cohesion: 0.11
-Nodes (20): Defender.UserManagementService.Tests.DTOs, Guid, PublicUserInfoDto, Id, Nickname, Fact, PublicUserInfoDtoTests, Fact (+12 more)
+### Community 222 - "UserDto"
+Cohesion: 0.07
+Nodes (37): DateTime, Guid, UserDto, CreatedDate, Email, Id, Nickname, PhoneNumber (+29 more)
 
 ### Community 223 - "Defender.UserManagementService.Domain.Entities"
-Cohesion: 0.05
-Nodes (32): Defender.UserManagementService.Infrastructure, Defender.UserManagementService.Application.Modules.Users.Queries, Defender.UserManagementService.Tests.Configuration, Defender.UserManagementService.Tests.Services, Defender.UserManagementService.Application.Configuration.Options, Defender.UserManagementService.Infrastructure.Clients.Identity, Defender.HealthCareService.Infrastructure.Clients.Service, Defender.UserManagementService.Domain.Entities (+24 more)
+Cohesion: 0.04
+Nodes (44): Defender.UserManagementService.Infrastructure, Defender.UserManagementService.Application.Modules.Users.Queries, Defender.UserManagementService.Tests.Configuration, Defender.UserManagementService.Tests.Services, Defender.UserManagementService.Application.Common.Interfaces.Repositories, Defender.UserManagementService.Application.Configuration.Options, Defender.UserManagementService.Infrastructure.Clients.Identity, Defender.HealthCareService.Infrastructure.Clients.Service (+36 more)
 
 ### Community 224 - "DefaultKafkaConsumer"
-Cohesion: 0.11
-Nodes (16): Action, CancellationToken, ConsumerConfig, Error, Func, IConsumer, IDeserializer, Ignore (+8 more)
+Cohesion: 0.18
+Nodes (12): Action, CancellationToken, ConsumerConfig, Error, Func, IConsumer, IDeserializer, Ignore (+4 more)
 
 ### Community 225 - "HealthChartShareDto"
-Cohesion: 0.25
-Nodes (14): NotFoundResult, BadRequestObjectResult, CreatedResult, DateTimeOffset, Fact, Guid, InlineData, Mock (+6 more)
+Cohesion: 0.32
+Nodes (11): CreatedResult, DateTimeOffset, Fact, Guid, Mock, NotFoundResult, OkObjectResult, Task (+3 more)
 
 ### Community 226 - "RegularExpense"
-Cohesion: 0.03
-Nodes (83): Guid, Task, IRegularExpenseRepository, IPositionService, Task, IRatesModelService, Guid, Task (+75 more)
+Cohesion: 0.04
+Nodes (59): Guid, Task, IRegularExpenseRepository, Guid, Task, IRegularExpenseService, Currency, Guid (+51 more)
 
 ### Community 227 - "xunit.extensibility.core"
 Cohesion: 0.29
@@ -3682,9 +3791,9 @@ Nodes (12): dependencies, net10.0, contentHash, resolved, type, MediatR.Contract
 Cohesion: 0.09
 Nodes (22): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+14 more)
 
-### Community 230 - "HealthChartShare"
-Cohesion: 0.10
-Nodes (21): DateTimeOffset, Guid, IReadOnlyList, Task, IHealthChartShareRepository, IHealthEventRepository, DateTimeOffset, Guid (+13 more)
+### Community 230 - "Task"
+Cohesion: 0.23
+Nodes (6): DateTimeOffset, Guid, IReadOnlyList, Task, HealthChartShareRepository, HealthEventRepository
 
 ### Community 231 - "AutoMapper"
 Cohesion: 0.12
@@ -3704,23 +3813,23 @@ Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Co
 
 ### Community 235 - "net10.0"
 Cohesion: 0.05
-Nodes (38): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+30 more)
+Nodes (39): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+31 more)
 
-### Community 236 - ".ConsumeAsync_WhenCodeIsUsedOnce_LinksValidatedTelegramUserToCurrentAccount"
-Cohesion: 0.17
-Nodes (15): ExpiresAt, NotSupportedException, CancellationToken, DateTimeOffset, Fact, Guid, Task, FakeHandoffRepository (+7 more)
+### Community 236 - "NotSupportedException"
+Cohesion: 0.09
+Nodes (21): Defender.CarService.Tests.Domain, ExpiresAt, NotSupportedException, DateTimeOffset, TestTimeProvider, SeekOrigin, SeekOrigin, CancellationToken (+13 more)
 
 ### Community 237 - "UserInfo"
 Cohesion: 0.14
 Nodes (16): Guid, IList, Task, IUserInfoRepository, DateTime, Guid, UserInfo, CreatedDate (+8 more)
 
-### Community 238 - "Wallet"
-Cohesion: 0.06
-Nodes (44): CustomException, Currency, Guid, HashSet, IClientSessionHandle, Task, IWalletManagementService, CancellationToken (+36 more)
+### Community 238 - "GetWalletInfoByNumberQuery"
+Cohesion: 0.07
+Nodes (42): Currency, Guid, List, PublicWalletInfoDto, Currencies, OwnerId, WalletNumber, Guid (+34 more)
 
 ### Community 239 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
+Cohesion: 0.25
+Nodes (8): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions
 
 ### Community 240 - "HealthEventsController"
 Cohesion: 0.17
@@ -3728,23 +3837,23 @@ Nodes (16): ActionResult, Auth, BadRequestObjectResult, DateTimeOffset, Guid, Ht
 
 ### Community 241 - "PortalPreferencesDto"
 Cohesion: 0.11
-Nodes (17): Defender.Portal.Application.Modules.FoodAdvisor.Queries, Defender.Portal.Application.DTOs.FoodAdvisor, Guid, List, PortalPreferencesDto, Dislikes, Likes, UserId (+9 more)
+Nodes (16): Defender.Portal.Application.DTOs.FoodAdvisor, Guid, List, PortalPreferencesDto, Dislikes, Likes, UserId, CancellationToken (+8 more)
 
-### Community 242 - "ActivateLotteryCommand"
-Cohesion: 0.08
-Nodes (26): Defender.RiskGamesService.Application.Modules.Lottery.Commands, CancellationToken, Guid, Task, ActivateLotteryCommand, Id, ActivateLotteryCommandHandler, ActivateLotteryCommandValidator (+18 more)
+### Community 242 - "StopKind"
+Cohesion: 0.12
+Nodes (13): StopKind, Airport, City, Home, Hotel, Other, Place, Port (+5 more)
 
-### Community 243 - ".Exchange_WhenMcpSubjectIsPresent_IssuesBffTokenWithUserRole"
-Cohesion: 0.09
-Nodes (19): ClaimsPrincipal, Controller, Fact, OAuthAuthorizationControllerTests, Fact, OkObjectResult, OAuthTokenExchangeControllerTests, HttpGet (+11 more)
+### Community 243 - "JwtSecurityTokenHandler"
+Cohesion: 0.06
+Nodes (32): ClaimsPrincipal, Controller, JwtSecurityTokenHandler, SecurityTokenInvalidAudienceException, Task, Fact, IConfiguration, IOptionsMonitor (+24 more)
 
 ### Community 244 - "dependencies"
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 245 - "net10.0"
-Cohesion: 0.08
-Nodes (23): contentHash, requested, resolved, type, dependencies, net10.0, contentHash, requested (+15 more)
+### Community 245 - "Dapper"
+Cohesion: 0.11
+Nodes (18): contentHash, requested, resolved, type, dependencies, net10.0, Dapper, Npgsql (+10 more)
 
 ### Community 246 - "dependencies"
 Cohesion: 0.29
@@ -3775,16 +3884,16 @@ Cohesion: 0.26
 Nodes (12): CancellationToken, Guid, HttpClient, HttpResponseMessage, IOptions, IReadOnlyList, JsonSerializerOptions, List (+4 more)
 
 ### Community 253 - "MenuParsingRequestedEvent"
-Cohesion: 0.09
-Nodes (36): CancellationToken, Task, IMenuParsingProcessor, Guid, IReadOnlyList, MenuParsingRequestedEvent, CancellationToken, ILogger (+28 more)
-
-### Community 254 - "MongoMappings"
-Cohesion: 0.06
-Nodes (32): BsonClassMapSerializer, EnumSerializer, IEnumerableDeserializingAsCollectionSerializer, NullableSerializer, SerializerBase, DateTimeSerializer, CustomSerializators, BsonDeserializationArgs (+24 more)
-
-### Community 255 - "dependencies"
 Cohesion: 0.08
-Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
+Nodes (38): CancellationToken, Guid, IReadOnlyList, Task, IImageBlobRepository, CancellationToken, Task, IMenuParsingProcessor (+30 more)
+
+### Community 254 - "ServiceHistoryRecord"
+Cohesion: 0.03
+Nodes (75): BsonClassMapSerializer, Cost, EnumSerializer, IEnumerableDeserializingAsCollectionSerializer, NullableSerializer, EffectiveBaseline, Currency, DateTimeOffset (+67 more)
+
+### Community 255 - "Microsoft.Extensions.Options"
+Cohesion: 0.15
+Nodes (13): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+5 more)
 
 ### Community 256 - "BudgetTrackerController"
 Cohesion: 0.22
@@ -3796,7 +3905,7 @@ Nodes (26): contentHash, dependencies, requested, resolved, type, Microsoft.Iden
 
 ### Community 258 - "net10.0"
 Cohesion: 0.04
-Nodes (48): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+40 more)
+Nodes (51): contentHash, requested, resolved, type, type, dependencies, net10.0, contentHash (+43 more)
 
 ### Community 259 - "AutoMapper"
 Cohesion: 0.08
@@ -3815,28 +3924,28 @@ Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
 ### Community 263 - "AGENTS Guide: Defender.Portal"
-Cohesion: 0.08
-Nodes (35): Backend-For-Frontend (BFF) Pattern, JWT Role-Based Access Control (Guest/User/Admin/SuperAdmin), Material UI as Default Portal Component Library, MCP Portal Scopes (mcp:portal:read, mcp:calendar:write, mcp:calendar:delete), Remote Streamable HTTP MCP Server, Defender.Mongo.MessageBroker (Custom MongoDB Message Broker), OAuth 2.1 Authorization Code + PKCE with Dynamic Client Registration, Telegram Mini App (Portal) (+27 more)
+Cohesion: 0.11
+Nodes (23): Backend-For-Frontend (BFF) Pattern, MCP Portal Scopes (mcp:portal:read, mcp:calendar:write, mcp:calendar:delete), Remote Streamable HTTP MCP Server, OAuth 2.1 Authorization Code + PKCE with Dynamic Client Registration, Rationale: MCP calls only the Portal BFF, never internal services, Rationale: exchange Portal tokens for a 60-second BFF token, Rationale: validate public Host header before serving any route, Rationale: development-only JWT key for Local/Debug profiles (+15 more)
 
 ### Community 264 - "PortalMainDiagramSetup"
-Cohesion: 0.10
-Nodes (22): Defender.Portal.Application.Modules.BudgetTracking.MainDiagramSetup.Queries, Defender.Portal.Application.Modules.BudgetTracking.MainDiagramSetup.Commands, Guid, PortalMainDiagramSetup, EndDate, Id, LastMonths, MainCurrency (+14 more)
+Cohesion: 0.08
+Nodes (30): Defender.Portal.Application.Modules.BudgetTracking.MainDiagramSetup.Queries, Defender.Portal.Application.Modules.BudgetTracking.MainDiagramSetup.Commands, Guid, PortalMainDiagramSetup, EndDate, Id, LastMonths, MainCurrency (+22 more)
 
 ### Community 265 - ".RegisterApiClients"
-Cohesion: 0.08
-Nodes (20): IConfiguration, IServiceCollection, ServiceOptionsExtensions, BudgetTrackerOptions, Url, HealthCareOptions, Url, IdentityOptions (+12 more)
-
-### Community 266 - "Notification"
 Cohesion: 0.06
-Nodes (44): Guid, Task, INotificationRepository, Guid, Task, IMonitoringService, CancellationToken, Guid (+36 more)
+Nodes (28): CancellationToken, HttpMethod, Task, ITravelItineraryWrapper, IConfiguration, IServiceCollection, ServiceOptionsExtensions, BudgetTrackerOptions (+20 more)
 
-### Community 267 - "BasePosition"
-Cohesion: 0.09
-Nodes (28): ReviewedPosition, PositionToPublish, Guid, List, PublishBudgetReviewRequest, Date, Id, ReviewedPositions (+20 more)
+### Community 266 - "TravelItineraryDto"
+Cohesion: 0.14
+Nodes (27): DateTimeOffset, Guid, IReadOnlyList, CurrencyTotalDto, GeoPointDto, ItineraryLegDto, ItineraryPlaceDto, ItineraryStopDto (+19 more)
 
-### Community 268 - "TransactionStatusUpdatedEvent"
-Cohesion: 0.11
-Nodes (25): TransactionPurpose, TransactionStatus, TransactionType, TransactionStatusUpdatedEvent, TransactionId, TransactionPurpose, TransactionStatus, TransactionType (+17 more)
+### Community 267 - "Notification"
+Cohesion: 0.06
+Nodes (36): UpdateDefinition, Guid, Task, Guid, Task, CancellationToken, Guid, Task (+28 more)
+
+### Community 268 - "UpdateModelRequest"
+Cohesion: 0.06
+Nodes (41): UpdateFieldType, AddToSet, Set, Expression, Func, Guid, List, UpdateModelRequest (+33 more)
 
 ### Community 269 - "FluentValidation.AspNetCore"
 Cohesion: 0.12
@@ -3855,44 +3964,44 @@ Cohesion: 0.06
 Nodes (30): contentHash, dependencies, requested, resolved, type, dependencies, librdkafka.redist, net10.0 (+22 more)
 
 ### Community 273 - "UserPreferences"
+Cohesion: 0.04
+Nodes (58): Defender.PersonalFoodAdvisor.Application.Modules.Preferences.Commands, Defender.PersonalFoodAdvisor.Application.Modules.Preferences.Queries, CancellationToken, Guid, Task, IUserPreferencesRepository, CancellationToken, Guid (+50 more)
+
+### Community 274 - "net10.0"
+Cohesion: 0.03
+Nodes (61): dependencies, net10.0, contentHash, resolved, type, contentHash, resolved, type (+53 more)
+
+### Community 275 - "TravelCalendarDto"
+Cohesion: 0.12
+Nodes (27): CancellationToken, HttpMethod, Task, ITravelCalendarWrapper, DateTimeOffset, Guid, IReadOnlyList, CalendarHolidayDto (+19 more)
+
+### Community 276 - "HealthCare/index.tsx"
 Cohesion: 0.05
-Nodes (54): Defender.PersonalFoodAdvisor.Application.Modules.Preferences.Commands, Defender.PersonalFoodAdvisor.Application.Modules.Preferences.Queries, CancellationToken, Guid, Task, IUserPreferencesRepository, CancellationToken, Guid (+46 more)
-
-### Community 274 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
-
-### Community 275 - ".SendAsync"
-Cohesion: 0.18
-Nodes (12): CancellationToken, HttpMethod, Task, ITravelCalendarWrapper, CancellationToken, HttpMethod, Task, ITravelCalendarClient (+4 more)
-
-### Community 276 - "dateRange.ts"
-Cohesion: 0.18
-Nodes (16): copyDate(), DateRangeBounds, filterEventsByDateRange(), HealthDateRangeSelection, intersectDateRangeBounds(), isValidDate(), rangeDays, resolveHealthDateRange() (+8 more)
+Nodes (87): AnalysisStatus, healthCareApi, HealthChartShare, HealthChartShareRangeMode, HealthChartShareRequest, HealthChartShareStatusRequest, HealthEvent, HealthEventType (+79 more)
 
 ### Community 277 - "net10.0"
-Cohesion: 0.20
-Nodes (9): type, dependencies, net10.0, contentHash, resolved, type, defender.kafka, librdkafka.redist (+1 more)
+Cohesion: 0.06
+Nodes (32): contentHash, dependencies, requested, resolved, type, dependencies, type, dependencies (+24 more)
 
 ### Community 278 - "MediatR"
 Cohesion: 0.10
 Nodes (21): contentHash, dependencies, resolved, type, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens (+13 more)
 
 ### Community 279 - "Helm Base Values (service-template)"
-Cohesion: 0.14
-Nodes (15): Kubernetes Service Template (Helm), Prometheus ServiceMonitor Template (Helm), Helm Base Values (service-template), Helm Values Override: budget-tracker, Helm Values Override: health-care, Helm Values Override: identity, Helm Values Override: job-scheduler, Helm Values Override: notification (+7 more)
+Cohesion: 0.13
+Nodes (16): Kubernetes Service Template (Helm), Prometheus ServiceMonitor Template (Helm), Helm Base Values (service-template), Helm Values Override: budget-tracker, Helm Values Override: health-care, Helm Values Override: identity, Helm Values Override: job-scheduler, Helm Values Override: notification (+8 more)
 
 ### Community 280 - ".UploadAsync"
-Cohesion: 0.08
-Nodes (23): ImageHashHelper, CancellationToken, ContentType, Guid, IReadOnlyList, Stream, Task, IImageUploadService (+15 more)
+Cohesion: 0.05
+Nodes (36): Defender.PersonalFoodAdvisor.Application.Modules.MenuSessions.Commands, ImageHashHelper, CancellationToken, ContentType, Guid, IReadOnlyList, Stream, Task (+28 more)
 
 ### Community 281 - "ServiceException"
-Cohesion: 0.07
-Nodes (47): DeleteResult, ICarTransactionContext, CancellationToken, Guid, IReadOnlyList, Task, IInsurancePolicyRepository, CancellationToken (+39 more)
+Cohesion: 0.05
+Nodes (74): DeleteResult, ICarTransactionContext, CancellationToken, Guid, IReadOnlyList, Task, IInsurancePolicyRepository, CancellationToken (+66 more)
 
-### Community 282 - "ClientAndDtoCoverageSmokeTests"
-Cohesion: 0.18
-Nodes (10): HttpMessageHandler, ParameterInfo, CancellationToken, Fact, HttpRequestMessage, HttpResponseMessage, Task, Type (+2 more)
+### Community 282 - "HttpMessageHandler"
+Cohesion: 0.10
+Nodes (20): CapturingHandler, HttpMessageHandler, ParameterInfo, CancellationToken, Fact, HttpRequestMessage, HttpResponseMessage, Task (+12 more)
 
 ### Community 283 - "Defender.SecretManagementService/src/WebApi/WebApi.csproj"
 Cohesion: 0.09
@@ -3903,16 +4012,16 @@ Cohesion: 0.07
 Nodes (34): Application, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Serilog, System.IdentityModel.Tokens.Jwt, Microsoft.NET.Sdk, Domain (+26 more)
 
 ### Community 285 - "MongoDbOptions"
-Cohesion: 0.09
-Nodes (18): MongoDbOptions, AppName, ConnectionString, Environment, SharedMongoDbOptions, ArgumentNullException, DateTime, Fact (+10 more)
+Cohesion: 0.07
+Nodes (25): MongoDbOptions, AppName, ConnectionString, Environment, SharedMongoDbOptions, Role, Admin, Guest (+17 more)
 
 ### Community 286 - "prometheus-net.AspNetCore"
 Cohesion: 0.25
 Nodes (8): prometheus-net, prometheus-net, prometheus-net.AspNetCore, contentHash, dependencies, requested, resolved, type
 
 ### Community 287 - "KafkaRequestResponseService"
-Cohesion: 0.08
-Nodes (24): KafkaHealthCheck, ProducerConfig, CancellationToken, Task, TimeSpan, IKafkaRequestResponseService, CancellationToken, ConsumerConfig (+16 more)
+Cohesion: 0.06
+Nodes (31): KafkaHealthCheck, ProducerConfig, CancellationToken, Task, TimeSpan, IKafkaRequestResponseService, CancellationToken, ConsumerConfig (+23 more)
 
 ### Community 288 - "dependencies"
 Cohesion: 0.12
@@ -3927,16 +4036,16 @@ Cohesion: 0.06
 Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
 
 ### Community 291 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
+Cohesion: 0.07
+Nodes (28): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, contentHash, dependencies (+20 more)
 
-### Community 292 - "GetUsersQuery"
-Cohesion: 0.19
-Nodes (10): CancellationToken, Task, GetUsersQuery, GetUsersQueryHandler, GetUsersQueryValidator, Fact, Task, GetUsersQueryHandlerTests (+2 more)
+### Community 292 - "PagedResult"
+Cohesion: 0.03
+Nodes (89): Defender.Portal.Application.Modules.BudgetTracking.Groups.Queries, Defender.JobSchedulerService.Application.Modules.Jobs.Queries, Defender.Portal.Application.Modules.BudgetTracking.Positions.Queries, IRequestHandler, Func, IList, PagedResult, CurrentPage (+81 more)
 
-### Community 293 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 293 - "net10.0"
+Cohesion: 0.03
+Nodes (60): dependencies, net10.0, contentHash, resolved, type, contentHash, resolved, type (+52 more)
 
 ### Community 294 - "net10.0"
 Cohesion: 0.07
@@ -3944,11 +4053,15 @@ Nodes (27): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 
 ### Community 295 - "ServiceHistoryRecordDto"
 Cohesion: 0.03
-Nodes (86): IReadOnlyList, PageDto, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount, Guid (+78 more)
+Nodes (77): IReadOnlyList, PageDto, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount, Guid (+69 more)
 
-### Community 297 - "GoogleUser"
-Cohesion: 0.13
-Nodes (15): Task, Task, IGoogleTokenParsingService, GoogleUser, Email, FamilyName, GivenName, Id (+7 more)
+### Community 296 - "HealthChartShare"
+Cohesion: 0.10
+Nodes (22): DateTimeOffset, Guid, HealthChartShare, CreatedAtUtc, From, Id, IsEnabled, RangeMode (+14 more)
+
+### Community 297 - "dependencies"
+Cohesion: 0.04
+Nodes (61): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.FileProviders.Abstractions (+53 more)
 
 ### Community 298 - "dependencies"
 Cohesion: 0.11
@@ -3995,20 +4108,20 @@ Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 309 - "HuggingFaceClient"
-Cohesion: 0.16
+Cohesion: 0.17
 Nodes (13): CancellationToken, DishName, HttpClient, IEnumerable, ILogger, IOptions, IReadOnlyCollection, IReadOnlyList (+5 more)
 
 ### Community 310 - "Serilog"
 Cohesion: 0.07
 Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, contentHash (+19 more)
 
-### Community 311 - "Defender.RiskGamesService/src/WebApi/WebApi.csproj"
-Cohesion: 0.08
-Nodes (25): FluentValidation.DependencyInjectionExtensions, Serilog, Microsoft.NET.Sdk, Microsoft.NET.Sdk, MongoDB.Driver, Microsoft.NET.Sdk, MongoDB.Driver, System.IdentityModel.Tokens.Jwt (+17 more)
+### Community 311 - "Defender.Core.sln"
+Cohesion: 0.06
+Nodes (35): Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Microsoft.NET.Sdk, coverlet.collector, Microsoft.NET.Test.Sdk, Moq, xunit (+27 more)
 
 ### Community 312 - "Serilog"
 Cohesion: 0.07
-Nodes (29): Microsoft.Extensions.Logging, Serilog, Microsoft.Extensions.Logging, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug (+21 more)
+Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, contentHash (+19 more)
 
 ### Community 313 - "AutoMapper"
 Cohesion: 0.11
@@ -4030,25 +4143,25 @@ Nodes (18): contentHash, dependencies, requested, resolved, type, MediatR.Contra
 Cohesion: 0.07
 Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, contentHash (+19 more)
 
-### Community 318 - "Role"
-Cohesion: 0.08
-Nodes (22): BaseMongoRepository, IBaseModel, Guid, IOptions, Task, ROAccountInfoRepository, Guid, List (+14 more)
+### Community 318 - "BaseAccountInfo"
+Cohesion: 0.09
+Nodes (26): IBaseModel, Guid, IOptions, Task, ROAccountInfoRepository, Guid, List, BaseAccountInfo (+18 more)
 
 ### Community 319 - "CarController"
-Cohesion: 0.04
-Nodes (71): CreatedAtRouteResult, HttpDeleteAttribute, Profile, CancellationToken, Fact, HttpMethodAttribute, IRequest, NoContentResult (+63 more)
+Cohesion: 0.06
+Nodes (60): CreatedAtRouteResult, Profile, MappingProfile, Fact, CancellationToken, Fact, HttpDeleteAttribute, HttpMethodAttribute (+52 more)
 
-### Community 320 - "IIdentityWrapper"
-Cohesion: 0.18
-Nodes (10): Guid, Task, IIdentityWrapper, Guid, Task, IdentityWrapper, IConfiguration, IOptions (+2 more)
+### Community 320 - "DistributedCacheOptions"
+Cohesion: 0.06
+Nodes (40): IClassFixture, TimeSpan, DistributedCacheOptions, CacheTableName, ConnectionString, DefaultTtl, TtlForCacheEntriesSeconds, Fact (+32 more)
 
-### Community 321 - "WalletDto"
-Cohesion: 0.12
-Nodes (25): Currency, Guid, List, PublicWalletInfoDto, Currencies, OwnerId, WalletNumber, Guid (+17 more)
+### Community 321 - "JsonConverter"
+Cohesion: 0.07
+Nodes (33): JsonConverter, DateTimeOffset, GeneratedRegex, JsonSerializerOptions, Regex, Type, Utf8JsonReader, Utf8JsonWriter (+25 more)
 
 ### Community 322 - "MaintenanceItemDto"
 Cohesion: 0.04
-Nodes (57): Guid, MaintenanceItemDto, HasLinkedHistory, Id, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm (+49 more)
+Nodes (59): Guid, MaintenanceItemDto, HasLinkedHistory, Id, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm (+51 more)
 
 ### Community 323 - "net10.0"
 Cohesion: 0.06
@@ -4106,9 +4219,9 @@ Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.09
 Nodes (22): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts (+14 more)
 
-### Community 337 - "IPersonalFoodAdvisorWrapper"
-Cohesion: 0.32
-Nodes (6): CancellationToken, Guid, IReadOnlyList, Stream, Task, IPersonalFoodAdvisorWrapper
+### Community 337 - "TravelItineraryDto"
+Cohesion: 0.09
+Nodes (36): CancellationToken, Guid, Task, ITravelItineraryService, IServiceCollection, TravelItineraryDto, DeleteItineraryItemRequest, UpsertLegRequest (+28 more)
 
 ### Community 338 - "IPersonalFoodAdvisorClient"
 Cohesion: 0.32
@@ -4122,9 +4235,9 @@ Nodes (12): Polly.Core, Polly.Core, Polly.Extensions, Polly.RateLimiting, conten
 Cohesion: 0.26
 Nodes (14): ActionResult, Auth, CancellationToken, DateTimeOffset, Guid, HttpDelete, HttpGet, HttpPost (+6 more)
 
-### Community 341 - "MediatR"
-Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+### Community 341 - "AutoMapper"
+Cohesion: 0.11
+Nodes (18): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+10 more)
 
 ### Community 342 - "net10.0"
 Cohesion: 0.09
@@ -4135,20 +4248,20 @@ Cohesion: 0.14
 Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
 
 ### Community 344 - "net10.0"
-Cohesion: 0.08
-Nodes (25): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+17 more)
-
-### Community 345 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
-
-### Community 346 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.09
-Nodes (25): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging.Abstractions (+17 more)
-
-### Community 347 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.07
-Nodes (27): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, FluentValidation (+19 more)
+Nodes (29): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+21 more)
+
+### Community 345 - "ItineraryStop"
+Cohesion: 0.07
+Nodes (36): DateTimeOffset, Guid, ItineraryStop, Address, ArriveAt, DepartAt, HotelRef, Id (+28 more)
+
+### Community 346 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.05
+Nodes (50): dependencies, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options, Microsoft.Extensions.Options.ConfigurationExtensions (+42 more)
+
+### Community 347 - "dependencies"
+Cohesion: 0.05
+Nodes (57): Aspire.Hosting.AppHost, contentHash, dependencies, resolved, contentHash, dependencies, requested, resolved (+49 more)
 
 ### Community 348 - "AutoMapper"
 Cohesion: 0.09
@@ -4182,41 +4295,41 @@ Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.12
 Nodes (17): contentHash, dependencies, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts (+9 more)
 
-### Community 356 - "TelegramController"
-Cohesion: 0.09
-Nodes (33): AllowAnonymous, BadRequestResult, ConflictResult, OkResult, Unauthorized, CancellationToken, Guid, Task (+25 more)
+### Community 356 - ".CreateController"
+Cohesion: 0.21
+Nodes (14): BadRequestResult, ConflictResult, OkResult, TelegramSessionResult, CancellationToken, Fact, Guid, OkObjectResult (+6 more)
 
 ### Community 357 - "service-template Helm Chart (.NET API chart)"
 Cohesion: 0.19
 Nodes (19): auto-deploy-dev AppProject (referenced by dev apps, not defined among scanned argocd-projects.yaml projects), Defender App Secret ({{.Values.secretName}}, not present among scanned files), Defender.MonoRepo GitHub repository, risk-games ArgoCD Application (dev), travel-calendar ArgoCD Application (dev), user-management ArgoCD Application (dev), wallet ArgoCD Application (dev), AppProject observability (+11 more)
 
-### Community 358 - "BaseApiController"
-Cohesion: 0.33
-Nodes (4): IMapper, IMediator, Task, BaseApiController
+### Community 358 - "GeoPointDto"
+Cohesion: 0.12
+Nodes (21): GeoPointDto, CancellationToken, IReadOnlyList, Task, IGeoSearchService, CancellationToken, Fact, InlineData (+13 more)
 
-### Community 359 - ".RegisterApiClients"
-Cohesion: 0.26
-Nodes (6): Task, IEmailServiceWrapper, IConfiguration, IOptions, IServiceCollection, ConfigureServices
+### Community 359 - "buttonLayouts.ts"
+Cohesion: 0.08
+Nodes (26): compactIconButtonLayout, TOUCH_TARGET_SELECTORS, TOUCH_TARGET_SIZE_PX, touchTargetLayout(), Scrollbar(), ScrollbarProps, getEventDrawerPaperSx(), EditorDrawer() (+18 more)
 
 ### Community 360 - "PortalRegularExpense"
-Cohesion: 0.04
-Nodes (50): Currency, Guid, PortalRegularExpense, Currency, DefaultAmount, Id, Name, OrderPriority (+42 more)
+Cohesion: 0.05
+Nodes (45): Currency, Guid, PortalRegularExpense, Currency, DefaultAmount, Id, Name, OrderPriority (+37 more)
 
 ### Community 361 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
 Cohesion: 0.25
 Nodes (6): Defender.JobSchedulerService.Tests.Services, Fact, MethodInfo, Task, Type, JobSchedulerApplicationSurfaceCoverageTests
 
 ### Community 362 - "IKafkaEnvPrefixer"
-Cohesion: 0.08
-Nodes (22): CancellationToken, DeliveryResult, Error, ILogger, IProducer, Null, ProduceException, Task (+14 more)
+Cohesion: 0.10
+Nodes (19): CancellationToken, DeliveryResult, Error, ILogger, IProducer, Null, ProduceException, Task (+11 more)
 
 ### Community 363 - "Defender.Portal.Mcp/package.json"
 Cohesion: 0.07
-Nodes (27): express, jose, @modelcontextprotocol/sdk, dependencies, express, jose, @modelcontextprotocol/sdk, zod (+19 more)
+Nodes (28): express, jose, @modelcontextprotocol/sdk, dependencies, express, jose, @modelcontextprotocol/sdk, zod (+20 more)
 
-### Community 364 - "HealthCareClient"
-Cohesion: 0.23
-Nodes (12): CancellationToken, DateTimeOffset, Guid, HttpClient, HttpResponseMessage, IOptions, IReadOnlyList, JsonSerializerOptions (+4 more)
+### Community 364 - "PostgresTransferStore"
+Cohesion: 0.12
+Nodes (22): CancellationToken, DatabaseNow, DateTime, Func, HourStart, ITransferStore, NpgsqlConnection, NpgsqlDataSource (+14 more)
 
 ### Community 365 - "Defender.GeneralTestingService/src/WebApi/WebApi.csproj"
 Cohesion: 0.07
@@ -4230,21 +4343,21 @@ Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Ext
 Cohesion: 0.06
 Nodes (36): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Options, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Options (+28 more)
 
-### Community 368 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.09
-Nodes (23): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, contentHash, dependencies, requested, resolved, type (+15 more)
+### Community 368 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 369 - "MaintenanceItem"
 Cohesion: 0.06
 Nodes (37): Months, DateTimeOffset, EffectiveBaseline, Guid, IEnumerable, ManualBaseline, TimeProvider, MaintenanceItem (+29 more)
 
-### Community 370 - "PortalTransactionDto"
-Cohesion: 0.05
-Nodes (51): Defender.Portal.Application.Modules.Transaction.Commands, Currency, Task, IAdminTransactionManagementService, Currency, Guid, Task, ITransactionService (+43 more)
+### Community 370 - ".DeleteAsync_WhenReferenceCountFails_WrapsDatabaseFailure"
+Cohesion: 0.07
+Nodes (38): CountOptions, CancellationToken, IMongoDatabase, IReadOnlyList, Task, MongoIndexDefinition, MongoIndexInitializer, CancellationToken (+30 more)
 
 ### Community 371 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.06
-Nodes (38): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Options, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics (+30 more)
+Cohesion: 0.05
+Nodes (42): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Options, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions (+34 more)
 
 ### Community 372 - "PersonalFoodAdvisorWrapper"
 Cohesion: 0.32
@@ -4254,17 +4367,17 @@ Nodes (6): CancellationToken, Guid, IReadOnlyList, Stream, Task, PersonalFoodAdv
 Cohesion: 0.29
 Nodes (7): Microsoft.Extensions.Telemetry, Microsoft.Extensions.Telemetry, contentHash, dependencies, resolved, type, Microsoft.Extensions.Http.Diagnostics
 
-### Community 374 - "SearchAvailableTicketsQuery"
-Cohesion: 0.11
-Nodes (22): IEnumerable, List, Task, IUserTicketManagementService, CancellationToken, IEnumerable, Task, PurchaseLotteryTicketCommand (+14 more)
+### Community 374 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.05
+Nodes (49): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options, System.Diagnostics.EventLog, Microsoft.Extensions.DependencyInjection (+41 more)
 
 ### Community 375 - "LotteryDto"
-Cohesion: 0.11
-Nodes (24): DateTime, Guid, TicketsSetup, LotteryDto, CreatedDate, Id, IncomePercentage, IsActive (+16 more)
+Cohesion: 0.09
+Nodes (31): DateTime, Guid, TicketsSetup, LotteryDto, CreatedDate, Id, IncomePercentage, IsActive (+23 more)
 
-### Community 376 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.25
-Nodes (8): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions
+### Community 376 - "net10.0"
+Cohesion: 0.04
+Nodes (47): dependencies, type, dependencies, net10.0, Npgsql, Npgsql, contentHash, resolved (+39 more)
 
 ### Community 377 - "net10.0"
 Cohesion: 0.07
@@ -4290,21 +4403,21 @@ Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics
 Cohesion: 0.14
 Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type (+6 more)
 
-### Community 383 - "dependencies"
-Cohesion: 0.04
-Nodes (63): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics (+55 more)
+### Community 383 - "Microsoft.Extensions.Configuration.Abstractions"
+Cohesion: 0.07
+Nodes (31): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, contentHash, dependencies (+23 more)
 
-### Community 384 - "Notifications"
-Cohesion: 0.18
-Nodes (10): Defender.NotificationService.Application.Resources, ResourceManager, CultureInfo, Notifications, Culture, EmailVerification_Body, EmailVerification_Subject, ResourceManager (+2 more)
+### Community 384 - "TravelRequestJsonContractTests"
+Cohesion: 0.16
+Nodes (11): DateTimeOffset, IReadOnlyList, RoutePreviewRequest, DateTimeOffset, Fact, Guid, IEnumerable, JsonSerializerOptions (+3 more)
 
 ### Community 385 - "service-template/src/Application/Modules/Module/Commands/BlockUserCommand.cs"
 Cohesion: 0.04
 Nodes (54): Defender.ServiceTemplate.Domain.Entities, Defender.ServiceTemplate.Infrastructure.Clients.Service, Defender.ServiceTemplate.Application, Defender.ServiceTemplate.Application.Common.Interfaces.Wrapper, Defender.ServiceTemplate.Infrastructure, Defender.ServiceTemplate.Application.Configuration.Extension, Defender.ServiceTemplate.Application.Configuration.Options, Defender.ServiceTemplate.Application.Common.Interfaces.Repositories (+46 more)
 
 ### Community 386 - "Defender.DistributedCache.Configuration.Options"
-Cohesion: 0.19
-Nodes (7): Defender.DistributedCache.Tests, Defender.DistributedCache.Postgres.TTL, Defender.DistributedCache.Postgres, Defender.DistributedCache.Postgres.Extensions, Defender.DistributedCache.Configuration.Options, Fact, ArchitectureTests
+Cohesion: 0.06
+Nodes (29): Defender.DistributedCache.Tests, Defender.DistributedCache.Postgres.TTL, Defender.DistributedCache.Postgres, Defender.DistributedCache.Postgres.Extensions, Defender.DistributedCache.Configuration.Options, IDbConnection, IPostgresCacheCleanupService, PostgresHealthCheck (+21 more)
 
 ### Community 387 - "GetMenuSessionByIdQuery"
 Cohesion: 0.09
@@ -4312,19 +4425,19 @@ Nodes (26): Defender.PersonalFoodAdvisor.Application.Modules.MenuSessions.Querie
 
 ### Community 388 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.04
-Nodes (62): contentHash, dependencies, requested, resolved, type, contentHash, dependencies, resolved (+54 more)
+Nodes (61): contentHash, dependencies, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions (+53 more)
 
 ### Community 389 - "CapturingHandler"
 Cohesion: 0.12
-Nodes (31): HttpContent, CarServiceUpstreamException, Code, Detail, Status, CancellationToken, Fact, HttpMessageHandler (+23 more)
+Nodes (30): CarServiceUpstreamException, Code, Detail, Status, CancellationToken, Fact, HttpMessageHandler, HttpRequestMessage (+22 more)
 
 ### Community 390 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
 Cohesion: 0.25
 Nodes (6): Defender.NotificationService.Tests.Services, Fact, MethodInfo, Task, Type, NotificationApplicationSurfaceCoverageTests
 
-### Community 391 - "HealthCare/index.tsx"
-Cohesion: 0.16
-Nodes (14): AnalysisStatus, healthCareApi, HealthChartShareRangeMode, HealthChartShareRequest, HealthChartShareStatusRequest, HealthEventType, MedicationOptions, analysisStatusOptions (+6 more)
+### Community 391 - "RoutePreviewRequest"
+Cohesion: 0.11
+Nodes (17): DateTimeOffset, IReadOnlyList, RoutePreviewRequest, DateTimeOffset, Fact, Guid, IEnumerable, IReadOnlyList (+9 more)
 
 ### Community 392 - "net10.0"
 Cohesion: 0.04
@@ -4332,7 +4445,7 @@ Nodes (54): contentHash, requested, resolved, type, type, dependencies, net10.0,
 
 ### Community 393 - "Secret"
 Cohesion: 0.03
-Nodes (56): Defender.UserManagementService.Tests.Helpers, Defender.JobSchedulerService.Application.Helpers.LocalSecretHelper, Defender.Portal.Application.Helpers.LocalSecretHelper, Defender.NotificationService.Application.Helpers.LocalSecretHelper, Defender.HealthCareService.Application.Helpers.LocalSecretHelper, Defender.SecretManagementService.Application.Helpers.LocalSecretHelper, Defender.UserManagementService.Application.Helpers.LocalSecretHelper, Defender.ServiceTemplate.Application.Helpers.LocalSecretHelper (+48 more)
+Nodes (56): Defender.JobSchedulerService.Application.Helpers.LocalSecretHelper, Defender.Portal.Application.Helpers.LocalSecretHelper, Defender.HealthCareService.Application.Helpers.LocalSecretHelper, Defender.SecretManagementService.Application.Helpers.LocalSecretHelper, Defender.ServiceTemplate.Application.Helpers.LocalSecretHelper, IConfiguration, IServiceCollection, LocalSecret (+48 more)
 
 ### Community 394 - "Defender.HealthCareService/src/WebApi/WebApi.csproj"
 Cohesion: 0.08
@@ -4346,17 +4459,17 @@ Nodes (27): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 397 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
-Cohesion: 0.29
-Nodes (5): Fact, MethodInfo, Task, Type, IdentityApplicationSurfaceCoverageTests
+### Community 397 - "StopList.tsx"
+Cohesion: 0.13
+Nodes (19): ItineraryWarning, LegDirectionLegend(), MapToggleButton(), MapToggleButtonProps, MutedText(), PlannerHeader(), PlannerHeaderProps, reorderIds() (+11 more)
 
 ### Community 398 - "net10.0"
 Cohesion: 0.09
-Nodes (22): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+14 more)
+Nodes (22): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+14 more)
 
 ### Community 399 - "net10.0"
-Cohesion: 0.07
-Nodes (27): type, dependencies, net10.0, contentHash, resolved, type, contentHash, requested (+19 more)
+Cohesion: 0.09
+Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+13 more)
 
 ### Community 400 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -4370,65 +4483,65 @@ Nodes (34): contentHash, requested, resolved, type, type, dependencies, net10.0,
 Cohesion: 0.06
 Nodes (31): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+23 more)
 
-### Community 403 - "ResetPassword/Form/index.tsx"
-Cohesion: 0.11
-Nodes (14): updateUserInfo(), ElementOptions, ElementsUtils, EditSensitiveUserInfo(), mapDispatchToProps(), ResetPasswordForm(), ResetPassword(), DictionaryType (+6 more)
+### Community 403 - "APICallWrapper"
+Cohesion: 0.04
+Nodes (73): updateUserInfo(), APIEndpoints, myGarageApiUrls, APICallWrapper(), createRequestSignal(), getErrorDetail(), getRequestOptions(), parseFailure() (+65 more)
 
 ### Community 404 - "net10.0"
 Cohesion: 0.06
 Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
 
-### Community 405 - "HealthCare/chartData.ts"
-Cohesion: 0.14
-Nodes (18): buildHealthCareChartData(), ChartTimeRange, eventAxisMax, eventAxisMin, eventTimeLabel(), filterEventsByTimeRange(), getLatestWellbeingEvent(), getTimeRangeBounds() (+10 more)
+### Community 405 - "TransferEndpoints"
+Cohesion: 0.07
+Nodes (34): CancellationTokenSource, ContentDispositionHeaderValue, InvalidDataException, Memory, Span, IWebHostBuilder, CancellationToken, Task (+26 more)
 
 ### Community 406 - "net10.0"
-Cohesion: 0.07
-Nodes (26): type, dependencies, net10.0, contentHash, resolved, type, contentHash, requested (+18 more)
+Cohesion: 0.09
+Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+13 more)
 
-### Community 407 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.17
-Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 407 - "System.IdentityModel.Tokens.Jwt"
+Cohesion: 0.10
+Nodes (20): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+12 more)
 
-### Community 408 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.17
-Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 408 - "System.IdentityModel.Tokens.Jwt"
+Cohesion: 0.10
+Nodes (20): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+12 more)
 
 ### Community 409 - "net10.0"
 Cohesion: 0.06
-Nodes (33): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+25 more)
+Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
 
-### Community 410 - "dependencies"
-Cohesion: 0.08
-Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
+### Community 410 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.07
+Nodes (32): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives (+24 more)
 
 ### Community 411 - "dependencies"
+Cohesion: 0.08
+Nodes (24): Microsoft.AspNetCore.TestHost, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.AspNetCore.TestHost, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting (+16 more)
+
+### Community 412 - "Microsoft.IdentityModel.JsonWebTokens"
+Cohesion: 0.17
+Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+
+### Community 413 - "Task"
 Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, contentHash, dependencies, resolved, type (+6 more)
+Nodes (15): HostOptions&gt;, MultipartFormDataContent, DateTimeOffset, Fact, HttpClient, HttpRequestMessage, HttpResponseMessage, HttpStatusCode (+7 more)
 
-### Community 412 - "MediatR"
-Cohesion: 0.07
-Nodes (28): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies (+20 more)
-
-### Community 413 - "CheckIsEmailTakenQuery"
-Cohesion: 0.20
-Nodes (11): CancellationToken, Task, CheckIsEmailTakenQuery, Email, IsEmailTakenQueryHandler, IsEmailTakenQueryValidator, Fact, Task (+3 more)
-
-### Community 414 - "AutoMapper"
-Cohesion: 0.10
-Nodes (20): contentHash, dependencies, requested, resolved, type, dependencies, type, Dapper (+12 more)
+### Community 414 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Logging.Abstractions (+8 more)
 
 ### Community 415 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
 ### Community 416 - "Transaction"
-Cohesion: 0.05
-Nodes (62): CreateTransactionRequest, Task, ITransactionManagementService, CancellationToken, Task, CancelTransactionCommand, TransactionId, StartCancelationTransactionCommandHandler (+54 more)
+Cohesion: 0.04
+Nodes (74): Task, ITransactionRepository, CreateTransactionRequest, Task, ITransactionManagementService, CancellationToken, Task, CancelTransactionCommand (+66 more)
 
 ### Community 417 - "RegularExpenseDiagramSetup"
 Cohesion: 0.06
-Nodes (39): Defender.BudgetTracker.Application.Modules.RegularExpenseDiagramSetups.Queries, Guid, Task, IRegularExpenseDiagramSetupRepository, Task, IRegularExpenseDiagramSetupService, Guid, UpdateRegularExpenseDiagramSetupRequest (+31 more)
+Nodes (42): Defender.BudgetTracker.Application.Modules.RegularExpenseDiagramSetups.Queries, Guid, Task, IRegularExpenseDiagramSetupRepository, Task, IRegularExpenseDiagramSetupService, IConfiguration, IServiceCollection (+34 more)
 
 ### Community 418 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.07
@@ -4454,17 +4567,17 @@ Nodes (12): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Ext
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 424 - "VehicleSummaryDto"
-Cohesion: 0.08
-Nodes (27): Guid, InsuranceStatus, MaintenanceStatusCountsDto, DueSoon, NotStarted, Overdue, Upcoming, VehicleSummaryDto (+19 more)
+### Community 424 - "IBudgetTrackerWrapper"
+Cohesion: 0.09
+Nodes (22): Guid, List, Task, IBudgetTrackerWrapper, Currency, Guid, PortalRegularExpenseDiagramSetup, EndMonth (+14 more)
 
 ### Community 425 - "SubmitUserRatingCommand"
-Cohesion: 0.06
-Nodes (40): Defender.PersonalFoodAdvisor.Application.Modules.Ratings.Commands, Defender.PersonalFoodAdvisor.Application.Modules.Ratings.Queries, CancellationToken, Guid, IReadOnlyList, Task, IRatingService, Guid (+32 more)
+Cohesion: 0.09
+Nodes (26): Defender.PersonalFoodAdvisor.Application.Modules.Ratings.Commands, Guid, SubmitRatingRequest, CancellationToken, Guid, Task, Unit, SubmitUserRatingCommand (+18 more)
 
-### Community 426 - "Defender.HealthCareService/src/Application/Modules/Module/Commands/BlockUserCommand.cs"
-Cohesion: 0.08
-Nodes (23): Defender.HealthCareService.Application.Common.Interfaces.Services, Defender.HealthCareService.Application.Services, Defender.HealthCareService.Application, Defender.HealthCareService.Application.Modules.Module.Commands, Task, IService, IConfiguration, IServiceCollection (+15 more)
+### Community 426 - "IService"
+Cohesion: 0.16
+Nodes (10): Defender.HealthCareService.Application.Common.Interfaces.Services, Defender.HealthCareService.Application.Services, Defender.HealthCareService.Application, Task, IService, IConfiguration, IServiceCollection, ConfigureServices (+2 more)
 
 ### Community 427 - "Swashbuckle.AspNetCore"
 Cohesion: 0.10
@@ -4511,16 +4624,16 @@ Cohesion: 0.11
 Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
 
 ### Community 438 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+Cohesion: 0.25
+Nodes (8): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options
 
 ### Community 439 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+Cohesion: 0.25
+Nodes (8): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options
 
-### Community 440 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 440 - "Microsoft.Extensions.Configuration.Abstractions"
+Cohesion: 0.05
+Nodes (44): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration (+36 more)
 
 ### Community 441 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -4530,85 +4643,85 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.12
 Nodes (16): dependencies, dependencies, type, AutoMapper, Defender.Common, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver (+8 more)
 
-### Community 443 - "System.IdentityModel.Tokens.Jwt"
-Cohesion: 0.11
-Nodes (18): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 443 - "Microsoft.IdentityModel.JsonWebTokens"
+Cohesion: 0.17
+Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 444 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 444 - "Microsoft.Extensions.Configuration.Abstractions"
+Cohesion: 0.40
+Nodes (5): contentHash, dependencies, resolved, type, Microsoft.Extensions.Configuration.Abstractions
 
 ### Community 445 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
 ### Community 446 - "scripts"
-Cohesion: 0.22
-Nodes (9): scripts, build, lint, postinstall, prestart, start, test, test:e2e (+1 more)
+Cohesion: 0.17
+Nodes (12): scripts, build, lint, postinstall, prestart, review:ui, start, start:aspire (+4 more)
 
 ### Community 447 - "PortalAccountDto"
 Cohesion: 0.11
 Nodes (24): ICollection, PortalAccountDto, IsBlocked, IsEmailVerified, IsPhoneVerified, Roles, DateTime, Guid (+16 more)
 
-### Community 448 - "Currency"
-Cohesion: 0.04
-Nodes (63): LockedTextFieldProps, CurrencySymbolsMap, DrawCard(), DrawCardProps, ActiveDraws(), ActiveDrawsProps, HistoricalTickets(), HistoricalTicketsProps (+55 more)
+### Community 448 - "HistoricalTickets/Table/index.tsx"
+Cohesion: 0.06
+Nodes (44): CurrencySymbolsMap, DrawCard(), DrawCardProps, ActiveDraws(), ActiveDrawsProps, HistoricalTickets(), HistoricalTicketsProps, HistoricalTicketsTable() (+36 more)
 
 ### Community 449 - "VerificationController"
 Cohesion: 0.16
 Nodes (15): AccountVerificationDto, IsVerified, ActionResult, IMapper, IMediator, Task, BaseApiController, ActionResult (+7 more)
 
-### Community 450 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 450 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
-### Community 451 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 451 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
-### Community 452 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 452 - "BlockingWriteStream"
+Cohesion: 0.09
+Nodes (17): Defender.ExchangeService.Tests.Http, HttpContent, IResult, ReadOnlyMemory, HttpContext, Stream, TransportContext, ValueTask (+9 more)
 
 ### Community 453 - "Serilog"
 Cohesion: 0.07
 Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Compact, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, contentHash (+19 more)
 
 ### Community 454 - ".CreateEventAsync"
-Cohesion: 0.33
-Nodes (7): CreateTravelEventRequest, Fact, TravelCalendarTests, CancellationToken, Fact, Task, TravelCalendarServiceTests
+Cohesion: 0.20
+Nodes (13): CreateTravelEventRequest, HotelDetails, Address, BookingUrl, CostPln, IsBooked, Name, Fact (+5 more)
 
 ### Community 455 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
 ### Community 456 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+Cohesion: 0.08
+Nodes (24): Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type (+16 more)
 
-### Community 457 - "IUserManagementService"
-Cohesion: 0.14
-Nodes (14): Guid, Task, IUserManagementService, CancellationToken, Task, GetUserByLoginQuery, Login, GetUserByLoginQueryHandler (+6 more)
+### Community 457 - "GetUserByLoginQuery"
+Cohesion: 0.19
+Nodes (11): CancellationToken, Task, GetUserByLoginQuery, Login, GetUserByLoginQueryHandler, GetUserByLoginQueryValidator, Fact, Task (+3 more)
 
-### Community 458 - "CreateUserCommand"
+### Community 458 - "InMemoryDistributedCache"
+Cohesion: 0.13
+Nodes (22): CancellationToken, IReadOnlyList, List, Task, CachedGeoSearchService, GeoReverseCacheEntry, GeoSearchCacheEntry, CancellationToken (+14 more)
+
+### Community 459 - "IUserManagementService"
+Cohesion: 0.12
+Nodes (16): Guid, Task, IUserManagementService, CancellationToken, Task, CreateUserCommand, Email, Nickname (+8 more)
+
+### Community 460 - "AppHostConfigurationTests"
 Cohesion: 0.15
-Nodes (13): CancellationToken, Task, CreateUserCommand, Email, Nickname, PhoneNumber, CreateUserCommandHandler, CreateUserCommandValidator (+5 more)
+Nodes (6): IReadOnlyDictionary, AppHostConfigurationTests, Fact, InvalidOperationException, IReadOnlyDictionary, Dictionary
 
-### Community 459 - "GetUserByIdQuery"
-Cohesion: 0.17
-Nodes (12): CancellationToken, Guid, Task, GetUserByIdQuery, UserId, GetUserByIdQueryHandler, GetUserByIdQueryValidator, Fact (+4 more)
+### Community 461 - "Microsoft.Extensions.Options"
+Cohesion: 0.25
+Nodes (8): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options
 
-### Community 460 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
-
-### Community 461 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
-
-### Community 462 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 462 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.07
+Nodes (41): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Logging, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Configuration, Microsoft.Extensions.Options, System.Diagnostics.EventLog, Microsoft.Extensions.Configuration.Binder (+33 more)
 
 ### Community 463 - "dependencies"
 Cohesion: 0.08
@@ -4623,72 +4736,72 @@ Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
 ### Community 466 - "JobRunningBackgroundService"
-Cohesion: 0.09
-Nodes (26): ICollection, Task, IJobRunningService, IConfiguration, IServiceCollection, JobRunningOptions, LoopDelayMs, CancellationToken (+18 more)
+Cohesion: 0.11
+Nodes (19): Defender.JobSchedulerService.Tests.Services.Background, Defender.JobSchedulerService.Application.Configuration.Options, Defender.JobSchedulerService.Application.Services.Background, Defender.JobSchedulerService.Application.Configuration.Extension, IConfiguration, IServiceCollection, ServiceOptionsExtensions, JobRunningOptions (+11 more)
 
 ### Community 467 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
 Cohesion: 0.29
 Nodes (5): Fact, MethodInfo, Task, Type, BudgetTrackerDomainSurfaceCoverageTests
 
-### Community 468 - "PostgresCacheCleanupService"
-Cohesion: 0.20
-Nodes (9): IDbConnection, IPostgresCacheCleanupService, Task, PostgresCacheCleanupService, Exception, Fact, IOptions, Task (+1 more)
+### Community 468 - "legDirection.ts"
+Cohesion: 0.08
+Nodes (35): GeoPoint, ItineraryLeg, StopKind, PlannerMap(), StopListProps, boundsOf(), decodePolyline6(), distanceMeters() (+27 more)
 
-### Community 469 - "DeletePositionCommand"
-Cohesion: 0.36
-Nodes (7): CancellationToken, Guid, Task, DeletePositionCommand, Id, DeletePositionCommandHandler, DeletePositionCommandValidator
+### Community 469 - ".Actions_WhenCalled_ForwardPathsBodiesQueriesAndStatuses"
+Cohesion: 0.24
+Nodes (14): ComputeLegRouteRequest, DeleteItineraryItemRequest, CancellationToken, Guid, HttpDelete, HttpGet, HttpMethod, HttpPost (+6 more)
 
-### Community 470 - "PaginationRequest"
+### Community 470 - "ReviewedRegularExpense"
 Cohesion: 0.05
-Nodes (51): FakeTimeProvider, Guid, List, PublishRegularExpenseReviewRequest, Date, Expenses, Id, Month (+43 more)
+Nodes (47): FakeTimeProvider, Guid, List, PublishRegularExpenseReviewRequest, Date, Expenses, Id, Month (+39 more)
 
 ### Community 471 - ".RegisterServices"
 Cohesion: 0.04
-Nodes (56): BackgroundService, Google Gemini API (gemini-2.5-flash-lite), Gemini Model Fallback / Rate-Limit Loop, HuggingFace Inference API (BLIP-2 + flan-t5-base), OCR.space OCR API, Mongo-Backed Outbox Publish Pattern, Together AI Llama-Vision-Free, IDisposable (+48 more)
+Nodes (51): BackgroundService, Google Gemini API (gemini-2.5-flash-lite), Gemini Model Fallback / Rate-Limit Loop, HuggingFace Inference API (BLIP-2 + flan-t5-base), OCR.space OCR API, Mongo-Backed Outbox Publish Pattern, Together AI Llama-Vision-Free, IDisposable (+43 more)
 
 ### Community 472 - "dependencies"
-Cohesion: 0.10
-Nodes (20): OpenIddict, OpenIddict.Client.AspNetCore, OpenIddict.Client.DataProtection, OpenIddict.Server.AspNetCore, OpenIddict.Server.DataProtection, OpenIddict.Validation.AspNetCore, OpenIddict.Validation.DataProtection, OpenIddict (+12 more)
+Cohesion: 0.11
+Nodes (19): OpenIddict, OpenIddict.Client.AspNetCore, OpenIddict.Client.DataProtection, OpenIddict.Server.DataProtection, OpenIddict.Validation.AspNetCore, OpenIddict.Validation.DataProtection, OpenIddict, OpenIddict.Client.AspNetCore (+11 more)
 
-### Community 473 - "PortalRegularExpenseDiagramSetup"
-Cohesion: 0.08
-Nodes (26): Currency, Guid, PortalRegularExpenseDiagramSetup, EndMonth, Id, LastMonths, MainCurrency, UserId (+18 more)
+### Community 473 - "BudgetTrackerWrapper"
+Cohesion: 0.14
+Nodes (16): Currency, UpdateRegularExpenseDiagramSetupRequest, EndMonth, LastMonths, MainCurrency, Guid, IMapper, List (+8 more)
 
 ### Community 474 - "net10.0"
 Cohesion: 0.09
-Nodes (22): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+14 more)
+Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+13 more)
 
-### Community 475 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 475 - "TravelPlannerPage.tsx"
+Cohesion: 0.07
+Nodes (35): GeoSearchResult, GEO_SEARCH_DEBOUNCE_MS, GEO_SEARCH_MIN_LENGTH, GeoSearchBox(), GeoSearchBoxProps, MapAttribution(), geolocateControls, mapCamera (+27 more)
 
-### Community 476 - "TelegramInitDataValidator"
-Cohesion: 0.25
-Nodes (6): TelegramInitDataValidationException, DateTimeOffset, TelegramInitDataValidator, DateTimeOffset, Fact, TelegramInitDataValidatorTests
+### Community 476 - "TelegramOptions"
+Cohesion: 0.16
+Nodes (11): TelegramInitDataValidationException, DateTimeOffset, TelegramInitDataValidator, TimeSpan, TelegramOptions, BotToken, InitDataMaximumAge, WebhookSecret (+3 more)
 
 ### Community 477 - "net10.0"
 Cohesion: 0.09
-Nodes (22): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+14 more)
+Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+13 more)
 
 ### Community 478 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.12
 Nodes (17): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+9 more)
 
 ### Community 479 - "CreateServiceHistoryRequest"
-Cohesion: 0.07
-Nodes (27): Fact, InlineData, JsonException, Theory, CarJsonSerializationTests, JsonSerializerOptions, CarJsonOptions, Guid (+19 more)
+Cohesion: 0.06
+Nodes (35): Currency, BYN, EUR, GEL, PLN, RUB, Unknown, USD (+27 more)
 
 ### Community 480 - "LotteryDraw"
-Cohesion: 0.06
-Nodes (37): FindOneAndUpdateOptions, CancellationToken, Guid, List, Task, ILotteryDrawRepository, DateTime, Guid (+29 more)
+Cohesion: 0.04
+Nodes (58): FindOneAndUpdateOptions, CancellationToken, Guid, List, Task, ILotteryDrawRepository, CancellationToken, Guid (+50 more)
 
-### Community 481 - "CreateServiceHistoryRequest"
-Cohesion: 0.08
-Nodes (26): HistoryType, Maintenance, Other, Repair, Tire, Unknown, Guid, IReadOnlyList (+18 more)
+### Community 481 - "ServiceHistoryRecordDto"
+Cohesion: 0.06
+Nodes (37): HistoryType, Maintenance, Other, Repair, Tire, Unknown, ServiceHistoryRecordDto, CostAmountMinor (+29 more)
 
 ### Community 482 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+Cohesion: 0.06
+Nodes (37): Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.Logging.Console (+29 more)
 
 ### Community 483 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.06
@@ -4706,21 +4819,21 @@ Nodes (28): type, dependencies, net10.0, contentHash, requested, resolved, type,
 Cohesion: 0.03
 Nodes (58): GetCampaignOverview, AbTesting, Id, Name, ScheduledAt, SendAtBestTime, SplitRule, Status (+50 more)
 
-### Community 487 - "MongoDB (Data Store)"
-Cohesion: 0.10
-Nodes (28): MongoDB (Data Store), Rationale: development-only JWT key for Local/Debug profiles, Rationale: queue-based transaction processing with retry queue, AGENTS Guide: Defender.BudgetTracker, Defender.BudgetTracker README, BudgetTracker WebApi index.html, Defender.PersonalFoodAdvisor README, PersonalFoodAdvisor WebApi index.html (+20 more)
+### Community 487 - "Defender.Portal README (Defender Ecosystem Overview)"
+Cohesion: 0.11
+Nodes (25): JWT Role-Based Access Control (Guest/User/Admin/SuperAdmin), Defender.Mongo.MessageBroker (Custom MongoDB Message Broker), Telegram Mini App (Portal), Rationale: HTTP + OpenAPI for all service-to-service communication, Rationale: custom MongoDB-based message broker, Rationale: Telegram Mini App session is short-lived and read-only, Rationale: queue-based transaction processing with retry queue, Defender.Portal README (Defender Ecosystem Overview) (+17 more)
 
-### Community 488 - "BaseLotteryRequest"
-Cohesion: 0.07
-Nodes (30): DateTime, List, BaseLotteryRequest, AllowedCurrencies, AllowedValues, DurationCustomHours, DurationType, FirstTicketNumber (+22 more)
+### Community 488 - "GeoPoint"
+Cohesion: 0.12
+Nodes (13): GeoPoint, Lat, Lng, Guid, IReadOnlyList, ContractWorkedExample, Fact, ContractWorkedExampleTests (+5 more)
 
 ### Community 489 - "AccessCodeService"
 Cohesion: 0.22
 Nodes (8): IConfiguration, IServiceCollection, UserManagementService, ConfigureServices, Task, AccessCodeService, Fact, Task
 
-### Community 490 - "CarWebApplicationFactory"
-Cohesion: 0.14
-Nodes (21): IHost, IHostBuilder, IWebHostBuilder, CancellationToken, Fact, Guid, HttpClient, HttpResponseMessage (+13 more)
+### Community 490 - "GetVehiclesQuery"
+Cohesion: 0.06
+Nodes (50): IHostBuilder, Guid, InsuranceStatus, MaintenanceStatusCountsDto, DueSoon, NotStarted, Overdue, Upcoming (+42 more)
 
 ### Community 491 - ".Log"
 Cohesion: 0.28
@@ -4732,35 +4845,35 @@ Nodes (4): KafkaEvent, StartCacheCleanup, Unknown, KafkaEventExtensions
 
 ### Community 493 - "WhatsappCampTemplate"
 Cohesion: 0.03
-Nodes (68): Campaigns3, CampaignName, CampaignStatus, CreatedAt, ErrorReason, Id, InvalidatedContacts, ModifiedAt (+60 more)
+Nodes (65): Campaigns3, CampaignName, CampaignStatus, CreatedAt, ErrorReason, Id, InvalidatedContacts, ModifiedAt (+57 more)
 
 ### Community 494 - ".GetSecretAsync"
 Cohesion: 0.10
 Nodes (18): Defender.WalletService.Application.Helpers.LocalSecretHelper, Defender.WalletService.Application.Helpers, Defender.WalletService.Tests.Helpers, LocalSecret, Task, LocalSecretsHelper, Exception, LogLevel (+10 more)
 
-### Community 495 - "JobManagementService"
-Cohesion: 0.14
-Nodes (14): Guid, Task, IJobManagementService, Guid, ICollection, Task, JobManagementService, CancellationToken (+6 more)
+### Community 495 - "IBaseModel"
+Cohesion: 0.02
+Nodes (108): Defender.JobSchedulerService.Tests.Domain, Guid, IBaseModel, Id, Guid, Task, IScheduledJobRepository, Guid (+100 more)
 
-### Community 496 - "IAccountAccessor"
-Cohesion: 0.09
-Nodes (27): IAccountAccessor, CancellationToken, Task, CreateOrUpdateSecretCommand, SecretName, SecretValue, CreateOrUpdateSecretCommandHandler, CreateOrUpdateSecretCommandValidator (+19 more)
+### Community 496 - "SendVerificationCodeCommand"
+Cohesion: 0.08
+Nodes (25): Defender.IdentityService.Tests.Handlers, CancellationToken, Guid, Task, Unit, SendVerificationCodeCommand, Type, UserId (+17 more)
 
 ### Community 497 - "PortalOAuthOptions"
-Cohesion: 0.06
-Nodes (36): HandleConfigurationRequestContext, IConfigureOptions, OpenIddictParameter, OpenIddictServerOptions, RSA, Fact, PortalOAuthDiscoveryMetadataTests, Fact (+28 more)
+Cohesion: 0.05
+Nodes (44): HandleConfigurationRequestContext, IConfigureOptions, OpenIddictParameter, OpenIddictServerAspNetCoreOptions, RSA, Fact, PortalOAuthDiscoveryMetadataTests, Fact (+36 more)
 
 ### Community 498 - "FakeHostEnvironment"
-Cohesion: 0.13
-Nodes (15): IHostEnvironment, Fact, IFileProvider, CommonHelpersTests, FakeHostEnvironment, ApplicationName, ContentRootFileProvider, ContentRootPath (+7 more)
+Cohesion: 0.23
+Nodes (8): Fact, IFileProvider, CommonHelpersTests, FakeHostEnvironment, ApplicationName, ContentRootFileProvider, ContentRootPath, EnvironmentName
 
-### Community 499 - ".RegisterServices"
-Cohesion: 0.08
-Nodes (27): JwtSecurityTokenHandler, SecurityTokenInvalidAudienceException, Task, ILoginRecordRepository, Task, ILoginHistoryService, IConfiguration, IServiceCollection (+19 more)
+### Community 499 - "ItineraryStop"
+Cohesion: 0.15
+Nodes (24): ItineraryPlace, ItineraryPlaceInput, ItineraryStop, ItineraryStopInput, STOP_KINDS, toPlaceInput(), toStopInput(), emptyToNull() (+16 more)
 
-### Community 500 - "GetConfigurationQuery"
-Cohesion: 0.12
-Nodes (19): SampleRequest, Func, IClientSessionHandle, MongoCommandException, Task, MongoTransactionHelper, CancellationToken, Task (+11 more)
+### Community 500 - "AdvancedCommonTests"
+Cohesion: 0.16
+Nodes (14): SampleRequest, Func, IClientSessionHandle, MongoCommandException, Task, MongoTransactionHelper, CancellationToken, Fact (+6 more)
 
 ### Community 501 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -4775,8 +4888,8 @@ Cohesion: 0.25
 Nodes (8): MediatR.Contracts, MediatR.Contracts, contentHash, dependencies, requested, resolved, type, MediatR
 
 ### Community 504 - ".GetSecretAsync"
-Cohesion: 0.14
-Nodes (11): CryptographicException, MemoryCache, Task, CryptographyHelper, Task, InternalJwtHelper, Task, SecretsHelper (+3 more)
+Cohesion: 0.10
+Nodes (16): BaseMongoRepository, CryptographicException, MemoryCache, IOptions, Task, ROSecretRepository, Task, CryptographyHelper (+8 more)
 
 ### Community 505 - "MediatR"
 Cohesion: 0.25
@@ -4790,45 +4903,45 @@ Nodes (8): BadRequestObjectResult, Fact, InlineData, Mock, OkObjectResult, Task,
 Cohesion: 0.25
 Nodes (8): contentHash, dependencies, requested, resolved, type, librdkafka.redist, librdkafka.redist, Confluent.Kafka
 
-### Community 508 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.08
-Nodes (26): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+18 more)
+### Community 508 - "AutoMapper"
+Cohesion: 0.12
+Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options, Microsoft.IdentityModel.JsonWebTokens, Microsoft.Extensions.Options (+8 more)
 
 ### Community 509 - "dependencies"
-Cohesion: 0.09
-Nodes (23): dependencies, dependencies, type, dependencies, type, AutoMapper, Confluent.Kafka, Defender.Common (+15 more)
+Cohesion: 0.10
+Nodes (21): dependencies, dependencies, type, dependencies, type, AutoMapper, Confluent.Kafka, Defender.Common (+13 more)
 
-### Community 510 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.07
-Nodes (31): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions (+23 more)
+### Community 510 - "Microsoft.Extensions.Configuration.Binder"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
-### Community 511 - "IBudgetTrackerWrapper"
-Cohesion: 0.08
-Nodes (18): Guid, List, Task, IBudgetTrackerWrapper, Guid, PortalBudgetPosition, Id, UserId (+10 more)
+### Community 511 - "GeoProviderException"
+Cohesion: 0.05
+Nodes (40): RoutePreviewResponse, Exception, GeoProviderException, Cause, RouteSource, FossgisOsrm, GreatCircle, Manual (+32 more)
 
 ### Community 512 - ".RegisterAsync"
-Cohesion: 0.16
-Nodes (14): BadRequestObjectResult, CreatedResult, Fact, IOpenIddictApplicationManager, Task, OAuthDynamicClientRegistrationControllerTests, ActionResult, CancellationToken (+6 more)
+Cohesion: 0.14
+Nodes (17): OpenIddictApplicationDescriptor, BadRequestObjectResult, CancellationToken, CreatedResult, Fact, IOpenIddictApplicationManager, Task, OAuthDynamicClientRegistrationControllerTests (+9 more)
 
 ### Community 513 - "WebUI"
 Cohesion: 0.07
-Nodes (33): Microsoft.AspNetCore.SpaProxy, OpenIddict.AspNetCore, OpenIddict.MongoDb, OpenIddict.Server.AspNetCore, OpenIddict.Validation.AspNetCore, Application, FluentValidation.DependencyInjectionExtensions, Serilog (+25 more)
+Nodes (34): Microsoft.AspNetCore.SpaProxy, OpenIddict.AspNetCore, OpenIddict.MongoDb, OpenIddict.Server.AspNetCore, OpenIddict.Validation.AspNetCore, Application, FluentValidation.DependencyInjectionExtensions, Serilog (+26 more)
 
 ### Community 514 - "Event2"
 Cohesion: 0.06
 Nodes (35): Event2, Accepted, Blocked, Bounces, Delivered, HardBounces, Rejected, Replies (+27 more)
 
-### Community 515 - "TicketPrize"
-Cohesion: 0.06
-Nodes (33): CreateLotteryRequest, LotteryScheduleType, Custom, Daily, Monthly, Weekly, Yearly, DateTime (+25 more)
+### Community 515 - "ProviderRateLimiter"
+Cohesion: 0.10
+Nodes (24): CancellationToken, DateTimeOffset, SemaphoreSlim, Task, TimeSpan, IGeoClock, UtcNow, ProviderRateLimiter (+16 more)
 
 ### Community 516 - "net10.0"
-Cohesion: 0.06
-Nodes (30): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+22 more)
+Cohesion: 0.07
+Nodes (26): contentHash, requested, resolved, type, type, dependencies, net10.0, contentHash (+18 more)
 
 ### Community 517 - "EventListenerService"
-Cohesion: 0.10
-Nodes (19): Task, IPostgresCacheCleanupService, CancellationToken, Func, Task, IDefaultKafkaConsumer, Task, ITransactionProcessingService (+11 more)
+Cohesion: 0.12
+Nodes (17): Task, IPostgresCacheCleanupService, CancellationToken, Func, Task, IDefaultKafkaConsumer, CancellationToken, ILogger (+9 more)
 
 ### Community 518 - "CreateEmailCampaign"
 Cohesion: 0.05
@@ -4839,36 +4952,36 @@ Cohesion: 0.05
 Nodes (39): Recipients4, ExclusionListIds, ListIds, Sender6, Email, Id, Name, UpdateEmailCampaign (+31 more)
 
 ### Community 520 - "TestController"
-Cohesion: 0.11
-Nodes (18): Task, ITestStartingService, IConfiguration, IServiceCollection, ConfigureServices, List, Task, TestStartingService (+10 more)
+Cohesion: 0.20
+Nodes (10): HttpGet, HttpPost, IConfiguration, IMapper, IMediator, List, ProducesResponseType, Task (+2 more)
 
 ### Community 521 - "KafkaEvent"
 Cohesion: 0.32
 Nodes (5): KafkaEvent, ScheduleNewLotteryDraws, StartLotteriesProcessing, Unknown, KafkaEventExtensions
 
 ### Community 522 - "TravelCalendarDto"
-Cohesion: 0.12
-Nodes (27): DateTimeOffset, Guid, IReadOnlyList, CalendarHolidayDto, HotelDetailsDto, PackingItemDto, PointOfInterestDto, TravelBudgetDetailDto (+19 more)
+Cohesion: 0.11
+Nodes (30): DateTimeOffset, Guid, IReadOnlyList, CalendarHolidayDto, HotelDetailsDto, PackingItemDto, PointOfInterestDto, TravelBudgetDetailDto (+22 more)
 
-### Community 523 - "Defender.Common.DB.SharedStorage.Enums"
-Cohesion: 0.06
-Nodes (30): Defender.WalletService.Application.Modules.Wallets.Queries, Defender.WalletService.Application.Common.Exceptions, Defender.WalletService.Application.Modules.Transactions.Queries, Defender.WalletService.Application.Services, Defender.WalletService.Application.DTOs, Defender.WalletService.Domain.Enums, Defender.WalletService.Tests.Services, Defender.WalletService.Application.Mappings (+22 more)
+### Community 523 - "TelegramSessionService"
+Cohesion: 0.14
+Nodes (15): CancellationToken, Guid, Task, ITelegramAccountLinkRepository, DateTimeOffset, ITelegramInitDataValidator, Guid, IReadOnlyCollection (+7 more)
 
 ### Community 524 - "CarServiceClient"
-Cohesion: 0.18
+Cohesion: 0.17
 Nodes (11): CancellationToken, Guid, HttpClient, HttpMethod, HttpResponseMessage, IOptions, IReadOnlyList, JsonElement (+3 more)
 
 ### Community 525 - "my-garage.local.spec.ts"
 Cohesion: 0.08
 Nodes (23): apiPath(), baseUrl, createdVehicleIds, createHistory(), createInsurance(), createMaintenance(), createVehicle(), directCarServiceRequests (+15 more)
 
-### Community 526 - "EventListenerService"
-Cohesion: 0.10
-Nodes (18): CancellationToken, Guid, Task, ILotteryProcessingService, IConfiguration, IServiceCollection, ConfigureServices, CancellationToken (+10 more)
+### Community 526 - "Defender.Portal.Application.DTOs.RiskGames.Lottery"
+Cohesion: 0.11
+Nodes (13): Defender.Portal.Application.Models.ApiRequests.RiskGames.Lottery, Defender.Portal.Application.Enums.RiskGames.Lottery, Defender.Portal.Application.Modules.RiskGames.Lottery.Queries, Defender.Portal.Application.Common.Interfaces.Services.RiskGames.Lottery, Defender.Portal.Application.DTOs.RiskGames.Lottery, Defender.Portal.Application.Services.RiskGames.Lottery, UserLotteryTicketStatus, FailedToPayPrize (+5 more)
 
-### Community 527 - "RiskGamesConfigurationAndBackgroundTests"
-Cohesion: 0.16
-Nodes (9): LocalSecret, Task, LocalSecretsHelper, CancellationToken, Fact, InvalidOperationException, IServiceScopeFactory, Task (+1 more)
+### Community 527 - ".Deserialize"
+Cohesion: 0.25
+Nodes (8): SerializationContext, ReadOnlySpan, Type, IReadOnlyList, JsonException, JsonNode, MemberData, Theory
 
 ### Community 528 - "Microsoft.Extensions.Options"
 Cohesion: 0.14
@@ -4934,13 +5047,13 @@ Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contra
 Cohesion: 0.08
 Nodes (26): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+18 more)
 
-### Community 544 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.09
-Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+16 more)
+### Community 544 - "AutoMapper"
+Cohesion: 0.08
+Nodes (26): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+18 more)
 
 ### Community 545 - "KafkaOptions"
-Cohesion: 0.17
-Nodes (23): DeliveryReport, Message, Offset, KafkaOptions, BootstrapServers, Message, Action, ArgumentException (+15 more)
+Cohesion: 0.10
+Nodes (30): DeliveryReport, IConsumerGroupMetadata, IProducer, Message, Offset, KafkaOptions, BootstrapServers, Message (+22 more)
 
 ### Community 546 - "net10.0"
 Cohesion: 0.09
@@ -4979,16 +5092,16 @@ Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 555 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.07
-Nodes (31): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions (+23 more)
+Cohesion: 0.09
+Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+16 more)
 
-### Community 556 - "VehicleDto"
-Cohesion: 0.03
-Nodes (68): DateTimeOffset, Guid, IReadOnlyList, InsurancePolicyDto, CoverageType, EndDate, Id, Notes (+60 more)
-
-### Community 557 - "Microsoft.Extensions.Logging.Abstractions"
+### Community 556 - "InsurancePolicyDto"
 Cohesion: 0.06
-Nodes (32): Microsoft.Bcl.Cryptography, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, Polly.Core, System.Threading.RateLimiting, Microsoft.Bcl.Cryptography, Microsoft.Extensions.DependencyInjection (+24 more)
+Nodes (32): Guid, InsurancePolicyDto, CoverageType, EndDate, Id, Notes, PolicyNumber, Provider (+24 more)
+
+### Community 557 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.22
+Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 558 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.12
@@ -4999,8 +5112,8 @@ Cohesion: 0.09
 Nodes (22): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts (+14 more)
 
 ### Community 560 - "TelegramAccountLinkRepository"
-Cohesion: 0.10
-Nodes (19): Defender.Portal.Application.Common.Exceptions, Exception, CustomSampleException, TelegramAccountLinkConflictException, TelegramAccountNotLinkedException, TelegramLinkHandoffNotFoundException, CancellationToken, DateTimeOffset (+11 more)
+Cohesion: 0.17
+Nodes (13): CancellationToken, DateTimeOffset, Guid, IMongoCollection, Lazy, Task, TelegramAccountLinkDocument, AccountId (+5 more)
 
 ### Community 561 - "CheckBoxButton/index.tsx"
 Cohesion: 0.20
@@ -5014,17 +5127,17 @@ Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Exte
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
-### Community 564 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.09
-Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+16 more)
+### Community 564 - "AutoMapper"
+Cohesion: 0.11
+Nodes (18): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+10 more)
 
-### Community 565 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.07
-Nodes (31): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+23 more)
+### Community 565 - "AutoMapper"
+Cohesion: 0.08
+Nodes (26): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+18 more)
 
-### Community 566 - "PurchaseLotteryTicketsRequest"
-Cohesion: 0.05
-Nodes (38): GameType, Task, ITransactionManagementService, Currency, Guid, HashSet, List, PurchaseLotteryTicketsRequest (+30 more)
+### Community 566 - "HealthCareClient"
+Cohesion: 0.23
+Nodes (12): CancellationToken, DateTimeOffset, Guid, HttpClient, HttpResponseMessage, IOptions, IReadOnlyList, JsonSerializerOptions (+4 more)
 
 ### Community 567 - "net10.0"
 Cohesion: 0.06
@@ -5046,9 +5159,9 @@ Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Exte
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
-### Community 572 - "MediatR"
-Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+### Community 572 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.07
+Nodes (30): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+22 more)
 
 ### Community 573 - "net10.0"
 Cohesion: 0.09
@@ -5098,33 +5211,33 @@ Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Exte
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
-### Community 585 - "Defender.NotificationService/src/Infrastructure/ConfigureServices.cs"
-Cohesion: 0.11
-Nodes (17): Defender.NotificationService.Application.Configuration.Options, Defender.NotificationService.Application.Common.Interfaces.Wrapper, Defender.NotificationService.Infrastructure.Repositories.Notifications, Defender.NotificationService.Infrastructure.Clients.SendinBlueClient, Defender.NotificationService.Infrastructure.Clients.SendinBlueClient.Generated, Defender.NotificationService.Application.Configuration.Extension, IConfiguration, IServiceCollection (+9 more)
+### Community 585 - ".ConfigureProblemDetails"
+Cohesion: 0.16
+Nodes (11): Counter, ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException (+3 more)
 
-### Community 586 - ".CreateShareAsync_WhenRangeModeAndAnalysisAreReturned_PreservesContractMetadata"
-Cohesion: 0.21
-Nodes (10): CapturingHandler, CancellationToken, Fact, HttpRequestMessage, HttpResponseMessage, HttpStatusCode, Task, CapturingHandler (+2 more)
+### Community 586 - ".WithAppHostAsync"
+Cohesion: 0.12
+Nodes (16): CommandLineArgsCallbackAnnotation, ContainerMountAnnotation, ContainerRuntimeArgsCallbackAnnotation, Defender_AppHost, EnvironmentCallbackAnnotation, IDistributedApplicationTestingBuilder, IResourceBuilder, MongoDBServerResource (+8 more)
 
 ### Community 587 - "TelegramLinkHandoffService"
-Cohesion: 0.15
-Nodes (14): CancellationToken, DateTimeOffset, Task, ITelegramLinkHandoffRepository, CancellationToken, Guid, Task, ITelegramSessionService (+6 more)
+Cohesion: 0.13
+Nodes (16): CancellationToken, DateTimeOffset, Task, ITelegramLinkHandoffRepository, CancellationToken, Guid, Task, ITelegramLinkHandoffService (+8 more)
 
-### Community 588 - "Microsoft.Extensions.Hosting"
-Cohesion: 0.03
-Nodes (59): Defender.Kafka.Tests, Defender.Kafka.Serialization, Defender.JobSchedulerService.Tests.Services.Background, Defender.Kafka.Service, Defender.JobSchedulerService.Application.Common.Interfaces.Repositories, Defender.Kafka.Configuration.Options, Defender.Kafka.BackgroundServices, Defender.Kafka.Default (+51 more)
+### Community 588 - "Defender.Kafka.Configuration.Options"
+Cohesion: 0.18
+Nodes (9): Defender.Kafka.Tests, Defender.Kafka.Serialization, Defender.Kafka.Service, Defender.Kafka.Configuration.Options, Defender.Kafka.BackgroundServices, Defender.JobSchedulerService.Application, Defender.Kafka.Extension, Defender.JobSchedulerService.Application.Services.Background.Kafka (+1 more)
 
 ### Community 589 - "dependencies"
 Cohesion: 0.07
 Nodes (31): Defender.Portal.Application, OpenIddict.MongoDb.Models, dependencies, dependencies, type, dependencies, type, AutoMapper (+23 more)
 
-### Community 590 - ".AddApplicationOptions"
+### Community 590 - "TravelItineraryControllerTests"
 Cohesion: 0.15
-Nodes (11): Defender.IdentityService.Application.Configuration.Options, Defender.IdentityService.Application.Configuration.Extension, IConfiguration, IServiceCollection, ServiceOptionsExtensions, GoogleOptions, Url, NotificationOptions (+3 more)
+Nodes (15): FromQueryAttribute, FromRouteAttribute, CancellationToken, Fact, Guid, HttpDeleteAttribute, HttpMethodAttribute, InlineData (+7 more)
 
 ### Community 591 - "Defender.DistributedCache.csproj"
-Cohesion: 0.12
-Nodes (14): Dapper, Microsoft.Extensions.DependencyInjection, Npgsql, Swashbuckle.AspNetCore, Microsoft.Extensions.Options, Microsoft.NET.Sdk, Swashbuckle.AspNetCore.SwaggerGen, Microsoft.NET.Sdk.Web (+6 more)
+Cohesion: 0.13
+Nodes (13): Dapper, Microsoft.Extensions.DependencyInjection, Swashbuckle.AspNetCore, Npgsql, Microsoft.NET.Sdk, Swashbuckle.AspNetCore.SwaggerGen, Microsoft.NET.Sdk.Web, coverlet.collector (+5 more)
 
 ### Community 592 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.12
@@ -5142,13 +5255,13 @@ Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Ext
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
-### Community 596 - "AbstractValidator"
-Cohesion: 0.07
-Nodes (27): AbstractValidator, Defender.Portal.Application.Modules.BudgetTracking.Positions.Queries, GetPositionsQueryValidator, UpdateRegularExpenseDiagramSetupCommand, UpdateRegularExpenseDiagramSetupCommandValidator, PublishRegularExpenseReviewCommand, PublishRegularExpenseReviewCommandValidator, Currency (+19 more)
+### Community 596 - "ItineraryValidatorTests"
+Cohesion: 0.06
+Nodes (24): DateTimeOffset, Guid, IReadOnlyList, ItineraryLegInput, ItineraryPlaceInput, ItineraryStopInput, ReorderStopsRequest, ReplaceItineraryRequest (+16 more)
 
-### Community 597 - "Notification"
-Cohesion: 0.08
-Nodes (27): DateTime, Guid, AuthCheckDto, HighestRole, UserId, Notification, CreatedDate, ExternalNotificationId (+19 more)
+### Community 597 - ".ByIdAsync"
+Cohesion: 0.29
+Nodes (5): CultureInfo, Guid, AuthCheckDto, HighestRole, UserId
 
 ### Community 598 - "Microsoft.Extensions.DependencyInjection"
 Cohesion: 0.14
@@ -5186,29 +5299,29 @@ Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics
 Cohesion: 0.09
 Nodes (22): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts (+14 more)
 
-### Community 607 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.15
-Nodes (13): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, resolved, type, contentHash, dependencies (+5 more)
+### Community 607 - "FluentValidation.DependencyInjectionExtensions"
+Cohesion: 0.12
+Nodes (16): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, FluentValidation (+8 more)
 
-### Community 608 - "AutoMapper"
-Cohesion: 0.15
-Nodes (13): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options, Microsoft.Extensions.Options, contentHash (+5 more)
+### Community 608 - "Microsoft.Extensions.Configuration.Abstractions"
+Cohesion: 0.07
+Nodes (31): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, contentHash, dependencies (+23 more)
 
 ### Community 609 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.12
 Nodes (16): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, FluentValidation (+8 more)
 
-### Community 610 - "EmailExportRecipientsRecipientsType"
-Cohesion: 0.22
-Nodes (9): EmailExportRecipientsRecipientsType, All, Clickers, HardBounces, NonClickers, NonOpeners, Openers, SoftBounces (+1 more)
+### Community 610 - "CreateRegularExpenseCommand"
+Cohesion: 0.11
+Nodes (19): CreateRegularExpenseCommand, Currency, DefaultAmount, Name, OrderPriority, Type, CreateRegularExpenseCommandCurrency, BYN (+11 more)
 
 ### Community 611 - "Serilog"
 Cohesion: 0.06
 Nodes (31): Microsoft.Extensions.Hosting.Abstractions, Serilog, Serilog.Extensions.Logging, Microsoft.Extensions.Hosting.Abstractions, Serilog, Serilog.Extensions.Logging, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+23 more)
 
-### Community 612 - "MediatR"
+### Community 612 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+Nodes (16): MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 613 - "dependencies"
 Cohesion: 0.11
@@ -5231,20 +5344,20 @@ Cohesion: 0.32
 Nodes (5): Fact, HttpContext, TelegramRequestGuardTests, HttpContext, TelegramRequestGuard
 
 ### Community 618 - "UIErrorCodes"
-Cohesion: 0.05
-Nodes (38): UIErrorCodes, AccessCodeWasAlreadyUsed, AccessCodeWasExpired, AuthorizationFailed, CurrencyAccountNotFound, EmailAddressInUse, EmptyEmail, EmptyLogin (+30 more)
+Cohesion: 0.04
+Nodes (44): ErrorCodeHelper, UIErrorCodes, AccessCodeWasAlreadyUsed, AccessCodeWasExpired, AuthorizationFailed, CurrencyAccountNotFound, EmailAddressInUse, EmptyEmail (+36 more)
 
-### Community 619 - "Microsoft.Extensions.Logging.Abstractions"
+### Community 619 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.22
+Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
+
+### Community 620 - ".ReplaceItinerary_WhenVersionConflict_ReturnsUpstreamCodeAndCurrentVersion"
+Cohesion: 0.18
+Nodes (12): CancellationToken, Fact, HttpMethodAttribute, InlineData, IReadOnlyList, ObjectResult, OkObjectResult, ProblemDetails (+4 more)
+
+### Community 621 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.12
-Nodes (17): contentHash, dependencies, requested, resolved, type, Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging (+9 more)
-
-### Community 620 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.13
-Nodes (15): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+7 more)
-
-### Community 621 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.09
-Nodes (22): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, FluentValidation (+14 more)
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 622 - "Microsoft.Extensions.Logging.Abstractions"
 Cohesion: 0.09
@@ -5254,21 +5367,21 @@ Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contra
 Cohesion: 0.12
 Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
-### Community 624 - ".ExecuteWithAuthCheckAsync"
-Cohesion: 0.28
-Nodes (8): Func, Guid, Task, AuthorizationCheckingService, Fact, Guid, Task, AuthorizationAndQueriesTests
+### Community 624 - "PlannerMap.tsx"
+Cohesion: 0.16
+Nodes (17): DEFAULT_VIEW, FIT_OPTIONS, GEOLOCATE_POSITION_OPTIONS, LEG_LAYER_IDS, LINE_LAYOUT, PlannerMapProps, defaultLegMode(), coordinateLabel() (+9 more)
 
-### Community 625 - "WebApi"
+### Community 625 - "Defender.CarService.WebApi"
 Cohesion: 0.09
-Nodes (29): Microsoft.AspNetCore.Mvc.Testing, Application, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Microsoft.NET.Sdk, Domain, Microsoft.NET.Sdk (+21 more)
+Nodes (29): Defender.CarService.Application, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Microsoft.NET.Sdk, Defender.CarService.Domain, Microsoft.NET.Sdk, Defender.CarService.Infrastructure (+21 more)
 
 ### Community 626 - "dependencies"
 Cohesion: 0.11
 Nodes (19): dependencies, AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, contentHash (+11 more)
 
-### Community 627 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.09
-Nodes (22): FluentValidation, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, FluentValidation (+14 more)
+### Community 627 - "dependencies"
+Cohesion: 0.13
+Nodes (15): dependencies, AutoMapper, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, contentHash, dependencies, requested (+7 more)
 
 ### Community 628 - "Microsoft.Extensions.Configuration.Binder"
 Cohesion: 0.12
@@ -5279,16 +5392,16 @@ Cohesion: 0.09
 Nodes (24): Defender.Service.Infrastructure.Clients.IdentityClient, DateTime, Guid, ICollection, AccountDto, Id, IsAdmin, IsEmailVerified (+16 more)
 
 ### Community 630 - ".AllActions_WhenCalled_DelegateEveryRouteAndPreserveStatuses"
-Cohesion: 0.11
-Nodes (23): ObjectResult, CreateInsurancePolicyRequest, CoverageType, EndDate, Notes, PolicyNumber, Provider, StartDate (+15 more)
+Cohesion: 0.18
+Nodes (15): VehiclePageDto, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount, CancellationToken, Fact (+7 more)
 
 ### Community 631 - "TravelCalendarClient"
-Cohesion: 0.12
-Nodes (22): TravelCalendarOptions, Url, CancellationToken, HttpClient, HttpMethod, HttpResponseMessage, IOptions, JsonSerializerOptions (+14 more)
+Cohesion: 0.14
+Nodes (19): TravelCalendarOptions, Url, CancellationToken, HttpClient, HttpMethod, HttpResponseMessage, IOptions, JsonSerializerOptions (+11 more)
 
-### Community 632 - ".ExecuteAsync_WhenCreateTopicsFails_ThrowsCreateTopicsException"
-Cohesion: 0.22
-Nodes (16): CreateTopicsException, CreateTopicsOptions, Metadata, CancellationToken, Fact, IAdminClient, IEnumerable, ILogger (+8 more)
+### Community 632 - "EnsureTopicsCreatedService"
+Cohesion: 0.13
+Nodes (25): CreateTopicsException, CreateTopicsOptions, Metadata, CancellationToken, IAdminClient, IEnumerable, ILogger, Task (+17 more)
 
 ### Community 633 - "net10.0"
 Cohesion: 0.07
@@ -5298,9 +5411,9 @@ Nodes (29): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.14
 Nodes (14): xunit.extensibility.core, xunit.extensibility.execution, xunit.extensibility.core, xunit.extensibility.execution, xunit.core, xunit.extensibility.execution, contentHash, dependencies (+6 more)
 
-### Community 635 - "Defender.Portal.Application.Modules.FoodAdvisor.Commands"
-Cohesion: 0.09
-Nodes (21): Defender.Portal.Application.Modules.FoodAdvisor.Commands, CancellationToken, Guid, Task, DeleteSessionCommand, DeleteSessionCommandHandler, CancellationToken, Guid (+13 more)
+### Community 635 - "DeleteSessionCommand"
+Cohesion: 0.38
+Nodes (5): CancellationToken, Guid, Task, DeleteSessionCommand, DeleteSessionCommandHandler
 
 ### Community 636 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.07
@@ -5319,8 +5432,8 @@ Cohesion: 0.14
 Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+6 more)
 
 ### Community 640 - "dependencies"
-Cohesion: 0.07
-Nodes (29): Defender.TravelCalendarService.Infrastructure, dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.TravelCalendarService.Application (+21 more)
+Cohesion: 0.09
+Nodes (22): Defender.TravelCalendarService.Infrastructure, dependencies, type, dependencies, type, Defender.DistributedCache, Defender.TravelCalendarService.Application, Defender.TravelCalendarService.Infrastructure (+14 more)
 
 ### Community 641 - "dependencies"
 Cohesion: 0.11
@@ -5343,12 +5456,12 @@ Cohesion: 0.07
 Nodes (28): dependencies, type, dependencies, Defender.Common, net10.0, contentHash, resolved, type (+20 more)
 
 ### Community 646 - "Google.Apis.Core"
-Cohesion: 0.13
-Nodes (15): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, contentHash, dependencies, requested (+7 more)
-
-### Community 647 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.15
-Nodes (13): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, resolved, type, contentHash, dependencies (+5 more)
+Nodes (13): dependencies, type, Confluent.Kafka, Newtonsoft.Json, contentHash, dependencies, requested, resolved (+5 more)
+
+### Community 647 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 648 - "xunit.core"
 Cohesion: 0.14
@@ -5358,13 +5471,13 @@ Nodes (14): xunit.extensibility.core, xunit.extensibility.execution, xunit.exten
 Cohesion: 0.11
 Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
 
-### Community 650 - "PublicPortalWalletInfoDto"
-Cohesion: 0.12
-Nodes (23): Currency, Guid, List, PublicPortalWalletInfoDto, Currencies, OwnerId, OwnerName, WalletNumber (+15 more)
+### Community 650 - "IPersonalFoodAdvisorWrapper"
+Cohesion: 0.32
+Nodes (6): CancellationToken, Guid, IReadOnlyList, Stream, Task, IPersonalFoodAdvisorWrapper
 
 ### Community 651 - "KafkaHelpersTests"
-Cohesion: 0.14
-Nodes (14): IDeserializer, ISerializer, ReadOnlySpan, SerializationContext, ILogger, JsonSerializer, Fact, JsonException (+6 more)
+Cohesion: 0.07
+Nodes (25): IDeserializer, IHostEnvironment, ISerializer, ILogger, JsonSerializer, IHostEnvironment, KafkaEnvPrefixer, Fact (+17 more)
 
 ### Community 652 - "xunit.core"
 Cohesion: 0.14
@@ -5375,8 +5488,8 @@ Cohesion: 0.11
 Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
 
 ### Community 654 - "IGeminiModelFallbackService"
-Cohesion: 0.31
-Nodes (6): CancellationToken, Task, CancellationToken, Func, Task, IGeminiModelFallbackService
+Cohesion: 0.21
+Nodes (9): CancellationToken, ILogger, Task, TimeProvider, GeminiModelLoopMaintenanceService, CancellationToken, Func, Task (+1 more)
 
 ### Community 655 - "AutoMapper"
 Cohesion: 0.12
@@ -5391,16 +5504,16 @@ Cohesion: 0.11
 Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
 
 ### Community 658 - "TelegramBotClient"
-Cohesion: 0.07
-Nodes (38): HttpStatusCode, TelegramBotApiException, CancellationToken, HttpClient, HttpStatusCode, IOptions, JsonSerializerOptions, Task (+30 more)
+Cohesion: 0.08
+Nodes (23): HttpStatusCode, TelegramBotApiException, CancellationToken, HttpClient, HttpStatusCode, IOptions, JsonSerializerOptions, Task (+15 more)
 
 ### Community 659 - ".AllMethods_WhenCalled_DelegateEveryRouteWithAllArguments"
-Cohesion: 0.25
+Cohesion: 0.24
 Nodes (9): CancellationToken, Guid, IReadOnlyList, Task, CarServiceWrapper, CancellationToken, Fact, Task (+1 more)
 
 ### Community 660 - "GeminiClient"
-Cohesion: 0.07
-Nodes (39): GeminiContent, GeminiGenerateContentRequest, GeminiGenerationConfig, GeminiInlineData, GeminiPart, CancellationToken, DishName, HttpClient (+31 more)
+Cohesion: 0.10
+Nodes (28): GeminiContent, GeminiGenerateContentRequest, GeminiGenerationConfig, GeminiInlineData, GeminiPart, CancellationToken, DishName, HttpClient (+20 more)
 
 ### Community 661 - "dependencies"
 Cohesion: 0.11
@@ -5410,13 +5523,13 @@ Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Sett
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 663 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.10
-Nodes (22): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+14 more)
+### Community 663 - "Microsoft.Extensions.Options"
+Cohesion: 0.14
+Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+6 more)
 
-### Community 664 - "dependencies"
-Cohesion: 0.11
-Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
+### Community 664 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.07
+Nodes (29): Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type (+21 more)
 
 ### Community 665 - "xunit.core"
 Cohesion: 0.14
@@ -5439,24 +5552,24 @@ Cohesion: 0.11
 Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
 
 ### Community 670 - "Google.Apis.Core"
-Cohesion: 0.13
-Nodes (15): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, contentHash, dependencies, requested (+7 more)
+Cohesion: 0.15
+Nodes (13): dependencies, type, Confluent.Kafka, Newtonsoft.Json, contentHash, dependencies, requested, resolved (+5 more)
 
-### Community 671 - "AutoMapper"
-Cohesion: 0.10
-Nodes (20): contentHash, dependencies, requested, resolved, type, dependencies, type, Dapper (+12 more)
+### Community 671 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Logging.Abstractions (+8 more)
 
-### Community 672 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.Extensions.Hosting.Abstractions, MongoDB.Driver (+14 more)
+### Community 672 - "Google.Apis.Core"
+Cohesion: 0.15
+Nodes (13): dependencies, type, Confluent.Kafka, Newtonsoft.Json, contentHash, dependencies, requested, resolved (+5 more)
 
 ### Community 673 - "xunit.core"
 Cohesion: 0.14
 Nodes (14): xunit.extensibility.core, xunit.extensibility.execution, xunit.extensibility.core, xunit.extensibility.execution, xunit.core, xunit.extensibility.execution, contentHash, dependencies (+6 more)
 
-### Community 674 - "WalletManagementServiceTests"
-Cohesion: 0.10
-Nodes (21): CacheConventionBuilder, CacheForService, BudgetTracker, Identity, Notification, Portal, RiskGames, Shared (+13 more)
+### Community 674 - "CacheForService"
+Cohesion: 0.20
+Nodes (9): CacheForService, BudgetTracker, Identity, Notification, Portal, RiskGames, Shared, UserManagement (+1 more)
 
 ### Community 675 - "Microsoft.Extensions.Options"
 Cohesion: 0.14
@@ -5474,25 +5587,25 @@ Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Optio
 Cohesion: 0.11
 Nodes (18): Serilog.Extensions.Hosting, Serilog.Formatting.Compact, Serilog.Settings.Configuration, Serilog.Sinks.Console, Serilog.Sinks.Debug, Serilog.Sinks.File, Serilog.Extensions.Hosting, Serilog.Formatting.Compact (+10 more)
 
-### Community 679 - "PortalTransactionDto"
-Cohesion: 0.06
-Nodes (34): PortalTransactionDto, Amount, Currency, FromWallet, ParentTransactionId, ToWallet, TransactionId, TransactionPurpose (+26 more)
+### Community 679 - "PortalWrapper"
+Cohesion: 0.09
+Nodes (21): LoginWithPasswordCommand, Login, Password, SessionDto, IsAuthenticated, Language, Token, User (+13 more)
 
 ### Community 680 - "dependencies"
 Cohesion: 0.07
 Nodes (28): dependencies, dependencies, type, dependencies, type, dependencies, type, AutoMapper (+20 more)
 
-### Community 681 - "Plan: Run the whole platform locally with .NET Aspire"
-Cohesion: 0.09
-Nodes (21): Current facts the plan is built on, Effort estimate, Goal, Guiding principle: zero service code changes in the first working version, Kafka and PostgreSQL, Keep the port numbers, Load the existing secrets file, MCP server (Node) (+13 more)
+### Community 681 - "UpdateUserInfoCommand"
+Cohesion: 0.17
+Nodes (14): CancellationToken, Task, UserDto, UpdateUserInfoCommand, UpdateUserInfoCommandHandler, UpdateUserInfoCommandValidator, ActionResult, Auth (+6 more)
 
 ### Community 682 - "dependencies"
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 683 - "Defender.Kafka.csproj"
-Cohesion: 0.17
-Nodes (10): Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Microsoft.NET.Sdk, coverlet.collector, Microsoft.NET.Test.Sdk, Moq, xunit (+2 more)
+### Community 683 - "LoginRecord"
+Cohesion: 0.15
+Nodes (13): Task, ILoginRecordRepository, Task, Task, DateTime, Guid, LoginRecord, Id (+5 more)
 
 ### Community 684 - "compilerOptions"
 Cohesion: 0.18
@@ -5578,9 +5691,9 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 705 - "Microsoft.Extensions.Options"
-Cohesion: 0.11
-Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
+### Community 705 - "review-ui.mjs"
+Cohesion: 0.12
+Nodes (23): auditSource(), auditUi(), collectBoxLayoutViolations(), collectJsxAttributeViolations(), collectJsxOpeningTags(), collectMuiNamespaceStackViolations(), collectStackAccesses(), collectPatternViolations() (+15 more)
 
 ### Community 706 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5610,9 +5723,9 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 713 - "IBaseModel"
-Cohesion: 0.04
-Nodes (44): Defender.PersonalFoodAdvisor.Application.Common.Interfaces.Wrapper, Defender.PersonalFoodAdvisor.Application.Configuration.Extension, Defender.SecretManagementService.Domain.Entities, GeminiModelLoopMaintenanceService, Guid, IBaseModel, Id, Guid (+36 more)
+### Community 713 - ".RegisterRepositories"
+Cohesion: 0.05
+Nodes (37): Defender.PersonalFoodAdvisor.Application.Common.Interfaces.Wrapper, Defender.PersonalFoodAdvisor.Application.Configuration.Extension, GeminiModelLoopMaintenanceService, Guid, Task, IDomainModelRepository, Task, IServiceWrapper (+29 more)
 
 ### Community 714 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5634,13 +5747,9 @@ Nodes (27): Serilog, Serilog, Serilog.Extensions.Logging, Serilog.Formatting.Com
 Cohesion: 0.16
 Nodes (15): DateTime, Guid, PortalDishRatingDto, CreatedAtUtc, DishName, Id, Rating, SessionId (+7 more)
 
-### Community 719 - "Share.tsx"
-Cohesion: 0.24
-Nodes (13): HealthChartShare, paginateHealthEvents(), HealthCareSharePage(), dismissHealthCareShareGuide(), healthCareShareGuideStorageKey, shouldShowHealthCareShareGuide(), clampHealthDateRangeSelection(), getHealthShareAllowedBounds() (+5 more)
-
-### Community 720 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.17
-Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 720 - "System.IdentityModel.Tokens.Jwt"
+Cohesion: 0.10
+Nodes (20): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+12 more)
 
 ### Community 721 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5655,12 +5764,12 @@ Cohesion: 0.12
 Nodes (17): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+9 more)
 
 ### Community 724 - "net10.0"
-Cohesion: 0.08
-Nodes (25): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+17 more)
+Cohesion: 0.06
+Nodes (30): type, dependencies, net10.0, contentHash, requested, resolved, type, contentHash (+22 more)
 
-### Community 725 - "Microsoft.Extensions.Options"
-Cohesion: 0.15
-Nodes (13): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+5 more)
+### Community 725 - "StopKind"
+Cohesion: 0.11
+Nodes (17): GeoSearchResultDto, RoutePreviewResponse, RouteSource, FossgisOsrm, GreatCircle, Manual, Straight, Transitous (+9 more)
 
 ### Community 726 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5678,13 +5787,13 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 730 - "UpdateUserInfoCommand"
+### Community 730 - "ExchangeMigrationTests"
 Cohesion: 0.17
-Nodes (14): CancellationToken, Task, UserDto, UpdateUserInfoCommand, UpdateUserInfoCommandHandler, UpdateUserInfoCommandValidator, ActionResult, Auth (+6 more)
+Nodes (13): Fact, InvalidOperationException, PostgresException, PostgresExchangeFixture, Task, ExchangeMigrationTests, CancellationToken, NpgsqlConnection (+5 more)
 
 ### Community 731 - "Microsoft.Extensions.Configuration.Abstractions"
 Cohesion: 0.07
-Nodes (31): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions (+23 more)
+Nodes (33): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Diagnostics.Abstractions (+25 more)
 
 ### Community 732 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5706,17 +5815,17 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.10
 Nodes (20): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+12 more)
 
-### Community 737 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 737 - "Currency"
+Cohesion: 0.10
+Nodes (20): DictionarySerializerBase, RatesModel, BaseCurrency, Date, Rates, Currency, BYN, EUR (+12 more)
 
 ### Community 738 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
 Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 739 - "Microsoft.IdentityModel.JsonWebTokens"
-Cohesion: 0.17
-Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
+### Community 739 - "System.IdentityModel.Tokens.Jwt"
+Cohesion: 0.10
+Nodes (20): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Tokens, contentHash, dependencies, resolved, type (+12 more)
 
 ### Community 740 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -5754,9 +5863,9 @@ Nodes (28): AbTestCampaignResult, ClickedLinks, ClickRate, OpenRate, Statistics,
 Cohesion: 0.17
 Nodes (13): src/ Change Detection Gate for CI Jobs, Parallel Matrix Build Across Services, Portal Frontend Quality Gate, Portal MCP Quality Gate, Pre-Publish Security Gate, Trivy Vendored Observability Chart Exceptions, docker-build-publish.yml Workflow, check_with_curl() (+5 more)
 
-### Community 749 - "dependencies"
-Cohesion: 0.08
-Nodes (26): dependencies, type, dependencies, type, AutoMapper, Defender.CarService.Application, FluentValidation, FluentValidation.DependencyInjectionExtensions (+18 more)
+### Community 749 - "FakeTransferStore"
+Cohesion: 0.06
+Nodes (29): CancellationToken, Func, FakeTransferStore, CreateCalls, CreateHandler, CreateResult, HealthCalls, IsHealthy (+21 more)
 
 ### Community 750 - "AutoMapper"
 Cohesion: 0.08
@@ -5766,9 +5875,9 @@ Nodes (26): contentHash, dependencies, requested, resolved, type, Microsoft.Iden
 Cohesion: 0.08
 Nodes (26): dependencies, dependencies, type, Defender.CarService.Domain, Defender.Common, FluentValidation, FluentValidation.DependencyInjectionExtensions, MediatR (+18 more)
 
-### Community 752 - "UpdateUserInfoRequest"
-Cohesion: 0.21
-Nodes (9): Guid, UserInfo, UpdateUserInfoRequest, Email, Id, Nickname, PhoneNumber, Fact (+1 more)
+### Community 752 - "UpdateUserInfoRequestTests.cs"
+Cohesion: 0.33
+Nodes (3): Defender.UserManagementService.Tests.Models, Fact, UpdateUserInfoRequestTests
 
 ### Community 753 - "dependencies"
 Cohesion: 0.08
@@ -5783,7 +5892,7 @@ Cohesion: 0.12
 Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, DnsClient, MongoDB.Bson, SharpCompress (+8 more)
 
 ### Community 756 - "MyGarageController"
-Cohesion: 0.31
+Cohesion: 0.30
 Nodes (9): CancellationToken, Guid, HttpDelete, HttpGet, HttpPost, HttpPut, IActionResult, Task (+1 more)
 
 ### Community 757 - "dependencies"
@@ -5818,9 +5927,9 @@ Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHas
 Cohesion: 0.12
 Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, DnsClient, MongoDB.Bson, SharpCompress (+8 more)
 
-### Community 765 - "UserDto"
-Cohesion: 0.07
-Nodes (30): DateTime, Guid, UserDto, CreatedDate, Email, Id, Nickname, PhoneNumber (+22 more)
+### Community 765 - "dependencies"
+Cohesion: 0.08
+Nodes (26): Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Console, Microsoft.Extensions.Logging.Debug, Microsoft.Extensions.Logging.EventLog, Microsoft.Extensions.Logging.EventSource (+18 more)
 
 ### Community 766 - "dependencies"
 Cohesion: 0.12
@@ -5850,13 +5959,13 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 Cohesion: 0.29
 Nodes (5): Fact, MethodInfo, Task, Type, PersonalFoodAdvisorApplicationSurfaceCoverageTests
 
-### Community 773 - "BudgetReviewDto"
-Cohesion: 0.14
-Nodes (20): CalculatedTotals, Guid, List, RatesModel, BudgetReviewDto, CalculatedTotals, Date, Id (+12 more)
+### Community 773 - "IIdentityWrapper"
+Cohesion: 0.18
+Nodes (10): Guid, Task, IIdentityWrapper, Guid, Task, IdentityWrapper, IConfiguration, IOptions (+2 more)
 
-### Community 774 - "HealthCareChart.tsx"
-Cohesion: 0.21
-Nodes (15): HealthEvent, HealthChartRange, formatEventDateTime(), formatEventTime(), localeForLanguage(), localesByLanguage, usesTwelveHourClock(), chartMargin (+7 more)
+### Community 774 - "TelegramController"
+Cohesion: 0.16
+Nodes (17): AllowAnonymous, Unauthorized, CancellationToken, Guid, Task, ITelegramSessionService, ActionResult, Auth (+9 more)
 
 ### Community 775 - "dependencies"
 Cohesion: 0.12
@@ -5871,16 +5980,16 @@ Cohesion: 0.18
 Nodes (12): CancellationToken, DateTimeOffset, Guid, IMongoCollection, Lazy, Task, TelegramWebhookReceiptDocument, Id (+4 more)
 
 ### Community 778 - "dependencies"
-Cohesion: 0.08
-Nodes (25): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.Common, Defender.JobSchedulerService.Domain (+17 more)
+Cohesion: 0.09
+Nodes (22): dependencies, dependencies, type, AutoMapper, Defender.Common, Defender.Kafka, FluentValidation, MediatR (+14 more)
 
 ### Community 779 - "react-app-env.d.ts"
 Cohesion: 0.20
 Nodes (9): Element, ElementAttributesProperty, ElementChildrenAttribute, ElementClass, IntrinsicAttributes, IntrinsicClassAttributes, IntrinsicElements, JSX (+1 more)
 
-### Community 780 - "TelegramSessionCookieHelper"
-Cohesion: 0.36
-Nodes (4): CookieOptions, HttpRequest, HttpResponse, TelegramSessionCookieHelper
+### Community 780 - ".ResolveAndForward"
+Cohesion: 0.25
+Nodes (5): Fact, TelegramSessionCookieHelperTests, HttpRequest, PortalAuthenticationTokenResolver, HttpRequest
 
 ### Community 781 - "net10.0"
 Cohesion: 0.09
@@ -5970,25 +6079,25 @@ Nodes (7): Defender.SecretManagementService.Application.Configuration.Options, D
 Cohesion: 0.08
 Nodes (25): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.UserManagementService.Application, Defender.UserManagementService.Domain (+17 more)
 
-### Community 803 - "AccountDto"
-Cohesion: 0.06
-Nodes (39): AccountDto, IsBlocked, IsEmailVerified, IsPhoneVerified, Guid, Task, IAdminAccountManagementService, FullUserInfoForAdminDto (+31 more)
+### Community 803 - "travel-tools.ts"
+Cohesion: 0.09
+Nodes (22): destructiveAnnotations, geoPointSchema, guid, isoDateTime, itineraryLegInputSchema, itineraryPath(), itineraryPlaceInputSchema, itineraryStopInputSchema (+14 more)
 
 ### Community 804 - "AnonymousTransactionDto"
 Cohesion: 0.14
 Nodes (13): DateTime, TransactionPurpose, TransactionStatus, TransactionType, AnonymousTransactionDto, TransactionId, TransactionPurpose, TransactionStatus (+5 more)
 
-### Community 805 - ".AddApplicationOptions"
-Cohesion: 0.22
-Nodes (7): Defender.HealthCareService.Application.Configuration.Options, Defender.HealthCareService.Application.Configuration.Extension, IConfiguration, IServiceCollection, ServiceOptionsExtensions, ServiceOptions, Url
+### Community 805 - "DeleteBudgetReviewCommand"
+Cohesion: 0.18
+Nodes (13): Defender.Portal.Application.Modules.BudgetTracking.BudgetReviews.Commands, CancellationToken, Guid, Task, DeleteBudgetReviewCommand, Id, DeleteBudgetReviewCommandHandler, DeleteBudgetReviewCommandValidator (+5 more)
 
 ### Community 806 - ".Log"
 Cohesion: 0.20
 Nodes (8): Defender.PersonalFoodAdvisor.Application.Helpers, Helper, Exception, LogLevel, Debug, Info, Warning, SimpleLogger
 
-### Community 807 - "Defender.Portal.Application.DTOs.HealthCare"
-Cohesion: 0.17
-Nodes (10): Defender.Portal.Application.DTOs.HealthCare, Defender.Portal.Application.Models.ApiRequests.HealthCare, Defender.Portal.Infrastructure.Clients.HealthCare, HealthChartShareRangeMode, Absolute, All, Rolling, DateTimeOffset (+2 more)
+### Community 807 - "Defender.Common.Interfaces"
+Cohesion: 0.02
+Nodes (76): Defender.Portal.Infrastructure.Clients.CarService, Defender.Portal.Application.DTOs.Auth, Defender.Portal.Infrastructure.Clients.PersonalFoodAdvisor, Defender.Portal.Application.Models.ApiRequests.BugetTracker.BudgetReviews, Defender.Portal.Application.DTOs.BudgetTracking.DiagramSetup, Defender.Portal.Infrastructure.Clients.BudgetTracker, Defender.Portal.Tests.Handlers.Authorization, Defender.Common.Clients.UserManagement (+68 more)
 
 ### Community 808 - "PortalApplicationCoverageSmokeTests"
 Cohesion: 0.43
@@ -5998,17 +6107,17 @@ Nodes (4): Fact, Task, Type, PortalApplicationCoverageSmokeTests
 Cohesion: 0.20
 Nodes (8): Defender.ServiceTemplate.Application.Helpers, Helper, Exception, LogLevel, Debug, Info, Warning, SimpleLogger
 
-### Community 810 - "GetJobsQuery"
-Cohesion: 0.31
-Nodes (7): Defender.JobSchedulerService.Application.Modules.Jobs.Queries, CancellationToken, Task, GetJobsQuery, Name, GetJobsQueryHandler, GetJobsQueryValidator
+### Community 810 - "TransportMode"
+Cohesion: 0.06
+Nodes (47): DateTimeOffset, Guid, IReadOnlyList, CurrencyTotalDto, ItineraryLegDto, ItineraryPlaceDto, ItineraryStopDto, ItineraryTotalsDto (+39 more)
 
-### Community 811 - "DeleteBudgetReviewCommand"
-Cohesion: 0.18
-Nodes (13): Defender.Portal.Application.Modules.BudgetTracking.BudgetReviews.Commands, CancellationToken, Guid, Task, DeleteBudgetReviewCommand, Id, DeleteBudgetReviewCommandHandler, DeleteBudgetReviewCommandValidator (+5 more)
+### Community 811 - "Microsoft.Extensions.Diagnostics.HealthChecks"
+Cohesion: 0.09
+Nodes (23): contentHash, dependencies, resolved, type, contentHash, dependencies, resolved, type (+15 more)
 
-### Community 812 - "Defender.PersonalFoodAdvisor/src/Application/Modules/Module/Commands/BlockUserCommand.cs"
-Cohesion: 0.10
-Nodes (17): Defender.PersonalFoodAdvisor.Application.Modules.Module.Commands, Defender.PersonalFoodAdvisor.Tests.Handlers, Task, IService, CancellationToken, Task, Unit, ModuleCommand (+9 more)
+### Community 812 - "PersonalFoodAdvisorApplicationCoverageSmokeTests"
+Cohesion: 0.27
+Nodes (6): Defender.PersonalFoodAdvisor.Application.Modules.Module.Commands, Defender.PersonalFoodAdvisor.Tests.Handlers, Fact, Task, Type, PersonalFoodAdvisorApplicationCoverageSmokeTests
 
 ### Community 813 - "JobSchedulerApplicationCoverageSmokeTests"
 Cohesion: 0.31
@@ -6030,45 +6139,45 @@ Nodes (8): Defender.BudgetTracker.Application.Helpers, Helper, Exception, LogLev
 Cohesion: 0.31
 Nodes (5): Defender.NotificationService.Tests.Handlers, Fact, Task, Type, NotificationApplicationCoverageSmokeTests
 
-### Community 818 - "UserManagement/GeneratedCode.cs"
-Cohesion: 0.08
-Nodes (21): Defender.Common.Clients.Base, ICollection, AuthCheckDto, HighestRole, UserId, AuthCheckDtoHighestRole, Admin, Guest (+13 more)
+### Community 818 - "IAuthenticationHeaderAccessor"
+Cohesion: 0.12
+Nodes (17): BaseSwaggerWrapper, AuthenticationHeaderValue, IConfiguration, Task, AuthenticationHeaderAccessor, DefaultAuthenticationHeader, AuthenticationHeaderValue, AuthenticationHeaderValue (+9 more)
 
 ### Community 819 - ".ConfigureProblems"
-Cohesion: 0.25
-Nodes (8): HellangProblemDetailsOptions, ApiBehaviorOptions, Exception, IConfiguration, IServiceCollection, IWebHostEnvironment, ProblemDetails, ConfigureServices
+Cohesion: 0.21
+Nodes (9): HellangProblemDetailsOptions, ApiBehaviorOptions, Exception, IConfiguration, IServiceCollection, IWebHostEnvironment, JsonOptions, ProblemDetails (+1 more)
 
 ### Community 820 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.08
-Nodes (24): Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type (+16 more)
+Cohesion: 0.06
+Nodes (35): Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical (+27 more)
 
 ### Community 821 - "CustomContactFilter"
-Cohesion: 0.08
-Nodes (24): CustomContactFilter, ActionForContacts, ActionForEmailCampaigns, ActionForSmsCampaigns, EmailCampaignId, ListId, SmsCampaignId, CustomContactFilterActionForContacts (+16 more)
+Cohesion: 0.05
+Nodes (39): CustomContactFilter, ActionForContacts, ActionForEmailCampaigns, ActionForSmsCampaigns, EmailCampaignId, ListId, SmsCampaignId, CustomContactFilterActionForContacts (+31 more)
 
 ### Community 822 - "development"
 Cohesion: 0.22
 Nodes (9): >0.2%, last 1 chrome version, last 1 firefox version, last 1 safari version, not dead, not op_mini all, browserslist, development (+1 more)
 
 ### Community 823 - "dependencies"
-Cohesion: 0.08
-Nodes (24): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.Extensions.Hosting.Abstractions (+16 more)
+Cohesion: 0.09
+Nodes (22): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver (+14 more)
 
-### Community 824 - ".AuthorizationCheckAsync"
-Cohesion: 0.18
-Nodes (13): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController, CancellationToken (+5 more)
+### Community 824 - "GetConfigurationQuery"
+Cohesion: 0.13
+Nodes (18): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController, CancellationToken (+10 more)
 
 ### Community 825 - "dependencies"
 Cohesion: 0.08
 Nodes (24): dependencies, dependencies, type, AutoMapper, Defender.Common, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+16 more)
 
-### Community 826 - "AuthCheckQuery"
-Cohesion: 0.08
-Nodes (32): Guid, AuthCheckDto, ConfigurationLevel, Admin, All, Hide, AuthCheckDto, CancellationToken (+24 more)
+### Community 826 - "ConfigurationLevel"
+Cohesion: 0.19
+Nodes (11): ConfigurationLevel, Admin, All, Hide, Auth, HttpGet, IMapper, IMediator (+3 more)
 
-### Community 827 - "ROSecretRepository"
-Cohesion: 0.21
-Nodes (7): IOptions, Task, ROSecretRepository, IConfiguration, IServiceCollection, CommonServiceExtensions, IMongoSecretAccessor
+### Community 827 - "dependencies"
+Cohesion: 0.09
+Nodes (23): Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Logging.Console, Microsoft.Extensions.Logging.Debug, Microsoft.Extensions.Logging.EventLog (+15 more)
 
 ### Community 828 - "xunit"
 Cohesion: 0.17
@@ -6078,9 +6187,9 @@ Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.as
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 830 - "BasePortalPosition"
-Cohesion: 0.12
-Nodes (14): List, BasePortalPosition, Currency, Name, OrderPriority, Tags, PortalReviewedBudgetPosition, Amount (+6 more)
+### Community 830 - "Microsoft.Extensions.FileProviders.Abstractions"
+Cohesion: 0.09
+Nodes (23): Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.FileSystemGlobbing (+15 more)
 
 ### Community 831 - "xunit"
 Cohesion: 0.17
@@ -6091,20 +6200,20 @@ Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
 ### Community 833 - "dependencies"
-Cohesion: 0.09
-Nodes (23): Microsoft.AspNetCore.TestHost, Microsoft.AspNetCore.TestHost, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, contentHash (+15 more)
+Cohesion: 0.08
+Nodes (24): Microsoft.AspNetCore.TestHost, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.AspNetCore.TestHost, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting (+16 more)
 
-### Community 834 - ".ConfigureProblemDetails"
-Cohesion: 0.22
-Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
+### Community 834 - "Defender.Common.csproj"
+Cohesion: 0.13
+Nodes (14): AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, Microsoft.NET.Sdk, Defender.Common.Tests (+6 more)
 
-### Community 835 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 835 - "Defender.ExchangeService.Application"
+Cohesion: 0.08
+Nodes (20): ArgumentException, Defender.ExchangeService.Tests.Infrastructure, Defender.ExchangeService.Infrastructure, Defender.ExchangeService.WebApi.Http, Defender.ExchangeService.Application, Defender.ExchangeService.Tests.Application, Fact, InlineData (+12 more)
 
-### Community 836 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 836 - "DomainModel"
+Cohesion: 0.40
+Nodes (4): Defender.SecretManagementService.Domain.Entities, Guid, DomainModel, Id
 
 ### Community 837 - "xunit"
 Cohesion: 0.17
@@ -6118,9 +6227,9 @@ Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, 
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 840 - "RegularExpenseDto"
-Cohesion: 0.13
-Nodes (19): Currency, Guid, RegularExpenseDto, Currency, DefaultAmount, Id, Name, OrderPriority (+11 more)
+### Community 840 - "BaseApiController"
+Cohesion: 0.05
+Nodes (45): BaseApiController, Currency, Guid, RegularExpenseDiagramSetupDto, EndMonth, Id, LastMonths, MainCurrency (+37 more)
 
 ### Community 841 - "dependencies"
 Cohesion: 0.09
@@ -6135,12 +6244,12 @@ Cohesion: 0.22
 Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
 
 ### Community 844 - "ConfirmMenuSessionCommand"
-Cohesion: 0.05
-Nodes (40): Defender.PersonalFoodAdvisor.Application.Modules.MenuSessions.Commands, CancellationToken, Guid, IReadOnlyList, Task, ConfirmMenuSessionCommand, ConfirmedItems, SessionId (+32 more)
+Cohesion: 0.19
+Nodes (11): CancellationToken, Guid, IReadOnlyList, Task, ConfirmMenuSessionCommand, ConfirmedItems, SessionId, TrySomethingNew (+3 more)
 
 ### Community 845 - "dependencies"
-Cohesion: 0.09
-Nodes (23): dependencies, dependencies, type, dependencies, type, AutoMapper, Confluent.Kafka, Defender.Common (+15 more)
+Cohesion: 0.14
+Nodes (14): dependencies, type, dependencies, AutoMapper, Confluent.Kafka, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json (+6 more)
 
 ### Community 846 - "xunit"
 Cohesion: 0.17
@@ -6148,35 +6257,35 @@ Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.as
 
 ### Community 847 - "ValidationException"
 Cohesion: 0.04
-Nodes (54): IRuleBuilderOptions, ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException (+46 more)
+Nodes (49): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+41 more)
 
 ### Community 848 - "TelegramSessionTokenIssuer"
-Cohesion: 0.11
-Nodes (17): Defender.CarService.Tests.Domain, DateTimeOffset, TestTimeProvider, Guid, IReadOnlyCollection, ITelegramSessionTokenIssuer, Guid, IConfiguration (+9 more)
+Cohesion: 0.21
+Nodes (10): Guid, IConfiguration, IReadOnlyCollection, TimeProvider, TimeSpan, TelegramSessionTokenIssuer, DateTimeOffset, Fact (+2 more)
 
 ### Community 849 - "Roslynator.Analyzers"
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
 ### Community 850 - ".Get_WhenCalendarContainsSharedEvent_AddsOrganizerDisplayNameBeforeCaching"
-Cohesion: 0.25
-Nodes (12): Guid, TravelCalendarCacheEntry, CancellationToken, Fact, Func, IMapper, IMediator, OkObjectResult (+4 more)
+Cohesion: 0.11
+Nodes (21): CacheConventionBuilder, CacheModel, Positions, TravelCalendar, Wallet, Guid, PublicUserInfoDto, Id (+13 more)
 
 ### Community 851 - "xunit"
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 852 - "IRequest"
-Cohesion: 0.04
-Nodes (71): IRequest, IRequestHandler, Func, Guid, Task, IAuthorizationCheckingService, ICurrentAccountAccessor, Token (+63 more)
+### Community 852 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.09
+Nodes (22): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+14 more)
 
-### Community 853 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 853 - "ControlledHandler"
+Cohesion: 0.19
+Nodes (15): CancellationToken, Fact, Func, HttpMessageHandler, HttpMethod, HttpRequestMessage, HttpResponseMessage, HttpStatusCode (+7 more)
 
-### Community 854 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 854 - ".ProcessApiCallAsync_WhenRequestIsNonNull_DispatchesAndMapsResponse"
+Cohesion: 0.16
+Nodes (17): MappingRequest, MappingResponse, MappingResult, ActionResult, CancellationToken, Fact, IMapper, IMediator (+9 more)
 
 ### Community 855 - "Microsoft.Extensions.ObjectPool"
 Cohesion: 0.09
@@ -6187,16 +6296,16 @@ Cohesion: 0.33
 Nodes (5): Fact, MethodInfo, Task, Type, RiskGamesDomainSurfaceCoverageTests
 
 ### Community 857 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+Cohesion: 0.10
+Nodes (21): Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, contentHash, dependencies (+13 more)
 
 ### Community 858 - "xunit"
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 859 - ".ConfigureProblemDetails"
-Cohesion: 0.22
-Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
+### Community 859 - "Microsoft.Extensions.Http"
+Cohesion: 0.10
+Nodes (21): contentHash, dependencies, resolved, type, Grpc.Net.Client, Microsoft.Extensions.Http, Microsoft.Extensions.Telemetry, contentHash (+13 more)
 
 ### Community 860 - "xunit"
 Cohesion: 0.17
@@ -6206,29 +6315,29 @@ Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.as
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 862 - "BaseApiController"
-Cohesion: 0.16
-Nodes (14): BaseApiController, IMapper, IMediator, AdminBankingController, IMapper, IMediator, UserDataController, Auth (+6 more)
+### Community 862 - "ProblemDetails"
+Cohesion: 0.15
+Nodes (13): CultureInfo, IDictionary, ConfigurationLevel, _0, _1, _2, ProblemDetails, AdditionalProperties (+5 more)
 
-### Community 863 - "WebApi.Controllers"
-Cohesion: 0.11
-Nodes (16): WebApi.Controllers, IMapper, IMediator, Task, BaseApiController, CancellationToken, Fact, IMapper (+8 more)
+### Community 863 - "TestController"
+Cohesion: 0.36
+Nodes (7): CancellationToken, Fact, IMapper, IMediator, Task, BaseApiControllerTests, TestController
 
 ### Community 864 - "xunit"
 Cohesion: 0.17
 Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
-### Community 865 - "TravelCalendarDto"
-Cohesion: 0.28
-Nodes (15): DateTimeOffset, Guid, IReadOnlyList, CalendarHolidayDto, HotelDetailsDto, PackingItemDto, PointOfInterestDto, TravelBudgetDetailDto (+7 more)
+### Community 865 - "dependencies"
+Cohesion: 0.10
+Nodes (21): Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+13 more)
 
 ### Community 866 - "dependencies"
 Cohesion: 0.08
 Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 867 - ".ConfigureProblemDetails"
-Cohesion: 0.22
-Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
+### Community 867 - "IdentityClient"
+Cohesion: 0.17
+Nodes (11): HttpClient, HttpRequestMessage, HttpResponseMessage, IEnumerable, StringBuilder, IdentityClient, JsonSerializerSettings, ReadResponseAsString (+3 more)
 
 ### Community 868 - ".ConfigureProblemDetails"
 Cohesion: 0.22
@@ -6242,9 +6351,9 @@ Nodes (8): dependencies, net10.0, Roslynator.Analyzers, contentHash, requested, 
 Cohesion: 0.09
 Nodes (21): type, dependencies, net10.0, contentHash, resolved, type, contentHash, resolved (+13 more)
 
-### Community 871 - "AGENTS Guide: Defender.DistributedCache"
-Cohesion: 0.40
-Nodes (6): Shared NuGet Library Distribution, PostgreSQL / Npgsql (Relational Store), AGENTS Guide: Defender.Common, Defender.Common README (Shared NuGet Package), AGENTS Guide: Defender.DistributedCache, Defender.Kafka README (Shared NuGet Package)
+### Community 871 - "BasePortalPosition"
+Cohesion: 0.13
+Nodes (14): List, BasePortalPosition, Currency, Name, OrderPriority, Tags, PortalReviewedBudgetPosition, Amount (+6 more)
 
 ### Community 872 - "KafkaExtensionsTests"
 Cohesion: 0.21
@@ -6258,9 +6367,9 @@ Nodes (6): Defender.RiskGamesService.Common, Defender.RiskGamesService.Tests.Com
 Cohesion: 0.32
 Nodes (6): Exception, LogLevel, Debug, Info, Warning, SimpleLogger
 
-### Community 875 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.10
-Nodes (22): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+14 more)
+### Community 875 - "Microsoft.Extensions.Options"
+Cohesion: 0.14
+Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+6 more)
 
 ### Community 876 - "dependencies"
 Cohesion: 0.09
@@ -6275,12 +6384,12 @@ Cohesion: 0.20
 Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, contentHash, dependencies, requested, resolved (+2 more)
 
 ### Community 879 - "ICarServiceWrapper"
-Cohesion: 0.30
+Cohesion: 0.28
 Nodes (5): CancellationToken, Guid, IReadOnlyList, Task, ICarServiceWrapper
 
-### Community 880 - "Currency"
-Cohesion: 0.12
-Nodes (15): BaseCurrency, BYN, EUR, GEL, PLN, RUB, USD, Currency (+7 more)
+### Community 880 - "dependencies"
+Cohesion: 0.10
+Nodes (21): Microsoft.Extensions.Configuration.CommandLine, Microsoft.Extensions.Configuration.EnvironmentVariables, Microsoft.Extensions.Configuration.UserSecrets, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging.Console, Microsoft.Extensions.Logging.Debug, Microsoft.Extensions.Logging.EventLog, Microsoft.Extensions.Logging.EventSource (+13 more)
 
 ### Community 881 - "Microsoft.NET.Test.Sdk"
 Cohesion: 0.20
@@ -6311,12 +6420,12 @@ Cohesion: 0.50
 Nodes (4): Snappier, contentHash, resolved, type
 
 ### Community 888 - "ICarServiceClient"
-Cohesion: 0.30
-Nodes (5): CancellationToken, Guid, IReadOnlyList, Task, ICarServiceClient
+Cohesion: 0.06
+Nodes (45): IReadOnlyList, ServiceHistoryPageDto, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount, VehicleDetailDto (+37 more)
 
 ### Community 889 - "dependencies"
-Cohesion: 0.09
-Nodes (22): OpenIddict.Client.SystemIntegration, OpenIddict.Client.SystemNetHttp, OpenIddict.Client.WebIntegration, OpenIddict.Core, OpenIddict.Validation.ServerIntegration, OpenIddict.Validation.SystemNetHttp, OpenIddict.Client.SystemIntegration, OpenIddict.Client.SystemNetHttp (+14 more)
+Cohesion: 0.10
+Nodes (21): OpenIddict.Client.SystemIntegration, OpenIddict.Client.SystemNetHttp, OpenIddict.Client.WebIntegration, OpenIddict.Core, OpenIddict.Server, OpenIddict.Validation, OpenIddict.Validation.ServerIntegration, OpenIddict.Validation.SystemNetHttp (+13 more)
 
 ### Community 890 - "Microsoft.NET.Test.Sdk"
 Cohesion: 0.20
@@ -6331,8 +6440,8 @@ Cohesion: 0.09
 Nodes (22): Microsoft.Extensions.AmbientMetadata.Application, Microsoft.Extensions.DependencyInjection.AutoActivation, Microsoft.Extensions.Diagnostics.ExceptionSummarization, Microsoft.Extensions.Telemetry.Abstractions, Polly.Extensions, Polly.RateLimiting, Microsoft.Extensions.AmbientMetadata.Application, Microsoft.Extensions.DependencyInjection.AutoActivation (+14 more)
 
 ### Community 893 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, dependencies, type, AutoMapper, Defender.Common, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+14 more)
+Cohesion: 0.13
+Nodes (15): dependencies, AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, contentHash, dependencies, requested (+7 more)
 
 ### Community 894 - "Microsoft.NET.Test.Sdk"
 Cohesion: 0.20
@@ -6347,12 +6456,12 @@ Cohesion: 0.29
 Nodes (4): mockHealthCareApi(), ownerEvents, session, shareResponse()
 
 ### Community 897 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, dependencies, type, AutoMapper, Defender.Common, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+14 more)
+Cohesion: 0.10
+Nodes (21): dependencies, dependencies, type, dependencies, type, AutoMapper, Confluent.Kafka, Defender.Common (+13 more)
 
 ### Community 898 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, dependencies, type, AutoMapper, Defender.Common, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+14 more)
+Cohesion: 0.14
+Nodes (14): dependencies, dependencies, type, AutoMapper, Defender.Common, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver (+6 more)
 
 ### Community 899 - "TransactionStatus"
 Cohesion: 0.10
@@ -6374,17 +6483,17 @@ Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.C
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
 
-### Community 904 - "UpdateMainDiagramSetupRequest"
-Cohesion: 0.20
-Nodes (10): Task, IDiagramSetupService, Guid, UpdateMainDiagramSetupRequest, DefaultRequest, EndDate, LastMonths, MainCurrency (+2 more)
+### Community 904 - "SendPasswordResetCodeCommand"
+Cohesion: 0.28
+Nodes (11): CancellationToken, Guid, Task, SendPasswordResetCodeCommand, Email, SendPasswordResetCodeCommandHandler, SendPasswordResetCodeCommandValidator, ArgumentException (+3 more)
 
 ### Community 905 - "Microsoft.NET.Test.Sdk"
 Cohesion: 0.20
 Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, contentHash, dependencies, requested, resolved (+2 more)
 
 ### Community 906 - "dependencies"
-Cohesion: 0.10
-Nodes (21): Defender.CarService.Infrastructure, dependencies, type, Defender.CarService.Infrastructure, FluentValidation.AspNetCore, Hellang.Middleware.ProblemDetails, Microsoft.OpenApi, prometheus-net.AspNetCore (+13 more)
+Cohesion: 0.06
+Nodes (37): Defender.CarService.Infrastructure, dependencies, type, dependencies, type, dependencies, type, AutoMapper (+29 more)
 
 ### Community 907 - "dependencies"
 Cohesion: 0.10
@@ -6402,11 +6511,11 @@ Nodes (10): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Micr
 Cohesion: 0.20
 Nodes (10): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, contentHash, dependencies, requested, resolved (+2 more)
 
-### Community 911 - ".ConfigureProblemDetails"
-Cohesion: 0.08
-Nodes (22): Counter, ModelStateDictionary, Fact, InlineData, Theory, CarProblemDetailsTests, ApiBehaviorOptions, Exception (+14 more)
+### Community 911 - ".FromModelState"
+Cohesion: 0.16
+Nodes (11): ModelStateDictionary, Fact, InlineData, Theory, CarProblemDetailsTests, Exception, HashSet, HttpContext (+3 more)
 
-### Community 912 - "MenuSessionController"
+### Community 912 - ".NotFound"
 Cohesion: 0.21
 Nodes (18): IReadOnlyList, ConfirmMenuRequest, ActionResult, Auth, CancellationToken, Guid, HttpDelete, HttpGet (+10 more)
 
@@ -6418,37 +6527,37 @@ Nodes (21): dependencies, type, AutoMapper, FluentValidation, MediatR, Microsoft
 Cohesion: 0.10
 Nodes (21): ReviewedRegularExpenseDto, Amount, Currency, MonthlyContribution, Name, OrderPriority, RegularExpenseId, Type (+13 more)
 
-### Community 915 - "TravelCalendar/TravelCalendarRequests.cs"
-Cohesion: 0.14
-Nodes (13): Defender.Portal.Application.Models.ApiRequests.TravelCalendar, Guid, AddPackingItemRequest, AddParticipantRequest, AddPointRequest, CreateEventFromDateRequest, CreateQueuedTripRequest, CreateTravelEventRequest (+5 more)
+### Community 915 - "RegularExpenseDtoCurrency"
+Cohesion: 0.25
+Nodes (8): RegularExpenseDtoCurrency, BYN, EUR, GEL, PLN, RUB, Unknown, USD
 
-### Community 916 - "UpdateModelRequest"
-Cohesion: 0.09
-Nodes (23): UpdateFieldType, AddToSet, Set, Expression, Func, Guid, List, UpdateDefinition (+15 more)
+### Community 916 - "CreateInsurancePolicyRequest"
+Cohesion: 0.13
+Nodes (14): CreateInsurancePolicyRequest, CoverageType, EndDate, Notes, PolicyNumber, Provider, StartDate, UpdateInsurancePolicyRequest (+6 more)
 
 ### Community 917 - "dependencies"
 Cohesion: 0.10
 Nodes (21): dependencies, dependencies, type, dependencies, type, AutoMapper, Defender.Common, Defender.NotificationService.Application (+13 more)
 
-### Community 918 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.10
-Nodes (21): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, contentHash, dependencies (+13 more)
+### Community 918 - "dependencies"
+Cohesion: 0.08
+Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
-### Community 919 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.10
-Nodes (21): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, contentHash, dependencies (+13 more)
+### Community 919 - "dependencies"
+Cohesion: 0.08
+Nodes (27): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.Binder, Microsoft.Extensions.Primitives, contentHash, dependencies (+19 more)
 
 ### Community 920 - "portal-tools.ts"
-Cohesion: 0.10
-Nodes (17): CalendarMutationInput, CalendarOperation, calendarOperations, currencySchema, guid, isoDate, readOnlyAnnotations, regularExpenseAmountSchema (+9 more)
+Cohesion: 0.07
+Nodes (34): PortalMcpScopes, PortalReadResource, PortalReadResources, buildPaginationQuery(), CalendarMutationInput, CalendarOperation, calendarOperationNames, calendarOperations (+26 more)
 
-### Community 921 - "OpenIddict.Client"
-Cohesion: 0.10
-Nodes (21): Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Resilience, OpenIddict.Client, Microsoft.Extensions.Http.Polly, Microsoft.Extensions.Http.Resilience, OpenIddict.Client, OpenIddict.Client.AspNetCore, OpenIddict.Client.SystemNetHttp (+13 more)
+### Community 921 - "stage-home-server-map.mjs"
+Cohesion: 0.13
+Nodes (14): deployDirectory, generation, group, homeServerRoot, ids, outputDocs, outputRelative, outputRoot (+6 more)
 
-### Community 922 - "PositionToPublish"
-Cohesion: 0.14
-Nodes (14): PositionToPublish, Amount, Currency, Name, OrderPriority, Tags, PositionToPublishCurrency, BYN (+6 more)
+### Community 922 - "PositionToPublishCurrency"
+Cohesion: 0.25
+Nodes (8): PositionToPublishCurrency, BYN, EUR, GEL, PLN, RUB, Unknown, USD
 
 ### Community 923 - "UserTicketDto"
 Cohesion: 0.10
@@ -6463,8 +6572,8 @@ Cohesion: 0.10
 Nodes (20): RegularExpenseReviewItemRequest, Amount, Currency, Name, OrderPriority, RegularExpenseId, Type, RegularExpenseReviewItemRequestCurrency (+12 more)
 
 ### Community 926 - "dependencies"
-Cohesion: 0.10
-Nodes (20): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+12 more)
+Cohesion: 0.11
+Nodes (18): dependencies, type, dependencies, AutoMapper, Confluent.Kafka, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+10 more)
 
 ### Community 927 - "MediatR"
 Cohesion: 0.20
@@ -6474,9 +6583,9 @@ Nodes (10): MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Mediat
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 929 - "ReviewedPosition"
+### Community 929 - "TransportMode"
 Cohesion: 0.14
-Nodes (14): ReviewedPosition, Amount, Currency, Name, OrderPriority, Tags, ReviewedPositionCurrency, BYN (+6 more)
+Nodes (14): TransportMode, Bicycle, Bus, Car, Ferry, Flight, Metro, Other (+6 more)
 
 ### Community 930 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6518,9 +6627,9 @@ Nodes (19): dependencies, type, AutoMapper, FluentValidation, Microsoft.AspNetCo
 Cohesion: 0.29
 Nodes (5): Action, HttpClient, IServiceCollection, IServiceProvider, ConfigureNotificationClient
 
-### Community 940 - "IHealthCareWrapper"
-Cohesion: 0.31
-Nodes (6): CancellationToken, DateTimeOffset, Guid, IReadOnlyList, Task, IHealthCareWrapper
+### Community 940 - "OffsetRequiredDateTimeOffsetConverterTests"
+Cohesion: 0.18
+Nodes (10): Defender.TravelCalendarService.Tests.Models, Holder, DateTimeOffset, Fact, InlineData, JsonException, JsonSerializerOptions, Theory (+2 more)
 
 ### Community 941 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6543,20 +6652,20 @@ Cohesion: 0.25
 Nodes (8): Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Abstractions, Npgsql, contentHash, dependencies, requested, resolved, type
 
 ### Community 946 - "dependencies"
-Cohesion: 0.11
-Nodes (19): dependencies, dependencies, type, Defender.CarService.Domain, Defender.Common, MediatR, Microsoft.Extensions.Http, Microsoft.Extensions.ObjectPool (+11 more)
+Cohesion: 0.07
+Nodes (29): dependencies, dependencies, type, Defender.CarService.Domain, Defender.Common, FluentValidation, FluentValidation.DependencyInjectionExtensions, MediatR (+21 more)
 
-### Community 947 - "CreateRegularExpenseCommand"
-Cohesion: 0.11
-Nodes (19): CreateRegularExpenseCommand, Currency, DefaultAmount, Name, OrderPriority, Type, CreateRegularExpenseCommandCurrency, BYN (+11 more)
+### Community 947 - "AppHostConfiguration"
+Cohesion: 0.21
+Nodes (9): AppHostConfiguration, AllSecretNames, Applications, JavaScriptApplications, ApplicationDefinition, WaitForResources, IReadOnlyList, JavaScriptApplicationDefinition (+1 more)
 
 ### Community 948 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
 ### Community 949 - "MaintenanceItemDto"
-Cohesion: 0.11
-Nodes (19): MaintenanceItemDto, HasLinkedHistory, Id, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm, ManualBaselineDate (+11 more)
+Cohesion: 0.07
+Nodes (27): MaintenanceItemDto, HasLinkedHistory, Id, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm, ManualBaselineDate (+19 more)
 
 ### Community 950 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6586,9 +6695,9 @@ Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityMo
 Cohesion: 0.25
 Nodes (8): contentHash, dependencies, requested, resolved, type, System.ComponentModel.Annotations, System.ComponentModel.Annotations, Defender.Utils
 
-### Community 957 - "CacheController"
-Cohesion: 0.20
-Nodes (11): Defender.DistributedCacheTestWebApi.Controllers, Defender.DistributedCacheTestWebApi.Model, HttpDelete, HttpGet, HttpPost, IActionResult, Task, CacheController (+3 more)
+### Community 957 - "Travel Planner Extension Plan (TravelCalendarService)"
+Cohesion: 0.11
+Nodes (18): API (TravelCalendarService, `api/V1/travel-calendar/events/{eventId}/itinerary`), Current state, Decisions, Domain model (new), Extras worth adding, Goal, M0 Spike and contracts (sequential, this session), M1 Domain and persistence (service) (+10 more)
 
 ### Community 958 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6691,8 +6800,8 @@ Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
 ### Community 983 - "LoginResponse"
-Cohesion: 0.05
-Nodes (56): Task, ITokenManagementService, LoginResponse, AccountInfo, Token, UserInfo, CancellationToken, IMapper (+48 more)
+Cohesion: 0.04
+Nodes (73): IAccessCodeService, ILoginHistoryService, Task, INotificationService, Task, ITokenManagementService, Guid, Task (+65 more)
 
 ### Community 984 - "dependencies"
 Cohesion: 0.11
@@ -6738,9 +6847,9 @@ Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityMo
 Cohesion: 0.25
 Nodes (8): contentHash, dependencies, requested, resolved, type, librdkafka.redist, librdkafka.redist, Confluent.Kafka
 
-### Community 995 - "MediatR"
-Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+### Community 995 - "AutoMapper"
+Cohesion: 0.08
+Nodes (26): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options (+18 more)
 
 ### Community 996 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6810,21 +6919,21 @@ Nodes (18): dependencies, type, dependencies, type, Defender.Common, Defender.Se
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 1013 - ".Create"
-Cohesion: 0.14
-Nodes (11): Defender.TravelCalendarService.Application, Defender.TravelCalendarService.Tests.Services, Defender.TravelCalendarService.Application.Defaults, IServiceCollection, ConfigureServices, DateTimeOffset, Guid, TravelCalendarDefaultsFactory (+3 more)
+### Community 1013 - "PublishRegularExpenseReviewRequest"
+Cohesion: 0.15
+Nodes (11): Guid, List, PublishRegularExpenseReviewRequest, Expenses, Id, Month, ReviewedExpenses, Guid (+3 more)
 
 ### Community 1014 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 1015 - "ControllerBase"
-Cohesion: 0.08
-Nodes (18): ControllerBase, Defender.GeneralTestingService.WebApi.Controllers, Defender.TravelCalendarService.WebApi.Controllers.V1, IMapper, IMediator, Task, BaseApiController, IMapper (+10 more)
+### Community 1015 - "WebApi.Controllers"
+Cohesion: 0.20
+Nodes (5): WebApi.Controllers, IMapper, IMediator, Task, BaseApiController
 
-### Community 1016 - "Defender.Common.csproj"
-Cohesion: 0.12
-Nodes (14): AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, Microsoft.NET.Sdk, Defender.Common.Tests (+6 more)
+### Community 1016 - ".ConfigureProblemDetails"
+Cohesion: 0.22
+Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
 
 ### Community 1017 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -6846,9 +6955,9 @@ Nodes (8): Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.Swagger, Swash
 Cohesion: 0.12
 Nodes (17): dependencies, type, AutoMapper, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, Newtonsoft.Json, contentHash, dependencies (+9 more)
 
-### Community 1022 - "UpdateJobCommand"
-Cohesion: 0.15
-Nodes (15): CancellationToken, DateTime, Guid, Task, Unit, UpdateJobCommand, EachHour, EachMinutes (+7 more)
+### Community 1022 - "RatesModelBaseCurrency"
+Cohesion: 0.17
+Nodes (12): RatesModel, BaseCurrency, Date, Rates, RatesModelBaseCurrency, BYN, EUR, GEL (+4 more)
 
 ### Community 1023 - "Events3"
 Cohesion: 0.12
@@ -6874,9 +6983,9 @@ Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityMo
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 1029 - "dependencies"
+### Community 1029 - "Microsoft.Extensions.Configuration.Binder"
 Cohesion: 0.12
-Nodes (17): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+9 more)
+Nodes (16): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+8 more)
 
 ### Community 1030 - "Confluent.Kafka"
 Cohesion: 0.25
@@ -6970,9 +7079,9 @@ Nodes (8): prometheus-net, prometheus-net, prometheus-net.AspNetCore, contentHas
 Cohesion: 0.25
 Nodes (8): Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.SwaggerGen, contentHash, dependencies, requested, resolved, type
 
-### Community 1053 - "RegularExpenseDiagramSetupDto"
-Cohesion: 0.16
-Nodes (14): Currency, Guid, RegularExpenseDiagramSetupDto, EndMonth, Id, LastMonths, MainCurrency, UserId (+6 more)
+### Community 1053 - "ChangeUserPasswordCommand"
+Cohesion: 0.21
+Nodes (10): CancellationToken, Guid, Task, Unit, ChangeUserPasswordCommand, AccountId, Code, NewPassword (+2 more)
 
 ### Community 1054 - "Confluent.Kafka"
 Cohesion: 0.25
@@ -6982,9 +7091,9 @@ Nodes (8): contentHash, dependencies, requested, resolved, type, librdkafka.redi
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 1056 - "Confluent.Kafka"
-Cohesion: 0.25
-Nodes (8): contentHash, dependencies, requested, resolved, type, librdkafka.redist, librdkafka.redist, Confluent.Kafka
+### Community 1056 - "travel-tools.test.ts"
+Cohesion: 0.13
+Nodes (17): registerPortalTools(), createRegularExpenseToolHarness(), BffCall, createHarness(), getTool(), invokeTool(), parseInput(), place() (+9 more)
 
 ### Community 1057 - "MediatR"
 Cohesion: 0.20
@@ -7066,13 +7175,13 @@ Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resol
 Cohesion: 0.22
 Nodes (9): Microsoft.Extensions.Hosting.Abstractions, Serilog.Extensions.Logging, Microsoft.Extensions.Hosting.Abstractions, Serilog.Extensions.Logging, Serilog.Extensions.Hosting, contentHash, dependencies, resolved (+1 more)
 
-### Community 1077 - "Swashbuckle.AspNetCore.Swagger"
-Cohesion: 0.25
-Nodes (8): Microsoft.OpenApi, Microsoft.OpenApi, Swashbuckle.AspNetCore.Swagger, contentHash, dependencies, requested, resolved, type
+### Community 1077 - "Travel Planner Contract (M0, frozen)"
+Cohesion: 0.11
+Nodes (17): 10. Cache, 11. Mongo, 12. MCP (existing Node server `src/Defender.Portal.Mcp`), 13. Worked example: ReplaceItineraryRequest, 14. Ownership and parallel split, 15. Open questions, 1. Wire format rules, 2. Concurrency (+9 more)
 
-### Community 1078 - "Swashbuckle.AspNetCore.SwaggerGen"
-Cohesion: 0.25
-Nodes (8): Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.SwaggerGen, contentHash, dependencies, requested, resolved, type
+### Community 1078 - "PostgresExchangeFixture"
+Cohesion: 0.19
+Nodes (9): IAsyncLifetime, ICollectionFixture, IReadOnlyList, NpgsqlDataSource, Task, ExchangePostgresCollection, PostgresExchangeFixture, ConnectionString (+1 more)
 
 ### Community 1079 - "Microsoft.AspNetCore.Authentication.JwtBearer"
 Cohesion: 0.25
@@ -7242,9 +7351,9 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 Cohesion: 0.25
 Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
 
-### Community 1121 - "MediatR"
-Cohesion: 0.12
-Nodes (16): MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, MediatR.Contracts, Microsoft.IdentityModel.JsonWebTokens, contentHash, dependencies, requested, resolved (+8 more)
+### Community 1121 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.09
+Nodes (24): contentHash, dependencies, requested, resolved, type, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.JsonWebTokens (+16 more)
 
 ### Community 1122 - "Microsoft.Extensions.Configuration.Binder"
 Cohesion: 0.12
@@ -7326,9 +7435,9 @@ Nodes (7): xunit.abstractions, xunit.abstractions, xunit.extensibility.core, con
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1143 - "DistributedCacheOptions"
-Cohesion: 0.20
-Nodes (10): TimeSpan, DistributedCacheOptions, CacheTableName, ConnectionString, DefaultTtl, TtlForCacheEntriesSeconds, Fact, HealthCheckServiceOptions (+2 more)
+### Community 1143 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.11
+Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+10 more)
 
 ### Community 1144 - "xunit.extensibility.core"
 Cohesion: 0.29
@@ -7386,9 +7495,9 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1158 - "GetUserTicketsQuery"
-Cohesion: 0.14
-Nodes (11): Guid, CancellationToken, Guid, Task, GetUserTicketsQuery, UserId, GetUserTicketsQueryValidator, Auth (+3 more)
+### Community 1158 - "TravelItineraryClient"
+Cohesion: 0.12
+Nodes (15): CancellationToken, HttpMethod, Task, ITravelItineraryClient, TravelCalendarUpstreamException, Code, Status, CancellationToken (+7 more)
 
 ### Community 1159 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
@@ -7594,21 +7703,21 @@ Nodes (7): Serilog.Extensions.Logging, Serilog.Extensions.Logging, Serilog.Exten
 Cohesion: 0.12
 Nodes (16): FluentValidation, FluentValidation.DependencyInjectionExtensions, contentHash, dependencies, requested, resolved, type, contentHash (+8 more)
 
-### Community 1210 - ".RegisterServices"
-Cohesion: 0.14
-Nodes (11): IConfiguration, IServiceCollection, ConfigureServices, ITelegramWebhookSecretValidator, TimeSpan, TelegramOptions, BotToken, InitDataMaximumAge (+3 more)
+### Community 1210 - "Exception"
+Cohesion: 0.12
+Nodes (9): Defender.Portal.Application.Common.Exceptions, Exception, CustomSampleException, ITelegramWebhookSecretValidator, TelegramAccountLinkConflictException, TelegramAccountNotLinkedException, TelegramLinkHandoffNotFoundException, TelegramWebhookSecretValidator (+1 more)
 
-### Community 1211 - "PortalHealthEventDto"
-Cohesion: 0.08
-Nodes (26): DateTimeOffset, Guid, PortalAnalysisStatus, Bad, Excellent, HasDeviations, PortalHealthEventDto, AnalysisName (+18 more)
+### Community 1211 - "PortalHealthEventType"
+Cohesion: 0.18
+Nodes (10): PortalAnalysisStatus, Bad, Excellent, HasDeviations, PortalHealthEventType, Analysis, Medication, Sleep (+2 more)
 
 ### Community 1212 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1213 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.12
-Nodes (16): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.Logging.Abstractions (+8 more)
+### Community 1213 - "AutoMapper"
+Cohesion: 0.25
+Nodes (8): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options, Microsoft.Extensions.Options, AutoMapper
 
 ### Community 1214 - "dependencies"
 Cohesion: 0.12
@@ -7618,25 +7727,25 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1216 - "Microsoft.Extensions.Options"
-Cohesion: 0.14
-Nodes (14): dependencies, type, Dapper, Microsoft.Extensions.Options, Npgsql, Dapper, Microsoft.Extensions.Options, Npgsql (+6 more)
+### Community 1216 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
 ### Community 1217 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1218 - "Castle.Core"
-Cohesion: 0.29
-Nodes (7): contentHash, dependencies, resolved, type, System.Diagnostics.EventLog, System.Diagnostics.EventLog, Castle.Core
+### Community 1218 - "dependencies"
+Cohesion: 0.17
+Nodes (12): contentHash, dependencies, resolved, type, System.Diagnostics.EventLog, System.Diagnostics.EventLog, contentHash, dependencies (+4 more)
 
 ### Community 1219 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1220 - "OpenIddict.MongoDb.Models"
-Cohesion: 0.29
-Nodes (7): MongoDB.Bson, MongoDB.Bson, OpenIddict.MongoDb.Models, contentHash, dependencies, resolved, type
+### Community 1220 - "Defender Portal Frontend README (ClientApp)"
+Cohesion: 0.20
+Nodes (8): ArgoCD (GitOps Deployment Tool), Material UI as Default Portal Component Library, Rationale: date-fns and Day.js both retained, Rationale: patch-package patches for MUI X 9.9.0 declarations, Rationale: TypeScript pinned to 6.0.3, Rationale: Material UI as the default component library, scripts/README.md (Repository Automation Guide), Defender Portal Frontend README (ClientApp)
 
 ### Community 1221 - "dependencies"
 Cohesion: 0.12
@@ -7691,8 +7800,8 @@ Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
 ### Community 1234 - "Castle.Core"
-Cohesion: 0.29
-Nodes (7): contentHash, dependencies, resolved, type, System.Diagnostics.EventLog, System.Diagnostics.EventLog, Castle.Core
+Cohesion: 0.40
+Nodes (5): contentHash, dependencies, resolved, type, Castle.Core
 
 ### Community 1235 - "Microsoft.TestPlatform.TestHost"
 Cohesion: 0.29
@@ -7750,17 +7859,17 @@ Nodes (7): Serilog.Extensions.Logging, Serilog.Extensions.Logging, Serilog.Exten
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 1249 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.12
-Nodes (17): Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, contentHash, dependencies (+9 more)
+### Community 1249 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.22
+Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 1250 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
 ### Community 1251 - "deploy-portal.ps1"
-Cohesion: 0.17
-Nodes (6): ArgoCD (GitOps Deployment Tool), HomeServer ArgoCD Credentials Config, Helm Values Override: portal, Get-Runs(), Wait-NewRun(), scripts/README.md (Repository Automation Guide)
+Cohesion: 0.27
+Nodes (8): HomeServer ArgoCD Credentials Config, Assert-PortalChangeInPush(), Find-PushRun(), Get-PublishedImageTag(), Invoke-Forgejo(), Invoke-SilentNative(), Test-ForgejoAuth(), Watch-Run()
 
 ### Community 1252 - "dependencies"
 Cohesion: 0.12
@@ -7779,8 +7888,8 @@ Cohesion: 0.29
 Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
 ### Community 1256 - "dependencies"
-Cohesion: 0.12
-Nodes (16): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, Microsoft.Extensions.Hosting.Abstractions (+8 more)
+Cohesion: 0.09
+Nodes (22): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+14 more)
 
 ### Community 1257 - "Serilog.Extensions.Hosting"
 Cohesion: 0.29
@@ -7846,9 +7955,9 @@ Nodes (7): Serilog.Extensions.Logging, Serilog.Extensions.Logging, Serilog.Exten
 Cohesion: 0.11
 Nodes (18): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved, type, contentHash (+10 more)
 
-### Community 1273 - "GetMainDiagramSetupQuery"
-Cohesion: 0.24
-Nodes (9): CancellationToken, Task, GetMainDiagramSetupQuery, GetMainDiagramSetupQueryHandler, GetMainDiagramSetupQueryValidator, Fact, Mock, Task (+1 more)
+### Community 1273 - "DiagramSetup"
+Cohesion: 0.05
+Nodes (57): Guid, Task, IDiagramSetupRepository, Task, IDiagramSetupService, Guid, UpdateMainDiagramSetupRequest, DefaultRequest (+49 more)
 
 ### Community 1275 - "Defender.SecretManagementService/src/Application/Common/Interfaces/Wrapper/IServiceWrapper.cs"
 Cohesion: 0.40
@@ -7868,7 +7977,7 @@ Nodes (16): FluentValidation, FluentValidation.DependencyInjectionExtensions, co
 
 ### Community 1280 - "RegularExpenseReview"
 Cohesion: 0.04
-Nodes (63): Guid, List, Task, IRegularExpenseReviewRepository, Guid, List, Task, IRegularExpenseReviewService (+55 more)
+Nodes (62): Guid, List, Task, IRegularExpenseReviewRepository, Guid, List, Task, IRegularExpenseReviewService (+54 more)
 
 ### Community 1281 - "FluentValidation"
 Cohesion: 0.40
@@ -7890,9 +7999,9 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 1286 - "PublishRegularExpenseReviewRequest"
-Cohesion: 0.15
-Nodes (11): Guid, List, PublishRegularExpenseReviewRequest, Expenses, Id, Month, ReviewedExpenses, Guid (+3 more)
+### Community 1286 - "CancellationToken"
+Cohesion: 0.36
+Nodes (5): CancellationToken, Task, IIdentityClient, LoginGoogleCommand, Token
 
 ### Community 1287 - "dependencies"
 Cohesion: 0.13
@@ -7954,9 +8063,9 @@ Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 1302 - "CreateJobCommand"
-Cohesion: 0.17
-Nodes (13): CancellationToken, DateTime, Task, Unit, CreateJobCommand, EachHour, EachMinutes, Event (+5 more)
+### Community 1302 - "UpdateMenuSessionImageRefsCommand"
+Cohesion: 0.21
+Nodes (10): CancellationToken, Guid, IReadOnlyList, Task, UpdateMenuSessionImageRefsCommand, ImageRefs, SessionId, UserId (+2 more)
 
 ### Community 1303 - "Swashbuckle.AspNetCore.SwaggerUI"
 Cohesion: 0.40
@@ -7966,9 +8075,9 @@ Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, t
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 1305 - "dependencies"
-Cohesion: 0.13
-Nodes (15): dependencies, AutoMapper, FluentValidation, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, contentHash, dependencies, requested (+7 more)
+### Community 1305 - "site.js"
+Cohesion: 0.12
+Nodes (10): createdResult, filePanel, filePayload, receivedResult, receiveForm, receiveStatus, sendForm, sendStatus (+2 more)
 
 ### Community 1306 - "coverlet.collector"
 Cohesion: 0.40
@@ -8007,8 +8116,8 @@ Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
 ### Community 1315 - "Google.Apis.Core"
-Cohesion: 0.13
-Nodes (15): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, contentHash, dependencies, requested (+7 more)
+Cohesion: 0.15
+Nodes (13): dependencies, type, Confluent.Kafka, Newtonsoft.Json, contentHash, dependencies, requested, resolved (+5 more)
 
 ### Community 1316 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -8062,9 +8171,9 @@ Nodes (5): contentHash, requested, resolved, type, FluentValidation
 Cohesion: 0.13
 Nodes (15): Sender3, Email, Id, Name, UpdateSmtpTemplate, AttachmentUrl, HtmlContent, HtmlUrl (+7 more)
 
-### Community 1329 - "portal-tools.test.ts"
-Cohesion: 0.15
-Nodes (13): buildPaginationQuery(), calendarOperationNames, getRegularExpenseOperationPath(), normalizeRegularExpenseMonth(), prepareRegularExpenseBody(), registerRegularExpenseTools(), regularExpenseMonthSchema, regularExpenseOperationNames (+5 more)
+### Community 1329 - "GeminiOptions"
+Cohesion: 0.17
+Nodes (11): List, GeminiOptions, ApiKey, BaseUrl, ModelSwitchCooldownSeconds, RecommendationFallbackModels, RecommendationModel, RecommendationTemperature (+3 more)
 
 ### Community 1330 - "Roslynator.Analyzers"
 Cohesion: 0.40
@@ -8098,9 +8207,9 @@ Nodes (5): Serilog, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, type
 
-### Community 1338 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.13
-Nodes (15): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+7 more)
+### Community 1338 - ".CreateHost"
+Cohesion: 0.20
+Nodes (11): ApiBehaviorOptions, CancellationToken, Fact, IEnumerable, IHost, InlineData, IReadOnlyList, MemberData (+3 more)
 
 ### Community 1339 - "dependencies"
 Cohesion: 0.12
@@ -8166,9 +8275,9 @@ Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, t
 Cohesion: 0.40
 Nodes (5): xunit.runner.visualstudio, contentHash, requested, resolved, type
 
-### Community 1355 - ".RechargeAsync"
-Cohesion: 0.18
-Nodes (10): StartRechargeTransactionCommand, Amount, Currency, WalletNumber, StartRechargeTransactionCommandCurrency, EUR, GEL, PLN (+2 more)
+### Community 1355 - ".GetSecretAsync"
+Cohesion: 0.20
+Nodes (8): Defender.UserManagementService.Tests.Helpers, Defender.UserManagementService.Application.Helpers.LocalSecretHelper, LocalSecret, Task, LocalSecretsHelper, Fact, Task, LocalSecretsHelperTests
 
 ### Community 1356 - "Microsoft.Extensions.Options"
 Cohesion: 0.14
@@ -8202,9 +8311,9 @@ Nodes (5): Serilog, contentHash, requested, resolved, type
 Cohesion: 0.14
 Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
 
-### Community 1364 - "dependencies"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies, resolved, type (+6 more)
+### Community 1364 - "Microsoft.Extensions.Diagnostics"
+Cohesion: 0.29
+Nodes (7): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, contentHash, dependencies, resolved, type, Microsoft.Extensions.Diagnostics
 
 ### Community 1365 - "xunit.core"
 Cohesion: 0.14
@@ -8215,8 +8324,8 @@ Cohesion: 0.10
 Nodes (21): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Options, Microsoft.IdentityModel.JsonWebTokens, Microsoft.Extensions.Options (+13 more)
 
 ### Community 1367 - "ProblemDetails"
-Cohesion: 0.15
-Nodes (13): CultureInfo, IDictionary, ConfigurationLevel, Admin, All, Hide, ProblemDetails, AdditionalProperties (+5 more)
+Cohesion: 0.18
+Nodes (12): IDictionary, ConfigurationLevel, Admin, All, Hide, ProblemDetails, AdditionalProperties, Detail (+4 more)
 
 ### Community 1368 - "xunit.core"
 Cohesion: 0.14
@@ -8262,9 +8371,9 @@ Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 1379 - "SendVerificationCodeCommand"
-Cohesion: 0.08
-Nodes (27): Task, INotificationService, Task, INotificationWrapper, CancellationToken, Guid, Task, SendPasswordResetCodeCommand (+19 more)
+### Community 1379 - "Notification"
+Cohesion: 0.09
+Nodes (23): DateTime, Notification, CreatedDate, ExternalNotificationId, Header, Id, Message, Recipient (+15 more)
 
 ### Community 1380 - "FluentValidation"
 Cohesion: 0.40
@@ -8302,9 +8411,9 @@ Nodes (5): contentHash, requested, resolved, type, Hellang.Middleware.ProblemDet
 Cohesion: 0.14
 Nodes (14): CreateChild, CompanyName, Email, FirstName, Language, LastName, Password, CreateChildLanguage (+6 more)
 
-### Community 1389 - "UpdateMainDiagramSetupCommand"
-Cohesion: 0.29
-Nodes (7): CancellationToken, Task, UpdateMainDiagramSetupCommand, UpdateMainDiagramSetupCommandHandler, UpdateMainDiagramSetupCommandValidator, Fact, UpdateMainDiagramSetupCommandValidatorTests
+### Community 1389 - "LogLevel"
+Cohesion: 0.20
+Nodes (8): EventId, Exception, Func, IDisposable, ILogger, List, LogLevel, CapturingLogger
 
 ### Community 1390 - "Microsoft.Extensions.Http.Polly"
 Cohesion: 0.14
@@ -8350,17 +8459,17 @@ Nodes (14): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, Media
 Cohesion: 0.40
 Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 1401 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.DependencyInjection.Abstractions, contentHash, dependencies, requested, resolved, type, contentHash (+6 more)
+### Community 1401 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.DependencyInjection.Abstractions, Microsoft.Extensions.Primitives, contentHash, dependencies, requested, resolved (+8 more)
 
 ### Community 1402 - "Swashbuckle.AspNetCore.SwaggerUI"
 Cohesion: 0.40
 Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, type
 
-### Community 1403 - "FluentValidation"
-Cohesion: 0.40
-Nodes (5): contentHash, requested, resolved, type, FluentValidation
+### Community 1403 - "Microsoft.Extensions.Compliance.Abstractions"
+Cohesion: 0.12
+Nodes (16): Microsoft.Extensions.Http.Diagnostics, Microsoft.Extensions.ObjectPool, Microsoft.Extensions.Resilience, Microsoft.Extensions.Http.Diagnostics, Microsoft.Extensions.ObjectPool, Microsoft.Extensions.Resilience, contentHash, dependencies (+8 more)
 
 ### Community 1404 - "Microsoft.Extensions.Options"
 Cohesion: 0.14
@@ -8382,9 +8491,9 @@ Nodes (5): Serilog, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 1409 - "Defender.IdentityService.Application.Common.Interfaces.Services"
+### Community 1409 - "GoogleUser"
 Cohesion: 0.05
-Nodes (32): Defender.IdentityService.Domain.Entities, Defender.IdentityService.Tests.Services, Defender.IdentityService.Application.Models.ApiRequests, Defender.IdentityService.Application.Common.Interfaces.Wrapper, Defender.IdentityService.Tests.Domain, Defender.IdentityService.Application.Services, Defender.IdentityService.Domain.Consts, Defender.Common.Clients.UserManagement (+24 more)
+Nodes (39): Defender.IdentityService.Application.Configuration.Options, Defender.IdentityService.Application.Configuration.Extension, GoogleClientException, Task, IGoogleClient, Task, IGoogleTokenParsingService, Task (+31 more)
 
 ### Community 1410 - "dependencies"
 Cohesion: 0.15
@@ -8526,9 +8635,9 @@ Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 1445 - "SessionDto"
-Cohesion: 0.24
-Nodes (8): LoginWithPasswordCommand, Login, Password, SessionDto, IsAuthenticated, Language, Token, User
+### Community 1445 - ".Calculate"
+Cohesion: 0.18
+Nodes (10): Guid, IEnumerable, IReadOnlyList, TravelBudgetCalculator, TravelBudgetLine, TotalPln, TravelBudgetSummary, GrandTotalPln (+2 more)
 
 ### Community 1446 - "coverlet.collector"
 Cohesion: 0.40
@@ -8610,9 +8719,9 @@ Nodes (5): contentHash, requested, resolved, type, FluentValidation
 Cohesion: 0.15
 Nodes (13): dependencies, AutoMapper, FluentValidation, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer, MongoDB.Driver, Newtonsoft.Json, AutoMapper (+5 more)
 
-### Community 1466 - "dependencies"
-Cohesion: 0.20
-Nodes (10): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, contentHash, dependencies, requested, resolved (+2 more)
+### Community 1466 - "Microsoft.Extensions.Http"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Microsoft.Extensions.Http
 
 ### Community 1467 - "dependencies"
 Cohesion: 0.12
@@ -8652,7 +8761,7 @@ Nodes (5): xunit.runner.visualstudio, contentHash, requested, resolved, type
 
 ### Community 1476 - "CarServiceOptions"
 Cohesion: 0.32
-Nodes (7): OptionsValidationException, CarServiceOptions, TimeoutSeconds, Url, Fact, IOptions, CarServiceOptionsTests
+Nodes (7): CarServiceOptions, TimeoutSeconds, Url, Fact, IOptions, OptionsValidationException, CarServiceOptionsTests
 
 ### Community 1477 - "FluentValidation"
 Cohesion: 0.40
@@ -8739,12 +8848,12 @@ Cohesion: 0.40
 Nodes (5): Serilog, contentHash, requested, resolved, type
 
 ### Community 1498 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.08
-Nodes (24): Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Caching.Abstractions, Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type (+16 more)
+Cohesion: 0.12
+Nodes (17): Microsoft.Extensions.Primitives, Microsoft.Extensions.Primitives, contentHash, dependencies, resolved, type, contentHash, dependencies (+9 more)
 
-### Community 1499 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.10
-Nodes (21): Microsoft.Extensions.DependencyInjection.Abstractions, Serilog, Serilog.Extensions.Logging, Microsoft.Extensions.DependencyInjection.Abstractions, Serilog, Serilog.Extensions.Logging, contentHash, dependencies (+13 more)
+### Community 1499 - "Notifications"
+Cohesion: 0.18
+Nodes (10): Defender.NotificationService.Application.Resources, ResourceManager, CultureInfo, Notifications, Culture, EmailVerification_Body, EmailVerification_Subject, ResourceManager (+2 more)
 
 ### Community 1500 - "aspnetcore-https.js"
 Cohesion: 0.40
@@ -8782,13 +8891,13 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 1509 - "dependencies"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Logging.Abstractions (+6 more)
+### Community 1509 - "CalculatedTotalsCurrency"
+Cohesion: 0.18
+Nodes (11): CalculatedTotals, Amount, Currency, CalculatedTotalsCurrency, BYN, EUR, GEL, PLN (+3 more)
 
-### Community 1510 - "Roslynator.Analyzers"
-Cohesion: 0.40
-Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
+### Community 1510 - "FluentValidation.AspNetCore"
+Cohesion: 0.12
+Nodes (16): FluentValidation, FluentValidation.DependencyInjectionExtensions, contentHash, dependencies, requested, resolved, type, contentHash (+8 more)
 
 ### Community 1511 - "FluentValidation"
 Cohesion: 0.40
@@ -8818,13 +8927,13 @@ Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, Dn
 Cohesion: 0.40
 Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 
-### Community 1518 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 1518 - "UserDtoPagedResult"
+Cohesion: 0.20
+Nodes (9): ICollection, UserDtoPagedResult, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount, PublicUserInfoDto (+1 more)
 
-### Community 1519 - "Serilog"
-Cohesion: 0.40
-Nodes (5): Serilog, contentHash, requested, resolved, type
+### Community 1519 - ".RegisterApiClients"
+Cohesion: 0.21
+Nodes (10): ExchangeRatesApiOptions, AccessKey, BaseUrl, HttpClient, IMapper, ExchangeRatesApiWrapper, IConfiguration, IOptions (+2 more)
 
 ### Community 1520 - "coverlet.collector"
 Cohesion: 0.40
@@ -8842,9 +8951,9 @@ Nodes (12): Microsoft.IdentityModel.Tokens, Microsoft.IdentityModel.Tokens, cont
 Cohesion: 0.40
 Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 
-### Community 1524 - "Roslynator.Analyzers"
-Cohesion: 0.40
-Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
+### Community 1524 - "dependencies"
+Cohesion: 0.13
+Nodes (15): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies, resolved, type (+7 more)
 
 ### Community 1525 - "Serilog"
 Cohesion: 0.40
@@ -8882,13 +8991,13 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 1534 - "Microsoft.Extensions.Diagnostics.Abstractions"
-Cohesion: 0.17
-Nodes (12): dependencies, Dapper, Microsoft.Extensions.Options, Npgsql, Dapper, Microsoft.Extensions.Options, Npgsql, contentHash (+4 more)
+### Community 1534 - "dependencies"
+Cohesion: 0.40
+Nodes (5): dependencies, Dapper, Npgsql, Dapper, Npgsql
 
-### Community 1535 - "dependencies"
-Cohesion: 0.17
-Nodes (12): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.FileProviders.Abstractions, contentHash, dependencies (+4 more)
+### Community 1535 - "AuthCheckQuery"
+Cohesion: 0.27
+Nodes (8): Guid, AuthCheckDto, List, AuthCheckDto, CancellationToken, Task, AuthCheckQuery, AuthCheckQueryHandler
 
 ### Community 1536 - "Microsoft.IdentityModel.JsonWebTokens"
 Cohesion: 0.17
@@ -8904,7 +9013,7 @@ Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
 ### Community 1539 - ".AddMongoDbReadiness"
 Cohesion: 0.22
-Nodes (8): IEndpointRouteBuilder, IHealthCheck, MongoDbHealthCheck, IMongoClient, IOptions, IServiceCollection, HealthCheckExtensions, MongoDbHealthCheck
+Nodes (8): IHealthCheck, MongoDbHealthCheck, IEndpointRouteBuilder, IMongoClient, IOptions, IServiceCollection, HealthCheckExtensions, MongoDbHealthCheck
 
 ### Community 1540 - "dependencies"
 Cohesion: 0.12
@@ -8922,9 +9031,9 @@ Nodes (10): IReadOnlyDictionary, ProblemDetailsDto, Code, Detail, Errors, Instan
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 1544 - "CalculatedTotalsCurrency"
-Cohesion: 0.18
-Nodes (11): CalculatedTotals, Amount, Currency, CalculatedTotalsCurrency, BYN, EUR, GEL, PLN (+3 more)
+### Community 1544 - "dependencies"
+Cohesion: 0.13
+Nodes (15): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, contentHash, dependencies, requested, resolved (+7 more)
 
 ### Community 1545 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -8962,33 +9071,33 @@ Nodes (5): contentHash, requested, resolved, type, FluentValidation
 Cohesion: 0.18
 Nodes (11): GetTransacAggregatedSmsReport, Accepted, Blocked, Delivered, HardBounces, Range, Rejected, Replied (+3 more)
 
-### Community 1554 - "Microsoft.OpenApi"
-Cohesion: 0.40
-Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
+### Community 1554 - "Defender.AppHost"
+Cohesion: 0.14
+Nodes (13): net10.0, Aspire.Hosting.AppHost, Aspire.Hosting.JavaScript, Aspire.Hosting.Kafka, Aspire.Hosting.MongoDB, Aspire.Hosting.PostgreSQL, Aspire.Hosting.Testing, Defender.AppHost (+5 more)
 
-### Community 1555 - "dependencies"
-Cohesion: 0.12
-Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, DnsClient, MongoDB.Bson, SharpCompress (+8 more)
+### Community 1555 - "Microsoft.Extensions.Hosting.Abstractions"
+Cohesion: 0.14
+Nodes (14): Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions, Microsoft.Extensions.Hosting.Abstractions, Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions, Microsoft.Extensions.Hosting.Abstractions, contentHash, dependencies, resolved, type (+6 more)
 
-### Community 1556 - "Newtonsoft.Json"
-Cohesion: 0.40
-Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
+### Community 1556 - "BlockUserCommand"
+Cohesion: 0.27
+Nodes (9): CancellationToken, Guid, Task, Unit, BlockUserCommand, AccountId, DoBlockUser, BlockUserCommandHandler (+1 more)
 
 ### Community 1557 - "Roslynator.Analyzers"
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 1558 - "Serilog"
-Cohesion: 0.40
-Nodes (5): Serilog, contentHash, requested, resolved, type
+### Community 1558 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
+Cohesion: 0.29
+Nodes (5): Fact, MethodInfo, Task, Type, IdentityApplicationSurfaceCoverageTests
 
-### Community 1559 - "src/index.ts"
-Cohesion: 0.20
-Nodes (9): PortalMcpScopes, PortalReadResource, PortalReadResources, app, bff, config, jwks, publicHost (+1 more)
+### Community 1559 - ".PublicTypes_WhenConstructedAndSafeMethodsInvoked_IncreaseCoverage"
+Cohesion: 0.29
+Nodes (5): Fact, MethodInfo, Task, Type, PortalApplicationSurfaceCoverageTests
 
 ### Community 1560 - "PortalBffClient"
-Cohesion: 0.25
-Nodes (5): createPortalMcpServer(), PortalBffClient, PortalToolContext, registerPortalTools(), createRegularExpenseToolHarness()
+Cohesion: 0.17
+Nodes (6): createPortalMcpServer(), PortalBffClient, invokePortalRequest(), ToolResult, PortalToolContext, TravelToolContext
 
 ### Community 1561 - "Hellang.Middleware.ProblemDetails"
 Cohesion: 0.40
@@ -9052,7 +9161,7 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
 ### Community 1576 - "MigratorService"
 Cohesion: 0.29
-Nodes (6): IHostApplicationLifetime, IHostedService, CancellationToken, IConfiguration, Task, MigratorService
+Nodes (6): IHostedService, CancellationToken, IConfiguration, IHostApplicationLifetime, Task, MigratorService
 
 ### Community 1577 - "FluentValidation"
 Cohesion: 0.40
@@ -9138,9 +9247,9 @@ Nodes (10): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Micr
 Cohesion: 0.40
 Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, type
 
-### Community 1598 - "Dapper"
-Cohesion: 0.40
-Nodes (5): contentHash, requested, resolved, type, Dapper
+### Community 1598 - "xunit.core"
+Cohesion: 0.14
+Nodes (14): xunit.extensibility.core, xunit.extensibility.execution, xunit.extensibility.core, xunit.extensibility.execution, xunit.core, xunit.extensibility.execution, contentHash, dependencies (+6 more)
 
 ### Community 1599 - "FluentValidation"
 Cohesion: 0.40
@@ -9150,9 +9259,9 @@ Nodes (5): contentHash, requested, resolved, type, FluentValidation
 Cohesion: 0.20
 Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, contentHash, dependencies, requested, resolved (+2 more)
 
-### Community 1601 - ".RegisterApiClients"
-Cohesion: 0.29
-Nodes (7): IGoogleClient, HttpClient, GoogleClient, IConfiguration, IOptions, IServiceCollection, ConfigureServices
+### Community 1601 - "Npgsql"
+Cohesion: 0.14
+Nodes (13): dependencies, net10.0, Npgsql, Roslynator.Analyzers, contentHash, requested, resolved, type (+5 more)
 
 ### Community 1602 - "Serilog"
 Cohesion: 0.40
@@ -9214,9 +9323,9 @@ Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
 Cohesion: 0.12
 Nodes (16): DnsClient, MongoDB.Bson, SharpCompress, Snappier, ZstdSharp.Port, DnsClient, MongoDB.Bson, SharpCompress (+8 more)
 
-### Community 1617 - "Newtonsoft.Json"
-Cohesion: 0.40
-Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
+### Community 1617 - "VehicleDto"
+Cohesion: 0.09
+Nodes (21): DateTimeOffset, VehicleDto, Archived, CreatedAtUtc, CurrentOdometerKm, DisplayName, Id, Make (+13 more)
 
 ### Community 1618 - "MediatR"
 Cohesion: 0.20
@@ -9262,9 +9371,9 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 1629 - "ReasonCode"
-Cohesion: 0.20
-Nodes (10): Reason, Code, Message, ReasonCode, AdminBlocked, ContactFlaggedAsSpam, HardBounce, UnsubscribedViaApi (+2 more)
+### Community 1629 - ".CheckHealthAsync"
+Cohesion: 0.22
+Nodes (7): HealthReport, BsonDocument, CancellationToken, HealthCheckContext, HealthCheckResult, HttpContext, Task
 
 ### Community 1630 - "BaseTransactionCommand"
 Cohesion: 0.18
@@ -9299,8 +9408,8 @@ Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
 ### Community 1638 - "dependencies"
-Cohesion: 0.20
-Nodes (10): Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, contentHash, dependencies, requested, resolved (+2 more)
+Cohesion: 0.12
+Nodes (17): Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging, contentHash, dependencies (+9 more)
 
 ### Community 1639 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -9427,8 +9536,8 @@ Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 1670 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, Defender.CarService.Domain, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http, Defender.CarService.Domain, FluentValidation.DependencyInjectionExtensions, MediatR (+1 more)
+Cohesion: 0.14
+Nodes (14): dependencies, dependencies, type, Defender.CarService.Domain, Defender.Common, FluentValidation.DependencyInjectionExtensions, MediatR, Microsoft.Extensions.Http (+6 more)
 
 ### Community 1671 - "dependencies"
 Cohesion: 0.08
@@ -9445,10 +9554,6 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 ### Community 1677 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
-
-### Community 1685 - "HealthCarePage"
-Cohesion: 0.19
-Nodes (11): Graphify Query: HealthCare Page Implementation, Graphify Query: Portal UI Components and Styling, compactIconButtonLayout, InvitationPanel.tsx, Shared/WalletAccountsInfo/styledComponents.tsx, getTimeRangeBounds, HealthCarePage(), nowInput() (+3 more)
 
 ### Community 1686 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
@@ -9655,12 +9760,12 @@ Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
 ### Community 1737 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Defender.Common, Defender.Kafka, MediatR, Defender.Common, Defender.Kafka, MediatR (+1 more)
+Cohesion: 0.12
+Nodes (16): dependencies, dependencies, type, AutoMapper, Defender.Common, Defender.Kafka, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+8 more)
 
 ### Community 1738 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Defender.Common, Defender.Kafka, MediatR, Defender.Common, Defender.Kafka, MediatR (+1 more)
+Cohesion: 0.12
+Nodes (16): dependencies, dependencies, type, AutoMapper, Defender.Common, Defender.Kafka, MediatR, Microsoft.AspNetCore.Authentication.JwtBearer (+8 more)
 
 ### Community 1739 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
@@ -9702,9 +9807,9 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 1749 - "Templates"
-Cohesion: 0.22
-Nodes (9): Templates, Category, CreatedAt, ErrorReason, Id, Language, ModifiedAt, Name (+1 more)
+### Community 1749 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 1750 - "DnsClient"
 Cohesion: 0.50
@@ -9782,9 +9887,9 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.50
 Nodes (4): SharpCompress, contentHash, resolved, type
 
-### Community 1769 - "DeleteRegularExpenseCommand"
-Cohesion: 0.36
-Nodes (7): CancellationToken, Guid, Task, DeleteRegularExpenseCommand, Id, DeleteRegularExpenseCommandHandler, DeleteRegularExpenseCommandValidator
+### Community 1769 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 1770 - "ZstdSharp.Port"
 Cohesion: 0.50
@@ -9814,9 +9919,9 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
 
-### Community 1777 - "DeleteRegularExpenseReviewCommand"
-Cohesion: 0.36
-Nodes (7): CancellationToken, Guid, Task, DeleteRegularExpenseReviewCommand, Id, DeleteRegularExpenseReviewCommandHandler, DeleteRegularExpenseReviewCommandValidator
+### Community 1777 - "WalletManagementServiceTests"
+Cohesion: 0.34
+Nodes (7): Fact, HashSet, IClientSessionHandle, Mock, Task, Wallet, WalletManagementServiceTests
 
 ### Community 1778 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
@@ -9907,8 +10012,8 @@ Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 
 ### Community 1800 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json (+1 more)
+Cohesion: 0.29
+Nodes (7): dependencies, type, Confluent.Kafka, Newtonsoft.Json, Confluent.Kafka, Newtonsoft.Json, defender.kafka
 
 ### Community 1801 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
@@ -9938,9 +10043,9 @@ Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, M
 Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 1808 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json (+1 more)
+### Community 1808 - "DateTimeOffset"
+Cohesion: 0.32
+Nodes (8): SerializerBase, BsonDeserializationArgs, BsonDeserializationContext, BsonSerializationArgs, BsonSerializationContext, DateTimeOffset, NullableOffsetDateTimeSerializer, OffsetDateTimeSerializer
 
 ### Community 1809 - "dependencies"
 Cohesion: 0.10
@@ -9967,8 +10072,8 @@ Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 1815 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Defender.TravelCalendarService.Domain, FluentValidation.DependencyInjectionExtensions, Microsoft.Extensions.Http, Defender.TravelCalendarService.Domain, FluentValidation.DependencyInjectionExtensions, Microsoft.Extensions.Http (+1 more)
+Cohesion: 0.08
+Nodes (26): dependencies, dependencies, type, AutoMapper, Defender.TravelCalendarService.Domain, FluentValidation, FluentValidation.DependencyInjectionExtensions, MediatR (+18 more)
 
 ### Community 1816 - "Microsoft.Extensions.Primitives"
 Cohesion: 0.50
@@ -10039,8 +10144,8 @@ Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 
 ### Community 1833 - "dependencies"
-Cohesion: 0.22
-Nodes (9): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json (+1 more)
+Cohesion: 0.29
+Nodes (7): dependencies, type, Confluent.Kafka, Newtonsoft.Json, Confluent.Kafka, Newtonsoft.Json, defender.kafka
 
 ### Community 1834 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
@@ -10250,9 +10355,9 @@ Nodes (4): SharpCompress, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): System.ComponentModel.Annotations, contentHash, resolved, type
 
-### Community 1886 - "Rates"
-Cohesion: 0.25
-Nodes (8): Rates, BYN, EUR, GEL, PLN, RUB, Unknown, USD
+### Community 1886 - "Templates"
+Cohesion: 0.22
+Nodes (9): Templates, Category, CreatedAt, ErrorReason, Id, Language, ModifiedAt, Name (+1 more)
 
 ### Community 1887 - "DnsClient"
 Cohesion: 0.50
@@ -10262,9 +10367,9 @@ Nodes (4): contentHash, resolved, type, DnsClient
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MediatR.Contracts
 
-### Community 1889 - "NotificationWrapper"
-Cohesion: 0.22
-Nodes (7): SendEmailVerificationCommand, Code, Hash, RecipientEmail, IMapper, Task, NotificationWrapper
+### Community 1889 - "TravelItineraryRequests.cs"
+Cohesion: 0.36
+Nodes (12): DateTimeOffset, Guid, IReadOnlyList, ItineraryLegInput, ItineraryPlaceInput, ItineraryStopInput, ReorderStopsRequest, ReplaceItineraryRequest (+4 more)
 
 ### Community 1890 - "Microsoft.Extensions.Primitives"
 Cohesion: 0.50
@@ -10290,17 +10395,17 @@ Nodes (8): MediatR.Contracts, MediatR.Contracts, contentHash, dependencies, requ
 Cohesion: 0.25
 Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resolved, type, Moq
 
-### Community 1896 - "Snappier"
-Cohesion: 0.50
-Nodes (4): Snappier, contentHash, resolved, type
+### Community 1896 - ".ConfigureProblemDetails"
+Cohesion: 0.22
+Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
 
 ### Community 1897 - "DnsClient"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 1898 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 1898 - ".ConfigureProblemDetails"
+Cohesion: 0.22
+Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
 
 ### Community 1899 - "MediatR"
 Cohesion: 0.25
@@ -10326,9 +10431,9 @@ Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resol
 Cohesion: 0.50
 Nodes (4): Snappier, contentHash, resolved, type
 
-### Community 1905 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 1905 - "src"
+Cohesion: 0.18
+Nodes (8): Microsoft.AspNetCore.Mvc.Testing, Microsoft.NET.Test.Sdk, Npgsql, xunit, xunit.runner.visualstudio, Microsoft.NET.Sdk, Npgsql, Microsoft.NET.Sdk.Web
 
 ### Community 1906 - "librdkafka.redist"
 Cohesion: 0.50
@@ -10338,9 +10443,9 @@ Nodes (4): contentHash, resolved, type, librdkafka.redist
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MediatR.Contracts
 
-### Community 1908 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 1908 - "Grpc.AspNetCore.Server"
+Cohesion: 0.17
+Nodes (12): Grpc.Net.Common, contentHash, dependencies, resolved, type, contentHash, dependencies, resolved (+4 more)
 
 ### Community 1909 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.50
@@ -10354,21 +10459,21 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 Cohesion: 0.10
 Nodes (20): dependencies, type, Defender.JobSchedulerService.Domain, FluentValidation.DependencyInjectionExtensions, Google.Apis.Core, Microsoft.IdentityModel.Protocols, Serilog, System.IdentityModel.Tokens.Jwt (+12 more)
 
-### Community 1912 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.18
-Nodes (11): Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, contentHash, dependencies (+3 more)
+### Community 1912 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.22
+Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 1913 - ".Log"
 Cohesion: 0.32
 Nodes (6): Exception, LogLevel, Debug, Info, Warning, SimpleLogger
 
-### Community 1914 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 1914 - "Grpc.AspNetCore.Server"
+Cohesion: 0.17
+Nodes (12): Grpc.Net.Common, contentHash, dependencies, resolved, type, contentHash, dependencies, resolved (+4 more)
 
-### Community 1915 - "Snappier"
-Cohesion: 0.50
-Nodes (4): Snappier, contentHash, resolved, type
+### Community 1915 - "xunit"
+Cohesion: 0.17
+Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
 ### Community 1916 - "ZstdSharp.Port"
 Cohesion: 0.50
@@ -10382,9 +10487,9 @@ Nodes (4): contentHash, resolved, type, DnsClient
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 
-### Community 1919 - "Microsoft.CodeCoverage"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
+### Community 1919 - "Microsoft.AspNetCore.Mvc.Testing"
+Cohesion: 0.17
+Nodes (12): Microsoft.AspNetCore.TestHost, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.AspNetCore.TestHost, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, contentHash, dependencies (+4 more)
 
 ### Community 1920 - "FluentValidation.DependencyInjectionExtensions"
 Cohesion: 0.25
@@ -10398,17 +10503,17 @@ Nodes (8): Newtonsoft.Json, contentHash, dependencies, requested, resolved, type
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
 
-### Community 1923 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
-Cohesion: 0.12
-Nodes (16): dependencies, type, Defender.JobSchedulerService.Application, Microsoft.IdentityModel.Protocols, MongoDB.Driver, System.IdentityModel.Tokens.Jwt, Defender.JobSchedulerService.Application, Microsoft.IdentityModel.Protocols (+8 more)
+### Community 1923 - "dependencies"
+Cohesion: 0.07
+Nodes (27): dependencies, type, dependencies, type, Defender.JobSchedulerService.Application, Defender.JobSchedulerService.Domain, FluentValidation.DependencyInjectionExtensions, Google.Apis.Core (+19 more)
 
 ### Community 1924 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
 Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 1925 - "Microsoft.TestPlatform.ObjectModel"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
+### Community 1925 - "xunit"
+Cohesion: 0.17
+Nodes (12): xunit.analyzers, xunit.assert, xunit.core, xunit.analyzers, xunit.assert, xunit.core, xunit, contentHash (+4 more)
 
 ### Community 1926 - "FluentValidation.DependencyInjectionExtensions"
 Cohesion: 0.25
@@ -10438,9 +10543,9 @@ Nodes (4): xunit.analyzers, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): xunit.assert, contentHash, resolved, type
 
-### Community 1933 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 1933 - "Microsoft.Extensions.DependencyInjection"
+Cohesion: 0.15
+Nodes (12): contentHash, dependencies, requested, resolved, type, contentHash, dependencies, requested (+4 more)
 
 ### Community 1934 - "DnsClient"
 Cohesion: 0.50
@@ -10510,17 +10615,17 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 Cohesion: 0.25
 Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resolved, type, Moq
 
-### Community 1951 - "KafkaHealthCheck"
-Cohesion: 0.25
-Nodes (7): CancellationToken, HealthCheckContext, HealthCheckResult, IOptions, Task, KafkaExtensions, KafkaHealthCheck
+### Community 1951 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 1952 - "Snappier"
 Cohesion: 0.50
 Nodes (4): Snappier, contentHash, resolved, type
 
-### Community 1953 - ".SendTransacSmsAsync"
-Cohesion: 0.12
-Nodes (17): SendSms, MessageId, Reference, RemainingCredits, SmsCount, UsedCredits, SendTransacSms, Content (+9 more)
+### Community 1953 - "SendTransacSms"
+Cohesion: 0.18
+Nodes (11): SendTransacSms, Content, OrganisationPrefix, Recipient, Sender, Tag, Type, WebUrl (+3 more)
 
 ### Community 1954 - "DnsClient"
 Cohesion: 0.50
@@ -10615,8 +10720,8 @@ Cohesion: 0.50
 Nodes (4): xunit.abstractions, contentHash, resolved, type
 
 ### Community 1977 - "executePortalTool"
-Cohesion: 0.43
-Nodes (7): errorResult(), executePortalTool(), jsonResult(), getCalendarOperationPath(), registerCalendarTools(), registerPortalReadTool(), requireScope()
+Cohesion: 0.52
+Nodes (6): errorResult(), executePortalTool(), jsonResult(), registerCalendarTools(), registerPortalReadTool(), requireScope()
 
 ### Community 1978 - "ZstdSharp.Port"
 Cohesion: 0.50
@@ -10626,9 +10731,9 @@ Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 
-### Community 1980 - "CreateMaintenanceItemRequest"
-Cohesion: 0.25
-Nodes (8): CreateMaintenanceItemRequest, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm, ManualBaselineDate, ManualBaselineOdometerKm, Name
+### Community 1980 - "WarningCode"
+Cohesion: 0.22
+Nodes (9): WarningCode, ArrivalAfterNextDeparture, LegOverlap, MissingLeg, MissingTimeZone, NegativeDuration, OffsetZoneMismatch, StopOutsideTripDates (+1 more)
 
 ### Community 1981 - "dependencies"
 Cohesion: 0.10
@@ -10638,9 +10743,9 @@ Nodes (21): dependencies, type, dependencies, type, Defender.NotificationService
 Cohesion: 0.22
 Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 1983 - "UpdateMaintenanceItemRequest"
-Cohesion: 0.25
-Nodes (8): UpdateMaintenanceItemRequest, IntervalMonths, IntervalThousandKm, LastDate, LastOdometerKm, ManualBaselineDate, ManualBaselineOdometerKm, Name
+### Community 1983 - "DeleteBudgetGroupCommand"
+Cohesion: 0.36
+Nodes (7): CancellationToken, Guid, Task, DeleteBudgetGroupCommand, Id, DeleteBudgetGroupCommandHandler, DeleteBudgetGroupCommandValidator
 
 ### Community 1984 - "DnsClient"
 Cohesion: 0.50
@@ -10671,16 +10776,16 @@ Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 1991 - "ClientApp/package.json"
-Cohesion: 0.25
-Nodes (7): author, name, description, name, private, title, version
+Cohesion: 0.20
+Nodes (9): author, name, description, name, overrides, find-yarn-workspace-root, private, title (+1 more)
 
 ### Community 1992 - "Moq"
 Cohesion: 0.25
 Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resolved, type, Moq
 
-### Community 1993 - "Microsoft.AspNetCore.Authentication.JwtBearer"
-Cohesion: 0.25
-Nodes (8): Microsoft.IdentityModel.Protocols.OpenIdConnect, Microsoft.IdentityModel.Protocols.OpenIdConnect, contentHash, dependencies, requested, resolved, type, Microsoft.AspNetCore.Authentication.JwtBearer
+### Community 1993 - "Microsoft.AspNetCore.Mvc.Testing"
+Cohesion: 0.17
+Nodes (12): Microsoft.AspNetCore.TestHost, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, Microsoft.AspNetCore.TestHost, Microsoft.Extensions.DependencyModel, Microsoft.Extensions.Hosting, contentHash, dependencies (+4 more)
 
 ### Community 1994 - "DnsClient"
 Cohesion: 0.50
@@ -10690,37 +10795,37 @@ Nodes (4): contentHash, resolved, type, DnsClient
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, librdkafka.redist
 
-### Community 1996 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 1996 - "Defender.AppHost"
+Cohesion: 0.18
+Nodes (10): commandName, dotnetRunMessages, environmentVariables, launchBrowser, ASPIRE_ENVIRONMENT, ASPNETCORE_ENVIRONMENT, DOTNET_ENVIRONMENT, profiles (+2 more)
 
-### Community 1997 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 1997 - "UpdateAccountInfoAsAdminCommand"
+Cohesion: 0.18
+Nodes (11): UpdateAccountInfoAsAdminCommand, IsBlocked, IsEmailVerified, IsPhoneVerified, Role, UserId, UpdateAccountInfoAsAdminCommandRole, Admin (+3 more)
 
-### Community 1998 - "Microsoft.Extensions.Options"
-Cohesion: 0.14
-Nodes (14): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type (+6 more)
+### Community 1998 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.08
+Nodes (27): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.Diagnostics, Microsoft.Extensions.Logging (+19 more)
 
-### Community 1999 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 1999 - "DeletePositionCommand"
+Cohesion: 0.36
+Nodes (7): CancellationToken, Guid, Task, DeletePositionCommand, Id, DeletePositionCommandHandler, DeletePositionCommandValidator
 
-### Community 2000 - "FluentValidation.DependencyInjectionExtensions"
-Cohesion: 0.25
-Nodes (8): FluentValidation, contentHash, dependencies, requested, resolved, type, FluentValidation, FluentValidation.DependencyInjectionExtensions
+### Community 2000 - "DeleteRegularExpenseCommand"
+Cohesion: 0.36
+Nodes (7): CancellationToken, Guid, Task, DeleteRegularExpenseCommand, Id, DeleteRegularExpenseCommandHandler, DeleteRegularExpenseCommandValidator
 
 ### Community 2001 - "dependencies"
-Cohesion: 0.09
-Nodes (22): dependencies, type, Defender.Kafka, Defender.PersonalFoodAdvisor.Domain, FluentValidation.DependencyInjectionExtensions, Microsoft.Extensions.Http, Microsoft.IdentityModel.Protocols, Serilog (+14 more)
+Cohesion: 0.10
+Nodes (20): dependencies, type, dependencies, type, Defender.Common, Defender.Kafka, Defender.PersonalFoodAdvisor.Domain, FluentValidation.DependencyInjectionExtensions (+12 more)
 
 ### Community 2002 - "Moq"
 Cohesion: 0.25
 Nodes (8): Castle.Core, Castle.Core, contentHash, dependencies, requested, resolved, type, Moq
 
-### Community 2003 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 2003 - "dependencies"
+Cohesion: 0.18
+Nodes (11): Microsoft.Extensions.AmbientMetadata.Application, Microsoft.Extensions.DependencyInjection.AutoActivation, Microsoft.Extensions.Telemetry.Abstractions, Microsoft.Extensions.AmbientMetadata.Application, Microsoft.Extensions.DependencyInjection.AutoActivation, Microsoft.Extensions.Telemetry.Abstractions, contentHash, dependencies (+3 more)
 
 ### Community 2004 - "FluentValidation.DependencyInjectionExtensions"
 Cohesion: 0.25
@@ -10734,29 +10839,29 @@ Nodes (8): Swashbuckle.AspNetCore.Swagger, Swashbuckle.AspNetCore.Swagger, Swash
 Cohesion: 0.25
 Nodes (8): contentHash, dependencies, requested, resolved, type, librdkafka.redist, librdkafka.redist, Confluent.Kafka
 
-### Community 2007 - "librdkafka.redist"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, librdkafka.redist
+### Community 2007 - "DeleteRegularExpenseReviewCommand"
+Cohesion: 0.36
+Nodes (7): CancellationToken, Guid, Task, DeleteRegularExpenseReviewCommand, Id, DeleteRegularExpenseReviewCommandHandler, DeleteRegularExpenseReviewCommandValidator
 
-### Community 2008 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 2008 - "Microsoft.NET.Test.Sdk"
+Cohesion: 0.20
+Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, contentHash, dependencies, requested, resolved (+2 more)
 
-### Community 2009 - "Microsoft.CodeCoverage"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
+### Community 2009 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 2010 - "Npgsql"
 Cohesion: 0.25
 Nodes (8): Microsoft.Extensions.Logging.Abstractions, Microsoft.Extensions.Logging.Abstractions, Npgsql, contentHash, dependencies, requested, resolved, type
 
-### Community 2011 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2011 - "Microsoft.NET.Test.Sdk"
+Cohesion: 0.20
+Nodes (10): Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, Microsoft.CodeCoverage, Microsoft.TestPlatform.TestHost, contentHash, dependencies, requested, resolved (+2 more)
 
-### Community 2012 - ".AddWebUIServices_WhenCalled_RegistersExpectedWebServices"
-Cohesion: 0.18
-Nodes (9): Defender.WalletService.Tests.Configuration, ApiBehaviorOptions, Fact, IOptions, IOptionsMonitor, JwtBearerOptions, ProblemDetailsOptions, WebApiConfigureServicesTests (+1 more)
+### Community 2012 - "Defender.WalletService.Application.Common.Interfaces.Services"
+Cohesion: 0.04
+Nodes (45): Defender.WalletService.Application.Modules.Transactions.Commands, Defender.WalletService.Application.Modules.Wallets.Queries, Defender.WalletService.Tests.Configuration, Defender.WalletService.Application.Common.Exceptions, Defender.WalletService.Application.Modules.Transactions.Queries, Defender.WalletService.Application.Services, Defender.WalletService.Application.DTOs, Defender.WalletService.Domain.Enums (+37 more)
 
 ### Community 2013 - "Swashbuckle.AspNetCore.Swagger"
 Cohesion: 0.25
@@ -10787,7 +10892,7 @@ Cohesion: 0.50
 Nodes (4): xunit.abstractions, contentHash, resolved, type
 
 ### Community 2020 - "AppEnvironment"
-Cohesion: 0.22
+Cohesion: 0.25
 Nodes (6): AppEnvironment, dev, local, prod, IHostEnvironment, CommonHostEnvironmentExtensions
 
 ### Community 2021 - "Swashbuckle.AspNetCore.Swagger"
@@ -10826,9 +10931,9 @@ Nodes (16): dependencies, type, Defender.Kafka, Defender.PersonalFoodAdvisor.Dom
 Cohesion: 0.31
 Nodes (8): ActionResult, Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
-### Community 2030 - "IdentityServiceApplicationCoverageSmokeTests"
-Cohesion: 0.31
-Nodes (5): Defender.IdentityService.Tests.Handlers, Type, Fact, Task, IdentityServiceApplicationCoverageSmokeTests
+### Community 2030 - "MediatR"
+Cohesion: 0.20
+Nodes (10): MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, MediatR.Contracts, Microsoft.Extensions.Logging.Abstractions, contentHash, dependencies, requested, resolved (+2 more)
 
 ### Community 2031 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
@@ -10842,17 +10947,17 @@ Nodes (4): contentHash, resolved, type, DnsClient
 Cohesion: 0.29
 Nodes (7): Microsoft.Extensions.DependencyModel, Microsoft.Extensions.DependencyModel, Serilog.Settings.Configuration, contentHash, dependencies, resolved, type
 
-### Community 2034 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 2034 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 2035 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
 
-### Community 2036 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2036 - "IRequest"
+Cohesion: 0.05
+Nodes (55): AbstractValidator, IRequest, UpdateRegularExpenseDiagramSetupCommand, UpdateRegularExpenseDiagramSetupCommandValidator, CancellationToken, Guid, Task, DeleteRegularExpenseReviewCommand (+47 more)
 
 ### Community 2037 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
@@ -10890,9 +10995,9 @@ Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
 
-### Community 2046 - "ServiceHistoryRecord"
-Cohesion: 0.06
-Nodes (39): Cost, EffectiveBaseline, Currency, DateTimeOffset, Guid, IEnumerable, IReadOnlyList, TimeProvider (+31 more)
+### Community 2046 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 2047 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
 Cohesion: 0.22
@@ -10906,9 +11011,9 @@ Nodes (4): SharpCompress, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
-### Community 2050 - "Microsoft.Extensions.Configuration"
-Cohesion: 0.10
-Nodes (21): Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, Microsoft.Extensions.Configuration, Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Options.ConfigurationExtensions, contentHash, dependencies (+13 more)
+### Community 2050 - "Microsoft.Extensions.Configuration.Abstractions"
+Cohesion: 0.04
+Nodes (54): Microsoft.Extensions.Configuration, Microsoft.Extensions.Configuration.Abstractions, Microsoft.Extensions.Configuration.FileExtensions, Microsoft.Extensions.Configuration.Json, Microsoft.Extensions.FileProviders.Abstractions, Microsoft.Extensions.FileProviders.Physical, Microsoft.Extensions.FileSystemGlobbing, Microsoft.Extensions.Configuration (+46 more)
 
 ### Community 2051 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
@@ -10926,9 +11031,9 @@ Nodes (7): Microsoft.TestPlatform.ObjectModel, Microsoft.TestPlatform.ObjectMode
 Cohesion: 0.29
 Nodes (7): xunit.abstractions, xunit.abstractions, xunit.extensibility.core, contentHash, dependencies, resolved, type
 
-### Community 2055 - "librdkafka.redist"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, librdkafka.redist
+### Community 2055 - "TravelParticipant"
+Cohesion: 0.20
+Nodes (9): DateTimeOffset, Guid, TravelParticipant, AvatarUrl, DisplayName, InvitedAtUtc, RespondedAtUtc, Status (+1 more)
 
 ### Community 2056 - "Serilog.Settings.Configuration"
 Cohesion: 0.29
@@ -10942,9 +11047,9 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 
-### Community 2059 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+### Community 2059 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 2060 - "Microsoft.IdentityModel.Logging"
 Cohesion: 0.29
@@ -10954,9 +11059,9 @@ Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstrac
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MongoDB.Bson
 
-### Community 2062 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 2062 - "MessagePack"
+Cohesion: 0.22
+Nodes (9): MessagePack.Annotations, Microsoft.NET.StringTools, MessagePack.Annotations, Microsoft.NET.StringTools, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 2063 - "ZstdSharp.Port"
 Cohesion: 0.50
@@ -11014,9 +11119,9 @@ Nodes (4): contentHash, resolved, type, DnsClient
 Cohesion: 0.29
 Nodes (7): contentHash, dependencies, resolved, type, System.Diagnostics.EventLog, System.Diagnostics.EventLog, Castle.Core
 
-### Community 2077 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2077 - "Grpc.AspNetCore"
+Cohesion: 0.22
+Nodes (9): Grpc.AspNetCore.Server.ClientFactory, Grpc.Tools, contentHash, dependencies, resolved, type, Grpc.AspNetCore.Server.ClientFactory, Grpc.Tools (+1 more)
 
 ### Community 2078 - "Microsoft.TestPlatform.TestHost"
 Cohesion: 0.29
@@ -11042,25 +11147,25 @@ Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, M
 Cohesion: 0.50
 Nodes (4): SharpCompress, contentHash, resolved, type
 
-### Community 2084 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 2084 - "MessagePack"
+Cohesion: 0.22
+Nodes (9): MessagePack.Annotations, Microsoft.NET.StringTools, MessagePack.Annotations, Microsoft.NET.StringTools, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2085 - "librdkafka.redist"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, librdkafka.redist
+### Community 2085 - ".AuthorizationCheckAsync"
+Cohesion: 0.33
+Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
 
 ### Community 2086 - "MediatR.Contracts"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MediatR.Contracts
 
-### Community 2087 - ".AuthorizationCheckAsync"
+### Community 2087 - "HistoricalExchangeRatesResponse"
+Cohesion: 0.25
+Nodes (7): HistoricalExchangeRatesResponse, Base, Date, Historical, Rates, Success, Timestamp
+
+### Community 2088 - ".AuthorizationCheckAsync"
 Cohesion: 0.33
 Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
-
-### Community 2088 - "Currency"
-Cohesion: 0.29
-Nodes (6): Currency, EUR, GEL, PLN, Unknown, USD
 
 ### Community 2089 - "Microsoft.Extensions.Primitives"
 Cohesion: 0.50
@@ -11102,13 +11207,13 @@ Nodes (7): contentHash, dependencies, resolved, type, System.Diagnostics.EventLo
 Cohesion: 0.50
 Nodes (4): xunit.abstractions, contentHash, resolved, type
 
-### Community 2099 - "xunit.assert"
-Cohesion: 0.50
-Nodes (4): xunit.assert, contentHash, resolved, type
+### Community 2099 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
+Cohesion: 0.22
+Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2100 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 2100 - "portal-bff-client.ts"
+Cohesion: 0.39
+Nodes (7): createProblemError(), currentVersion(), parseProblemDetails(), PortalBffError, problemCode(), problemDetail(), readBoundedBody()
 
 ### Community 2101 - "DnsClient"
 Cohesion: 0.50
@@ -11194,9 +11299,9 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.50
 Nodes (4): SharpCompress, contentHash, resolved, type
 
-### Community 2122 - "AccountManagementServiceTests"
-Cohesion: 0.50
-Nodes (4): Fact, Mock, Task, AccountManagementServiceTests
+### Community 2122 - "Rates"
+Cohesion: 0.25
+Nodes (8): Rates, BYN, EUR, GEL, PLN, RUB, Unknown, USD
 
 ### Community 2123 - "DnsClient"
 Cohesion: 0.50
@@ -11238,9 +11343,9 @@ Nodes (4): SharpCompress, contentHash, resolved, type
 Cohesion: 0.29
 Nodes (7): Serilog.Extensions.Logging, Serilog.Extensions.Logging, Serilog.Extensions.Hosting, contentHash, dependencies, resolved, type
 
-### Community 2133 - ".CreateAsync"
-Cohesion: 0.33
-Nodes (5): CreateAccountCommand, Email, Nickname, Password, PhoneNumber
+### Community 2133 - "dependencies"
+Cohesion: 0.22
+Nodes (9): dependencies, type, Defender.TravelCalendarService.Domain, FluentValidation.DependencyInjectionExtensions, MediatR, Defender.TravelCalendarService.Domain, FluentValidation.DependencyInjectionExtensions, MediatR (+1 more)
 
 ### Community 2134 - "Defender.TravelCalendarService.Domain"
 Cohesion: 0.40
@@ -11250,9 +11355,9 @@ Nodes (5): dependencies, type, Defender.Common, Defender.Common, Defender.Travel
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 2136 - "EnsureTopicsCreatedService"
-Cohesion: 0.09
-Nodes (23): IEnumerable, ILogger, IOptions, CreateKafkaTopicsService, NumPartitions, ReplicationFactor, Topics, CancellationToken (+15 more)
+### Community 2136 - "CreateKafkaTopicsService"
+Cohesion: 0.29
+Nodes (7): IEnumerable, ILogger, IOptions, CreateKafkaTopicsService, NumPartitions, ReplicationFactor, Topics
 
 ### Community 2137 - "Microsoft.Extensions.DependencyInjection.Abstractions"
 Cohesion: 0.50
@@ -11274,9 +11379,9 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 Cohesion: 0.33
 Nodes (4): IMapper, IMediator, Task, BaseApiController
 
-### Community 2142 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 2142 - "dependencies"
+Cohesion: 0.22
+Nodes (9): Microsoft.Extensions.Hosting.Abstractions, Serilog.Extensions.Logging, Microsoft.Extensions.Hosting.Abstractions, Serilog.Extensions.Logging, Serilog.Extensions.Hosting, contentHash, dependencies, resolved (+1 more)
 
 ### Community 2143 - ".AuthorizationCheckAsync"
 Cohesion: 0.33
@@ -11290,13 +11395,13 @@ Nodes (5): dependencies, type, Defender.Common, Defender.Common, Defender.Travel
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 2146 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
-
-### Community 2147 - "UpdateInsurancePolicyRequest"
+### Community 2146 - "VerifyEmailCommand"
 Cohesion: 0.29
-Nodes (7): UpdateInsurancePolicyRequest, CoverageType, EndDate, Notes, PolicyNumber, Provider, StartDate
+Nodes (7): CancellationToken, Task, VerifyEmailCommand, Code, Hash, VerifyEmailCommandHandler, VerifyEmailCommandValidator
+
+### Community 2147 - "TopicExtensionsTests"
+Cohesion: 0.39
+Nodes (3): ArgumentException, Fact, TopicExtensionsTests
 
 ### Community 2148 - "Microsoft.CodeCoverage"
 Cohesion: 0.50
@@ -11306,9 +11411,9 @@ Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
 Cohesion: 0.29
 Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
-### Community 2150 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2150 - "BaseApiController"
+Cohesion: 0.29
+Nodes (5): Defender.GeneralTestingService.WebApi.Controllers, IMapper, IMediator, Task, BaseApiController
 
 ### Community 2151 - "Microsoft.TestPlatform.TestHost"
 Cohesion: 0.29
@@ -11319,8 +11424,8 @@ Cohesion: 0.22
 Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
 ### Community 2153 - "Microsoft.IdentityModel.Protocols.OpenIdConnect"
-Cohesion: 0.29
-Nodes (7): System.IdentityModel.Tokens.Jwt, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Protocols.OpenIdConnect
+Cohesion: 0.11
+Nodes (18): Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols, OpenIddict.Abstractions, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.Protocols, OpenIddict.Abstractions, System.IdentityModel.Tokens.Jwt (+10 more)
 
 ### Community 2154 - "Snappier"
 Cohesion: 0.50
@@ -11330,21 +11435,21 @@ Nodes (4): Snappier, contentHash, resolved, type
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 2156 - "xunit.abstractions"
-Cohesion: 0.50
-Nodes (4): xunit.abstractions, contentHash, resolved, type
+### Community 2156 - "AutoMapper"
+Cohesion: 0.25
+Nodes (8): contentHash, dependencies, requested, resolved, type, Microsoft.IdentityModel.JsonWebTokens, Microsoft.IdentityModel.JsonWebTokens, AutoMapper
 
 ### Community 2157 - "xunit.analyzers"
 Cohesion: 0.50
 Nodes (4): xunit.analyzers, contentHash, resolved, type
 
-### Community 2158 - "dependencies"
-Cohesion: 0.29
-Nodes (7): dependencies, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json
+### Community 2158 - "FluentValidation.DependencyInjectionExtensions"
+Cohesion: 0.25
+Nodes (8): FluentValidation, contentHash, dependencies, requested, resolved, type, FluentValidation, FluentValidation.DependencyInjectionExtensions
 
-### Community 2159 - "ZstdSharp.Port"
+### Community 2159 - "ItineraryRuleExtensions"
 Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+Nodes (3): IRuleBuilder, IRuleBuilderOptions, ItineraryRuleExtensions
 
 ### Community 2160 - "Defender.TravelCalendarService.Domain"
 Cohesion: 0.40
@@ -11354,17 +11459,17 @@ Nodes (5): dependencies, type, Defender.Common, Defender.Common, Defender.Travel
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 2162 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2162 - "GetUserByIdQuery"
+Cohesion: 0.17
+Nodes (12): CancellationToken, Guid, Task, GetUserByIdQuery, UserId, GetUserByIdQueryHandler, GetUserByIdQueryValidator, Fact (+4 more)
 
 ### Community 2163 - "Microsoft.IdentityModel.Tokens"
 Cohesion: 0.22
 Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2164 - "Microsoft.Extensions.Diagnostics.Abstractions"
-Cohesion: 0.29
-Nodes (7): Microsoft.Extensions.Options, Microsoft.Extensions.Options, contentHash, dependencies, resolved, type, Microsoft.Extensions.Diagnostics.Abstractions
+### Community 2164 - "FluentValidation.DependencyInjectionExtensions"
+Cohesion: 0.25
+Nodes (8): FluentValidation, contentHash, dependencies, requested, resolved, type, FluentValidation, FluentValidation.DependencyInjectionExtensions
 
 ### Community 2165 - "Castle.Core"
 Cohesion: 0.29
@@ -11582,9 +11687,9 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.29
 Nodes (7): Microsoft.IdentityModel.Abstractions, Microsoft.IdentityModel.Abstractions, contentHash, dependencies, resolved, type, Microsoft.IdentityModel.Logging
 
-### Community 2219 - ".AuthorizationCheckAsync"
-Cohesion: 0.33
-Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
+### Community 2219 - "AspNetCore.HealthChecks.Kafka"
+Cohesion: 0.29
+Nodes (7): contentHash, dependencies, resolved, type, Confluent.Kafka, Confluent.Kafka, AspNetCore.HealthChecks.Kafka
 
 ### Community 2220 - "Snappier"
 Cohesion: 0.50
@@ -11594,9 +11699,9 @@ Nodes (4): Snappier, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
-### Community 2222 - "DnsClient"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, DnsClient
+### Community 2222 - "AspNetCore.HealthChecks.MongoDb"
+Cohesion: 0.29
+Nodes (7): contentHash, dependencies, resolved, type, MongoDB.Driver, MongoDB.Driver, AspNetCore.HealthChecks.MongoDb
 
 ### Community 2223 - "librdkafka.redist"
 Cohesion: 0.50
@@ -11646,9 +11751,9 @@ Nodes (5): Goal, Removal criteria, Scope, Unit-test audit and cleanup, Validatio
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 2235 - ".AuthorizationCheckAsync"
-Cohesion: 0.33
-Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
+### Community 2235 - "AspNetCore.HealthChecks.NpgSql"
+Cohesion: 0.29
+Nodes (7): contentHash, dependencies, resolved, type, Npgsql, Npgsql, AspNetCore.HealthChecks.NpgSql
 
 ### Community 2236 - "Microsoft.Bcl.Cryptography"
 Cohesion: 0.50
@@ -11670,9 +11775,9 @@ Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
 Cohesion: 0.22
 Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2241 - ".AuthorizationCheckAsync"
-Cohesion: 0.33
-Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
+### Community 2241 - "KubernetesClient"
+Cohesion: 0.29
+Nodes (7): Fractions, Fractions, contentHash, dependencies, resolved, type, KubernetesClient
 
 ### Community 2242 - "SharpCompress"
 Cohesion: 0.50
@@ -11698,37 +11803,37 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 Cohesion: 0.22
 Nodes (9): Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, Microsoft.IdentityModel.Protocols, System.IdentityModel.Tokens.Jwt, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2248 - "Microsoft.Extensions.Logging.Abstractions"
-Cohesion: 0.12
-Nodes (17): Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.Extensions.Logging.Abstractions, Microsoft.IdentityModel.Logging, contentHash, dependencies (+9 more)
+### Community 2248 - "Microsoft.IdentityModel.Tokens"
+Cohesion: 0.22
+Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, contentHash, dependencies, resolved, type (+1 more)
 
-### Community 2249 - ".AuthorizationCheckAsync"
-Cohesion: 0.33
-Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
+### Community 2249 - "Grpc.AspNetCore.Server.ClientFactory"
+Cohesion: 0.29
+Nodes (7): Grpc.AspNetCore.Server, contentHash, dependencies, resolved, type, Grpc.AspNetCore.Server, Grpc.AspNetCore.Server.ClientFactory
 
 ### Community 2250 - "Roslynator.Analyzers"
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 2251 - "Snappier"
-Cohesion: 0.50
-Nodes (4): Snappier, contentHash, resolved, type
+### Community 2251 - "Grpc.AspNetCore"
+Cohesion: 0.29
+Nodes (7): Grpc.AspNetCore.Server.ClientFactory, contentHash, dependencies, resolved, type, Grpc.AspNetCore.Server.ClientFactory, Grpc.AspNetCore
 
-### Community 2252 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 2252 - "Grpc.Net.Common"
+Cohesion: 0.29
+Nodes (7): Grpc.Core.Api, contentHash, dependencies, resolved, type, Grpc.Core.Api, Grpc.Net.Common
 
-### Community 2253 - "DnsClient"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, DnsClient
+### Community 2253 - "Grpc.Net.ClientFactory"
+Cohesion: 0.29
+Nodes (7): Grpc.Net.Client, contentHash, dependencies, resolved, type, Grpc.Net.Client, Grpc.Net.ClientFactory
 
-### Community 2254 - "librdkafka.redist"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, librdkafka.redist
+### Community 2254 - "JsonPointer.Net"
+Cohesion: 0.29
+Nodes (7): Json.More.Net, Json.More.Net, contentHash, dependencies, resolved, type, JsonPointer.Net
 
-### Community 2255 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2255 - "JsonPatch.Net"
+Cohesion: 0.29
+Nodes (7): JsonPointer.Net, JsonPointer.Net, contentHash, dependencies, resolved, type, JsonPatch.Net
 
 ### Community 2256 - "Serilog"
 Cohesion: 0.40
@@ -11746,9 +11851,9 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
 
-### Community 2260 - "Microsoft.Extensions.ObjectPool"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.ObjectPool
+### Community 2260 - "dependencies"
+Cohesion: 0.29
+Nodes (7): Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions, Microsoft.Extensions.Diagnostics.HealthChecks.Abstractions, contentHash, dependencies, resolved, type, Microsoft.Extensions.Diagnostics.HealthChecks
 
 ### Community 2261 - "CarService Agent Guide"
 Cohesion: 0.40
@@ -11758,21 +11863,21 @@ Nodes (4): CarService Agent Guide, Commands, Rules, Scope
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 2263 - "Microsoft.TestPlatform.ObjectModel"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
+### Community 2263 - "Local Aspire stack"
+Cohesion: 0.29
+Nodes (6): Local Aspire stack, Local endpoints, Prerequisites, Start, Stop and restart, Verified run
 
 ### Community 2264 - "Npgsql"
-Cohesion: 0.50
-Nodes (4): Npgsql, requested, resolved, type
+Cohesion: 0.33
+Nodes (6): Npgsql, contentHash, dependencies, requested, resolved, type
 
 ### Community 2265 - "prometheus-net"
 Cohesion: 0.22
 Nodes (9): Microsoft.Extensions.Http, Microsoft.Extensions.ObjectPool, Microsoft.Extensions.Http, Microsoft.Extensions.ObjectPool, prometheus-net, contentHash, dependencies, resolved (+1 more)
 
-### Community 2266 - "Google.Apis.Core"
-Cohesion: 0.09
-Nodes (22): dependencies, type, Confluent.Kafka, Microsoft.Extensions.Hosting.Abstractions, Newtonsoft.Json, Serilog.Extensions.Logging, contentHash, dependencies (+14 more)
+### Community 2266 - "dependencies"
+Cohesion: 0.11
+Nodes (18): dependencies, dependencies, type, AutoMapper, Confluent.Kafka, Microsoft.AspNetCore.Authentication.JwtBearer, Newtonsoft.Json, contentHash (+10 more)
 
 ### Community 2267 - "Snappier"
 Cohesion: 0.50
@@ -11830,17 +11935,17 @@ Nodes (9): Microsoft.Bcl.Cryptography, Microsoft.IdentityModel.Logging, Microsof
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MongoDB.Bson
 
-### Community 2281 - "defender.carservice.domain"
-Cohesion: 0.40
-Nodes (5): dependencies, type, Defender.Common, Defender.Common, defender.carservice.domain
+### Community 2281 - "KubernetesClient"
+Cohesion: 0.29
+Nodes (7): Fractions, Fractions, contentHash, dependencies, resolved, type, KubernetesClient
 
 ### Community 2282 - "ZstdSharp.Port"
 Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
-### Community 2283 - "FluentValidation"
-Cohesion: 0.40
-Nodes (5): contentHash, requested, resolved, type, FluentValidation
+### Community 2283 - "Grpc.AspNetCore.Server.ClientFactory"
+Cohesion: 0.29
+Nodes (7): Grpc.AspNetCore.Server, contentHash, dependencies, resolved, type, Grpc.AspNetCore.Server, Grpc.AspNetCore.Server.ClientFactory
 
 ### Community 2284 - "Microsoft.Bcl.Cryptography"
 Cohesion: 0.50
@@ -12122,9 +12227,9 @@ Nodes (5): contentHash, requested, resolved, type, coverlet.collector
 Cohesion: 0.17
 Nodes (12): Microsoft.Extensions.Diagnostics.Abstractions, Microsoft.Extensions.Diagnostics.Abstractions, contentHash, dependencies, resolved, type, contentHash, dependencies (+4 more)
 
-### Community 2354 - "ConfirmMenuRequest"
-Cohesion: 0.50
-Nodes (3): Defender.Portal.Application.Models.ApiRequests.FoodAdvisor, List, ConfirmMenuRequest
+### Community 2354 - "Grpc.Net.Common"
+Cohesion: 0.29
+Nodes (7): Grpc.Core.Api, contentHash, dependencies, resolved, type, Grpc.Core.Api, Grpc.Net.Common
 
 ### Community 2355 - "Hellang.Middleware.ProblemDetails"
 Cohesion: 0.40
@@ -12133,6 +12238,10 @@ Nodes (5): contentHash, requested, resolved, type, Hellang.Middleware.ProblemDet
 ### Community 2356 - "RoleBinding argocd-ci-binding"
 Cohesion: 0.67
 Nodes (3): Role argocd-ci-role, RoleBinding argocd-ci-binding, ServiceAccount argocd-ci
+
+### Community 2357 - "rebuild-and-deploy-all.ps1"
+Cohesion: 0.83
+Nodes (3): Invoke-Forgejo(), Start-Workflow(), Wait-Run()
 
 ### Community 2358 - "FluentValidation"
 Cohesion: 0.40
@@ -12151,8 +12260,8 @@ Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
 ### Community 2376 - "PostgresDistributedCache"
-Cohesion: 0.18
-Nodes (12): DynamicParameters, IDistributedCache, MemberExpression, NpgsqlConnection, Expression, Func, ILogger, List (+4 more)
+Cohesion: 0.14
+Nodes (18): Shared NuGet Library Distribution, DynamicParameters, IDistributedCache, MemberExpression, PostgreSQL / Npgsql (Relational Store), AGENTS Guide: Defender.Common, Defender.Common README (Shared NuGet Package), AGENTS Guide: Defender.DistributedCache (+10 more)
 
 ### Community 2377 - "Microsoft.OpenApi"
 Cohesion: 0.40
@@ -12198,9 +12307,9 @@ Nodes (30): RouteState, CancellationToken, IReadOnlyList, Task, IGeminiModelLoop
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 2392 - ".CheckHealthAsync"
-Cohesion: 0.22
-Nodes (7): HealthReport, BsonDocument, CancellationToken, HealthCheckContext, HealthCheckResult, HttpContext, Task
+### Community 2392 - "JsonPointer.Net"
+Cohesion: 0.29
+Nodes (7): Json.More.Net, Json.More.Net, contentHash, dependencies, resolved, type, JsonPointer.Net
 
 ### Community 2393 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -12218,13 +12327,13 @@ Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
 Cohesion: 0.40
 Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 
-### Community 2397 - ".LoginAsync"
-Cohesion: 0.50
-Nodes (3): LoginWithPasswordCommand, Login, Password
+### Community 2397 - "JsonPatch.Net"
+Cohesion: 0.29
+Nodes (7): JsonPointer.Net, JsonPointer.Net, contentHash, dependencies, resolved, type, JsonPatch.Net
 
-### Community 2398 - "FluentValidation"
+### Community 2398 - "BaseApiController"
 Cohesion: 0.40
-Nodes (5): contentHash, requested, resolved, type, FluentValidation
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
 ### Community 2399 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -12238,29 +12347,29 @@ Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 2402 - "Serilog"
-Cohesion: 0.40
-Nodes (5): Serilog, contentHash, requested, resolved, type
+### Community 2402 - "Microsoft.Extensions.Logging"
+Cohesion: 0.29
+Nodes (7): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection, contentHash, dependencies, resolved, type, Microsoft.Extensions.Logging
 
 ### Community 2403 - "PortalRegularExpenseReview"
-Cohesion: 0.05
-Nodes (50): Currency, Guid, List, PortalRegularExpenseRatesModel, BaseCurrency, Date, Rates, PortalRegularExpenseReview (+42 more)
+Cohesion: 0.07
+Nodes (34): Currency, Guid, List, PortalRegularExpenseRatesModel, BaseCurrency, Date, Rates, PortalRegularExpenseReview (+26 more)
 
 ### Community 2404 - "Defender.Portal.Domain"
 Cohesion: 0.40
 Nodes (5): dependencies, type, Defender.Common, Defender.Common, Defender.Portal.Domain
 
-### Community 2405 - ".AuthorizationCheckAsync"
-Cohesion: 0.33
-Nodes (7): Auth, HttpGet, IMapper, IMediator, ProducesResponseType, Task, HomeController
+### Community 2405 - "Microsoft.TestPlatform.TestHost"
+Cohesion: 0.29
+Nodes (7): Microsoft.TestPlatform.ObjectModel, Microsoft.TestPlatform.ObjectModel, contentHash, dependencies, resolved, type, Microsoft.TestPlatform.TestHost
 
 ### Community 2406 - "FluentValidation"
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 2407 - "DiagramSetupCurrency"
+### Community 2407 - "BaseCurrency"
 Cohesion: 0.25
-Nodes (8): DiagramSetupCurrency, ALL, BYN, EUR, GEL, PLN, RUB, USD
+Nodes (7): BaseCurrency, BYN, EUR, GEL, PLN, RUB, USD
 
 ### Community 2408 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -12270,9 +12379,9 @@ Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 2410 - "xunit.runner.visualstudio"
-Cohesion: 0.40
-Nodes (5): xunit.runner.visualstudio, contentHash, requested, resolved, type
+### Community 2410 - "xunit.extensibility.core"
+Cohesion: 0.29
+Nodes (7): xunit.abstractions, xunit.abstractions, xunit.extensibility.core, contentHash, dependencies, resolved, type
 
 ### Community 2411 - "Dapper"
 Cohesion: 0.40
@@ -12282,25 +12391,21 @@ Nodes (5): contentHash, requested, resolved, type, Dapper
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
 
-### Community 2413 - "Swashbuckle.AspNetCore.SwaggerUI"
-Cohesion: 0.40
-Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, type
+### Community 2413 - "BaseApiController"
+Cohesion: 0.33
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
 ### Community 2414 - "Defender.RiskGamesService.Common"
 Cohesion: 0.40
 Nodes (5): dependencies, type, Defender.Kafka, Defender.Kafka, Defender.RiskGamesService.Common
 
-### Community 2415 - "Microsoft.Extensions.Configuration.Abstractions"
-Cohesion: 0.40
-Nodes (5): contentHash, dependencies, resolved, type, Microsoft.Extensions.Configuration.Abstractions
-
 ### Community 2416 - ".ConfigureProblemDetails"
 Cohesion: 0.22
 Nodes (9): ApiBehaviorOptions, Exception, HttpRequestException, IConfiguration, IServiceCollection, IWebHostEnvironment, NotImplementedException, ProblemDetailsOptions (+1 more)
 
-### Community 2417 - "Newtonsoft.Json"
-Cohesion: 0.40
-Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
+### Community 2417 - "AuthAttribute"
+Cohesion: 0.29
+Nodes (5): AuthorizeAttribute, AuthAttribute, Fact, HttpMethodAttribute, RegularExpenseControllerTests
 
 ### Community 2418 - "Defender.RiskGamesService.Common"
 Cohesion: 0.40
@@ -12322,9 +12427,9 @@ Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 Cohesion: 0.40
 Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 2423 - "Serilog"
-Cohesion: 0.40
-Nodes (5): Serilog, contentHash, requested, resolved, type
+### Community 2423 - "Microsoft.Extensions.Logging"
+Cohesion: 0.29
+Nodes (7): Microsoft.Extensions.DependencyInjection, Microsoft.Extensions.DependencyInjection, contentHash, dependencies, resolved, type, Microsoft.Extensions.Logging
 
 ### Community 2424 - "Newtonsoft.Json"
 Cohesion: 0.40
@@ -12398,9 +12503,9 @@ Nodes (4): SharpCompress, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): Snappier, contentHash, resolved, type
 
-### Community 2442 - "DeleteJobCommand"
-Cohesion: 0.11
-Nodes (19): CancellationToken, Guid, Task, Unit, DeleteJobCommand, Id, DeleteJobCommandHandler, DeleteJobCommandValidator (+11 more)
+### Community 2442 - ".RegisterPortalClient"
+Cohesion: 0.29
+Nodes (5): Action, HttpClient, IServiceCollection, IServiceProvider, ConfigurePortalApiClient
 
 ### Community 2443 - "Microsoft.IdentityModel.Abstractions"
 Cohesion: 0.50
@@ -12474,45 +12579,45 @@ Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 
-### Community 2461 - "ProblemDetails"
-Cohesion: 0.15
-Nodes (13): CultureInfo, IDictionary, ConfigurationLevel, _0, _1, _2, ProblemDetails, AdditionalProperties (+5 more)
+### Community 2461 - "CreateKafkaTopicsService"
+Cohesion: 0.29
+Nodes (7): IEnumerable, ILogger, IOptions, CreateKafkaTopicsService, NumPartitions, ReplicationFactor, Topics
 
-### Community 2462 - "IdentityClient"
-Cohesion: 0.22
-Nodes (9): HttpClient, HttpResponseMessage, IEnumerable, IdentityClient, JsonSerializerSettings, ReadResponseAsString, ObjectResponseResult, Object (+1 more)
-
-### Community 2463 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
-
-### Community 2464 - ".PrepareRequest"
+### Community 2462 - "BaseApiController"
 Cohesion: 0.33
-Nodes (4): HttpRequestMessage, StringBuilder, LoginGoogleCommand, Token
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
-### Community 2465 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 2463 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Defender.Common, MongoDB.Driver, Defender.Common, MongoDB.Driver, Defender.RiskGamesService.Domain
+
+### Community 2464 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
+
+### Community 2465 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
 ### Community 2466 - "DnsClient"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, DnsClient
 
-### Community 2467 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2467 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
-### Community 2468 - "Microsoft.AspNetCore.TestHost"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.AspNetCore.TestHost
+### Community 2468 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
-### Community 2469 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 2469 - ".CreateAsync"
+Cohesion: 0.33
+Nodes (5): CreateAccountCommand, Email, Nickname, Password, PhoneNumber
 
-### Community 2470 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2470 - "dependencies"
+Cohesion: 0.29
+Nodes (7): dependencies, type, Dapper, Npgsql, Dapper, Npgsql, defender.distributedcache
 
 ### Community 2471 - "Microsoft.TestPlatform.ObjectModel"
 Cohesion: 0.50
@@ -12526,9 +12631,9 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.50
 Nodes (4): SharpCompress, contentHash, resolved, type
 
-### Community 2474 - "xunit.assert"
-Cohesion: 0.50
-Nodes (4): xunit.assert, contentHash, resolved, type
+### Community 2474 - "BaseApiController"
+Cohesion: 0.33
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
 ### Community 2475 - "Microsoft.Bcl.Cryptography"
 Cohesion: 0.50
@@ -12726,9 +12831,9 @@ Nodes (4): System.ComponentModel.Annotations, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, librdkafka.redist
 
-### Community 2524 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 2524 - "stop-aspire.ps1"
+Cohesion: 0.60
+Nodes (5): Get-AspireCheckoutHash(), Get-DockerLabelValue(), Get-OwnedExitedContainerIds(), Invoke-AspireDockerCommand(), Invoke-AspireStopCleanup()
 
 ### Community 2525 - "ZstdSharp.Port"
 Cohesion: 0.50
@@ -12738,13 +12843,13 @@ Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, librdkafka.redist
 
-### Community 2527 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2527 - ".EmailAsync"
+Cohesion: 0.40
+Nodes (4): SendPureEmailCommand, Body, RecipientEmail, Subject
 
-### Community 2528 - "librdkafka.redist"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, librdkafka.redist
+### Community 2528 - "Microsoft.Extensions.Logging.Abstractions"
+Cohesion: 0.33
+Nodes (6): contentHash, dependencies, requested, resolved, type, Microsoft.Extensions.Logging.Abstractions
 
 ### Community 2529 - "librdkafka.redist"
 Cohesion: 0.50
@@ -12807,8 +12912,8 @@ Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MediatR.Contracts
 
 ### Community 2554 - "FoodAdvisorController"
-Cohesion: 0.27
-Nodes (15): ActionResult, Auth, CancellationToken, Guid, HttpDelete, HttpGet, HttpPatch, HttpPost (+7 more)
+Cohesion: 0.10
+Nodes (33): Defender.Portal.Application.Modules.FoodAdvisor.Commands, List, ConfirmMenuRequest, CancellationToken, Guid, Task, RequestParsingCommand, RequestParsingCommandHandler (+25 more)
 
 ### Community 2555 - "MongoDB.Bson"
 Cohesion: 0.50
@@ -12818,13 +12923,13 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
-### Community 2557 - "DnsClient"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, DnsClient
+### Community 2557 - "find-yarn-workspace-root/package.json"
+Cohesion: 0.33
+Nodes (5): description, license, main, name, version
 
-### Community 2558 - "Microsoft.Bcl.Cryptography"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+### Community 2558 - "MenuSessionStatus"
+Cohesion: 0.29
+Nodes (6): MenuSessionStatus, Confirmed, Failed, Parsing, Review, Uploaded
 
 ### Community 2559 - "Microsoft.IdentityModel.Abstractions"
 Cohesion: 0.50
@@ -12834,13 +12939,13 @@ Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, MongoDB.Bson
 
-### Community 2561 - "SharpCompress"
-Cohesion: 0.50
-Nodes (4): SharpCompress, contentHash, resolved, type
+### Community 2561 - "MappingProfileTests"
+Cohesion: 0.47
+Nodes (3): Fact, IMapper, MappingProfileTests
 
-### Community 2562 - "ZstdSharp.Port"
-Cohesion: 0.50
-Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+### Community 2562 - "BaseApiController"
+Cohesion: 0.33
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
 ### Community 2563 - "SharpCompress"
 Cohesion: 0.50
@@ -12902,53 +13007,53 @@ Nodes (4): Snappier, contentHash, resolved, type
 Cohesion: 0.29
 Nodes (4): BsonDocument, IMongoCollection, Task, MakeIdFromGuidToStringMigrator
 
-### Community 2579 - "DnsClient"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, DnsClient
+### Community 2579 - "BaseApiController"
+Cohesion: 0.33
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
-### Community 2580 - "Microsoft.AspNetCore.Cryptography.Internal"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.AspNetCore.Cryptography.Internal
+### Community 2580 - "CreateKafkaTopicsService"
+Cohesion: 0.29
+Nodes (7): IEnumerable, ILogger, IOptions, CreateKafkaTopicsService, NumPartitions, ReplicationFactor, Topics
 
-### Community 2581 - "Microsoft.AspNetCore.DataProtection.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.AspNetCore.DataProtection.Abstractions
+### Community 2581 - "BaseApiController"
+Cohesion: 0.33
+Nodes (4): IMapper, IMediator, Task, BaseApiController
 
 ### Community 2582 - "Microsoft.CodeCoverage"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
 
-### Community 2583 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+### Community 2583 - "Aspire.Hosting.AppHost"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Aspire.Hosting.AppHost
 
-### Community 2584 - "Polly.Core"
-Cohesion: 0.50
-Nodes (4): Polly.Core, contentHash, resolved, type
+### Community 2584 - "Aspire.Hosting.JavaScript"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Aspire.Hosting.JavaScript
 
-### Community 2585 - "Microsoft.Extensions.AmbientMetadata.Application"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.AmbientMetadata.Application
+### Community 2585 - "Aspire.Hosting.Kafka"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Aspire.Hosting.Kafka
 
-### Community 2586 - "Microsoft.Extensions.Compliance.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Compliance.Abstractions
+### Community 2586 - "Aspire.Hosting.MongoDB"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Aspire.Hosting.MongoDB
 
 ### Community 2587 - "Microsoft.Extensions.DependencyModel"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyModel
 
-### Community 2588 - "Microsoft.Extensions.Diagnostics.ExceptionSummarization"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Diagnostics.ExceptionSummarization
+### Community 2588 - "Aspire.Hosting.PostgreSQL"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Aspire.Hosting.PostgreSQL
 
-### Community 2589 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+### Community 2589 - "AspNetCore.HealthChecks.Uris"
+Cohesion: 0.40
+Nodes (5): contentHash, dependencies, resolved, type, AspNetCore.HealthChecks.Uris
 
-### Community 2590 - "MongoDB.Bson"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MongoDB.Bson
+### Community 2590 - "Microsoft.Extensions.Diagnostics.Abstractions"
+Cohesion: 0.40
+Nodes (5): contentHash, dependencies, resolved, type, Microsoft.Extensions.Diagnostics.Abstractions
 
 ### Community 2591 - "SharpCompress"
 Cohesion: 0.50
@@ -12958,13 +13063,9 @@ Nodes (4): SharpCompress, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): Snappier, contentHash, resolved, type
 
-### Community 2593 - "Microsoft.Extensions.DependencyInjection.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
-
-### Community 2594 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2594 - "Microsoft.Extensions.Options.ConfigurationExtensions"
+Cohesion: 0.40
+Nodes (5): contentHash, dependencies, resolved, type, Microsoft.Extensions.Options.ConfigurationExtensions
 
 ### Community 2595 - "Snappier"
 Cohesion: 0.50
@@ -12982,9 +13083,9 @@ Nodes (4): contentHash, resolved, type, MongoDB.Bson
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
 
-### Community 2599 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2599 - ".AddDefenderCors"
+Cohesion: 0.40
+Nodes (3): IServiceCollection, IWebHostEnvironment, CorsExtensions
 
 ### Community 2600 - "Microsoft.Extensions.DependencyModel"
 Cohesion: 0.50
@@ -12998,17 +13099,17 @@ Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 
-### Community 2603 - "Microsoft.Extensions.DependencyModel"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyModel
+### Community 2603 - "xunit.runner.visualstudio"
+Cohesion: 0.40
+Nodes (5): xunit.runner.visualstudio, contentHash, requested, resolved, type
 
-### Community 2604 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+### Community 2604 - "Newtonsoft.Json"
+Cohesion: 0.40
+Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 
-### Community 2605 - "Snappier"
-Cohesion: 0.50
-Nodes (4): Snappier, contentHash, resolved, type
+### Community 2605 - "Roslynator.Analyzers"
+Cohesion: 0.40
+Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
 ### Community 2606 - "DnsClient"
 Cohesion: 0.50
@@ -13042,21 +13143,21 @@ Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, librdkafka.redist
 
-### Community 2614 - "Microsoft.Extensions.Primitives"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+### Community 2614 - "ControllerBase"
+Cohesion: 0.33
+Nodes (4): ControllerBase, HttpGet, IActionResult, HomeController
 
-### Community 2615 - "MediatR.Contracts"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, MediatR.Contracts
+### Community 2615 - "FluentValidation"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
 ### Community 2616 - "Microsoft.Bcl.Cryptography"
 Cohesion: 0.50
 Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
 
-### Community 2617 - "Microsoft.IdentityModel.Abstractions"
-Cohesion: 0.50
-Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+### Community 2617 - "Newtonsoft.Json"
+Cohesion: 0.40
+Nodes (5): Newtonsoft.Json, contentHash, requested, resolved, type
 
 ### Community 2618 - "SharpCompress"
 Cohesion: 0.50
@@ -13202,93 +13303,477 @@ Nodes (4): Snappier, contentHash, resolved, type
 Cohesion: 0.50
 Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
-### Community 2676 - "DiagramSetupServiceTests"
-Cohesion: 0.50
-Nodes (4): Fact, Mock, Task, DiagramSetupServiceTests
+### Community 2659 - "Serilog"
+Cohesion: 0.40
+Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 2677 - ".Create"
-Cohesion: 0.36
-Nodes (6): Auth, HttpGet, HttpPost, ProducesResponseType, Task, DiagramSetupController
+### Community 2661 - "Serilog"
+Cohesion: 0.40
+Nodes (5): Serilog, contentHash, requested, resolved, type
 
-### Community 2678 - "PortalTransactionDtoTransactionStatus"
-Cohesion: 0.25
-Nodes (8): PortalTransactionDtoTransactionStatus, Canceled, Failed, Proceed, Queued, QueuedForRevert, Reverted, Unknown
+### Community 2662 - "Microsoft.Extensions.DependencyInjection"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Microsoft.Extensions.DependencyInjection
 
-### Community 2679 - "telegramSignInHandoff.ts"
-Cohesion: 0.36
-Nodes (5): createTelegramSignInHandoff(), getHandoffSession(), isSession(), TelegramHandoffMessage, TelegramSignInHandoff
+### Community 2664 - "FluentValidation"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, FluentValidation
 
-### Community 2680 - ".RegisterServices"
-Cohesion: 0.57
-Nodes (3): IConfiguration, IServiceCollection, ConfigureServices
+### Community 2665 - "coverlet.collector"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, coverlet.collector
 
-### Community 2681 - ".RegisterServices"
-Cohesion: 0.57
-Nodes (3): IConfiguration, IServiceCollection, ConfigureServices
+### Community 2666 - "Roslynator.Analyzers"
+Cohesion: 0.40
+Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
 
-### Community 2682 - "Schedule"
-Cohesion: 0.29
-Nodes (6): DateTime, Schedule, EachHour, EachMinutes, LastStartedDate, NextStartTime
+### Community 2669 - "ClientApp Agent Guide"
+Cohesion: 0.40
+Nodes (4): Boundaries, ClientApp Agent Guide, Layout and styling, Quality gate
 
-### Community 2683 - "MenuSessionStatus"
-Cohesion: 0.29
-Nodes (6): MenuSessionStatus, Confirmed, Failed, Parsing, Review, Uploaded
+### Community 2670 - ".EmailVerificationAsync"
+Cohesion: 0.40
+Nodes (4): SendEmailVerificationCommand, Code, Hash, RecipientEmail
 
-### Community 2684 - "UpdateVehicleRequest"
-Cohesion: 0.29
-Nodes (7): UpdateVehicleRequest, DisplayName, Make, Model, Plate, Vin, Year
-
-### Community 2685 - "TemperatureSlider.tsx"
-Cohesion: 0.38
-Nodes (5): maxTemperature, minTemperature, normalizeTemperature(), TemperatureSlider(), TemperatureSliderProps
-
-### Community 2686 - "BaseApiController"
-Cohesion: 0.33
-Nodes (4): IMapper, IMediator, Task, BaseApiController
-
-### Community 2687 - "CreateKafkaTopicsService"
-Cohesion: 0.29
-Nodes (7): IEnumerable, ILogger, IOptions, CreateKafkaTopicsService, NumPartitions, ReplicationFactor, Topics
-
-### Community 2688 - "BaseApiController"
-Cohesion: 0.33
-Nodes (4): IMapper, IMediator, Task, BaseApiController
-
-### Community 2689 - ".ReadObjectResponseAsync"
-Cohesion: 0.33
-Nodes (5): HttpResponseMessage, IEnumerable, ObjectResponseResult, Object, Text
-
-### Community 2690 - "CreateCurrencyAccountCommandCurrency"
+### Community 2671 - "CreateCurrencyAccountCommandCurrency"
 Cohesion: 0.33
 Nodes (6): CreateCurrencyAccountCommandCurrency, EUR, GEL, PLN, Unknown, USD
 
-### Community 2691 - "PortalTransactionDtoPagedResult"
+### Community 2672 - "PointOfInterest"
 Cohesion: 0.33
-Nodes (6): PortalTransactionDtoPagedResult, CurrentPage, Items, PageSize, TotalItemsCount, TotalPagesCount
+Nodes (5): Guid, PointOfInterest, Id, IsChecked, Text
+
+### Community 2674 - "Defender.BudgetTracker/src/Application/Configuration/Extension/ServiceOptionsExtensions.cs"
+Cohesion: 0.40
+Nodes (3): Defender.BudgetTracker.Application.Configuration.Exstension, Defender.BudgetTracker.Application.Helpers.LocalSecretHelper, ServiceOptionsExtensions
+
+### Community 2675 - "Aspire local orchestration roadmap"
+Cohesion: 0.40
+Nodes (4): Aspire local orchestration roadmap, Closeout evidence, Current source baseline, Remaining gates
+
+### Community 2676 - "FluentValidation"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, FluentValidation
+
+### Community 2677 - ".ChangeAsync"
+Cohesion: 0.50
+Nodes (3): ChangeUserPasswordCommand, AccountId, NewPassword
+
+### Community 2678 - "PortalTransactionDto"
+Cohesion: 0.05
+Nodes (36): PortalTransactionDto, Amount, Currency, FromWallet, ParentTransactionId, ToWallet, TransactionId, TransactionPurpose (+28 more)
+
+### Community 2679 - ".LoginAsync"
+Cohesion: 0.50
+Nodes (3): LoginWithPasswordCommand, Login, Password
+
+### Community 2680 - ".RegisterServices"
+Cohesion: 0.30
+Nodes (5): Task, ITransactionProcessingService, IConfiguration, IServiceCollection, ConfigureServices
+
+### Community 2681 - "CalculatedTotals"
+Cohesion: 0.50
+Nodes (4): Currency, CalculatedTotals, Amount, Currency
+
+### Community 2682 - "ConfigurationLevel"
+Cohesion: 0.50
+Nodes (4): ConfigurationLevel, Admin, All, Hide
+
+### Community 2683 - "FluentValidation"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, FluentValidation
+
+### Community 2684 - "UpdateMyAccountSensitiveInfoCommand"
+Cohesion: 0.50
+Nodes (4): UpdateMyAccountSensitiveInfoCommand, Code, Email, NewPassword
+
+### Community 2685 - "Roslynator.Analyzers"
+Cohesion: 0.40
+Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
+
+### Community 2686 - "Dapper"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Dapper
+
+### Community 2687 - "Microsoft.Extensions.Options"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Microsoft.Extensions.Options
+
+### Community 2688 - "AutoMapper"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, AutoMapper
+
+### Community 2689 - ".ReadObjectResponseAsync"
+Cohesion: 0.21
+Nodes (6): HttpResponseMessage, IEnumerable, ObjectResponseResult, Object, Text, AuthenticationHeaderValue
+
+### Community 2690 - "Hellang.Middleware.ProblemDetails"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Hellang.Middleware.ProblemDetails
+
+### Community 2691 - "Dapper"
+Cohesion: 0.40
+Nodes (5): contentHash, requested, resolved, type, Dapper
 
 ### Community 2692 - "generate-main-sln.sh"
 Cohesion: 0.80
 Nodes (4): add_libraries(), add_projects_from(), generate-main-sln.sh script, solution_folder_name()
 
-### Community 2693 - "PublicUserInfoDto"
+### Community 2693 - "Microsoft.OpenApi"
 Cohesion: 0.40
-Nodes (4): Guid, PublicUserInfoDto, Id, Nickname
+Nodes (5): contentHash, requested, resolved, type, Microsoft.OpenApi
 
-### Community 2694 - "TransactionTypeActionMapper"
+### Community 2694 - "Npgsql"
 Cohesion: 0.40
-Nodes (5): Func, IClientSessionHandle, Task, TransactionType, TransactionTypeActionMapper
+Nodes (5): Npgsql, contentHash, requested, resolved, type
 
-### Community 2695 - "ObjectResponseResult"
-Cohesion: 0.67
-Nodes (3): ObjectResponseResult, Object, Text
+### Community 2695 - "validate-release.sh"
+Cohesion: 0.83
+Nodes (3): check_digest(), read_value(), validate-release.sh script
+
+### Community 2696 - "Swashbuckle.AspNetCore.SwaggerUI"
+Cohesion: 0.40
+Nodes (5): Swashbuckle.AspNetCore.SwaggerUI, contentHash, requested, resolved, type
+
+### Community 2697 - "Roslynator.Analyzers"
+Cohesion: 0.40
+Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
+
+### Community 2698 - "Roslynator.Analyzers"
+Cohesion: 0.40
+Nodes (5): Roslynator.Analyzers, contentHash, requested, resolved, type
+
+### Community 2701 - "Aspire.Hosting"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Aspire.Hosting
+
+### Community 2702 - "Grpc.Core.Api"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Grpc.Core.Api
+
+### Community 2703 - "MessagePack.Annotations"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MessagePack.Annotations
+
+### Community 2704 - "Microsoft.Extensions.AI.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.AI.Abstractions
+
+### Community 2705 - ".ToDictionary"
+Cohesion: 0.50
+Nodes (3): Currency, Rates, RatesExtensions
+
+### Community 2706 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2707 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2708 - "Microsoft.CodeCoverage"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
+
+### Community 2709 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2710 - "Microsoft.Extensions.DependencyModel"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyModel
+
+### Community 2711 - "Snappier"
+Cohesion: 0.50
+Nodes (4): Snappier, contentHash, resolved, type
+
+### Community 2712 - "System.Diagnostics.EventLog"
+Cohesion: 0.50
+Nodes (4): System.Diagnostics.EventLog, contentHash, resolved, type
+
+### Community 2713 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2714 - "Microsoft.Extensions.FileSystemGlobbing"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.FileSystemGlobbing
+
+### Community 2715 - "Microsoft.Extensions.Logging.Configuration"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Logging.Configuration
+
+### Community 2716 - "Microsoft.Extensions.Logging.EventLog"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Logging.EventLog
+
+### Community 2717 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+
+### Community 2718 - "xunit.assert"
+Cohesion: 0.50
+Nodes (4): xunit.assert, contentHash, resolved, type
+
+### Community 2719 - "001_initial.sql"
+Cohesion: 0.50
+Nodes (3): exchange.accepted_hourly_usage, exchange.reservation_counters, exchange.transfers
+
+### Community 2720 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2721 - "SharpCompress"
+Cohesion: 0.50
+Nodes (4): SharpCompress, contentHash, resolved, type
+
+### Community 2722 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2723 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2724 - "DnsClient"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, DnsClient
+
+### Community 2725 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2726 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2727 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+
+### Community 2728 - "SharpCompress"
+Cohesion: 0.50
+Nodes (4): SharpCompress, contentHash, resolved, type
+
+### Community 2729 - "System.Diagnostics.EventLog"
+Cohesion: 0.50
+Nodes (4): System.Diagnostics.EventLog, contentHash, resolved, type
+
+### Community 2730 - "librdkafka.redist"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, librdkafka.redist
+
+### Community 2731 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2732 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2733 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+
+### Community 2734 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2735 - "ZstdSharp.Port"
+Cohesion: 0.50
+Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+
+### Community 2736 - "DnsClient"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, DnsClient
+
+### Community 2737 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2738 - "Microsoft.IdentityModel.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+
+### Community 2739 - "Microsoft.TestPlatform.ObjectModel"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
+
+### Community 2740 - "xunit.analyzers"
+Cohesion: 0.50
+Nodes (4): xunit.analyzers, contentHash, resolved, type
+
+### Community 2741 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2742 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2743 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2744 - "Microsoft.TestPlatform.ObjectModel"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.TestPlatform.ObjectModel
+
+### Community 2745 - "DnsClient"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, DnsClient
+
+### Community 2746 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2747 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2748 - "Polly.Core"
+Cohesion: 0.50
+Nodes (4): Polly.Core, contentHash, resolved, type
+
+### Community 2749 - "ZstdSharp.Port"
+Cohesion: 0.50
+Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+
+### Community 2750 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2751 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2752 - "Snappier"
+Cohesion: 0.50
+Nodes (4): Snappier, contentHash, resolved, type
+
+### Community 2753 - "librdkafka.redist"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, librdkafka.redist
+
+### Community 2754 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2755 - "Microsoft.CodeCoverage"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.CodeCoverage
+
+### Community 2756 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2757 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2758 - "Snappier"
+Cohesion: 0.50
+Nodes (4): Snappier, contentHash, resolved, type
+
+### Community 2759 - "System.Diagnostics.EventLog"
+Cohesion: 0.50
+Nodes (4): System.Diagnostics.EventLog, contentHash, resolved, type
+
+### Community 2760 - "MediatR.Contracts"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MediatR.Contracts
+
+### Community 2761 - "Microsoft.Extensions.Configuration"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Configuration
+
+### Community 2763 - "Microsoft.Extensions.FileSystemGlobbing"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.FileSystemGlobbing
+
+### Community 2764 - "Microsoft.Extensions.Logging"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Logging
+
+### Community 2765 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2766 - "System.Diagnostics.EventLog"
+Cohesion: 0.50
+Nodes (4): System.Diagnostics.EventLog, contentHash, resolved, type
+
+### Community 2767 - "xunit.assert"
+Cohesion: 0.50
+Nodes (4): xunit.assert, contentHash, resolved, type
+
+### Community 2768 - "SharpCompress"
+Cohesion: 0.50
+Nodes (4): SharpCompress, contentHash, resolved, type
+
+### Community 2769 - "ZstdSharp.Port"
+Cohesion: 0.50
+Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+
+### Community 2770 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2771 - "ZstdSharp.Port"
+Cohesion: 0.50
+Nodes (4): ZstdSharp.Port, contentHash, resolved, type
+
+### Community 2772 - "Microsoft.Extensions.DependencyInjection.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyInjection.Abstractions
+
+### Community 2773 - "Microsoft.IdentityModel.Abstractions"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.IdentityModel.Abstractions
+
+### Community 2774 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2775 - "SharpCompress"
+Cohesion: 0.50
+Nodes (4): SharpCompress, contentHash, resolved, type
+
+### Community 2776 - "Microsoft.Bcl.Cryptography"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Bcl.Cryptography
+
+### Community 2777 - "Microsoft.Extensions.DependencyModel"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.DependencyModel
+
+### Community 2778 - "Microsoft.Extensions.Primitives"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, Microsoft.Extensions.Primitives
+
+### Community 2779 - "MongoDB.Bson"
+Cohesion: 0.50
+Nodes (4): contentHash, resolved, type, MongoDB.Bson
+
+### Community 2780 - "SharpCompress"
+Cohesion: 0.50
+Nodes (4): SharpCompress, contentHash, resolved, type
+
+### Community 2781 - "xunit.analyzers"
+Cohesion: 0.50
+Nodes (4): xunit.analyzers, contentHash, resolved, type
+
+### Community 2782 - "ZstdSharp.Port"
+Cohesion: 0.50
+Nodes (4): ZstdSharp.Port, contentHash, resolved, type
 
 ## Ambiguous Edges - Review These
+- `Portal ClientApp robots.txt (allow all crawlers)` → `Defender.Portal README (Defender Ecosystem Overview)`  [AMBIGUOUS]
+  src/Defender.Portal/src/WebUI/ClientApp/public/robots.txt · relation: conceptually_related_to
 - `HealthCareService WebApi index.html` → `Defender.HealthCareService README (API Surface & Share Semantics)`  [AMBIGUOUS]
   src/Defender.HealthCareService/src/WebApi/wwwroot/index.html · relation: conceptually_related_to
 - `AGENTS Guide: Defender.IdentityService` → `AGENTS Guide: Defender.DistributedCache`  [AMBIGUOUS]
   src/Defender.DistributedCache/AGENTS.md · relation: semantically_similar_to
-- `Portal ClientApp robots.txt (allow all crawlers)` → `Defender.Portal README (Defender Ecosystem Overview)`  [AMBIGUOUS]
-  src/Defender.Portal/src/WebUI/ClientApp/public/robots.txt · relation: conceptually_related_to
 - `risk-games ArgoCD Application (dev)` → `auto-deploy-dev AppProject (referenced by dev apps, not defined among scanned argocd-projects.yaml projects)`  [AMBIGUOUS]
   helm/argocd-applications/dev/risk-games-app.yaml · relation: references
 - `travel-calendar ArgoCD Application (dev)` → `auto-deploy-dev AppProject (referenced by dev apps, not defined among scanned argocd-projects.yaml projects)`  [AMBIGUOUS]
@@ -13307,19 +13792,19 @@ Nodes (3): ObjectResponseResult, Object, Text
   src/docker-compose.yml · relation: conceptually_related_to
 
 ## Knowledge Gaps
-- **18436 isolated node(s):** `all_libs.sh script`, `all_systems.sh script`, `generate-service-options.sh script`, `map-service-name.sh script`, `promote-image-tag.sh script` (+18431 more)
-  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 20893 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
-- **50 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
+- **19343 isolated node(s):** `scriptDirectory`, `deployDirectory`, `overlayPath`, `homeServerRoot`, `outputRoot` (+19338 more)
+  These have ≤1 connection - possible missing edges or undocumented components. (Counts symbols only; 22150 node(s) total have ≤1 connection when file, concept and rationale nodes are included.)
+- **64 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
+- **What is the exact relationship between `Portal ClientApp robots.txt (allow all crawlers)` and `Defender.Portal README (Defender Ecosystem Overview)`?**
+  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `HealthCareService WebApi index.html` and `Defender.HealthCareService README (API Surface & Share Semantics)`?**
   _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `AGENTS Guide: Defender.IdentityService` and `AGENTS Guide: Defender.DistributedCache`?**
   _Edge tagged AMBIGUOUS (relation: semantically_similar_to) - confidence is low._
-- **What is the exact relationship between `Portal ClientApp robots.txt (allow all crawlers)` and `Defender.Portal README (Defender Ecosystem Overview)`?**
-  _Edge tagged AMBIGUOUS (relation: conceptually_related_to) - confidence is low._
 - **What is the exact relationship between `risk-games ArgoCD Application (dev)` and `auto-deploy-dev AppProject (referenced by dev apps, not defined among scanned argocd-projects.yaml projects)`?**
   _Edge tagged AMBIGUOUS (relation: references) - confidence is low._
 - **What is the exact relationship between `travel-calendar ArgoCD Application (dev)` and `auto-deploy-dev AppProject (referenced by dev apps, not defined among scanned argocd-projects.yaml projects)`?**
