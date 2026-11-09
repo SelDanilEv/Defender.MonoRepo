@@ -7,6 +7,7 @@ This folder holds Compose, firewall, Traefik, and HomeServer topology templates.
 - `compose.yml`: digest-pinned blue and green API slots plus one-shot migration job.
 - `runtime.env.example` and `migration.env.example`: separate PostgreSQL credentials.
 - `firewall/exchange-docker-user.rules`: scoped inbound and outbound filter rules.
+- `scripts/exchange-firewall-apply.sh` and `systemd/exchange-firewall.service`: templates that re-apply the rules after reboot or Docker restart.
 - `homeserver-overlay/traefik/`: additive static config and one dynamic route file per slot.
 - `homeserver-overlay/topology/exchange.json`: topology node and edge overlay.
 - `scripts/stage-home-server-map.mjs`: reads HomeServer docs and writes generated private and sanitized public maps under ignored `staged/`.
@@ -50,6 +51,7 @@ Outbound DNS allows TCP and UDP port `53` to `.31`; PostgreSQL allows TCP `5432`
 No Docker provider route is used. Both fixed backend servers use `.40` and their slot port.
 
 Traefik loads static config from `/etc/traefik/traefik.yml` and dynamic files from `/etc/traefik/dynamic/`.
+The files carry no `observability` blocks because Traefik 3.2.0 rejects them.
 Merge `static-exchange.fragment.yml` into the static config, then stage one slot route as `exchange-active.yml`.
 Never load `exchange-blue.yml` and `exchange-green.yml` together; they share router and middleware names.
 The fragment binds the new entrypoint and metrics endpoint to loopback only.
@@ -76,11 +78,12 @@ Each Traefik instance keeps its own in-memory buckets. Keep one active instance 
 ## Database roles and TLS
 
 Create login roles `exchange_runtime` and `exchange_migrator` with separate SCRAM passwords.
-Create `defender_exchange` with owner `exchange_migrator`; that role needs `CREATE SCHEMA` for migrations.
+Create `defender_exchange` with owner `exchange_migrator` and an explicit UTF8 encoding, because the cluster default is `SQL_ASCII`; that role needs `CREATE SCHEMA` for migrations.
 Revoke default `PUBLIC` database access, then grant `CONNECT` to both service roles:
 
 ```sql
-CREATE DATABASE defender_exchange OWNER exchange_migrator;
+CREATE DATABASE defender_exchange OWNER exchange_migrator
+  ENCODING 'UTF8' LC_COLLATE 'C.UTF-8' LC_CTYPE 'C.UTF-8' TEMPLATE template0;
 REVOKE CONNECT ON DATABASE defender_exchange FROM PUBLIC;
 GRANT CONNECT ON DATABASE defender_exchange TO exchange_runtime;
 GRANT CONNECT ON DATABASE defender_exchange TO exchange_migrator;
@@ -112,6 +115,9 @@ Set `Host` to a DNS name served by `.31` and present in the PostgreSQL certifica
 The examples use `Host=postgres`; verify that SAN before deployment.
 Do not replace `VerifyFull` with `Require` or disable certificate validation.
 
+PostgreSQL uses a private CA (ECDSA P-256). The server certificate SAN covers `postgres`, `localhost`, and `192.168.1.33`.
+The CA key stays off all servers, in ignored MonoRepo `secrets/postgres-ca/`. Only the CA certificate is deployed.
+
 Verify actual source and TLS while each role has an open connection:
 
 ```sql
@@ -142,6 +148,7 @@ Database snapshots and restores must target `defender_exchange`.
 9. Check `ip route`, Docker network ranges, VM memory, Docker disk, and PostgreSQL disk headroom.
 10. Review firewall, HBA, Traefik, Tunnel, cache, and recovery diffs. Obtain approval before any live change.
 
+The deploy directory on the Docker host is `/opt/defender-exchange`.
 Apply the firewall file only after approval. Serialize it with Docker firewall changes.
 Test the rules first. Stop if syntax, chain, or interface checks fail.
 
@@ -158,6 +165,10 @@ iptables-restore --noflush < firewall/exchange-docker-user.rules
 
 Check `iptables -S DOCKER-USER` and `iptables -S INPUT` after apply. Confirm one Exchange jump and one bridge guard.
 Do not use `iptables-restore` without `--noflush`; that can remove unrelated Docker and host rules.
+
+Persist the rules with `exchange-firewall.service`:
+install `scripts/exchange-firewall-apply.sh` as `/usr/local/sbin/exchange-firewall-apply.sh` (mode 0755) and `systemd/exchange-firewall.service` under `/etc/systemd/system/`, then run `systemctl enable --now exchange-firewall`.
+The unit is a oneshot that runs after `docker.service` and re-runs when Docker restarts. The script is idempotent.
 
 The Compose limits each slot and migration job to `268435456` bytes, 128 processes, and 75 seconds shutdown grace.
 Two running slots reserve up to 512 MiB before Docker and database overhead.

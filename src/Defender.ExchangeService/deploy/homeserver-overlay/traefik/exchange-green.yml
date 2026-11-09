@@ -9,9 +9,6 @@ http:
         - exchange-upload-client-rate
         - exchange-upload-global-rate
       service: exchange-green
-      observability:
-        accessLogs: false
-        metrics: true
     exchange-redeem:
       entryPoints:
         - exchange-tunnel
@@ -21,9 +18,6 @@ http:
         - exchange-redeem-client-rate
         - exchange-redeem-global-rate
       service: exchange-green
-      observability:
-        accessLogs: false
-        metrics: true
     exchange-ui:
       entryPoints:
         - exchange-tunnel
@@ -31,9 +25,6 @@ http:
       middlewares:
         - exchange-no-store
       service: exchange-green
-      observability:
-        accessLogs: false
-        metrics: true
   middlewares:
     exchange-no-store:
       headers:

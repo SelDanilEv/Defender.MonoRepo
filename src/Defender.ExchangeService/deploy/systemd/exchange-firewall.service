@@ -1,0 +1,13 @@
+[Unit]
+Description=Apply Defender Exchange Docker firewall rules
+After=docker.service
+Requires=docker.service
+PartOf=docker.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/local/sbin/exchange-firewall-apply.sh
+
+[Install]
+WantedBy=multi-user.target

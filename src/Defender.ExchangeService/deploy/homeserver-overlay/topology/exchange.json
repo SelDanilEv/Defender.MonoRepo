@@ -4,12 +4,12 @@
     "id": "defender-exchange",
     "type": "docker",
     "layer": "docker",
-    "x": 1780,
+    "x": 1840,
     "y": -245,
     "w": 225,
     "h": 104,
     "title": "Defender Exchange",
-    "subtitle": "Blue/green API slots",
+    "subtitle": "192.168.1.40:8091 / :8092 -> 8080",
     "meta": "Ubuntu Docker VM 200",
     "details": [
       "Compose runs blue and green slots with a 256 MiB limit per slot.",
@@ -19,7 +19,7 @@
     ]
   },
   "groupId": "g-docker",
-  "position": [1780, -245],
+  "position": [1840, -245],
   "edges": [
     ["cf-tunnel", "traefik", "exchange tunnel to 127.0.0.1:8088"],
     ["traefik", "defender-exchange", "exchange to 192.168.1.40:8091 or :8092"],

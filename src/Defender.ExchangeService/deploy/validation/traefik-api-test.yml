@@ -6,14 +6,8 @@ entryPoints:
     forwardedHeaders:
       trustedIPs:
         - "127.0.0.1/32"
-    observability:
-      accessLogs: false
-      metrics: true
   exchange-metrics:
     address: "127.0.0.1:8089"
-    observability:
-      accessLogs: false
-      metrics: false
 
 api:
   dashboard: true
