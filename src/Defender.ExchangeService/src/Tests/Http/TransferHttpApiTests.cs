@@ -37,6 +37,19 @@ public sealed class TransferHttpApiTests
     }
 
     [Fact]
+    public async Task GetIcon_WhenRequested_ReturnsSvg()
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+
+        using var response = await client.GetAsync("/assets/icon.svg");
+
+        Assert.Equal(HttpStatusCode.OK, response.StatusCode);
+        Assert.Equal("image/svg+xml", response.Content.Headers.ContentType?.MediaType);
+        Assert.Contains("<svg", await response.Content.ReadAsStringAsync(), StringComparison.Ordinal);
+    }
+
+    [Fact]
     public async Task CreateText_WhenOptionalFieldsAreMissing_UsesSingleUseAndFifteenMinutes()
     {
         using var factory = new ExchangeWebApplicationFactory();

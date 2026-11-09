@@ -39,6 +39,7 @@ var webRoot = app.Environment.WebRootPath ?? Path.Combine(app.Environment.Conten
 app.MapGet("/", () => Results.File(Path.Combine(webRoot, "index.html"), "text/html; charset=utf-8"));
 app.MapGet("/assets/site.css", () => Results.File(Path.Combine(webRoot, "assets", "site.css"), "text/css; charset=utf-8"));
 app.MapGet("/assets/site.js", () => Results.File(Path.Combine(webRoot, "assets", "site.js"), "text/javascript; charset=utf-8"));
+app.MapGet("/assets/icon.svg", () => Results.File(Path.Combine(webRoot, "assets", "icon.svg"), "image/svg+xml"));
 app.MapTransferEndpoints();
 
 await app.RunAsync();

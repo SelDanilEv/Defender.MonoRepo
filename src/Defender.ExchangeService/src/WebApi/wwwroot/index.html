@@ -6,6 +6,7 @@
     <meta name="referrer" content="no-referrer">
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'">
     <title>Exchange</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/icon.svg">
     <link rel="stylesheet" href="/assets/site.css">
     <script src="/assets/site.js" defer></script>
 </head>
@@ -13,13 +14,21 @@
     <main class="page-shell">
         <header class="page-header">
             <p class="eyebrow">Transfer</p>
-            <h1>Exchange</h1>
+            <div class="title-row">
+                <img class="app-icon" src="/assets/icon.svg" alt="" width="40" height="40">
+                <h1>Exchange</h1>
+            </div>
             <p class="intro">Send text or a file with a four-digit code.</p>
         </header>
 
         <div class="workspace">
-            <section class="panel" aria-labelledby="send-heading">
-                <h2 id="send-heading">Send</h2>
+            <div class="mode-switch" role="tablist" aria-label="Transfer direction">
+                <button id="send-tab" class="mode-tab" type="button" role="tab" aria-selected="true" aria-controls="send-panel" data-section="send">Send</button>
+                <button id="receive-tab" class="mode-tab" type="button" role="tab" aria-selected="false" aria-controls="receive-panel" data-section="receive" tabindex="-1">Receive</button>
+            </div>
+
+            <section id="send-panel" class="panel" role="tabpanel" aria-labelledby="send-tab">
+                <h2 id="send-heading" class="visually-hidden">Send</h2>
                 <form id="send-form" novalidate>
                     <fieldset class="choice-group">
                         <legend>What do you want to send?</legend>
@@ -74,8 +83,8 @@
                 </section>
             </section>
 
-            <section class="panel" aria-labelledby="receive-heading">
-                <h2 id="receive-heading">Receive</h2>
+            <section id="receive-panel" class="panel" role="tabpanel" aria-labelledby="receive-tab" hidden>
+                <h2 id="receive-heading" class="visually-hidden">Receive</h2>
                 <form id="receive-form" novalidate>
                     <div class="field-block">
                         <label for="receive-code">Four-digit code</label>

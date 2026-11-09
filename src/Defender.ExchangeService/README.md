@@ -28,7 +28,7 @@ Production uses separate runtime and migration env files. Follow [deploy/README.
 
 - `POST /api/transfers`: create a text or file transfer.
 - `POST /api/transfers/redeem`: redeem a code.
-- `GET /` and `GET /assets/*`: serve the UI.
+- `GET /`, `GET /assets/site.css`, `GET /assets/site.js` and `GET /assets/icon.svg`: serve the UI. `/#send` and `/#receive` open the matching tab.
 - `GET /health/live` and `GET /health/ready`: private health probes.
 
 The service uses `ConnectionStrings__Exchange`. See [deploy/README.md](deploy/README.md) for the offline HomeServer package, database roles, proxy routes, firewall examples, rollout, recovery, and monitoring.

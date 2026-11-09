@@ -203,3 +203,44 @@ async function copyText(value, status) {
         status.textContent = copied ? "Copied." : "Copy failed. Select and copy the text.";
     }
 }
+
+const sections = ["send", "receive"];
+const modeTabs = sections.map((name) => document.querySelector(`#${name}-tab`));
+
+function sectionFromHash() {
+    const name = window.location.hash.slice(1);
+    return sections.includes(name) ? name : "send";
+}
+
+function showSection(name) {
+    sections.forEach((section, index) => {
+        const selected = section === name;
+        modeTabs[index].setAttribute("aria-selected", String(selected));
+        modeTabs[index].tabIndex = selected ? 0 : -1;
+        document.querySelector(`#${section}-panel`).hidden = !selected;
+    });
+}
+
+function selectSection(name, { focus = false } = {}) {
+    showSection(name);
+    if (window.location.hash !== `#${name}`) {
+        window.history.replaceState(null, "", `#${name}`);
+    }
+    if (focus) {
+        modeTabs[sections.indexOf(name)].focus();
+    }
+}
+
+modeTabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => selectSection(tab.dataset.section));
+    tab.addEventListener("keydown", (event) => {
+        const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+        if (step === undefined) return;
+        event.preventDefault();
+        const next = (index + step + sections.length) % sections.length;
+        selectSection(sections[next], { focus: true });
+    });
+});
+
+window.addEventListener("hashchange", () => showSection(sectionFromHash()));
+showSection(sectionFromHash());
