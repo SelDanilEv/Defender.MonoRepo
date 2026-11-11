@@ -18,7 +18,7 @@
                 <img class="app-icon" src="/assets/icon.svg" alt="" width="40" height="40">
                 <h1>Exchange</h1>
             </div>
-            <p class="intro">Send text or a file with a four-digit code.</p>
+            <p class="intro">Send text or files with a four-digit code.</p>
         </header>
 
         <div class="workspace">
@@ -40,17 +40,26 @@
                             <input type="radio" name="kind" value="file">
                             <span>File</span>
                         </label>
+                        <label class="choice-card">
+                            <input type="radio" name="kind" value="bundle">
+                            <span>Files + text</span>
+                        </label>
                     </fieldset>
 
                     <div id="text-panel" class="field-block">
-                        <label for="text-payload">Text</label>
+                        <label id="text-label" for="text-payload">Text</label>
                         <textarea id="text-payload" name="textPayload" rows="6" maxlength="5000000" autocomplete="off"></textarea>
                     </div>
 
                     <div id="file-panel" class="field-block" hidden>
-                        <label for="file-payload">File</label>
-                        <input id="file-payload" name="filePayload" type="file">
-                        <p class="field-hint">Maximum file size: 5 MB.</p>
+                        <label id="file-label" for="file-payload">File</label>
+                        <div id="file-drop-zone" class="file-drop-zone">
+                            <input id="file-payload" name="filePayload" type="file" aria-describedby="file-drop-hint file-limit-hint">
+                            <p id="file-drop-hint" class="field-hint">Or drop a file here.</p>
+                        </div>
+                        <p id="file-selection" class="field-hint" role="status"></p>
+                        <button id="clear-files" class="secondary-button" type="button" hidden>Clear files</button>
+                        <p id="file-limit-hint" class="field-hint">Maximum file size: 5 MB.</p>
                     </div>
 
                     <div class="field-row">
@@ -77,6 +86,7 @@
                     <div class="code-row">
                         <output id="created-code" class="code-value" aria-label="Transfer code"></output>
                         <button id="copy-code" class="secondary-button" type="button">Copy code</button>
+                        <button id="copy-link" class="secondary-button" type="button">Copy link</button>
                     </div>
                     <p id="created-expiry" class="field-hint"></p>
                     <p id="copy-status" class="visually-hidden" role="status" aria-live="polite"></p>

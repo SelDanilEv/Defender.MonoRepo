@@ -1,3 +1,4 @@
+using System.IO.Compression;
 using System.Net;
 using System.Net.Http.Json;
 using System.Text;
@@ -16,6 +17,113 @@ namespace Defender.ExchangeService.Tests.Http;
 public sealed class TransferHttpApiTests
 {
     private static readonly DateTimeOffset ExpiresAt = new(2026, 11, 9, 15, 30, 0, TimeSpan.Zero);
+
+    [Fact]
+    public async Task CreateBundle_WhenFilesAndMessageArePresent_StoresZipWithTrimmedMessage()
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        using var form = CreateBundle("  hello ż  ");
+        form.Add(new ByteArrayContent([1]), "file", "../report.txt");
+        form.Add(new ByteArrayContent([2]), "file", "REPORT.txt");
+
+        using var response = await client.PostAsync("/api/transfers", form);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var upload = Assert.IsType<TransferUpload>(factory.Store.LastUpload);
+        Assert.Equal(TransferKind.File, upload.Kind);
+        Assert.EndsWith(".zip", upload.FileName);
+        using var zip = new ZipArchive(new MemoryStream(upload.Payload));
+        Assert.Equal(3, zip.Entries.Count);
+        Assert.Equal(3, zip.Entries.Select(entry => entry.Name).Distinct(StringComparer.OrdinalIgnoreCase).Count());
+        Assert.All(zip.Entries, entry => Assert.Equal(entry.Name, entry.FullName));
+        var message = Assert.Single(zip.Entries, entry => entry.Name.StartsWith("message_", StringComparison.Ordinal));
+        Assert.Matches(@"^message_\d{8}_\d{6}\.txt$", message.Name);
+        using var reader = new StreamReader(message.Open());
+        Assert.Equal("hello ż", await reader.ReadToEndAsync());
+        using var first = zip.Entries.Single(entry => entry.Name == "report.txt").Open();
+        using var second = zip.Entries.Single(entry => entry.Name == "REPORT (2).txt").Open();
+        Assert.Equal(1, first.ReadByte());
+        Assert.Equal(2, second.ReadByte());
+    }
+
+    [Theory]
+    [InlineData(0, "  hello  ", TransferKind.Text, null)]
+    [InlineData(1, "  ", TransferKind.File, "report0.txt")]
+    [InlineData(2, "  ", TransferKind.File, null)]
+    [InlineData(1, " hello ", TransferKind.File, null)]
+    public async Task CreateBundle_WhenContentVaries_UsesExpectedTransferFormat(
+        int fileCount, string message, TransferKind kind, string? fileName)
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        using var form = CreateBundle(message);
+        for (var index = 0; index < fileCount; index++)
+        {
+            form.Add(new ByteArrayContent([42]), "file", $"report{index}.txt");
+        }
+
+        using var response = await client.PostAsync("/api/transfers", form);
+
+        Assert.Equal(HttpStatusCode.Created, response.StatusCode);
+        var upload = Assert.IsType<TransferUpload>(factory.Store.LastUpload);
+        Assert.Equal(kind, upload.Kind);
+        if (fileCount == 0)
+        {
+            Assert.Null(upload.FileName);
+            Assert.Equal("hello", Encoding.UTF8.GetString(upload.Payload));
+        }
+        else if (fileName is not null)
+        {
+            Assert.Equal(fileName, upload.FileName);
+            Assert.Equal(new byte[] { 42 }, upload.Payload);
+        }
+        else
+        {
+            using var zip = new ZipArchive(new MemoryStream(upload.Payload));
+            Assert.Equal(2, zip.Entries.Count);
+            Assert.Equal(fileCount == 1, zip.Entries.Any(entry => entry.Name.StartsWith("message_", StringComparison.Ordinal)));
+        }
+    }
+
+    [Theory]
+    [InlineData(5_000_000)]
+    [InlineData(5_000_001)]
+    public async Task CreateBundle_WhenZipOrRawTotalExceedsLimit_Returns413(int bytes)
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        using var form = CreateBundle("x");
+        var payload = new byte[bytes - 1];
+        new Random(42).NextBytes(payload);
+        form.Add(new ByteArrayContent(payload), "file", "random.bin");
+
+        using var response = await client.PostAsync("/api/transfers", form);
+
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+        Assert.Equal(0, factory.Store.CreateCalls);
+    }
+
+    [Fact]
+    public async Task CreateBundle_WhenMessageIsBlankAndFilesAreMissing_Returns400()
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        using var form = CreateBundle("  ");
+
+        using var response = await client.PostAsync("/api/transfers", form);
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Equal(0, factory.Store.CreateCalls);
+    }
+
+    private static MultipartFormDataContent CreateBundle(string message)
+    {
+        var form = new MultipartFormDataContent();
+        form.Add(new StringContent("bundle"), "kind");
+        form.Add(new StringContent(message), "message");
+        return form;
+    }
 
     [Fact]
     public async Task HomeAndAssets_ReturnOnlyLocalPageResources()

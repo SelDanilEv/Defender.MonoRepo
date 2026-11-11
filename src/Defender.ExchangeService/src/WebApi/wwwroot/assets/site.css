@@ -145,11 +145,31 @@ h1 {
 
 .choice-group {
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
     min-width: 0;
     margin: 0 0 20px;
     padding: 0;
     border: 0;
+}
+
+.file-drop-zone {
+    padding: 12px;
+    border: 2px dashed var(--line);
+    border-radius: 9px;
+}
+
+.file-drop-zone[data-dragging] {
+    border-color: var(--accent);
+    background: #edf4ff;
+}
+
+#file-selection {
+    overflow-wrap: anywhere;
+}
+
+#clear-files {
+    margin-top: 8px;
 }
 
 .choice-card {
@@ -310,6 +330,15 @@ button:disabled {
     align-items: center;
     justify-content: space-between;
     gap: 12px;
+}
+
+.code-row {
+    flex-wrap: wrap;
+    justify-content: flex-start;
+}
+
+.code-row .code-value {
+    margin-right: auto;
 }
 
 .code-value {

@@ -1,4 +1,5 @@
 using System.Globalization;
+using System.IO.Compression;
 using System.Text;
 using System.Text.Json;
 using Defender.ExchangeService.Application;
@@ -17,6 +18,7 @@ internal static class TransferEndpoints
     private const int MaximumMetadataBytes = 32 * 1024;
     private const int MaximumRedeemBodyBytes = 1024;
     private const int MaximumMultipartHeaderBytes = 4096;
+    private const int MaximumBundleFiles = 16;
     internal const int MaximumRequestBodyBytes = MaximumPayloadBytes + MaximumEnvelopeBytes;
     private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(60);
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
@@ -236,7 +238,9 @@ internal static class TransferEndpoints
         string? kind = null;
         string? mode = null;
         string? ttlMinutes = null;
-        var seenPayload = false;
+        byte[]? message = null;
+        var files = new List<(string Name, byte[] Payload)>();
+        var payloadBytes = 0;
         var metadataBytes = 0;
         while (true)
         {
@@ -264,15 +268,37 @@ internal static class TransferEndpoints
                 throw new InvalidDataException();
             }
 
-            if (name.Equals("payload", StringComparison.Ordinal))
+            if (name is "payload" or "file" or "message")
             {
-                if (seenPayload)
+                var fileName = ReadSectionFileName(disposition);
+                var validPart = name switch
+                {
+                    "payload" => payload is null,
+                    "file" => !string.IsNullOrEmpty(fileName) && files.Count < MaximumBundleFiles,
+                    "message" => message is null,
+                    _ => false,
+                };
+                if (!validPart)
                 {
                     throw new InvalidDataException();
                 }
-                seenPayload = true;
-                payload = await ReadBoundedBytesAsync(section.Body, MaximumPayloadBytes, cancellationToken);
-                payloadFileName = ReadSectionFileName(disposition);
+
+                var bytes = await ReadBoundedBytesAsync(
+                    section.Body, MaximumPayloadBytes - payloadBytes, cancellationToken);
+                payloadBytes += bytes.Length;
+                switch (name)
+                {
+                    case "payload":
+                        payload = bytes;
+                        payloadFileName = fileName;
+                        break;
+                    case "file":
+                        files.Add((SanitizeFileName(fileName), bytes));
+                        break;
+                    case "message":
+                        message = bytes;
+                        break;
+                }
                 continue;
             }
 
@@ -302,17 +328,6 @@ internal static class TransferEndpoints
             }
         }
 
-        if (!seenPayload || payload is null || kind is null)
-        {
-            throw new InvalidDataException();
-        }
-
-        var transferKind = kind switch
-        {
-            "text" => TransferKind.Text,
-            "file" => TransferKind.File,
-            _ => throw new InvalidDataException(),
-        };
         var transferMode = mode switch
         {
             null or "single" => TransferMode.SingleUse,
@@ -325,23 +340,97 @@ internal static class TransferEndpoints
                 ? TimeSpan.FromMinutes(value)
                 : throw new InvalidDataException();
 
-        if (transferKind == TransferKind.Text)
+        if (kind == "bundle" && payload is null)
         {
-            _ = StrictUtf8.GetCharCount(payload);
+            return await CreateBundleAsync(files, message, transferMode, ttl, cancellationToken);
         }
-        else if (payloadFileName is null)
+
+        if (payload is null || files.Count != 0 || message is not null)
         {
             throw new InvalidDataException();
         }
 
-        var upload = new TransferUpload(
-            transferKind,
-            transferKind == TransferKind.File ? SanitizeFileName(payloadFileName) : null,
-            transferMode,
-            payload,
-            ttl);
-        TransferRules.Validate(upload);
-        return upload;
+        return kind switch
+        {
+            "text" => new TransferUpload(TransferKind.Text, null, transferMode, TrimText(payload), ttl),
+            "file" when payloadFileName is not null => new TransferUpload(
+                TransferKind.File, SanitizeFileName(payloadFileName), transferMode, payload, ttl),
+            _ => throw new InvalidDataException(),
+        };
+    }
+
+    private static byte[] TrimText(byte[] payload)
+    {
+        var text = StrictUtf8.GetString(payload);
+        var trimmed = text.AsSpan().Trim();
+        return trimmed.Length == text.Length ? payload : StrictUtf8.GetBytes(trimmed.ToString());
+    }
+
+    private static async Task<TransferUpload> CreateBundleAsync(
+        List<(string Name, byte[] Payload)> files,
+        byte[]? message,
+        TransferMode mode,
+        TimeSpan ttl,
+        CancellationToken cancellationToken)
+    {
+        var text = message is null ? [] : TrimText(message);
+        if (files.Count == 0)
+        {
+            if (text.Length == 0)
+            {
+                throw new InvalidDataException();
+            }
+
+            return new TransferUpload(TransferKind.Text, null, mode, text, ttl);
+        }
+
+        if (files.Count == 1 && text.Length == 0)
+        {
+            var file = files[0];
+            return new TransferUpload(TransferKind.File, file.Name, mode, file.Payload, ttl);
+        }
+
+        var timestamp = DateTimeOffset.UtcNow.ToString("yyyyMMdd_HHmmss", CultureInfo.InvariantCulture);
+        var names = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+        using var output = new MemoryStream();
+        using (var archive = new ZipArchive(output, ZipArchiveMode.Create, leaveOpen: true))
+        {
+            if (text.Length > 0)
+            {
+                var messageName = $"message_{timestamp}.txt";
+                names.Add(messageName);
+                await WriteZipEntryAsync(archive, messageName, text, cancellationToken);
+            }
+
+            foreach (var file in files)
+            {
+                var name = file.Name.Replace('*', '_').Replace('?', '_');
+                var extension = Path.GetExtension(name);
+                var stem = Path.GetFileNameWithoutExtension(name);
+                var uniqueName = name;
+                for (var suffix = 2; !names.Add(uniqueName); suffix++)
+                {
+                    uniqueName = $"{stem} ({suffix}){extension}";
+                }
+
+                await WriteZipEntryAsync(archive, uniqueName, file.Payload, cancellationToken);
+            }
+        }
+
+        if (output.Length >= MaximumPayloadBytes)
+        {
+            throw new RequestBodyTooLargeException();
+        }
+
+        return new TransferUpload(TransferKind.File, $"exchange_{timestamp}.zip", mode, output.ToArray(), ttl);
+    }
+
+    private static async Task WriteZipEntryAsync(
+        ZipArchive archive, string name, byte[] payload, CancellationToken cancellationToken)
+    {
+        var entry = archive.CreateEntry(name, CompressionLevel.Fastest);
+        await using var stream = await entry.OpenAsync(cancellationToken);
+        await stream.WriteAsync(payload, cancellationToken);
     }
 
     private static async Task<string> ReadRedeemCodeAsync(HttpContext context, CancellationToken cancellationToken)

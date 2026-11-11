@@ -8,14 +8,69 @@ const createdResult = document.querySelector("#created-result");
 const receivedResult = document.querySelector("#received-result");
 const textPayload = document.querySelector("#text-payload");
 const filePayload = document.querySelector("#file-payload");
+const codeInput = receiveForm.elements.code;
+const dropZone = document.querySelector("#file-drop-zone");
+const clearFiles = document.querySelector("#clear-files");
+const maximumPayloadBytes = 5_000_000;
+const maximumBundleFiles = 16;
 
 function updatePayloadKind() {
-    const sendFile = sendForm.elements.kind.value === "file";
-    textPanel.hidden = sendFile;
-    filePanel.hidden = !sendFile;
-    textPayload.disabled = sendFile;
-    filePayload.disabled = !sendFile;
+    const kind = sendForm.elements.kind.value;
+    const bundle = kind === "bundle";
+    textPanel.hidden = kind === "file";
+    filePanel.hidden = kind === "text";
+    textPayload.disabled = textPanel.hidden;
+    filePayload.disabled = filePanel.hidden;
+    filePayload.multiple = bundle;
+    document.querySelector("#text-label").textContent = bundle ? "Text (optional)" : "Text";
+    document.querySelector("#file-label").textContent = bundle ? "Files (optional)" : "File";
+    document.querySelector("#file-drop-hint").textContent = bundle ? "Or drop files here." : "Or drop a file here.";
+    document.querySelector("#file-limit-hint").textContent = bundle
+        ? `Up to ${maximumBundleFiles} files and 5 MB combined, including text. Any ZIP must be under 5 MB.`
+        : "Maximum file size: 5 MB.";
 }
+
+function updateFileSelection() {
+    const files = Array.from(filePayload.files);
+    document.querySelector("#file-selection").textContent = files.map((file) => file.name).join(", ");
+    clearFiles.hidden = files.length === 0;
+    setStatus(sendStatus, "");
+}
+
+filePayload.addEventListener("change", updateFileSelection);
+clearFiles.addEventListener("click", () => {
+    filePayload.value = "";
+    updateFileSelection();
+    filePayload.focus();
+});
+
+dropZone.addEventListener("dragover", (event) => {
+    if (!event.dataTransfer.types.includes("Files")) return;
+    event.preventDefault();
+    event.dataTransfer.dropEffect = "copy";
+    dropZone.setAttribute("data-dragging", "");
+});
+
+dropZone.addEventListener("dragleave", (event) => {
+    if (!dropZone.contains(event.relatedTarget)) dropZone.removeAttribute("data-dragging");
+});
+
+dropZone.addEventListener("drop", (event) => {
+    event.preventDefault();
+    dropZone.removeAttribute("data-dragging");
+    const files = event.dataTransfer.files;
+    if (files.length === 0) return;
+    if (!filePayload.multiple && files.length > 1) {
+        setStatus(sendStatus, "Choose Files + text to send multiple files.", true);
+        return;
+    }
+    if (files.length > maximumBundleFiles) {
+        setStatus(sendStatus, `Choose up to ${maximumBundleFiles} files.`, true);
+        return;
+    }
+    filePayload.files = files;
+    updateFileSelection();
+});
 
 document.querySelectorAll('input[name="kind"]').forEach((input) => {
     input.addEventListener("change", () => {
@@ -32,26 +87,47 @@ sendForm.addEventListener("submit", async (event) => {
     setStatus(sendStatus, "Sending…");
 
     const kind = sendForm.elements.kind.value;
+    const files = Array.from(filePayload.files);
+    const message = textPayload.value.trim();
     const formData = new FormData();
     formData.append("kind", kind);
     formData.append("mode", sendForm.elements.mode.value);
     formData.append("ttlMinutes", sendForm.elements.ttlMinutes.value);
 
     if (kind === "file") {
-        const file = filePayload.files[0];
-        if (!file) {
-            setStatus(sendStatus, "Choose a file first.", true);
+        if (files.length !== 1) {
+            setStatus(sendStatus, files.length ? "Choose Files + text to send multiple files." : "Choose a file first.", true);
             filePayload.focus();
             return;
         }
-        if (file.size > 5_000_000) {
+        const [file] = files;
+        if (file.size > maximumPayloadBytes) {
             setStatus(sendStatus, "File must be 5 MB or smaller.", true);
             filePayload.focus();
             return;
         }
         formData.append("payload", file, file.name);
+    } else if (kind === "bundle") {
+        if (files.length === 0 && !message) {
+            setStatus(sendStatus, "Add a file or enter some text.", true);
+            return;
+        }
+        if (files.length > maximumBundleFiles) {
+            setStatus(sendStatus, `Choose up to ${maximumBundleFiles} files.`, true);
+            return;
+        }
+        const messageBlob = new Blob([message], { type: "text/plain;charset=utf-8" });
+        const totalBytes = files.reduce((total, file) => total + file.size, messageBlob.size);
+        if (totalBytes > maximumPayloadBytes) {
+            setStatus(sendStatus, "Files and text must total 5 MB or less.", true);
+            return;
+        }
+        for (const file of files) {
+            formData.append("file", file, file.name);
+        }
+        if (message) formData.append("message", messageBlob, "message.txt");
     } else {
-        formData.append("payload", new Blob([textPayload.value], { type: "text/plain;charset=utf-8" }), "text.txt");
+        formData.append("payload", new Blob([message], { type: "text/plain;charset=utf-8" }), "text.txt");
     }
 
     try {
@@ -64,7 +140,10 @@ sendForm.addEventListener("submit", async (event) => {
         });
 
         if (!response.ok) {
-            setStatus(sendStatus, messageForStatus(response.status), true);
+            const error = kind === "bundle" && response.status === 413
+                ? "The transfer is too large. Remove a file or shorten the text and try again."
+                : messageForStatus(response.status);
+            setStatus(sendStatus, error, true);
             return;
         }
 
@@ -85,13 +164,20 @@ document.querySelector("#copy-code").addEventListener("click", async () => {
     await copyText(code, status);
 });
 
+document.querySelector("#copy-link").addEventListener("click", async () => {
+    const code = document.querySelector("#created-code").textContent;
+    const link = new URL(window.location.pathname, window.location.origin);
+    link.searchParams.set("pin", code);
+    await copyText(link.href, document.querySelector("#copy-status"));
+});
+
 receiveForm.addEventListener("submit", async (event) => {
     event.preventDefault();
     receivedResult.hidden = true;
-    const code = receiveForm.elements.code.value;
-    if (!/^[0-9]{4}$/.test(code)) {
+    const code = codeInput.value;
+    if (!isValidCode(code)) {
         setStatus(receiveStatus, "Enter all four digits.", true);
-        receiveForm.elements.code.focus();
+        codeInput.focus();
         return;
     }
 
@@ -153,6 +239,10 @@ function setStatus(element, message, isError = false) {
     } else {
         element.removeAttribute("data-tone");
     }
+}
+
+function isValidCode(code) {
+    return /^[0-9]{4}$/.test(code);
 }
 
 function messageForStatus(status) {
@@ -243,4 +333,10 @@ modeTabs.forEach((tab, index) => {
 });
 
 window.addEventListener("hashchange", () => showSection(sectionFromHash()));
-showSection(sectionFromHash());
+const pins = new URLSearchParams(window.location.search).getAll("pin");
+if (pins.length === 1 && isValidCode(pins[0])) {
+    codeInput.value = pins[0];
+    showSection("receive");
+} else {
+    showSection(sectionFromHash());
+}
