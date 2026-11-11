@@ -233,7 +233,8 @@ SELECT pg_total_relation_size('exchange.transfers');
 SELECT pg_database_size('defender_exchange');
 ```
 
-Cleanup deletes at most 100 expired transfers per run. Track expired-row count and oldest `expires_at` as cleanup lag.
+Cleanup runs at startup and every five minutes. Each run deletes at most 100 expired transfers.
+Track expired-row count and oldest `expires_at` as cleanup lag.
 Track `reserved_codes` against 50 and `reserved_bytes` against 67,108,864.
 Track accepted hourly bytes against 134,217,728 and investigate unexpected plateaus or drops.
 Track Docker VM and PostgreSQL volume free bytes, Docker log usage, and backup age.

@@ -6,7 +6,7 @@ namespace Defender.ExchangeService.WebApi.Http;
 internal sealed class TransferCleanupService(ITransferStore store, ILogger<TransferCleanupService> logger)
     : BackgroundService
 {
-    private static readonly TimeSpan CleanupInterval = TimeSpan.FromSeconds(30);
+    private static readonly TimeSpan CleanupInterval = TimeSpan.FromMinutes(5);
     private static readonly TimeSpan CleanupTimeout = TimeSpan.FromSeconds(60);
 
     protected override async Task ExecuteAsync(CancellationToken stoppingToken)
