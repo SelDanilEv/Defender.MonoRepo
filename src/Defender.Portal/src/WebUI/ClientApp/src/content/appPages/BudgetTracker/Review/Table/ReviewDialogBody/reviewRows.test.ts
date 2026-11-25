@@ -106,6 +106,15 @@ describe("totalsByCurrency", () => {
     ]);
   });
 
+  it("totalsByCurrency sorts currency codes by ordinal comparison", () => {
+    const totals = totalsByCurrency([
+      row({ currency: "pln" as Currency, amount: 1 }),
+      row({ currency: Currency.USD, amount: 1 }),
+    ]);
+
+    expect(totals.map((t) => t.currency)).toEqual(["USD", "pln"]);
+  });
+
   it("totalsByCurrency treats empty and dash amounts as zero", () => {
     const totals = totalsByCurrency([
       row({ amount: "" as unknown as number }),

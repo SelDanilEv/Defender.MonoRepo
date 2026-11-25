@@ -91,6 +91,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
             variant="standard"
             initialChips={row.tags}
             onChange={(tags) => onRowChange(row.rowId, "tags", tags)}
+            slotProps={{ htmlInput: { "aria-label": u.t("budgetTracker:positions_dialog_tags_label") } }}
           />
         ) : (
           sortTags(row.tags).map((tag, index) => (
@@ -164,7 +165,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
   );
 
   return (
-    <TableContainer>
+    <TableContainer sx={{ maxHeight: "60vh" }}>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
@@ -177,7 +178,11 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
             <TableCell>
               {u.t("budgetTracker:reviews_dialog_previous_amount_column")}
             </TableCell>
-            {isAdvancedMode && <TableCell />}
+            {isAdvancedMode && (
+              <TableCell
+                aria-label={u.t("budgetTracker:reviews_dialog_delete_column")}
+              />
+            )}
           </TableRow>
         </TableHead>
         <TableBody>

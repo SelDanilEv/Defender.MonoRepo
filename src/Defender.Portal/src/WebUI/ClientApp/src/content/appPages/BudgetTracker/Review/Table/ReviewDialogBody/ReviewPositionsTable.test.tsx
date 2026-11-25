@@ -163,4 +163,24 @@ describe("ReviewPositionsTable", () => {
       screen.getByText("budgetTracker:reviews_dialog_no_matches"),
     ).not.toBeNull();
   });
+
+  it("labels the delete column header and advanced tag inputs for assistive tech", () => {
+    renderTable({ isAdvancedMode: true });
+
+    expect(
+      screen.getByRole("columnheader", {
+        name: "budgetTracker:reviews_dialog_delete_column",
+      }),
+    ).not.toBeNull();
+    expect(
+      screen.getAllByLabelText("budgetTracker:positions_dialog_tags_label"),
+    ).toHaveLength(2);
+  });
+
+  it("limits table container height so the sticky header can pin", () => {
+    renderTable();
+
+    const container = screen.getByRole("table").parentElement as HTMLElement;
+    expect(getComputedStyle(container).maxHeight).toBe("60vh");
+  });
 });

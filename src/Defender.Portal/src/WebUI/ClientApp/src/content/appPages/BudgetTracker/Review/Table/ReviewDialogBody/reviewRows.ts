@@ -66,7 +66,9 @@ export const totalsByCurrency = (
 
   return [...sums.entries()]
     .map(([currency, total]) => ({ currency, total }))
-    .sort((left, right) => left.currency.localeCompare(right.currency));
+    .sort((left, right) =>
+      left.currency < right.currency ? -1 : left.currency > right.currency ? 1 : 0,
+    );
 };
 
 const previousAmountKey = (name: string, currency: Currency): string =>
