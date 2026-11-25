@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 
 import LockedChipListProps from "./LockedChipListProps";
 import TagChip from "src/components/TagChip";
+import { sortTags } from "src/helpers/tags";
 
 const LockedChipList = ({
   isLoading,
@@ -16,23 +17,25 @@ const LockedChipList = ({
   const [chipData, setChipData] = useState<string[]>(chips ?? []);
   const [inputValue, setInputValue] = useState<string>("");
 
+  const commitChips = (next: string[]) => {
+    setChipData(next);
+    onChange?.(sortTags(next));
+  };
+
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
     if (event.key === "Enter" && inputValue.trim() !== "") {
       event.preventDefault();
-      if (!chipData.includes(inputValue.trim())) {
-        setChipData((currentChips) => [...currentChips, inputValue.trim()]);
+      const newChip = inputValue.trim();
+      if (!chipData.includes(newChip)) {
+        commitChips([...chipData, newChip]);
       }
       setInputValue("");
     }
   };
 
   const handleDelete = (chipToDelete: string) => () => {
-    setChipData((chips) => chips.filter((chip) => chip !== chipToDelete));
+    commitChips(chipData.filter((chip) => chip !== chipToDelete));
   };
-
-  useEffect(() => {
-    if (onChange) onChange(chipData);
-  }, [chipData, onChange]);
 
   useEffect(() => {
     setChipData(chips ?? []);
@@ -94,10 +97,10 @@ const LockedChipList = ({
           },
         })}
       >
-        {chipData.map((chip) => (
+        {sortTags(chipData).map((chip, index) => (
           <TagChip
             disabled={isLoading || disabled}
-            key={chip}
+            key={`${chip}-${index}`}
             label={chip}
             onDelete={handleDelete(chip)}
           />
