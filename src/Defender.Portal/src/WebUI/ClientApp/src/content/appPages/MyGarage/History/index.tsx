@@ -14,9 +14,7 @@ import {
   MenuItem,
   Select,
   Stack,
-  TableCell,
   TablePagination,
-  TableRow,
   TextField,
   Typography,
 } from "@mui/material";
@@ -32,7 +30,7 @@ import { HistoryType, type ServiceHistoryPage, type ServiceHistoryRecord, type V
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
 import ConfirmDialog from "../components/ConfirmDialog";
-import GarageTable from "../components/GarageTable";
+import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import HistoryDialog from "../components/HistoryDialog";
 import { getLinkedMaintenanceLabels } from "../helpers/historySelection";
 import { formatMinorCost } from "../helpers/money";
@@ -152,9 +150,9 @@ export default function HistoryPage() {
   return (
     <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 2 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating}>{detail.vehicle.displayName}</Button>
-        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("actions.recordService")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.recordService")}>{t("actions.recordService")}</Button>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{detail.vehicle.displayName}</Button>
+        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("fields.vehicleHistory")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Box>
+        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.recordService")} sx={{ minHeight: 44 }}>{t("actions.recordService")}</Button>
       </Stack>
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
@@ -166,17 +164,27 @@ export default function HistoryPage() {
       </Grid>
 
       <Card><CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
-        <GarageTable ariaLabel={t("actions.recordService")} headers={[t("fields.date"), t("fields.type"), t("fields.title"), t("fields.odometerKm"), t("fields.cost"), t("fields.linkedMaintenance"), t("table_actions_column")]} empty={filteredItems.length === 0} emptyMessage={t("empty.history")}>
-          {filteredItems.map((record) => <TableRow hover key={record.id}>
-            <TableCell>{formatDate(record.date, locale)}</TableCell>
-            <TableCell>{t(`types.${record.type}`)}</TableCell>
-            <TableCell><Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{record.title}</Typography></TableCell>
-            <TableCell>{record.odometerKm.toLocaleString(locale)} {t("units.km")}</TableCell>
-            <TableCell>{formatMinorCost(record.costAmountMinor, record.costCurrency)}</TableCell>
-            <TableCell>{getLinkedMaintenanceLabels(record.linkedMaintenanceItemIds, detail.maintenanceItems).join(", ") || "-"}</TableCell>
-            <TableCell><Stack direction="row" spacing={0.5}><Button size="small" onClick={() => openEdit(record)} disabled={mutating || readOnly} aria-label={`${t("actions.editHistory")}: ${record.title}`}><EditOutlinedIcon fontSize="small" /></Button><Button size="small" color="error" onClick={() => setDeleteTarget(record)} disabled={mutating || readOnly} aria-label={`${t("actions.deleteHistory")}: ${record.title}`}><DeleteOutlineIcon fontSize="small" /></Button></Stack></TableCell>
-          </TableRow>)}
-        </GarageTable>
+        <GarageTable
+          ariaLabel={t("fields.vehicleHistory")}
+          headers={[t("fields.date"), t("fields.type"), t("fields.title"), t("fields.odometerKm"), t("fields.cost"), t("fields.linkedMaintenance"), t("table_actions_column")]}
+          rows={filteredItems.map((record): GarageTableRowData => ({
+            id: record.id,
+            cells: [
+              formatDate(record.date, locale),
+              t(`types.${record.type}`),
+              <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{record.title}</Typography>,
+              `${record.odometerKm.toLocaleString(locale)} ${t("units.km")}`,
+              formatMinorCost(record.costAmountMinor, record.costCurrency),
+              getLinkedMaintenanceLabels(record.linkedMaintenanceItemIds, detail.maintenanceItems).join(", ") || "-",
+              <Grid container spacing={1} sx={{ alignItems: "center" }}>
+                <Grid size="auto"><Button size="small" onClick={() => openEdit(record)} disabled={mutating || readOnly} aria-label={`${t("actions.editHistory")}: ${record.title}`}><EditOutlinedIcon fontSize="small" /></Button></Grid>
+                <Grid size="auto"><Button size="small" color="error" onClick={() => setDeleteTarget(record)} disabled={mutating || readOnly} aria-label={`${t("actions.deleteHistory")}: ${record.title}`}><DeleteOutlineIcon fontSize="small" /></Button></Grid>
+              </Grid>,
+            ],
+          }))}
+          empty={filteredItems.length === 0}
+          emptyMessage={t("empty.history")}
+        />
         <TablePagination component="div" count={history.totalItemsCount} page={history.currentPage} rowsPerPage={Math.min(history.pageSize, 100)} rowsPerPageOptions={[25, 50, 100]} onPageChange={(_, nextPage) => setPage(nextPage)} onRowsPerPageChange={(event) => { setPage(0); setPageSize(Math.min(Number(event.target.value), 100)); }} labelRowsPerPage={t("table_rows_per_page_label")} disabled={mutating} slotProps={{ select: { inputProps: { "aria-label": t("table_rows_per_page_label") } } }} />
       </CardContent></Card>
 

@@ -172,7 +172,7 @@ public sealed class ServiceHistoryRecord
             throw new CarDomainException(CarDomainErrorCodes.HistoryOdometerInvalid, "History odometer cannot be negative.");
         }
 
-        if (type is HistoryType.Unknown or < HistoryType.Maintenance or > HistoryType.Other)
+        if (type is HistoryType.Unknown or < HistoryType.Maintenance or > HistoryType.Accident)
         {
             throw new CarDomainException(CarDomainErrorCodes.HistoryTypeInvalid, "History type is not supported.");
         }

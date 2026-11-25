@@ -29,6 +29,25 @@ public sealed class CarJsonSerializationTests
         Assert.DoesNotContain("costCurrency", json);
     }
 
+    [Fact]
+    public void HistoryRequest_WhenAccidentType_SerializesAndDeserializesNamedValue()
+    {
+        var request = new CreateServiceHistoryRequest
+        {
+            Date = new DateOnly(2026, 9, 14),
+            OdometerKm = 12_345,
+            Type = (HistoryType)5,
+            Title = "Accident",
+            LinkedMaintenanceItemIds = [],
+        };
+
+        var json = JsonSerializer.Serialize(request, CarJsonOptions.Create());
+        var roundTrip = JsonSerializer.Deserialize<CreateServiceHistoryRequest>(json, CarJsonOptions.Create());
+
+        Assert.Contains("\"type\":\"Accident\"", json);
+        Assert.Equal((HistoryType)5, roundTrip!.Type);
+    }
+
     [Theory]
     [InlineData("{\"type\":1}")]
     [InlineData("{\"type\":\"Mystery\"}")]

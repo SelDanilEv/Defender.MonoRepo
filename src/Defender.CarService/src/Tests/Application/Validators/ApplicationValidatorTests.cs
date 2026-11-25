@@ -59,6 +59,42 @@ public sealed class ApplicationValidatorTests
     }
 
     [Fact]
+    public async Task CreateHistory_WhenAccidentType_IsValid()
+    {
+        var result = await new CreateHistoryCommandValidator().ValidateAsync(CreateHistory((HistoryType)5));
+
+        Assert.True(result.IsValid);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public async Task CreateHistory_WhenTypeIsUnknownOrUndefined_ReturnsStableCode(int type)
+    {
+        var result = await new CreateHistoryCommandValidator().ValidateAsync(CreateHistory((HistoryType)type));
+
+        Assert.Contains(result.Errors, error => error.ErrorMessage == "CAR_HISTORY_TYPE_INVALID");
+    }
+
+    [Fact]
+    public async Task UpdateHistory_WhenAccidentType_IsValid()
+    {
+        var result = await new UpdateHistoryCommandValidator().ValidateAsync(UpdateHistory((HistoryType)5));
+
+        Assert.True(result.IsValid);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public async Task UpdateHistory_WhenTypeIsUnknownOrUndefined_ReturnsStableCode(int type)
+    {
+        var result = await new UpdateHistoryCommandValidator().ValidateAsync(UpdateHistory((HistoryType)type));
+
+        Assert.Contains(result.Errors, error => error.ErrorMessage == "CAR_HISTORY_TYPE_INVALID");
+    }
+
+    [Fact]
     public async Task GetHistory_WhenPageSizeExceedsMaximum_ReturnsStableCode()
     {
         var request = new GetHistoryQuery
@@ -138,4 +174,23 @@ public sealed class ApplicationValidatorTests
 
         Assert.Contains(result.Errors, error => error.ErrorMessage == "CAR_HISTORY_LINK_INVALID");
     }
+
+    private static CreateHistoryCommand CreateHistory(HistoryType type) => new()
+    {
+        VehicleId = Guid.NewGuid(),
+        Date = DateOnly.FromDateTime(DateTime.UtcNow),
+        OdometerKm = 10,
+        Type = type,
+        Title = "Accident",
+    };
+
+    private static UpdateHistoryCommand UpdateHistory(HistoryType type) => new()
+    {
+        VehicleId = Guid.NewGuid(),
+        HistoryId = Guid.NewGuid(),
+        Date = DateOnly.FromDateTime(DateTime.UtcNow),
+        OdometerKm = 10,
+        Type = type,
+        Title = "Accident",
+    };
 }

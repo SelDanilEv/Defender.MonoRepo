@@ -9,6 +9,7 @@ public enum HistoryType
     Repair,
     Tire,
     Other,
+    Accident = 5,
 }
 
 public enum MaintenanceStatus

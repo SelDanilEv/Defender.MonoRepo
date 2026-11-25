@@ -1,4 +1,6 @@
 import { Currency } from "src/models/shared/Currency";
+import enMyGarage from "src/localization/en/myGarage.json";
+import ruMyGarage from "src/localization/ru/myGarage.json";
 import {
   HistoryType,
   InsuranceStatus,
@@ -11,8 +13,11 @@ import {
 } from "src/models/myGarage/CarModels";
 
 describe("My Garage model contracts", () => {
-  test("enumValues_WhenSerialized_MatchTheBackendStringEnums", () => {
-    expect(Object.values(HistoryType)).toEqual(["Maintenance", "Repair", "Tire", "Other"]);
+  test("historyType_WhenSerialized_PreservesExistingNamesAndAddsAccident", () => {
+    expect(Object.values(HistoryType)).toEqual(["Maintenance", "Repair", "Tire", "Other", "Accident"]);
+    expect(HistoryType.Accident).toBe("Accident");
+    expect(enMyGarage.types.Accident).toBe("Accident");
+    expect(ruMyGarage.types.Accident).toBe("ДТП");
     expect(Object.values(MaintenanceStatus)).toEqual(["Upcoming", "DueSoon", "Overdue", "NotStarted"]);
     expect(Object.values(InsuranceStatus)).toEqual(["Active", "ExpiringSoon", "Expired"]);
   });

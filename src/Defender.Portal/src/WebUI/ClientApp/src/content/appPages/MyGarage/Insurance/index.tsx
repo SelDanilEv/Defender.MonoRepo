@@ -10,8 +10,6 @@ import {
   Grid,
   LinearProgress,
   Stack,
-  TableCell,
-  TableRow,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -26,7 +24,7 @@ import type { InsurancePolicy, VehicleDetail } from "src/models/myGarage/CarMode
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
 import ConfirmDialog from "../components/ConfirmDialog";
-import GarageTable from "../components/GarageTable";
+import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import InsuranceDialog from "../components/InsuranceDialog";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
@@ -135,24 +133,37 @@ export default function InsurancePage() {
   return (
     <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating}>{detail.vehicle.displayName}</Button>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{detail.vehicle.displayName}</Button>
         <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("actions.addInsurance")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addInsurance")}>{t("actions.addInsurance")}</Button>
+        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addInsurance")} sx={{ minHeight: 44 }}>{t("actions.addInsurance")}</Button>
       </Stack>
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
       <Card><CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
-        <GarageTable ariaLabel={t("actions.addInsurance")} headers={[t("fields.provider"), t("fields.policyNumber"), t("fields.coverageType"), t("fields.startDate"), t("fields.endDate"), t("fields.status"), t("table_actions_column")]} empty={sortedPolicies.length === 0} emptyMessage={t("empty.insurance")}>
-          {sortedPolicies.map((policy) => <TableRow hover key={policy.id}>
-            <TableCell><Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{policy.provider}</Typography>{policy.notes ? <Typography variant="caption" color="text.secondary" sx={{ display: "block", overflowWrap: "anywhere" }}>{policy.notes}</Typography> : null}</TableCell>
-            <TableCell>{policy.policyNumber || "-"}</TableCell>
-            <TableCell>{policy.coverageType || "-"}</TableCell>
-            <TableCell>{formatDate(policy.startDate, locale)}</TableCell>
-            <TableCell>{formatDate(policy.endDate, locale)}</TableCell>
-            <TableCell><StatusBadge status={policy.status} /></TableCell>
-            <TableCell><Stack direction="row" spacing={0.5}><Button size="small" onClick={() => openEdit(policy)} disabled={mutating || readOnly} aria-label={`${t("actions.editInsurance")}: ${policy.provider}`}><EditOutlinedIcon fontSize="small" /></Button><Button size="small" color="error" onClick={() => setDeleteTarget(policy)} disabled={mutating || readOnly} aria-label={`${t("actions.deleteInsurance")}: ${policy.provider}`}><DeleteOutlineIcon fontSize="small" /></Button></Stack></TableCell>
-          </TableRow>)}
-        </GarageTable>
+        <GarageTable
+          ariaLabel={t("actions.addInsurance")}
+          headers={[t("fields.provider"), t("fields.policyNumber"), t("fields.coverageType"), t("fields.startDate"), t("fields.endDate"), t("fields.status"), t("table_actions_column")]}
+          rows={sortedPolicies.map((policy): GarageTableRowData => ({
+            id: policy.id,
+            cells: [
+              <>
+                <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{policy.provider}</Typography>
+                {policy.notes ? <Typography variant="caption" color="text.secondary" sx={{ display: "block", overflowWrap: "anywhere" }}>{policy.notes}</Typography> : null}
+              </>,
+              policy.policyNumber || "-",
+              policy.coverageType || "-",
+              formatDate(policy.startDate, locale),
+              formatDate(policy.endDate, locale),
+              <StatusBadge status={policy.status} />,
+              <Grid container spacing={1} sx={{ alignItems: "center" }}>
+                <Grid size="auto"><Button size="small" onClick={() => openEdit(policy)} disabled={mutating || readOnly} aria-label={`${t("actions.editInsurance")}: ${policy.provider}`}><EditOutlinedIcon fontSize="small" /></Button></Grid>
+                <Grid size="auto"><Button size="small" color="error" onClick={() => setDeleteTarget(policy)} disabled={mutating || readOnly} aria-label={`${t("actions.deleteInsurance")}: ${policy.provider}`}><DeleteOutlineIcon fontSize="small" /></Button></Grid>
+              </Grid>,
+            ],
+          }))}
+          empty={sortedPolicies.length === 0}
+          emptyMessage={t("empty.insurance")}
+        />
       </CardContent></Card>
 
       <InsuranceDialog open={dialogOpen} policy={selectedPolicy} busy={mutating} submitError={submitError} onClose={() => setDialogOpen(false)} onSubmit={submit} />

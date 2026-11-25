@@ -1,8 +1,10 @@
+using System.Text.Json;
 using Defender.Common.Attributes;
 using Defender.Common.Consts;
 using Defender.Portal.Application.Common.Interfaces.Wrappers;
 using Defender.Portal.Application.DTOs.MyGarage;
 using Defender.Portal.Application.Models.ApiRequests.MyGarage;
+using Defender.Portal.WebUI;
 using Defender.Portal.WebUI.Controllers.V1;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
@@ -12,6 +14,46 @@ namespace Defender.Portal.Tests.Controllers;
 
 public sealed class MyGarageControllerTests
 {
+    [Fact]
+    public async Task CreateHistoryAsync_WhenAccident_ReturnsNamedEnumPayload()
+    {
+        var vehicleId = Guid.NewGuid();
+        var request = new CreateServiceHistoryRequest { Type = (HistoryType)5, Title = "Accident" };
+        var expected = new ServiceHistoryRecordDto { Type = (HistoryType)5, Title = "Accident" };
+        var wrapper = new Mock<ICarServiceWrapper>();
+        wrapper.Setup(item => item.CreateHistoryAsync(vehicleId, request, It.IsAny<CancellationToken>())).ReturnsAsync(expected);
+        var sut = CreateController(wrapper.Object);
+
+        var result = Assert.IsType<ObjectResult>(await sut.CreateHistoryAsync(vehicleId, request, CancellationToken.None));
+        var payload = JsonSerializer.Serialize(result.Value, CreateSerializerOptions());
+
+        Assert.Equal(StatusCodes.Status201Created, result.StatusCode);
+        Assert.Contains("\"type\":\"Accident\"", payload, StringComparison.Ordinal);
+        Assert.Equal(5, (int)expected.Type);
+    }
+
+    [Fact]
+    public async Task GetHistoryAsync_WhenAccident_ReturnsNamedEnumPayload()
+    {
+        var vehicleId = Guid.NewGuid();
+        var expected = new ServiceHistoryPageDto
+        {
+            Items = [new ServiceHistoryRecordDto { Type = (HistoryType)5, Title = "Accident" }],
+            TotalItemsCount = 1,
+            PageSize = 25,
+            TotalPagesCount = 1,
+        };
+        var wrapper = new Mock<ICarServiceWrapper>();
+        wrapper.Setup(item => item.GetHistoryAsync(vehicleId, 0, 25, It.IsAny<CancellationToken>())).ReturnsAsync(expected);
+        var sut = CreateController(wrapper.Object);
+
+        var result = Assert.IsType<OkObjectResult>(await sut.GetHistoryAsync(vehicleId, cancellationToken: CancellationToken.None));
+        var payload = JsonSerializer.Serialize(result.Value, CreateSerializerOptions());
+
+        Assert.Contains("\"type\":\"Accident\"", payload, StringComparison.Ordinal);
+        Assert.Equal(5, (int)expected.Items.Single().Type);
+    }
+
     [Fact]
     public async Task GetVehiclesAsync_WhenCalled_DelegatesIncludeArchivedAndReturnsOk()
     {
@@ -189,6 +231,13 @@ public sealed class MyGarageControllerTests
         Assert.IsType<NoContentResult>(await sut.DeleteInsurancePolicyAsync(vehicleId, insuranceId, token));
 
         wrapper.VerifyAll();
+    }
+
+    private static JsonSerializerOptions CreateSerializerOptions()
+    {
+        var options = new JsonOptions();
+        ConfigureServices.ConfigureJsonOptions(options);
+        return options.JsonSerializerOptions;
     }
 
     private static MyGarageController CreateController(ICarServiceWrapper wrapper) => new(wrapper);

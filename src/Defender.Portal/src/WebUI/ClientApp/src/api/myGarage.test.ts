@@ -45,7 +45,7 @@ describe("myGarageApi", () => {
   });
 
   test("createHistory_WhenCostIsNull_PreservesDateEnumAndNullableCostPair", async () => {
-    respondWith({ id: "history-1" });
+    respondWith({ id: "history-1", type: "Maintenance" });
 
     await myGarageApi.createHistory("vehicle-1", {
       date: "2026-09-14",
@@ -70,6 +70,36 @@ describe("myGarageApi", () => {
       linkedMaintenanceItemIds: ["maintenance-1", "maintenance-2"],
       costAmountMinor: null,
       costCurrency: null,
+    });
+  });
+
+  test("history_WhenAccidentSelected_SendsAndReturnsNamedType", async () => {
+    respondWith({ id: "history-accident", type: "Accident" });
+    const createRequest = {
+      date: "2026-09-14",
+      odometerKm: 123456,
+      type: HistoryType.Accident,
+      title: "Accident repair",
+      notes: null,
+      linkedMaintenanceItemIds: [],
+      costAmountMinor: null,
+      costCurrency: null,
+    };
+
+    await expect(myGarageApi.createHistory("vehicle-1", createRequest)).resolves.toMatchObject({
+      type: "Accident",
+    });
+    expect(JSON.parse(String(wrapper.mock.calls[0][0].options.body))).toMatchObject({
+      type: "Accident",
+    });
+
+    respondWith({ id: "history-accident", type: "Accident" });
+
+    await expect(myGarageApi.updateHistory("vehicle-1", "history-accident", createRequest)).resolves.toMatchObject({
+      type: "Accident",
+    });
+    expect(JSON.parse(String(wrapper.mock.calls[1][0].options.body))).toMatchObject({
+      type: "Accident",
     });
   });
 

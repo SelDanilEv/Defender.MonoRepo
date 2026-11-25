@@ -9,6 +9,7 @@ export enum HistoryType {
   Repair = "Repair",
   Tire = "Tire",
   Other = "Other",
+  Accident = "Accident",
 }
 
 export enum MaintenanceStatus {

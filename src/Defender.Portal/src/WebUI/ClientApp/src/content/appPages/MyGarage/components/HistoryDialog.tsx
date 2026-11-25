@@ -141,7 +141,7 @@ export default function HistoryDialog({
               </FormControl>
             </Grid>
             <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth required label={t("fields.title")} value={form.title} onChange={(event) => update("title", event.target.value)} disabled={busy} />
+              <TextField fullWidth required multiline minRows={2} maxRows={4} label={t("fields.title")} value={form.title} onChange={(event) => update("title", event.target.value)} disabled={busy} />
             </Grid>
             <Grid size={{ xs: 12 }}>
               <TextField fullWidth multiline minRows={2} label={t("fields.notes")} value={form.notes} onChange={(event) => update("notes", event.target.value)} disabled={busy} />
@@ -171,8 +171,8 @@ export default function HistoryDialog({
           </Grid>
         </DialogContent>
         <DialogActions>
-          <Button onClick={onClose} disabled={busy}>{t("actions.cancel")}</Button>
-          <Button type="submit" variant="contained" disabled={busy}>{t("actions.save")}</Button>
+          <Button onClick={onClose} disabled={busy} sx={{ minHeight: 44 }}>{t("actions.cancel")}</Button>
+          <Button type="submit" variant="contained" disabled={busy} sx={{ minHeight: 44 }}>{t("actions.save")}</Button>
         </DialogActions>
       </form>
     </Dialog>

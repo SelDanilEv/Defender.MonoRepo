@@ -45,6 +45,29 @@ public sealed class MongoMappingsTests
     }
 
     [Fact]
+    public void ServiceHistory_WhenAccidentSerialized_UsesStringEnumAndRoundTrips()
+    {
+        MongoMappings.Register();
+        var history = ServiceHistoryRecord.Create(
+            Guid.NewGuid(),
+            Guid.NewGuid(),
+            new DateOnly(2026, 9, 13),
+            123_456,
+            (HistoryType)5,
+            "Accident",
+            timeProvider: TimeProvider.System);
+
+        var document = history.ToBsonDocument();
+
+        Assert.Equal(BsonType.String, document[nameof(ServiceHistoryRecord.Type)].BsonType);
+        Assert.Equal("Accident", document[nameof(ServiceHistoryRecord.Type)].AsString);
+
+        var roundTrip = BsonSerializer.Deserialize<ServiceHistoryRecord>(document);
+
+        Assert.Equal((HistoryType)5, roundTrip.Type);
+    }
+
+    [Fact]
     public void AllPersistedEntities_WhenSerialized_ContainOnlyMappedFields()
     {
         MongoMappings.Register();

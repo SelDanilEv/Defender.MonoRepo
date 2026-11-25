@@ -65,7 +65,7 @@ internal static class HistoryRequestValidation
             .GreaterThanOrEqualTo(0)
             .WithMessage("CAR_HISTORY_ODOMETER_INVALID");
         validator.RuleFor(type)
-            .Must(value => value is >= HistoryType.Maintenance and <= HistoryType.Other && Enum.IsDefined(value))
+            .Must(value => value is >= HistoryType.Maintenance and <= HistoryType.Accident && Enum.IsDefined(value))
             .WithMessage("CAR_HISTORY_TYPE_INVALID");
         validator.RuleFor(title)
             .NotEmpty()

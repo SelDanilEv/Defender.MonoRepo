@@ -82,7 +82,7 @@ const openMaintenance = async (page: Page, vehicleId: string) => {
 
 const openHistory = async (page: Page, vehicleId: string) => {
   await page.goto("/my-garage/vehicles/" + vehicleId + "/history");
-  await expect(page.getByRole("heading", { name: "Record service", exact: true })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Vehicle history", exact: true })).toBeVisible();
   await expect(page.locator('[role="progressbar"]')).toHaveCount(0);
 };
 
@@ -166,7 +166,7 @@ const createHistory = async (
     cost?: string;
   },
 ) => {
-  await page.getByRole("button", { name: "Record service", exact: true }).click();
+  await page.getByRole("button", { name: "Add record", exact: true }).click();
   const dialog = page.getByRole("dialog");
   await dialog.locator('input[type="date"]').fill(maintenanceDate);
   await dialog.getByRole("spinbutton", { name: "Odometer" }).fill(data.odometer);
@@ -189,7 +189,7 @@ const createHistory = async (
   const request = await requestPromise;
   const body = JSON.parse(request.postData() ?? "{}") as Record<string, unknown>;
   await expect(dialog).toBeHidden();
-  await expectToast(page, "Service record added.");
+  await expectToast(page, "History record added.");
   return body;
 };
 
@@ -390,7 +390,7 @@ test.describe("My Garage local integration", () => {
     await expect(page.getByRole("row").filter({ hasText: maintenanceBName }).getByText("Not started", { exact: true })).toBeVisible();
 
     await openHistory(page, vehicleAId);
-    await expect(page.getByText("No service history yet.", { exact: true })).toBeVisible();
+    await expect(page.getByText("No history records yet.", { exact: true })).toBeVisible();
     const maintenanceBody = await createHistory(page, {
       type: "Maintenance",
       title: "Task 10 scheduled maintenance " + runId,
@@ -434,7 +434,7 @@ test.describe("My Garage local integration", () => {
     const deleteHistoryDialog = page.getByRole("dialog");
     await expect(deleteHistoryDialog).toContainText("Task 10 tire service " + runId);
     await deleteHistoryDialog.getByRole("button", { name: "Delete history record", exact: true }).click();
-    await expectToast(page, "Service record deleted.");
+    await expectToast(page, "History record deleted.");
 
     const detailAfterDelete = await fetchVehicleDetailThroughUi(page, vehicleAId);
     expect(detailAfterDelete.vehicle.currentOdometerKm).toBe(18000);
@@ -489,17 +489,58 @@ test.describe("My Garage local integration", () => {
     await expect(page.getByRole("alert")).toContainText("Vehicle was not found.");
     await openVehicles(page);
 
+    const expectNoHorizontalOverflow = async () => {
+      expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true);
+    };
+    const expectMobileCards = async (label: string) => {
+      await expect(page.getByRole("list", { name: label })).toBeVisible();
+      await expectNoHorizontalOverflow();
+    };
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    await openVehicles(page);
+    await expectMobileCards("My Garage");
+    const mobileAddButton = await page.getByRole("button", { name: "Add vehicle", exact: true }).boundingBox();
+    expect(mobileAddButton?.height).toBeGreaterThanOrEqual(44);
+    const vehicleActions = page.getByRole("listitem").filter({ hasText: vehicleAEditedName });
+    const mobileEditButton = await vehicleActions.getByRole("button", { name: "Edit vehicle: " + vehicleAEditedName, exact: true }).boundingBox();
+    const mobileArchiveButton = await vehicleActions.getByRole("button", { name: "Archive vehicle: " + vehicleAEditedName, exact: true }).boundingBox();
+    expect(mobileEditButton?.height).toBeGreaterThanOrEqual(44);
+    expect(mobileArchiveButton?.height).toBeGreaterThanOrEqual(44);
+    expect((mobileArchiveButton?.x ?? 0) - ((mobileEditButton?.x ?? 0) + (mobileEditButton?.width ?? 0))).toBeGreaterThanOrEqual(8);
+
+    await page.setViewportSize({ width: 320, height: 844 });
+    await expectMobileCards("My Garage");
+
     await page.setViewportSize({ width: 390, height: 844 });
     await openHistory(page, vehicleAId);
-    const mobileTableContainer = page.locator(".MuiTableContainer-root").first();
-    const mobileTableMetrics = await mobileTableContainer.evaluate((element) => ({
-      overflowX: getComputedStyle(element).overflowX,
-      clientWidth: element.clientWidth,
-      scrollWidth: element.scrollWidth,
-    }));
-    expect(mobileTableMetrics.overflowX).toBe("auto");
-    expect(mobileTableMetrics.scrollWidth).toBeGreaterThan(mobileTableMetrics.clientWidth);
-    await page.setViewportSize({ width: 1280, height: 900 });
+    await expectMobileCards("Vehicle history");
+    await page.getByRole("button", { name: "Add record", exact: true }).click();
+    const historyDialog = page.getByRole("dialog");
+    const historyTitle = historyDialog.getByRole("textbox", { name: "Title" });
+    expect(await historyTitle.evaluate((element) => element.tagName)).toBe("TEXTAREA");
+    await historyTitle.fill("Long service history title that should wrap across multiple lines on a narrow phone form");
+    const historySaveButton = await historyDialog.getByRole("button", { name: "Save", exact: true }).boundingBox();
+    const historyCancelButton = await historyDialog.getByRole("button", { name: "Cancel", exact: true }).boundingBox();
+    expect(historySaveButton?.height).toBeGreaterThanOrEqual(44);
+    expect(historyCancelButton?.height).toBeGreaterThanOrEqual(44);
+    expect((historySaveButton?.x ?? 0) - ((historyCancelButton?.x ?? 0) + (historyCancelButton?.width ?? 0))).toBeGreaterThanOrEqual(8);
+    await historyDialog.getByRole("button", { name: "Cancel", exact: true }).click();
+
+    await openMaintenance(page, vehicleAId);
+    await expectMobileCards("Add maintenance item");
+    await openInsurance(page, vehicleAId);
+    await expectMobileCards("Add insurance policy");
+
+    await page.setViewportSize({ width: 1366, height: 768 });
+    await openVehicles(page);
+    await expect(page.getByRole("table", { name: "My Garage" })).toBeVisible();
+    await openHistory(page, vehicleAId);
+    await expect(page.getByRole("table", { name: "Vehicle history" })).toBeVisible();
+    await openMaintenance(page, vehicleAId);
+    await expect(page.getByRole("table", { name: "Add maintenance item" })).toBeVisible();
+    await openInsurance(page, vehicleAId);
+    await expect(page.getByRole("table", { name: "Add insurance policy" })).toBeVisible();
 
     await openVehicles(page);
     await expect(page.getByRole("heading", { name: "My Garage", exact: true })).toBeVisible();

@@ -322,17 +322,41 @@ public sealed class CarServiceClientTests
         Assert.Equal(nameof(HttpStatusCode.InternalServerError), exception.Detail);
     }
 
-    [Fact]
-    public async Task GetHistoryAsync_WhenResponseUsesStringEnum_DeserializesHistoryType()
+    [Theory]
+    [InlineData("Unknown", 0)]
+    [InlineData("Maintenance", 1)]
+    [InlineData("Repair", 2)]
+    [InlineData("Tire", 3)]
+    [InlineData("Other", 4)]
+    [InlineData("Accident", 5)]
+    public async Task GetHistoryAsync_WhenResponseUsesHistoryTypeName_DeserializesStableNumericValue(string type, int expectedValue)
     {
         var vehicleId = Guid.NewGuid();
         var handler = new CapturingHandler(Json(
-            "{\"items\":[{\"type\":\"Maintenance\"}],\"totalItemsCount\":1,\"currentPage\":0,\"pageSize\":25,\"totalPagesCount\":1}"));
+            "{\"items\":[{\"type\":\"" + type + "\"}],\"totalItemsCount\":1,\"currentPage\":0,\"pageSize\":25,\"totalPagesCount\":1}"));
         var sut = CreateClient(handler, CreateAuthenticationMock().Object);
 
         var result = await sut.GetHistoryAsync(vehicleId, cancellationToken: CancellationToken.None);
 
-        Assert.Equal(HistoryType.Maintenance, result.Items.Single().Type);
+        Assert.Equal(expectedValue, (int)result.Items.Single().Type);
+    }
+
+    [Fact]
+    public async Task CreateHistoryAsync_WhenAccident_SendsAndDeserializesNamedEnumValue()
+    {
+        var vehicleId = Guid.NewGuid();
+        var historyId = Guid.NewGuid();
+        var handler = new CapturingHandler(Json("{\"id\":\"" + historyId + "\",\"type\":\"Accident\"}"));
+        var sut = CreateClient(handler, CreateAuthenticationMock().Object);
+
+        var result = await sut.CreateHistoryAsync(
+            vehicleId,
+            new CreateServiceHistoryRequest { Type = (HistoryType)5, Title = "Accident" },
+            CancellationToken.None);
+
+        Assert.Equal(HttpMethod.Post, handler.Request!.Method);
+        Assert.Contains("\"type\":\"Accident\"", handler.Body, StringComparison.Ordinal);
+        Assert.Equal(5, (int)result.Type);
     }
 
     [Fact]

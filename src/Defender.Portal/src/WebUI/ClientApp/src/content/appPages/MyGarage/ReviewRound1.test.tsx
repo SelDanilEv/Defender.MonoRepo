@@ -330,16 +330,16 @@ describe("My Garage review round 1", () => {
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
     expect(screen.getByRole("combobox", { name: "Rows per page:" })).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: /Record service/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Add record/i }));
     expect(screen.getByRole("group", { name: "Linked maintenance" })).toBeTruthy();
-    expect(screen.getByText("Select maintenance items linked to this service record.")).toBeTruthy();
+    expect(screen.getByText("Select maintenance items linked to this history record.")).toBeTruthy();
   });
 
   test("history_WhenDialogOpens_LabelsTypeAndCurrencySelects", async () => {
     renderRoute("/my-garage/vehicles/:vehicleId/history", <HistoryPage />);
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: /Record service/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Add record/i }));
     expect(screen.getByRole("combobox", { name: "Type" })).toBeTruthy();
     expect(screen.getByRole("combobox", { name: "Currency" })).toBeTruthy();
   });
@@ -355,7 +355,7 @@ describe("My Garage review round 1", () => {
     renderRoute("/my-garage/vehicles/:vehicleId/history", <HistoryPage />);
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: /Record service/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Add record/i }));
     const dialog = screen.getByRole("dialog");
     fireEvent.change(within(dialog).getByRole("spinbutton", { name: "Odometer" }), { target: { value: "51000" } });
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Title" }), { target: { value: `${type} without cost` } });
@@ -423,7 +423,7 @@ describe("My Garage review round 1", () => {
     renderRoute("/my-garage/vehicles/:vehicleId/history", <HistoryPage />);
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
-    fireEvent.click(screen.getByRole("button", { name: /Record service/i }));
+    fireEvent.click(screen.getByRole("button", { name: /Add record/i }));
     const dialog = screen.getByRole("dialog");
     fireEvent.change(within(dialog).getByRole("spinbutton", { name: "Odometer" }), { target: { value: "51000" } });
     fireEvent.change(within(dialog).getByRole("textbox", { name: "Title" }), { target: { value: "Zero cost repair" } });

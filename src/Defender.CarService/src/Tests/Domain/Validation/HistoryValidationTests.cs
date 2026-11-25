@@ -35,9 +35,41 @@ public sealed class HistoryValidationTests
     }
 
     [Fact]
-    public void Create_RejectsUnknownHistoryType()
+    public void Create_AcceptsAccidentHistoryType()
     {
-        var exception = Assert.Throws<CarDomainException>(() => ServiceHistoryRecord.Create(Guid.NewGuid(), Guid.NewGuid(), new DateOnly(2026, 9, 13), 100, HistoryType.Unknown, "Service", null, null, null, null, Clock));
+        var history = ServiceHistoryRecord.Create(Guid.NewGuid(), Guid.NewGuid(), new DateOnly(2026, 9, 13), 100, (HistoryType)5, "Accident", timeProvider: Clock);
+
+        Assert.Equal((HistoryType)5, history.Type);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public void Create_RejectsUnknownOrUndefinedHistoryType(int type)
+    {
+        var exception = Assert.Throws<CarDomainException>(() => ServiceHistoryRecord.Create(Guid.NewGuid(), Guid.NewGuid(), new DateOnly(2026, 9, 13), 100, (HistoryType)type, "Service", null, null, null, null, Clock));
+
+        Assert.Equal("CAR_HISTORY_TYPE_INVALID", exception.Code);
+    }
+
+    [Fact]
+    public void Update_AcceptsAccidentHistoryType()
+    {
+        var history = ServiceHistoryRecord.Create(Guid.NewGuid(), Guid.NewGuid(), new DateOnly(2026, 9, 13), 100, HistoryType.Repair, "Repair", timeProvider: Clock);
+
+        history.Update(new DateOnly(2026, 9, 13), 110, (HistoryType)5, "Accident", vehicleArchived: false, timeProvider: Clock);
+
+        Assert.Equal((HistoryType)5, history.Type);
+    }
+
+    [Theory]
+    [InlineData(0)]
+    [InlineData(6)]
+    public void Update_RejectsUnknownOrUndefinedHistoryType(int type)
+    {
+        var history = ServiceHistoryRecord.Create(Guid.NewGuid(), Guid.NewGuid(), new DateOnly(2026, 9, 13), 100, HistoryType.Repair, "Repair", timeProvider: Clock);
+
+        var exception = Assert.Throws<CarDomainException>(() => history.Update(new DateOnly(2026, 9, 13), 110, (HistoryType)type, "Service", vehicleArchived: false, timeProvider: Clock));
 
         Assert.Equal("CAR_HISTORY_TYPE_INVALID", exception.Code);
     }

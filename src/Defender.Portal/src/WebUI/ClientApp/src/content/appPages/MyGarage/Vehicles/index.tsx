@@ -13,9 +13,7 @@ import {
   LinearProgress,
   Stack,
   Switch,
-  TableCell,
   TablePagination,
-  TableRow,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -31,7 +29,7 @@ import type { CreateVehicleRequest } from "src/models/myGarage/CarRequests";
 import type { VehiclePage, VehicleSummary } from "src/models/myGarage/CarModels";
 
 import ConfirmDialog from "../components/ConfirmDialog";
-import GarageTable from "../components/GarageTable";
+import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import VehicleDialog from "../components/VehicleDialog";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
@@ -145,7 +143,7 @@ export default function VehiclesPage() {
         </Box>
         <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ alignItems: { sm: "center" } }}>
           <FormControlLabel control={<Switch checked={includeArchived} onChange={(event) => { setPage(0); setIncludeArchived(event.target.checked); }} disabled={mutating} slotProps={{ input: { "aria-label": t("actions.includeArchived") } }} />} label={t("actions.includeArchived")} />
-          <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating} aria-label={t("actions.addVehicle")}>{t("actions.addVehicle")}</Button>
+          <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating} aria-label={t("actions.addVehicle")} sx={{ minHeight: 44 }}>{t("actions.addVehicle")}</Button>
         </Stack>
       </Stack>
 
@@ -165,32 +163,35 @@ export default function VehiclesPage() {
                t("fields.provider"),
                t("table_actions_column"),
             ]}
-            empty={!loading && vehicles.length === 0}
-            emptyMessage={t("empty.vehicles")}
-            loading={loading}
-          >
-            {vehicles.map((vehicle) => (
-              <TableRow hover key={vehicle.id}>
-                <TableCell>
+            rows={vehicles.map((vehicle): GarageTableRowData => ({
+              id: vehicle.id,
+              cells: [
+                <>
                   <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }} title={vehicle.displayName}>{vehicle.displayName}</Typography>
                   <Typography variant="caption" color="text.secondary">{vehicle.year} · {vehicle.plate}</Typography>
                   {vehicle.archived ? <Chip size="small" label={t("actions.includeArchived")} sx={{ ml: 1 }} /> : null}
-                </TableCell>
-                <TableCell>{vehicle.make}</TableCell>
-                <TableCell>{vehicle.model}</TableCell>
-                <TableCell>{formatKm(vehicle.currentOdometerKm, locale, t("units.km"))}</TableCell>
-                <TableCell><Stack direction="row" spacing={0.5} sx={{ flexWrap: "wrap" }}><Chip size="small" color="error" label={`${t("statuses.Overdue")}: ${vehicle.maintenanceCounts.overdue}`} /><Chip size="small" color="warning" label={`${t("statuses.DueSoon")}: ${vehicle.maintenanceCounts.dueSoon}`} /><Chip size="small" color="success" label={`${t("statuses.Upcoming")}: ${vehicle.maintenanceCounts.upcoming}`} /><Chip size="small" label={`${t("statuses.NotStarted")}: ${vehicle.maintenanceCounts.notStarted}`} /></Stack></TableCell>
-                <TableCell>{vehicle.insuranceStatus ? <StatusBadge status={vehicle.insuranceStatus} /> : "-"}</TableCell>
-                <TableCell>
-                  <Stack direction="row" spacing={0.25}>
-                    <Button size="small" startIcon={<OpenInNewOutlinedIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}`)} disabled={mutating} aria-label={`${t("actions.openVehicle")}: ${vehicle.displayName}`}>{t("actions.openVehicle")}</Button>
-                    <Button size="small" onClick={() => openEdit(vehicle)} disabled={mutating} aria-label={`${t("actions.editVehicle")}: ${vehicle.displayName}`}><EditOutlinedIcon fontSize="small" /></Button>
-                    <Button size="small" color={vehicle.archived ? "success" : "warning"} onClick={() => requestToggleArchive(vehicle)} disabled={mutating} aria-label={`${vehicle.archived ? t("actions.unarchiveVehicle") : t("actions.archiveVehicle")}: ${vehicle.displayName}`}>{vehicle.archived ? <UnarchiveOutlinedIcon fontSize="small" /> : <ArchiveOutlinedIcon fontSize="small" />}</Button>
-                  </Stack>
-                </TableCell>
-              </TableRow>
-            ))}
-          </GarageTable>
+                </>,
+                vehicle.make,
+                vehicle.model,
+                formatKm(vehicle.currentOdometerKm, locale, t("units.km")),
+                <Grid container spacing={1} sx={{ maxWidth: "100%" }}>
+                  <Grid size="auto"><Chip size="small" color="error" label={`${t("statuses.Overdue")}: ${vehicle.maintenanceCounts.overdue}`} /></Grid>
+                  <Grid size="auto"><Chip size="small" color="warning" label={`${t("statuses.DueSoon")}: ${vehicle.maintenanceCounts.dueSoon}`} /></Grid>
+                  <Grid size="auto"><Chip size="small" color="success" label={`${t("statuses.Upcoming")}: ${vehicle.maintenanceCounts.upcoming}`} /></Grid>
+                  <Grid size="auto"><Chip size="small" label={`${t("statuses.NotStarted")}: ${vehicle.maintenanceCounts.notStarted}`} /></Grid>
+                </Grid>,
+                vehicle.insuranceStatus ? <StatusBadge status={vehicle.insuranceStatus} /> : "-",
+                <Grid container spacing={1} sx={{ alignItems: "center" }}>
+                  <Grid size="auto"><Button size="small" startIcon={<OpenInNewOutlinedIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}`)} disabled={mutating} aria-label={`${t("actions.openVehicle")}: ${vehicle.displayName}`}>{t("actions.openVehicle")}</Button></Grid>
+                  <Grid size="auto"><Button size="small" onClick={() => openEdit(vehicle)} disabled={mutating} aria-label={`${t("actions.editVehicle")}: ${vehicle.displayName}`}><EditOutlinedIcon fontSize="small" /></Button></Grid>
+                  <Grid size="auto"><Button size="small" color={vehicle.archived ? "success" : "warning"} onClick={() => requestToggleArchive(vehicle)} disabled={mutating} aria-label={`${vehicle.archived ? t("actions.unarchiveVehicle") : t("actions.archiveVehicle")}: ${vehicle.displayName}`}>{vehicle.archived ? <UnarchiveOutlinedIcon fontSize="small" /> : <ArchiveOutlinedIcon fontSize="small" />}</Button></Grid>
+                </Grid>,
+              ],
+            }))}
+            empty={!loading && vehicles.length === 0}
+            emptyMessage={t("empty.vehicles")}
+            loading={loading}
+          />
           {vehiclePage ? (
             <TablePagination
               component="div"

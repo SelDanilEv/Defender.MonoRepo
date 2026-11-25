@@ -10,8 +10,6 @@ import {
   Grid,
   LinearProgress,
   Stack,
-  TableCell,
-  TableRow,
   Typography,
 } from "@mui/material";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
@@ -26,7 +24,7 @@ import type { MaintenanceItem, VehicleDetail } from "src/models/myGarage/CarMode
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
 import ConfirmDialog from "../components/ConfirmDialog";
-import GarageTable from "../components/GarageTable";
+import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import MaintenanceDialog from "../components/MaintenanceDialog";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
@@ -128,27 +126,37 @@ export default function MaintenancePage() {
   return (
     <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
       <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}`)} disabled={mutating}>{vehicle.displayName}</Button>
+        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{vehicle.displayName}</Button>
         <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("actions.addMaintenance")}</Typography><Typography color="text.secondary">{vehicle.make} {vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addMaintenance")}>{t("actions.addMaintenance")}</Button>
+        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addMaintenance")} sx={{ minHeight: 44 }}>{t("actions.addMaintenance")}</Button>
       </Stack>
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
       <Card><CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
-        <GarageTable ariaLabel={t("actions.addMaintenance")} headers={[t("fields.name"), t("fields.intervalMonths"), t("fields.intervalThousandKm"), t("fields.lastDate"), t("fields.nextDate"), t("fields.status"), t("table_actions_column")]} empty={maintenanceItems.length === 0} emptyMessage={t("empty.maintenance")}>
-          {maintenanceItems.map((item) => {
+        <GarageTable
+          ariaLabel={t("actions.addMaintenance")}
+          headers={[t("fields.name"), t("fields.intervalMonths"), t("fields.intervalThousandKm"), t("fields.lastDate"), t("fields.nextDate"), t("fields.status"), t("table_actions_column")]}
+          rows={maintenanceItems.map((item): GarageTableRowData => {
             const referenced = item.hasLinkedHistory;
-            return <TableRow hover key={item.id}>
-              <TableCell><Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{item.name}</Typography></TableCell>
-              <TableCell>{item.intervalMonths ?? "-"}</TableCell>
-              <TableCell>{item.intervalThousandKm ?? "-"}</TableCell>
-              <TableCell>{formatDate(item.lastDate, locale)}</TableCell>
-              <TableCell>{formatDate(item.nextDate, locale)}{item.nextOdometerKm == null ? "" : ` · ${item.nextOdometerKm.toLocaleString(locale)} ${t("units.km")}`}</TableCell>
-              <TableCell><StatusBadge status={item.status} /></TableCell>
-              <TableCell><Stack direction="row" spacing={0.5}><Button size="small" onClick={() => openEdit(item)} disabled={mutating || readOnly} aria-label={`${t("actions.editMaintenance")}: ${item.name}`}><EditOutlinedIcon fontSize="small" /></Button><Button size="small" color="error" onClick={() => setDeleteTarget(item)} disabled={mutating || readOnly || referenced} title={referenced ? t("conflicts.maintenanceReferenced") : undefined} aria-label={`${t("actions.deleteMaintenance")}: ${item.name}`}><DeleteOutlineIcon fontSize="small" /></Button></Stack></TableCell>
-            </TableRow>;
+            return {
+              id: item.id,
+              cells: [
+                <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{item.name}</Typography>,
+                item.intervalMonths ?? "-",
+                item.intervalThousandKm ?? "-",
+                formatDate(item.lastDate, locale),
+                `${formatDate(item.nextDate, locale)}${item.nextOdometerKm == null ? "" : ` · ${item.nextOdometerKm.toLocaleString(locale)} ${t("units.km")}`}`,
+                <StatusBadge status={item.status} />,
+                <Grid container spacing={1} sx={{ alignItems: "center" }}>
+                  <Grid size="auto"><Button size="small" onClick={() => openEdit(item)} disabled={mutating || readOnly} aria-label={`${t("actions.editMaintenance")}: ${item.name}`}><EditOutlinedIcon fontSize="small" /></Button></Grid>
+                  <Grid size="auto"><Button size="small" color="error" onClick={() => setDeleteTarget(item)} disabled={mutating || readOnly || referenced} title={referenced ? t("conflicts.maintenanceReferenced") : undefined} aria-label={`${t("actions.deleteMaintenance")}: ${item.name}`}><DeleteOutlineIcon fontSize="small" /></Button></Grid>
+                </Grid>,
+              ],
+            };
           })}
-        </GarageTable>
+          empty={maintenanceItems.length === 0}
+          emptyMessage={t("empty.maintenance")}
+        />
       </CardContent></Card>
 
       <MaintenanceDialog open={dialogOpen} item={selectedItem} baselineLocked={Boolean(selectedItem?.hasLinkedHistory)} busy={mutating} submitError={submitError} onClose={() => setDialogOpen(false)} onSubmit={submit} />
