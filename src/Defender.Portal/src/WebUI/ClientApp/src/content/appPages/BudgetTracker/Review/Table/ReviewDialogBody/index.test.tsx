@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { ThemeProvider, createTheme } from "@mui/material/styles";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
@@ -10,9 +10,11 @@ import { DialogMode } from "src/models/shared/DialogMode";
 import { PublishReview } from "./actions";
 import ReviewDialogBody from "./index";
 
+const appUtilsState = vi.hoisted(() => ({ isMobile: false }));
+
 vi.mock("src/appUtils", () => ({
   default: () => ({
-    isMobile: false,
+    isMobile: appUtilsState.isMobile,
     t: (key: string) => key,
   }),
 }));
@@ -32,17 +34,18 @@ vi.mock(
 const amountLabel = "budgetTracker:review_dialog_position_amount_label";
 const tagsLabel = "budgetTracker:positions_dialog_tags_label";
 const nameLabel = "budgetTracker:positions_table_name_column";
+const searchLabel = "budgetTracker:reviews_dialog_search_label";
 
-const createReview = (): BudgetReview =>
+const createReview = (id = "review-1"): BudgetReview =>
   ({
-    id: "review-1",
+    id,
     date: "2026-11-01",
     baseCurrency: Currency.USD,
     rates: { USD: 1 },
     positions: [
       {
         name: "Food",
-        tags: ["daily", "USD"],
+        tags: ["daily", "shared", "USD"],
         amount: 1000,
         currency: Currency.USD,
         orderPriority: 1,
@@ -54,31 +57,55 @@ const createReview = (): BudgetReview =>
         currency: Currency.USD,
         orderPriority: 2,
       },
+      {
+        name: "Gym",
+        tags: ["fit", "shared", "USD"],
+        amount: 200,
+        currency: Currency.USD,
+        orderPriority: 3,
+      },
     ],
   }) as unknown as BudgetReview;
 
-const renderBody = (closeDialog = vi.fn()) => {
+const buildUi = (
+  inputModel: BudgetReview,
+  closeDialog: () => void,
+  previousPositions?: BudgetReview["positions"],
+) => {
   const store = configureStore({
     reducer: {
       loading: (state = { loading: false }, _action: unknown) => state,
       session: (state = { language: "en" }, _action: unknown) => state,
     },
   });
-  render(
+  return (
     <Provider store={store}>
       <ThemeProvider theme={createTheme()}>
         <ReviewDialogBody
           dialogMode={DialogMode.Update}
-          inputModel={createReview()}
+          inputModel={inputModel}
           closeDialog={closeDialog}
+          previousPositions={previousPositions}
         />
       </ThemeProvider>
-    </Provider>,
+    </Provider>
   );
+};
+
+const enableAdvancedMode = () =>
   fireEvent.click(
     screen.getByLabelText("budgetTracker:reviews_dialog_advanced_mode_label"),
   );
-  return closeDialog;
+
+const renderBody = ({ advanced = true } = {}) => {
+  const closeDialog = vi.fn();
+  const view = render(buildUi(createReview(), closeDialog));
+  if (advanced) enableAdvancedMode();
+  return {
+    closeDialog,
+    rerenderWith: (next: BudgetReview) =>
+      view.rerender(buildUi(next, closeDialog)),
+  };
 };
 
 const nameValues = () =>
@@ -89,8 +116,12 @@ const nameValues = () =>
 const amountInputs = () =>
   screen.getAllByLabelText(amountLabel) as HTMLInputElement[];
 
+const search = (value: string) =>
+  fireEvent.change(screen.getByLabelText(searchLabel), { target: { value } });
+
 describe("ReviewDialogBody", () => {
   beforeEach(() => {
+    appUtilsState.isMobile = false;
     vi.mocked(PublishReview).mockClear();
   });
 
@@ -102,17 +133,17 @@ describe("ReviewDialogBody", () => {
     expect(
       screen.getByText("budgetTracker:reviews_dialog_delete_position_title"),
     ).not.toBeNull();
-    expect(nameValues()).toEqual(["Food", "Rent"]);
+    expect(nameValues()).toEqual(["Food", "Rent", "Gym"]);
   });
 
-  it("confirm removes only that row", () => {
+  it("confirm removes only a non-first row and keeps the others", () => {
     renderBody();
 
-    fireEvent.click(screen.getAllByRole("button", { name: "X" })[0]);
+    fireEvent.click(screen.getAllByRole("button", { name: "X" })[1]);
     const dialog = screen.getByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Delete" }));
 
-    expect(nameValues()).toEqual(["Rent"]);
+    expect(nameValues()).toEqual(["Food", "Gym"]);
   });
 
   it("cancel keeps all rows", () => {
@@ -122,16 +153,25 @@ describe("ReviewDialogBody", () => {
     const dialog = screen.getByRole("dialog");
     fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
 
-    expect(nameValues()).toEqual(["Food", "Rent"]);
+    expect(nameValues()).toEqual(["Food", "Rent", "Gym"]);
+  });
+
+  it("changing the input model closes a pending delete confirmation", async () => {
+    const { rerenderWith } = renderBody();
+    fireEvent.click(screen.getAllByRole("button", { name: "X" })[0]);
+    expect(screen.getByRole("dialog")).not.toBeNull();
+
+    rerenderWith(createReview("review-2"));
+
+    await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
+    expect(nameValues()).toEqual(["Food", "Rent", "Gym"]);
   });
 
   it("changing tags on one row does not revert amount typed in another row", () => {
     renderBody();
 
     fireEvent.change(amountInputs()[1], { target: { value: "75" } });
-    const firstTagInput = screen
-      .getAllByText(tagsLabel)[0]
-      .parentElement!.querySelector("input")!;
+    const firstTagInput = screen.getAllByLabelText(tagsLabel)[0];
     fireEvent.change(firstTagInput, { target: { value: "extra" } });
     fireEvent.keyDown(firstTagInput, { key: "Enter" });
 
@@ -145,9 +185,12 @@ describe("ReviewDialogBody", () => {
     fireEvent.mouseDown(screen.getAllByRole("combobox")[0]);
     fireEvent.click(screen.getByRole("option", { name: "EUR" }));
 
-    const firstTagList = screen.getAllByText(tagsLabel)[0].parentElement!;
-    expect(within(firstTagList).queryByText("EUR")).not.toBeNull();
-    expect(within(firstTagList).queryByText("USD")).toBeNull();
+    const firstRow = screen.getAllByRole("row")[1];
+    const chipLabels = within(firstRow)
+      .getAllByText(/^(EUR|USD|daily|shared)$/, { selector: ".MuiChip-label" })
+      .map((chip) => chip.textContent);
+    expect(chipLabels).toContain("EUR");
+    expect(chipLabels).not.toContain("USD");
   });
 
   it("publish sends positions without row ids", () => {
@@ -156,9 +199,110 @@ describe("ReviewDialogBody", () => {
     fireEvent.click(screen.getByRole("button", { name: "Publish" }));
 
     const publishedReview = vi.mocked(PublishReview).mock.calls[0][0];
-    expect(publishedReview.positions).toHaveLength(2);
+    expect(publishedReview.positions).toHaveLength(3);
     publishedReview.positions.forEach((position) => {
       expect(position).not.toHaveProperty("rowId");
     });
+  });
+
+  it("search filters visible rows by name", () => {
+    renderBody();
+
+    search("foo");
+
+    expect(nameValues()).toEqual(["Food"]);
+  });
+
+  it("search filters visible rows by tag", () => {
+    renderBody();
+
+    search("home");
+
+    expect(nameValues()).toEqual(["Rent"]);
+  });
+
+  it("publish sends all rows including hidden ones", () => {
+    renderBody();
+    search("home");
+
+    fireEvent.click(screen.getByRole("button", { name: "Publish" }));
+
+    const publishedReview = vi.mocked(PublishReview).mock.calls[0][0];
+    expect(publishedReview.positions.map((position) => position.name)).toEqual([
+      "Food",
+      "Rent",
+      "Gym",
+    ]);
+  });
+
+  it("Enter in an amount field focuses the next visible amount input", () => {
+    renderBody();
+    search("shared");
+    expect(amountInputs()).toHaveLength(2);
+    const [foodAmount, gymAmount] = amountInputs();
+
+    foodAmount.focus();
+    fireEvent.keyDown(foodAmount, { key: "Enter" });
+
+    expect(document.activeElement).toBe(gymAmount);
+  });
+
+  it("Enter in the last visible amount does not move focus", () => {
+    renderBody();
+    search("shared");
+    const gymAmount = amountInputs()[1];
+
+    gymAmount.focus();
+    fireEvent.keyDown(gymAmount, { key: "Enter" });
+
+    expect(document.activeElement).toBe(gymAmount);
+  });
+
+  it("footer totals include rows hidden by search", () => {
+    renderBody();
+
+    search("home");
+
+    expect(screen.getByText("62 $")).not.toBeNull();
+  });
+
+  it("footer totals stay finite while an amount is mid-edit", () => {
+    renderBody();
+
+    fireEvent.change(amountInputs()[0], { target: { value: "-" } });
+
+    expect(screen.getByText("52 $")).not.toBeNull();
+    expect(document.body.textContent).not.toContain("NaN");
+  });
+
+  it("renders cards when isMobile is true", () => {
+    appUtilsState.isMobile = true;
+    const { container } = render(buildUi(createReview(), vi.fn()));
+
+    expect(container.querySelectorAll(".MuiCard-root")).toHaveLength(3);
+    expect(screen.queryByRole("table")).toBeNull();
+  });
+
+  it("renders a table when isMobile is false", () => {
+    renderBody({ advanced: false });
+
+    expect(screen.getByRole("table")).not.toBeNull();
+  });
+
+  it("shows previous amounts from previousPositions", () => {
+    render(
+      buildUi(createReview(), vi.fn(), [
+        {
+          name: "Food",
+          tags: [],
+          amount: 700,
+          currency: Currency.USD,
+          orderPriority: 1,
+        },
+      ]),
+    );
+
+    const foodRow = screen.getByText("Food (1)").closest("tr") as HTMLElement;
+    expect(within(foodRow).getAllByRole("cell")[4].textContent).toBe("7");
   });
 });

@@ -78,5 +78,7 @@
   "reviews_dialog_delete_position_message": "Remove this position from the review?",
   "reviews_dialog_previous_amount_column": "Previous",
   "reviews_dialog_no_matches": "No matching positions",
-  "reviews_dialog_delete_column": "Delete"
+  "reviews_dialog_delete_column": "Delete",
+  "reviews_dialog_search_label": "Search by name or tag",
+  "reviews_dialog_totals_label": "Totals"
 }

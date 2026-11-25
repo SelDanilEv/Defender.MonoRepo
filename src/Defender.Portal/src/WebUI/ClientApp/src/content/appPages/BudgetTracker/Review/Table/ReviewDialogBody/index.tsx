@@ -3,24 +3,18 @@ import {
   Divider,
   FormControlLabel,
   Grid,
-  MenuItem,
   Paper,
   Typography,
 } from "@mui/material";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { connect } from "react-redux";
 import { format } from "date-fns";
 import dayjs from "dayjs";
 
 import useUtils from "src/appUtils";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import LockedChipList from "src/components/LockedComponents/LockedChipList/LockedChipList";
-import LockedSelect from "src/components/LockedComponents/LockedSelect/LockedSelect";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
-import {
-  BudgetTrackerAvailableCurrencies,
-  Currency,
-} from "src/models/shared/Currency";
+import { Currency } from "src/models/shared/Currency";
 import { DialogMode } from "src/models/shared/DialogMode";
 import {
   BudgetReview,
@@ -34,11 +28,17 @@ import ConfirmDialog from "src/components/ConfirmDialog";
 import { swapCurrencyTag } from "src/helpers/tags";
 
 import { PublishReview, DeleteReview } from "./actions";
-import { amountToShow, parseAmountInput } from "./reviewAmount";
+import ReviewPositionCards from "./ReviewPositionCards";
+import ReviewPositionsTable from "./ReviewPositionsTable";
+import ReviewTotalsFooter from "./ReviewTotalsFooter";
 import {
   ReviewRow,
+  buildPreviousAmounts,
   createEmptyRow,
+  filterRows,
+  getNextRowId,
   stripRowIds,
+  totalsByCurrency,
   withRowIds,
 } from "./reviewRows";
 
@@ -54,16 +54,6 @@ const HorizontalDivider = () => {
   );
 };
 
-const GapGrid = () => {
-  return (
-    <Grid
-      sx={{
-        py: 0.5
-      }}
-      size={12}></Grid>
-  );
-};
-
 const gridItem = {
   display: "flex",
   alignItems: "center",
@@ -74,12 +64,20 @@ interface ReviewDialogBodyProps {
   dialogMode: DialogMode;
   inputModel: BudgetReview;
   closeDialog: () => void;
+  previousPositions?: BudgetReviewedPosition[];
 }
+
+const noPreviousPositions: BudgetReviewedPosition[] = [];
 
 const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
   const u = useUtils();
 
-  const { dialogMode, inputModel, closeDialog } = props;
+  const {
+    dialogMode,
+    inputModel,
+    closeDialog,
+    previousPositions = noPreviousPositions,
+  } = props;
 
   const [model, setModel] = useState<BudgetReview>(
     inputModel || ({} as BudgetReview)
@@ -90,12 +88,20 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
   );
   const [rowIdToDelete, setRowIdToDelete] = useState<string>();
   const [isAdvancedMode, setIsAdvancedMode] = useState(false);
+  const [search, setSearch] = useState("");
+  const amountInputs = useRef(new Map<string, HTMLInputElement>());
+
+  const previousAmounts = useMemo(
+    () => buildPreviousAmounts(previousPositions),
+    [previousPositions]
+  );
 
   const isModelValid = model && rows.length > 0;
 
   useEffect(() => {
     setModel(inputModel);
     setRows(withRowIds(inputModel?.positions ?? []));
+    setRowIdToDelete(undefined);
   }, [inputModel]);
 
   if (dialogMode === DialogMode.Hide || !inputModel) return <></>;
@@ -140,108 +146,27 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
     setRowIdToDelete(undefined);
   };
 
-  const renderPositions = () => {
-    return rows.map((position) => (
-      <Grid container key={position.rowId} size={12}>
-        <Grid
-          size={{
-            xs: 12,
-            sm: 12
-          }}>
-          <LockedTextField
-            fullWidth
-            disabled={dialogMode === DialogMode.Delete || !isAdvancedMode}
-            label={u.t("budgetTracker:positions_table_name_column")}
-            onChange={(e) =>
-              handleRowChange(position.rowId, "name", e.target.value)
-            }
-            value={position.name}
-            variant="standard"
-          />
-        </Grid>
+  const visibleRows = filterRows(rows, search);
 
-        <GapGrid />
+  const handleAmountEnter = (rowId: string) => {
+    const nextRowId = getNextRowId(
+      visibleRows.map((row) => row.rowId),
+      rowId
+    );
+    if (nextRowId !== undefined) {
+      amountInputs.current.get(nextRowId)?.focus();
+    }
+  };
 
-        <Grid
-          size={{
-            xs: 9,
-            sm: 9
-          }}>
-          <LockedTextField
-            disabled={dialogMode === DialogMode.Delete}
-            label={u.t("budgetTracker:review_dialog_position_amount_label")}
-            value={amountToShow(position.amount)}
-            onChange={(e) => {
-              const parsedAmount = parseAmountInput(e.target.value);
-              if (parsedAmount !== undefined) {
-                handleRowChange(position.rowId, "amount", parsedAmount);
-              }
-            }}
-            variant="standard"
-          />
-        </Grid>
-
-        <Grid
-          style={gridItem}
-          size={{
-            xs: 3,
-            sm: 3
-          }}>
-          <LockedSelect
-            disabled={dialogMode === DialogMode.Delete || !isAdvancedMode}
-            value={position.currency}
-            onChange={(e) =>
-              handleRowChange(position.rowId, "currency", e.target.value)
-            }
-          >
-            {BudgetTrackerAvailableCurrencies.map((currency) => (
-              <MenuItem key={currency} value={currency}>
-                {currency}
-              </MenuItem>
-            ))}
-          </LockedSelect>
-        </Grid>
-
-        {isAdvancedMode && (
-          <>
-            <GapGrid />
-
-            <Grid
-              size={{
-                xs: 10,
-                sm: 10
-              }}>
-              <LockedChipList
-                disabled={dialogMode === DialogMode.Delete}
-                fullWidth
-                label={u.t("budgetTracker:positions_dialog_tags_label")}
-                variant="standard"
-                initialChips={position.tags}
-                onChange={(tags) => handleRowChange(position.rowId, "tags", tags)}
-              />
-            </Grid>
-
-            <Grid
-              style={gridItem}
-              size={{
-                xs: 2,
-                sm: 2
-              }}>
-              <LockedButton
-                color="error"
-                disabled={dialogMode === DialogMode.Delete}
-                onClick={() => handleDeleteRequest(position.rowId)}
-                variant="outlined"
-              >
-                {u.t("X")}
-              </LockedButton>
-            </Grid>
-          </>
-        )}
-
-        {HorizontalDivider()}
-      </Grid>
-    ));
+  const registerAmountInput = (
+    rowId: string,
+    element: HTMLInputElement | null
+  ) => {
+    if (element) {
+      amountInputs.current.set(rowId, element);
+    } else {
+      amountInputs.current.delete(rowId);
+    }
   };
 
   const renderActionButton = () => {
@@ -281,6 +206,8 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
     return <></>;
   };
 
+  const PositionsView = u.isMobile ? ReviewPositionCards : ReviewPositionsTable;
+
   return (
     <Grid
       container
@@ -297,7 +224,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             style={gridItem}
             size={{
               xs: 7,
-              sm: 7
+              sm: 4
             }}>
             <LockedDatePicker
               disabled={dialogMode === DialogMode.Delete}
@@ -312,7 +239,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             style={gridItem}
             size={{
               xs: 5,
-              sm: 5
+              sm: 3
             }}>
             <FormControlLabel
               control={
@@ -326,39 +253,56 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             />
           </Grid>
 
+          <Grid
+            size={{
+              xs: 12,
+              sm: 5
+            }}>
+            <LockedTextField
+              fullWidth
+              size="small"
+              label={u.t("budgetTracker:reviews_dialog_search_label")}
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </Grid>
+
+          <Grid container size={12}>
+            <PositionsView
+              rows={visibleRows}
+              previousAmounts={previousAmounts}
+              isAdvancedMode={isAdvancedMode}
+              disabled={dialogMode === DialogMode.Delete}
+              onRowChange={handleRowChange}
+              onDeleteRequest={handleDeleteRequest}
+              registerAmountInput={registerAmountInput}
+              onAmountEnter={handleAmountEnter}
+            />
+            {isAdvancedMode && (
+              <Grid style={gridItem} size={12}>
+                <LockedButton
+                  disabled={dialogMode === DialogMode.Delete}
+                  color="success"
+                  fullWidth={u.isMobile}
+                  onClick={() =>
+                    setRows((prevRows) => [
+                      ...prevRows,
+                      createEmptyRow(model.baseCurrency),
+                    ])
+                  }
+                  variant="outlined"
+                >
+                  {u.t("budgetTracker:reviews_dialog_add_position_button")}
+                </LockedButton>
+              </Grid>
+            )}
+          </Grid>
+
           <Grid size={12}>
             {HorizontalDivider()}
           </Grid>
 
-          <Grid container size={12}>
-            {renderPositions()}
-            {isAdvancedMode && (
-              <>
-                <Grid style={gridItem} size={12}>
-                  <LockedButton
-                    disabled={dialogMode === DialogMode.Delete}
-                    color="success"
-                    fullWidth={u.isMobile}
-                    onClick={() =>
-                      setRows((prevRows) => [
-                        ...prevRows,
-                        createEmptyRow(model.baseCurrency),
-                      ])
-                    }
-                    variant="outlined"
-                  >
-                    {u.t("budgetTracker:reviews_dialog_add_position_button")}
-                  </LockedButton>
-                </Grid>
-
-                <Grid size={12}>
-                  {HorizontalDivider()}
-                </Grid>
-              </>
-            )}
-          </Grid>
-
-          <Grid container spacing={1}>
+          <Grid container spacing={1} size={12}>
             <Grid style={gridItem} size={12}>
               <Typography variant="h6" gutterBottom>
                 {u.t("budgetTracker:reviews_dialog_rates_to_label")}
@@ -393,18 +337,9 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
               ))}
           </Grid>
 
-          <Grid size={12}>
-            {HorizontalDivider()}
-          </Grid>
-
-          <Grid
-            style={gridItem}
-            size={{
-              xs: 12,
-              sm: 12
-            }}>
+          <ReviewTotalsFooter totals={totalsByCurrency(rows)}>
             {renderActionButton()}
-          </Grid>
+          </ReviewTotalsFooter>
 
           <ConfirmDialog
             open={rowIdToDelete !== undefined}
