@@ -32,6 +32,8 @@ import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 import { BudgetTrackerAvailableCurrencies } from "src/models/shared/Currency";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
 import TagChip from "src/components/TagChip";
+import { sortTags } from "src/helpers/tags";
+import { formatPositionLabel } from "../../positionLabel";
 
 import PositionDialogBody from "./PositionDialogBody";
 
@@ -86,8 +88,8 @@ const PositionsTable = (props: PositionsTableProps) => {
   const generateTags = (tags: string[]): React.ReactElement => {
     return (
       <>
-        {tags.map((tag, index) => (
-          <TagChip sx={{ mx: 0.5, my: 0.2 }} key={index} label={tag} size="small" />
+        {sortTags(tags).map((tag, index) => (
+          <TagChip sx={{ mx: 0.5, my: 0.2 }} key={`${tag}-${index}`} label={tag} size="small" />
         ))}
       </>
     );
@@ -106,7 +108,7 @@ const PositionsTable = (props: PositionsTableProps) => {
                 fontWeight: "bold",
                 color: "text.primary"
               }}>
-              {model.name}
+              {formatPositionLabel(model.name, model.orderPriority)}
             </Typography>
           </TableCell>
           {u.isMobile ? null : (
