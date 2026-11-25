@@ -75,5 +75,7 @@
 
   "_" : "_",
   "reviews_dialog_delete_position_title": "Удалить позицию",
-  "reviews_dialog_delete_position_message": "Убрать эту позицию из обзора?"
+  "reviews_dialog_delete_position_message": "Убрать эту позицию из обзора?",
+  "reviews_dialog_previous_amount_column": "Было",
+  "reviews_dialog_no_matches": "Нет подходящих позиций"
 }

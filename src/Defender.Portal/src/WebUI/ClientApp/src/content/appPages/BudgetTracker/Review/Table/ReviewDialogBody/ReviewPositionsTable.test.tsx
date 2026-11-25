@@ -1,0 +1,166 @@
+import { fireEvent, render, screen, within } from "@testing-library/react";
+import { ThemeProvider, createTheme } from "@mui/material/styles";
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
+
+import { Currency } from "src/models/shared/Currency";
+
+import ReviewPositionsTable, {
+  ReviewPositionsTableProps,
+} from "./ReviewPositionsTable";
+import { ReviewRow } from "./reviewRows";
+
+vi.mock("src/appUtils", () => ({
+  default: () => ({
+    isMobile: false,
+    t: (key: string) => key,
+  }),
+}));
+
+const amountLabel = "budgetTracker:review_dialog_position_amount_label";
+const previousColumn = "budgetTracker:reviews_dialog_previous_amount_column";
+
+const rows: ReviewRow[] = [
+  {
+    rowId: "row-a",
+    name: "Food",
+    tags: ["zeta", "Alpha", "USD"],
+    amount: 1250,
+    currency: Currency.USD,
+    orderPriority: 3,
+  },
+  {
+    rowId: "row-b",
+    name: "Rent",
+    tags: ["home"],
+    amount: 5000,
+    currency: Currency.EUR,
+    orderPriority: 1,
+  },
+];
+
+const renderTable = (overrides: Partial<ReviewPositionsTableProps> = {}) => {
+  const props: ReviewPositionsTableProps = {
+    rows,
+    previousAmounts: { "Food|USD": 1000 },
+    isAdvancedMode: false,
+    disabled: false,
+    onRowChange: vi.fn(),
+    onDeleteRequest: vi.fn(),
+    registerAmountInput: vi.fn(),
+    onAmountEnter: vi.fn(),
+    ...overrides,
+  };
+  const store = configureStore({
+    reducer: {
+      loading: (state = { loading: false }, _action: unknown) => state,
+    },
+  });
+  render(
+    <Provider store={store}>
+      <ThemeProvider theme={createTheme()}>
+        <ReviewPositionsTable {...props} />
+      </ThemeProvider>
+    </Provider>,
+  );
+  return props;
+};
+
+const getRow = (name: string) =>
+  screen.getByText(name, { exact: false }).closest("tr") as HTMLElement;
+
+describe("ReviewPositionsTable", () => {
+  it("renders name with priority, sorted tags, currency and amount per row", () => {
+    renderTable();
+
+    const foodRow = getRow("Food (3)");
+    const cells = within(foodRow).getAllByRole("cell");
+    expect(cells[0].textContent).toBe("Food (3)");
+    expect(cells[1].textContent).toBe("AlphaUSDzeta");
+    expect(cells[2].textContent).toBe("USD");
+    expect(
+      (within(foodRow).getByLabelText(amountLabel) as HTMLInputElement).value,
+    ).toBe("12.5");
+  });
+
+  it("renders previous amount from lookup", () => {
+    renderTable();
+
+    const cells = within(getRow("Food (3)")).getAllByRole("cell");
+    expect(cells[4].textContent).toBe("10");
+  });
+
+  it("renders empty previous cell when no previous amount exists", () => {
+    renderTable();
+
+    const cells = within(getRow("Rent (1)")).getAllByRole("cell");
+    expect(cells[4].textContent).toBe("");
+  });
+
+  it("renders previous column header", () => {
+    renderTable();
+
+    expect(screen.getByText(previousColumn)).not.toBeNull();
+  });
+
+  it("calls onAmountEnter with row id when Enter pressed in amount field", () => {
+    const props = renderTable();
+
+    const amountInput = within(getRow("Rent (1)")).getByLabelText(amountLabel);
+    fireEvent.keyDown(amountInput, { key: "Enter" });
+
+    expect(props.onAmountEnter).toHaveBeenCalledWith("row-b");
+  });
+
+  it("calls onRowChange with minor units when amount is typed", () => {
+    const props = renderTable();
+
+    const amountInput = within(getRow("Rent (1)")).getByLabelText(amountLabel);
+    fireEvent.change(amountInput, { target: { value: "7.5" } });
+
+    expect(props.onRowChange).toHaveBeenCalledWith("row-b", "amount", "750");
+  });
+
+  it("hides delete column when advanced mode is off", () => {
+    renderTable();
+
+    expect(screen.queryByRole("button", { name: "X" })).toBeNull();
+    expect(screen.getAllByRole("columnheader")).toHaveLength(5);
+  });
+
+  it("calls onDeleteRequest once on a single delete click", () => {
+    const props = renderTable({ isAdvancedMode: true });
+
+    fireEvent.click(screen.getAllByRole("button", { name: "X" })[1]);
+
+    expect(props.onDeleteRequest).toHaveBeenCalledTimes(1);
+    expect(props.onDeleteRequest).toHaveBeenCalledWith("row-b");
+  });
+
+  it("keeps priority text out of the editable name value", () => {
+    renderTable({ isAdvancedMode: true });
+
+    const nameInputs = screen.getAllByLabelText(
+      "budgetTracker:positions_table_name_column",
+    ) as HTMLInputElement[];
+    expect(nameInputs.map((input) => input.value)).toEqual(["Food", "Rent"]);
+  });
+
+  it("calls registerAmountInput for each row", () => {
+    const props = renderTable();
+
+    const registeredRowIds = vi
+      .mocked(props.registerAmountInput)
+      .mock.calls.filter(([, element]) => element !== null)
+      .map(([rowId]) => rowId);
+    expect(registeredRowIds).toEqual(expect.arrayContaining(["row-a", "row-b"]));
+  });
+
+  it("shows no matches message for empty rows", () => {
+    renderTable({ rows: [] });
+
+    expect(
+      screen.getByText("budgetTracker:reviews_dialog_no_matches"),
+    ).not.toBeNull();
+  });
+});
