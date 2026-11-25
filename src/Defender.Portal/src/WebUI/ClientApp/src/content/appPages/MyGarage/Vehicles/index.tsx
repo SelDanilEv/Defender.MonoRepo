@@ -28,7 +28,7 @@ import type { APICallFailure } from "src/api/APIWrapper/interfaces/APICallProps"
 import type { CreateVehicleRequest } from "src/models/myGarage/CarRequests";
 import type { VehiclePage, VehicleSummary } from "src/models/myGarage/CarModels";
 
-import ConfirmDialog from "../components/ConfirmDialog";
+import ConfirmDialog from "src/components/ConfirmDialog";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import VehicleDialog from "../components/VehicleDialog";
 import StatusBadge from "../components/StatusBadge";
@@ -215,6 +215,7 @@ export default function VehiclesPage() {
         title={archiveTarget?.archived ? t("actions.unarchiveVehicle") : t("actions.archiveVehicle")}
         message={archiveTarget?.displayName ?? ""}
         confirmLabel={archiveTarget?.archived ? t("actions.unarchiveVehicle") : t("actions.archiveVehicle")}
+        cancelLabel={t("actions.cancel")}
         destructive={!archiveTarget?.archived}
         busy={mutating}
         onCancel={() => setArchiveTarget(null)}

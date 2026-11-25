@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
 import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import ThemeProvider from "src/theme/ThemeProvider";
@@ -112,12 +114,16 @@ const vehiclePage = (items: Array<Record<string, unknown>>) => ({
   totalPagesCount: 1,
 });
 
+const loadingReducer = (state = { loading: false }) => state;
+
 const renderRoute = (path: string, element: React.ReactNode) => render(
-  <ThemeProvider>
-    <MemoryRouter initialEntries={[path.replace(":vehicleId", "vehicle-1")]}>
-      <Routes><Route path={path} element={element} /></Routes>
-    </MemoryRouter>
-  </ThemeProvider>,
+  <Provider store={configureStore({ reducer: { loading: loadingReducer } })}>
+    <ThemeProvider>
+      <MemoryRouter initialEntries={[path.replace(":vehicleId", "vehicle-1")]}>
+        <Routes><Route path={path} element={element} /></Routes>
+      </MemoryRouter>
+    </ThemeProvider>
+  </Provider>,
 );
 
 describe("My Garage review round 1", () => {

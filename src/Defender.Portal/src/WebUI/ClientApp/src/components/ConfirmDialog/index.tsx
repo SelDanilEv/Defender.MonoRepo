@@ -12,6 +12,8 @@ export interface ConfirmDialogProps {
   message: string;
   confirmLabel: string;
   cancelLabel: string;
+  busy?: boolean;
+  destructive?: boolean;
   onConfirm: () => void;
   onCancel: () => void;
 }
@@ -22,18 +24,25 @@ export default function ConfirmDialog({
   message,
   confirmLabel,
   cancelLabel,
+  busy = false,
+  destructive = true,
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
   return (
-    <Dialog open={open} onClose={onCancel}>
+    <Dialog open={open} onClose={busy ? undefined : onCancel}>
       <DialogTitle>{title}</DialogTitle>
       <DialogContent>
         <DialogContentText>{message}</DialogContentText>
       </DialogContent>
       <DialogActions>
-        <LockedButton onClick={onCancel}>{cancelLabel}</LockedButton>
-        <LockedButton color="error" onClick={onConfirm}>
+        <LockedButton onClick={onCancel} disabled={busy}>{cancelLabel}</LockedButton>
+        <LockedButton
+          color={destructive ? "error" : "primary"}
+          variant="contained"
+          onClick={onConfirm}
+          disabled={busy}
+        >
           {confirmLabel}
         </LockedButton>
       </DialogActions>

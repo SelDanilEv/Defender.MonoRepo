@@ -29,7 +29,7 @@ import type { CreateServiceHistoryRequest } from "src/models/myGarage/CarRequest
 import { HistoryType, type ServiceHistoryPage, type ServiceHistoryRecord, type VehicleDetail } from "src/models/myGarage/CarModels";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
-import ConfirmDialog from "../components/ConfirmDialog";
+import ConfirmDialog from "src/components/ConfirmDialog";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import HistoryDialog from "../components/HistoryDialog";
 import { getLinkedMaintenanceLabels } from "../helpers/historySelection";
@@ -194,6 +194,7 @@ export default function HistoryPage() {
         title={t("actions.deleteHistory")}
         message={deleteTarget?.title ?? ""}
         confirmLabel={t("actions.deleteHistory")}
+        cancelLabel={t("actions.cancel")}
         busy={mutating}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}

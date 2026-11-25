@@ -23,7 +23,7 @@ import type { CreateMaintenanceItemRequest } from "src/models/myGarage/CarReques
 import type { MaintenanceItem, VehicleDetail } from "src/models/myGarage/CarModels";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
-import ConfirmDialog from "../components/ConfirmDialog";
+import ConfirmDialog from "src/components/ConfirmDialog";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import MaintenanceDialog from "../components/MaintenanceDialog";
 import StatusBadge from "../components/StatusBadge";
@@ -165,6 +165,7 @@ export default function MaintenancePage() {
         title={t("actions.deleteMaintenance")}
         message={deleteTarget?.name ?? ""}
         confirmLabel={t("actions.deleteMaintenance")}
+        cancelLabel={t("actions.cancel")}
         busy={mutating}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}

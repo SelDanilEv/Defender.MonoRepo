@@ -23,7 +23,7 @@ import type { CreateInsurancePolicyRequest } from "src/models/myGarage/CarReques
 import type { InsurancePolicy, VehicleDetail } from "src/models/myGarage/CarModels";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
-import ConfirmDialog from "../components/ConfirmDialog";
+import ConfirmDialog from "src/components/ConfirmDialog";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import InsuranceDialog from "../components/InsuranceDialog";
 import StatusBadge from "../components/StatusBadge";
@@ -172,6 +172,7 @@ export default function InsurancePage() {
         title={t("actions.deleteInsurance")}
         message={deleteTarget?.provider ?? ""}
         confirmLabel={t("actions.deleteInsurance")}
+        cancelLabel={t("actions.cancel")}
         busy={mutating}
         onCancel={() => setDeleteTarget(null)}
         onConfirm={() => void remove()}

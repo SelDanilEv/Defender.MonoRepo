@@ -64,3 +64,37 @@ describe("ConfirmDialog", () => {
     expect(props.onConfirm).not.toHaveBeenCalled();
   });
 });
+
+describe("ConfirmDialog busy and destructive", () => {
+  it("disables both buttons and ignores Escape while busy", () => {
+    const props = renderDialog({ busy: true });
+
+    const confirm = screen.getByRole("button", { name: "Delete" }) as HTMLButtonElement;
+    const cancel = screen.getByRole("button", { name: "Cancel" }) as HTMLButtonElement;
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+    expect(confirm.disabled).toBe(true);
+    expect(cancel.disabled).toBe(true);
+    expect(props.onCancel).not.toHaveBeenCalled();
+  });
+
+  it("calls onCancel on Escape when not busy", () => {
+    const props = renderDialog();
+
+    fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
+
+    expect(props.onCancel).toHaveBeenCalledTimes(1);
+  });
+
+  it("uses error color by default and primary when destructive is false", () => {
+    renderDialog();
+    expect(screen.getByRole("button", { name: "Delete" }).className).toContain("colorError");
+  });
+
+  it("gives confirm a non-error color when destructive is false", () => {
+    renderDialog({ destructive: false });
+    const className = screen.getByRole("button", { name: "Delete" }).className;
+    expect(className).not.toContain("colorError");
+    expect(className).toContain("colorPrimary");
+  });
+});
