@@ -35,11 +35,11 @@ import {
 import { DialogMode, OpenDialog } from "src/models/shared/DialogMode";
 import apiUrls from "src/api/apiUrls";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
-import { Dictionary, GetEntities } from "src/customTypes";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
 
 import ReviewDialogBody from "./ReviewDialogBody";
+import { totalsByCurrency } from "./ReviewDialogBody/reviewRows";
 
 interface ReviewsTableProps {
   reviews: BudgetReview[];
@@ -48,33 +48,14 @@ interface ReviewsTableProps {
   refresh: () => void;
 }
 
-const calculateTotalsByCurrency = (
-  positions: BudgetReviewedPosition[]
-): Dictionary<string, number> => {
-  const sums = positions.reduce(
-    (acc: Dictionary<string, number>, position: BudgetReviewedPosition) => {
-      const { currency, amount } = position;
-      if (!acc[currency]) {
-        acc[currency] = 0;
-      }
-      acc[currency] += amount;
-      return acc;
-    },
-    {}
-  );
-  return sums;
-};
-
-const renderCurrencyChips = (positions: BudgetReviewedPosition[]) => {
-  const totals = calculateTotalsByCurrency(positions);
-  return GetEntities(totals).map(([currency, sum]) => (
+const renderCurrencyChips = (positions: BudgetReviewedPosition[]) =>
+  totalsByCurrency(positions).map(({ currency, total }) => (
     <Chip
       key={currency}
-      label={`${sum / 100} ${CurrencySymbolsMap[currency]}`}
+      label={`${total / 100} ${CurrencySymbolsMap[currency]}`}
       style={{ margin: "0 4px" }}
     />
   ));
-};
 
 const ReviewsTable = (props: ReviewsTableProps) => {
   const u = useUtils();
