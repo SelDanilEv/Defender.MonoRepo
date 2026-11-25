@@ -73,5 +73,7 @@
   "regular_expenses_diagram_loading": "Загрузка диаграммы регулярных расходов",
   "regular_expenses_diagram_error": "Не удалось загрузить диаграмму регулярных расходов",
 
-  "_" : "_"
+  "_" : "_",
+  "reviews_dialog_delete_position_title": "Удалить позицию",
+  "reviews_dialog_delete_position_message": "Убрать эту позицию из обзора?"
 }

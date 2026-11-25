@@ -7,7 +7,6 @@ import {
   Paper,
   Typography,
 } from "@mui/material";
-import AppTooltip from "src/components/AppTooltip";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import { format } from "date-fns";
@@ -18,7 +17,10 @@ import LockedButton from "src/components/LockedComponents/LockedButton/LockedBut
 import LockedChipList from "src/components/LockedComponents/LockedChipList/LockedChipList";
 import LockedSelect from "src/components/LockedComponents/LockedSelect/LockedSelect";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
-import { BudgetTrackerAvailableCurrencies } from "src/models/shared/Currency";
+import {
+  BudgetTrackerAvailableCurrencies,
+  Currency,
+} from "src/models/shared/Currency";
 import { DialogMode } from "src/models/shared/DialogMode";
 import {
   BudgetReview,
@@ -28,9 +30,17 @@ import "src/helpers/dateExtensions";
 import LockedDatePicker from "src/components/LockedComponents/LockedDatePicker/LockedDatePicker";
 import { GetEntities } from "src/customTypes";
 import WarningStatusLabel from "src/components/Label/StatusLabels/Warning";
-import { CurrencyAmountMaskRegex } from "src/consts/Regexes";
+import ConfirmDialog from "src/components/ConfirmDialog";
+import { swapCurrencyTag } from "src/helpers/tags";
 
 import { PublishReview, DeleteReview } from "./actions";
+import { amountToShow, parseAmountInput } from "./reviewAmount";
+import {
+  ReviewRow,
+  createEmptyRow,
+  stripRowIds,
+  withRowIds,
+} from "./reviewRows";
 
 const HorizontalDivider = () => {
   return (
@@ -75,13 +85,18 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
     inputModel || ({} as BudgetReview)
   );
 
-  const isModelValid = model && model.positions?.length > 0;
+  const [rows, setRows] = useState<ReviewRow[]>(() =>
+    withRowIds(inputModel?.positions ?? [])
+  );
+  const [rowIdToDelete, setRowIdToDelete] = useState<string>();
+  const [isAdvancedMode, setIsAdvancedMode] = useState(false);
+
+  const isModelValid = model && rows.length > 0;
 
   useEffect(() => {
     setModel(inputModel);
+    setRows(withRowIds(inputModel?.positions ?? []));
   }, [inputModel]);
-
-  const [isAdvancedMode, setIsAdvancedMode] = useState(false);
 
   if (dialogMode === DialogMode.Hide || !inputModel) return <></>;
 
@@ -93,38 +108,41 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
     });
   };
 
-  const onChipsChange = (index, tags: string[]) => {
-    handleUpdatePosition(index, "tags", tags);
-  };
+  const handleRowChange = (
+    rowId: string,
+    field: keyof BudgetReviewedPosition,
+    value: unknown
+  ) => {
+    setRows((prevRows) =>
+      prevRows.map((row) => {
+        if (row.rowId !== rowId) return row;
 
-  const handleUpdatePosition = (index, field, value) => {
-    const updatedPositions = model.positions.map((position, i) =>
-      i === index ? { ...position, [field]: value } : position
+        if (field === "currency") {
+          const currency = value as Currency;
+          return {
+            ...row,
+            currency,
+            tags: swapCurrencyTag(row.tags, row.currency, currency),
+          };
+        }
+
+        return { ...row, [field]: value };
+      })
     );
-    setModel({ ...model, positions: updatedPositions });
   };
 
-  const handleDeletePosition = (index) => {
-    const updatedPositions = model.positions.filter((_, i) => i !== index);
-    setModel({ ...model, positions: updatedPositions });
+  const handleDeleteRequest = (rowId: string) => {
+    setRowIdToDelete(rowId);
   };
 
-  const amountToShow = (amount: any) => {
-    if (amount === "") return "";
-    if (amount === "-") return "-";
-
-    const result = (+amount / 100).toString();
-
-    if (amount.toString().endsWith(".")) {
-      return result + ".";
-    }
-
-    return result;
+  const confirmDelete = () => {
+    setRows((prevRows) => prevRows.filter((row) => row.rowId !== rowIdToDelete));
+    setRowIdToDelete(undefined);
   };
 
   const renderPositions = () => {
-    return model.positions?.map((position, index) => (
-      <Grid container key={index} size={12}>
+    return rows.map((position) => (
+      <Grid container key={position.rowId} size={12}>
         <Grid
           size={{
             xs: 12,
@@ -135,7 +153,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             disabled={dialogMode === DialogMode.Delete || !isAdvancedMode}
             label={u.t("budgetTracker:positions_table_name_column")}
             onChange={(e) =>
-              handleUpdatePosition(index, "name", e.target.value)
+              handleRowChange(position.rowId, "name", e.target.value)
             }
             value={position.name}
             variant="standard"
@@ -154,23 +172,9 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             label={u.t("budgetTracker:review_dialog_position_amount_label")}
             value={amountToShow(position.amount)}
             onChange={(e) => {
-              if (e.target.value === "" || e.target.value === "-") {
-                handleUpdatePosition(index, "amount", e.target.value);
-                return;
-              }
-
-              if (e.target.value === ".") {
-                handleUpdatePosition(index, "amount", "0.");
-                return;
-              }
-
-              if (CurrencyAmountMaskRegex.test(e.target.value)) {
-                let value = Math.round(+e.target.value * 100).toString();
-                if (e.target.value.endsWith(".")) {
-                  value = value + ".";
-                }
-
-                handleUpdatePosition(index, "amount", value);
+              const parsedAmount = parseAmountInput(e.target.value);
+              if (parsedAmount !== undefined) {
+                handleRowChange(position.rowId, "amount", parsedAmount);
               }
             }}
             variant="standard"
@@ -187,7 +191,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             disabled={dialogMode === DialogMode.Delete || !isAdvancedMode}
             value={position.currency}
             onChange={(e) =>
-              handleUpdatePosition(index, "currency", e.target.value)
+              handleRowChange(position.rowId, "currency", e.target.value)
             }
           >
             {BudgetTrackerAvailableCurrencies.map((currency) => (
@@ -213,7 +217,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                 label={u.t("budgetTracker:positions_dialog_tags_label")}
                 variant="standard"
                 initialChips={position.tags}
-                onChange={(tags) => onChipsChange(index, tags)}
+                onChange={(tags) => handleRowChange(position.rowId, "tags", tags)}
               />
             </Grid>
 
@@ -223,18 +227,14 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                 xs: 2,
                 sm: 2
               }}>
-              <AppTooltip title={u.t("double_click_tooltip")}>
-                <LockedButton
-                  color="error"
-                  disabled={dialogMode === DialogMode.Delete}
-                  onDoubleClick={() => {
-                    handleDeletePosition(index);
-                  }}
-                  variant="outlined"
-                >
-                  {u.t("X")}
-                </LockedButton>
-              </AppTooltip>
+              <LockedButton
+                color="error"
+                disabled={dialogMode === DialogMode.Delete}
+                onClick={() => handleDeleteRequest(position.rowId)}
+                variant="outlined"
+              >
+                {u.t("X")}
+              </LockedButton>
             </Grid>
           </>
         )}
@@ -252,7 +252,11 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             fullWidth={u.isMobile}
             disabled={!isModelValid}
             onClick={() => {
-              PublishReview(model, u, closeDialog);
+              PublishReview(
+                { ...model, positions: stripRowIds(rows) },
+                u,
+                closeDialog
+              );
             }}
             variant="outlined"
           >
@@ -335,23 +339,12 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                     disabled={dialogMode === DialogMode.Delete}
                     color="success"
                     fullWidth={u.isMobile}
-                    onClick={() => {
-                      setModel((prevState) => {
-                        return {
-                          ...prevState,
-                          positions: [
-                            ...prevState.positions,
-                            {
-                              name: "",
-                              amount: 0,
-                              currency: model.baseCurrency,
-                              tags: [],
-                              orderPriority: 0,
-                            } as BudgetReviewedPosition,
-                          ],
-                        };
-                      });
-                    }}
+                    onClick={() =>
+                      setRows((prevRows) => [
+                        ...prevRows,
+                        createEmptyRow(model.baseCurrency),
+                      ])
+                    }
                     variant="outlined"
                   >
                     {u.t("budgetTracker:reviews_dialog_add_position_button")}
@@ -412,6 +405,16 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
             }}>
             {renderActionButton()}
           </Grid>
+
+          <ConfirmDialog
+            open={rowIdToDelete !== undefined}
+            title={u.t("budgetTracker:reviews_dialog_delete_position_title")}
+            message={u.t("budgetTracker:reviews_dialog_delete_position_message")}
+            confirmLabel={u.t("Delete")}
+            cancelLabel={u.t("Cancel")}
+            onConfirm={confirmDelete}
+            onCancel={() => setRowIdToDelete(undefined)}
+          />
         </>
       )}
     </Grid>

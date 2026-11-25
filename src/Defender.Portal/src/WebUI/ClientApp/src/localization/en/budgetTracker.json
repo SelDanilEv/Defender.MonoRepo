@@ -73,5 +73,7 @@
   "regular_expenses_diagram_loading": "Loading regular expense diagram",
   "regular_expenses_diagram_error": "Unable to load regular expense diagram",
 
-  "_" : "_"
+  "_" : "_",
+  "reviews_dialog_delete_position_title": "Delete position",
+  "reviews_dialog_delete_position_message": "Remove this position from the review?"
 }
