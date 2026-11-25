@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.car
-  tag: sha-7889eb4
+  tag: sha-8a22119
   pullPolicy: Always
 deploymentStrategy:
   rollingUpdate:
