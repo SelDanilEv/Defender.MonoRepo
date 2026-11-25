@@ -34,4 +34,15 @@ public class ReviewedPositionTests
 
         Assert.Equal(0, result.Amount);
     }
+
+    [Fact]
+    public void FromPosition_WhenSourceTagsChangedLater_DoesNotChangeResultTags()
+    {
+        var source = new BasePosition { Name = "Rent", Currency = Currency.USD, Tags = ["home"] };
+
+        var result = ReviewedPosition.FromPosition(source);
+        source.Tags.Add("later");
+
+        Assert.Equal(["home"], result.Tags);
+    }
 }

@@ -84,8 +84,8 @@ public class BudgetReviewService(
             {
                 if (reviewById.Date == publishRequest.Date)
                 {
-                    reviewById.Positions = mapper
-                        .Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions);
+                    reviewById.Positions = NormalizePositionTags(mapper
+                        .Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions));
 
                     return await budgetReviewRepository
                         .UpsertBudgetReviewAsync(reviewById);
@@ -110,8 +110,8 @@ public class BudgetReviewService(
                 .GetRatesModelAsync(publishRequest.Date);
         }
 
-        reviewToReplace.Positions = mapper
-            .Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions);
+        reviewToReplace.Positions = NormalizePositionTags(mapper
+            .Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions));
 
         return await budgetReviewRepository
             .UpsertBudgetReviewAsync(reviewToReplace);
@@ -124,6 +124,16 @@ public class BudgetReviewService(
         await budgetReviewRepository.DeleteBudgetReviewAsync(positionId);
 
         return positionId;
+    }
+
+    private static List<ReviewedPosition> NormalizePositionTags(List<ReviewedPosition> positions)
+    {
+        foreach (var position in positions)
+        {
+            position.Tags = PositionTags.Normalize(position.Tags, position.Currency);
+        }
+
+        return positions;
     }
 
     private static long GetLatestReviewPosition(List<ReviewedPosition> positions, Position position)

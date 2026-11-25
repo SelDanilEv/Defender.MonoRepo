@@ -176,4 +176,68 @@ public class BudgetReviewServiceTests
         _budgetReviewRepository.Verify(x => x.DeleteBudgetReviewAsync(existingByDate.Id), Times.Once);
         _budgetReviewRepository.Verify(x => x.UpsertBudgetReviewAsync(It.IsAny<BudgetReview>()), Times.Once);
     }
+
+    [Fact]
+    public async Task PublishBudgetReviewAsync_WhenNewReview_NormalizesPositionTags()
+    {
+        var userId = Guid.NewGuid();
+        var publishDate = DateOnly.FromDateTime(DateTime.UtcNow);
+        var publishRequest = new PublishBudgetReviewRequest
+        {
+            Date = publishDate,
+            ReviewedPositions = [new PositionToPublish { Name = "Item1", Currency = Currency.USD, Amount = 100 }]
+        };
+        var reviewedPositions = new List<ReviewedPosition>
+        {
+            ReviewedPosition.FromPosition(new BasePosition { Name = "Item1", Currency = Currency.USD, Tags = ["z", "a"] }, 100)
+        };
+        BudgetReview? upserted = null;
+
+        _currentAccountAccessor.Setup(x => x.GetAccountId()).Returns(userId);
+        _ratesModelService.Setup(x => x.GetRatesModelAsync(publishDate)).ReturnsAsync(new RatesModel());
+        _budgetReviewRepository.Setup(x => x.GetBudgetReviewAsync(userId, publishDate)).ReturnsAsync((BudgetReview?)null);
+        _mapper.Setup(x => x.Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions)).Returns(reviewedPositions);
+        _budgetReviewRepository
+            .Setup(x => x.UpsertBudgetReviewAsync(It.IsAny<BudgetReview>()))
+            .Callback((BudgetReview review) => upserted = review)
+            .ReturnsAsync((BudgetReview review) => review);
+
+        await CreateSut().PublishBudgetReviewAsync(publishRequest);
+
+        Assert.NotNull(upserted);
+        Assert.Equal(["a", "USD", "z"], upserted.Positions[0].Tags);
+    }
+
+    [Fact]
+    public async Task PublishBudgetReviewAsync_WhenSameDateUpdate_NormalizesPositionTags()
+    {
+        var userId = Guid.NewGuid();
+        var reviewId = Guid.NewGuid();
+        var publishDate = DateOnly.FromDateTime(DateTime.UtcNow);
+        var publishRequest = new PublishBudgetReviewRequest
+        {
+            Id = reviewId,
+            Date = publishDate,
+            ReviewedPositions = [new PositionToPublish { Name = "Item1", Currency = Currency.USD, Amount = 50 }]
+        };
+        var existingReview = new BudgetReview { Id = reviewId, UserId = userId, Date = publishDate };
+        var reviewedPositions = new List<ReviewedPosition>
+        {
+            ReviewedPosition.FromPosition(new BasePosition { Name = "Item1", Currency = Currency.USD, Tags = ["z", "a"] }, 50)
+        };
+        BudgetReview? upserted = null;
+
+        _currentAccountAccessor.Setup(x => x.GetAccountId()).Returns(userId);
+        _budgetReviewRepository.Setup(x => x.GetBudgetReviewAsync(reviewId)).ReturnsAsync(existingReview);
+        _mapper.Setup(x => x.Map<List<ReviewedPosition>>(publishRequest.ReviewedPositions)).Returns(reviewedPositions);
+        _budgetReviewRepository
+            .Setup(x => x.UpsertBudgetReviewAsync(It.IsAny<BudgetReview>()))
+            .Callback((BudgetReview review) => upserted = review)
+            .ReturnsAsync((BudgetReview review) => review);
+
+        await CreateSut().PublishBudgetReviewAsync(publishRequest);
+
+        Assert.NotNull(upserted);
+        Assert.Equal(["a", "USD", "z"], upserted.Positions[0].Tags);
+    }
 }

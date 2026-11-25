@@ -10,7 +10,7 @@ public class ReviewedPosition : BasePosition
         {
             Name = basePosition.Name,
             Currency = basePosition.Currency,
-            Tags = basePosition.Tags,
+            Tags = [.. basePosition.Tags],
             OrderPriority = basePosition.OrderPriority,
             Amount = amount
         };
