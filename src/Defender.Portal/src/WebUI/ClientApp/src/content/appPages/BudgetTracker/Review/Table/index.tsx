@@ -114,7 +114,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
         review = await response.json();
 
         setModelToUpdate(review);
-        setPreviousPositions([...review.positions]);
+        setPreviousPositions(reviews[0]?.positions ?? []);
         setDialogMode(DialogMode.Update);
       },
       onFailure: async (response) => {},

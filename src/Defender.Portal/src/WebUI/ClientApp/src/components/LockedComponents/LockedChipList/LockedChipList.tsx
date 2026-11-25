@@ -108,7 +108,9 @@ const LockedChipList = ({
         ))}
         <InputBase
           {...(inputProps as any)}
-          slotProps={{ input: slotProps?.htmlInput as any }}
+          slotProps={{
+            input: { ...slotProps?.input, ...slotProps?.htmlInput },
+          }}
           value={inputValue}
           onChange={(e) => setInputValue(e.target.value)}
           onKeyDown={handleKeyDown}

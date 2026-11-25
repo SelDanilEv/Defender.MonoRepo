@@ -9,6 +9,10 @@ import { Currency } from "src/models/shared/Currency";
 import { DialogMode } from "src/models/shared/DialogMode";
 
 import ReviewsTable from "./index";
+import {
+  buildPreviousAmounts,
+  getPreviousAmount,
+} from "./ReviewDialogBody/reviewRows";
 
 const dialogBodyProps = vi.hoisted(() => ({
   latest: undefined as Record<string, any> | undefined,
@@ -76,7 +80,7 @@ const templateReview = {
   positions: [createPosition("Food", 4000), createPosition("Rent", 9000)],
 } as BudgetReview;
 
-const renderTable = () => {
+const renderTable = (reviews: BudgetReview[] = [newerReview, olderReview]) => {
   const store = configureStore({
     reducer: {
       loading: (state = { loading: false }, _action: unknown) => state,
@@ -94,7 +98,7 @@ const renderTable = () => {
     <Provider store={store}>
       <ThemeProvider theme={theme}>
         <ReviewsTable
-          reviews={[newerReview, olderReview]}
+          reviews={reviews}
           applyPagination={vi.fn()}
           pagination={{ totalItemsCount: 2 } as never}
           refresh={vi.fn()}
@@ -148,14 +152,46 @@ describe("ReviewsTable review editor wiring", () => {
     expect(dialogElement().dataset.fullscreen).toBe("true");
   });
 
-  it("passes template positions as previous positions for a new review", async () => {
+  it("passes the latest review positions as previous positions for a new review", async () => {
     renderTable();
 
     await openTemplate();
 
     expect(dialogBodyProps.latest?.previousPositions).toEqual(
-      templateReview.positions,
+      newerReview.positions,
     );
+  });
+
+  it("new review previous amount matches by name and currency and is empty otherwise", async () => {
+    renderTable([olderReview]);
+
+    await openTemplate();
+
+    const previous = buildPreviousAmounts(
+      dialogBodyProps.latest?.previousPositions,
+    );
+    const [food, rent] = templateReview.positions;
+    expect(getPreviousAmount(previous, food)).toBe(2000);
+    expect(getPreviousAmount(previous, rent)).toBeUndefined();
+  });
+
+  it("new review has no previous amounts when there are no reviews", async () => {
+    renderTable([]);
+
+    await openTemplate();
+
+    const previous = buildPreviousAmounts(
+      dialogBodyProps.latest?.previousPositions,
+    );
+    expect(getPreviousAmount(previous, templateReview.positions[0])).toBeUndefined();
+  });
+
+  it("passes empty previous positions for a new review when no reviews exist", async () => {
+    renderTable([]);
+
+    await openTemplate();
+
+    expect(dialogBodyProps.latest?.previousPositions).toEqual([]);
   });
 
   it("passes next older review positions as previous positions when editing", () => {

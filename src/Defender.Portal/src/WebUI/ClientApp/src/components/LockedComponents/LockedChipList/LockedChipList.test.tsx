@@ -80,4 +80,21 @@ describe("LockedChipList", () => {
 
     expect(chipLabels()).toEqual(["y", "z"]);
   });
+
+  it("applies htmlInput slot props to the input and keeps caller input props", () => {
+    render(
+      wrap(
+        <LockedChipList
+          initialChips={[]}
+          slotProps={{
+            input: { id: "chip-input" },
+            htmlInput: { "aria-label": "tags" },
+          }}
+        />,
+      ),
+    );
+
+    const input = screen.getByLabelText("tags");
+    expect(input.id).toBe("chip-input");
+  });
 });
