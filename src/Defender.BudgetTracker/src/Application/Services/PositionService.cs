@@ -4,6 +4,8 @@ using Defender.BudgetTracker.Application.Models.Positions;
 using Defender.BudgetTracker.Domain.Entities.Position;
 using Defender.Common.DB.Model;
 using Defender.Common.DB.Pagination;
+using Defender.Common.Errors;
+using Defender.Common.Exceptions;
 using Defender.Common.Interfaces;
 
 namespace Defender.BudgetTracker.Application.Services;
@@ -24,20 +26,28 @@ public class PositionService(
         var position = createRequest.CreatePosition();
 
         position.UserId = currentAccountAccessor.GetAccountId();
+        position.Tags = PositionTags.Normalize(position.Tags, position.Currency);
 
         return positionRepository.CreatePositionAsync(position);
     }
 
-    public Task<Position> UpdatePositionAsync(UpdatePositionRequest request)
+    public async Task<Position> UpdatePositionAsync(UpdatePositionRequest request)
     {
+        var existing = await positionRepository.GetPositionAsync(request.Id)
+            ?? throw new ServiceException(ErrorCode.CM_NotFound);
+
+        var currency = request.Currency ?? existing.Currency;
+        var normalizedTags = PositionTags.Normalize(
+            request.Tags ?? existing.Tags, currency, existing.Currency);
+
         var updateRequest = UpdateModelRequest<Position>
             .Init(request.Id)
             .SetIfNotNull(x => x.Currency, request.Currency)
             .SetIfNotNull(x => x.Name, request.Name)
             .SetIfNotNull(x => x.OrderPriority, request.OrderPriority)
-            .SetIfNotNull(x => x.Tags, request.Tags);
+            .SetIfNotNull(x => x.Tags, normalizedTags);
 
-        return positionRepository.UpdatePositionAsync(updateRequest);
+        return await positionRepository.UpdatePositionAsync(updateRequest);
     }
 
     public async Task<Guid> DeletePositionAsync(Guid positionId)

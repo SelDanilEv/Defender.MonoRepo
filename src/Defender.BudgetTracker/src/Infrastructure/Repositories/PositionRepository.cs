@@ -29,6 +29,11 @@ public class PositionRepository : BaseMongoRepository<Position>, IPositionReposi
         return GetItemsAsync(settings);
     }
 
+    public async Task<Position?> GetPositionAsync(Guid positionId)
+    {
+        return await GetItemAsync(positionId);
+    }
+
     public Task<Position> CreatePositionAsync(Position newPosition)
     {
         return AddItemAsync(newPosition);

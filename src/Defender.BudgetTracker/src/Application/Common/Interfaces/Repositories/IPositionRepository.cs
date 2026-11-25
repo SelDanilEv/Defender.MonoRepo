@@ -9,6 +9,8 @@ public interface IPositionRepository
     Task<PagedResult<Position>> GetPositionsAsync(
         PaginationRequest pagination, Guid userId);
 
+    Task<Position?> GetPositionAsync(Guid positionId);
+
     Task<Position> CreatePositionAsync(Position newPosition);
 
     Task<Position> UpdatePositionAsync(UpdateModelRequest<Position> request);
