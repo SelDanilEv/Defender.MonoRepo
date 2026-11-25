@@ -39,7 +39,10 @@ import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
 
 import ReviewDialogBody from "./ReviewDialogBody";
-import { totalsByCurrency } from "./ReviewDialogBody/reviewRows";
+import {
+  findPreviousPositions,
+  totalsByCurrency,
+} from "./ReviewDialogBody/reviewRows";
 
 interface ReviewsTableProps {
   reviews: BudgetReview[];
@@ -77,6 +80,9 @@ const ReviewsTable = (props: ReviewsTableProps) => {
 
   const [reviewToUpdate, setModelToUpdate] = useState<BudgetReview>();
   const [dialogMode, setDialogMode] = useState<DialogMode>(DialogMode.Hide);
+  const [previousPositions, setPreviousPositions] = useState<
+    BudgetReviewedPosition[]
+  >([]);
 
   useEffect(() => {
     applyPaginationRef.current(tablePagination.page, tablePagination.pageSize);
@@ -108,6 +114,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
         review = await response.json();
 
         setModelToUpdate(review);
+        setPreviousPositions([...review.positions]);
         setDialogMode(DialogMode.Update);
       },
       onFailure: async (response) => {},
@@ -165,6 +172,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
               onClick={(event) => {
                 event.stopPropagation();
                 setModelToUpdate(model);
+                setPreviousPositions(findPreviousPositions(reviews, model.id));
                 setDialogMode(DialogMode.Update);
               }}
               color="inherit"
@@ -180,6 +188,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
               onClick={(event) => {
                 event.stopPropagation();
                 setModelToUpdate(model);
+                setPreviousPositions([]);
                 setDialogMode(DialogMode.Delete);
               }}
               color="inherit"
@@ -295,6 +304,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
           setModelToUpdate({} as BudgetReview);
         }}
         disableBackdropClick={true}
+        fullScreen
         children={
           <ReviewDialogBody
             closeDialog={() => {
@@ -302,6 +312,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
               refresh();
             }}
             inputModel={reviewToUpdate}
+            previousPositions={previousPositions}
             dialogMode={dialogMode}
           />
         }
