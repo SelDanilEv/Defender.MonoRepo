@@ -45,14 +45,12 @@ jobs:
       - name: Convert service name
         id: convert-service
         run: |
-          chmod +x scripts/map-service-name.sh
-          SHORT_NAME=$(./scripts/map-service-name.sh "${{ inputs.service }}")
+          SHORT_NAME=$(bash scripts/map-service-name.sh "${{ inputs.service }}")
           echo "short_name=$SHORT_NAME" >> $GITHUB_OUTPUT
 
       - name: Promote image tag
-        run: |
-          chmod +x scripts/promote-image-tag.sh scripts/commit-promotion.sh
-          ./scripts/promote-image-tag.sh "${{ steps.convert-service.outputs.short_name }}" "${{ inputs.image_tag }}"
+        run: bash scripts/promote-image-tag.sh "${{ steps.convert-service.outputs.short_name }}" "${{ inputs.image_tag }}"
 
       - name: Commit and push changes
-        run: ./scripts/commit-promotion.sh "${{ inputs.service }}" "${{ inputs.image_tag }}"
+        # chmod would leave mode changes that make the rebase in commit-promotion.sh refuse to run.
+        run: bash scripts/commit-promotion.sh "${{ inputs.service }}" "${{ inputs.image_tag }}"

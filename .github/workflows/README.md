@@ -86,6 +86,9 @@ the PR. For example, if a change touches both `Defender.HealthCareService` and `
 promote both services to their newly published build tags. Resolve and commit an image digest when
 promoting a service that requires immutable delivery. The promote workflow commits the updated
 `helm/service-template/values-*.yaml` file, and ArgoCD deploys that pinned reference from git.
+The workflow calls its scripts with `bash scripts/...` and never runs `chmod`: a file-mode change
+in the checkout makes `git pull --rebase` in `scripts/commit-promotion.sh` fail with
+"You have unstaged changes".
 
 ### CarService manual-sync exception
 

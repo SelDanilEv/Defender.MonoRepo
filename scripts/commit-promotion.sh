@@ -10,7 +10,9 @@ SKIP_CI="${4:-}"
 git config user.name "forgejo-actions[bot]"
 git config user.email "actions@git.coded-by-danil.dev"
 
-if [ -z "$(git status --porcelain)" ]; then
+VALUES_FILES="helm/service-template/values-*.yaml"
+
+if [ -z "$(git status --porcelain -- $VALUES_FILES)" ]; then
     echo "No changes detected. Values files already contain the specified tag."
     exit 0
 fi
@@ -20,7 +22,7 @@ if [ "$SKIP_CI" = "skip-ci" ]; then
     MESSAGE="${MESSAGE} [skip ci]"
 fi
 
-git add helm/service-template/values-*.yaml
+git add -- $VALUES_FILES
 git commit -m "$MESSAGE"
 git pull --rebase origin "$BRANCH_NAME"
 git push origin "$BRANCH_NAME"
