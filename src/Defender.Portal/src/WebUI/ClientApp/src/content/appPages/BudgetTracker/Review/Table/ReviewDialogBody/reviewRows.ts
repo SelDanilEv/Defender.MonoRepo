@@ -97,3 +97,10 @@ export const findPreviousPositions = (
   if (index === -1) return [];
   return reviews[index + 1]?.positions ?? [];
 };
+
+export const selectNewReviewPreviousPositions = (
+  page: number,
+  reviews: BudgetReview[],
+  templatePositions: BudgetReviewedPosition[],
+): BudgetReviewedPosition[] =>
+  page === 0 ? (reviews[0]?.positions ?? []) : templatePositions;

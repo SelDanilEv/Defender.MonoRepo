@@ -41,6 +41,7 @@ import DefaultTableConsts from "src/consts/DefaultTableConsts";
 import ReviewDialogBody from "./ReviewDialogBody";
 import {
   findPreviousPositions,
+  selectNewReviewPreviousPositions,
   totalsByCurrency,
 } from "./ReviewDialogBody/reviewRows";
 
@@ -114,7 +115,13 @@ const ReviewsTable = (props: ReviewsTableProps) => {
         review = await response.json();
 
         setModelToUpdate(review);
-        setPreviousPositions(reviews[0]?.positions ?? []);
+        setPreviousPositions(
+          selectNewReviewPreviousPositions(
+            tablePagination.page,
+            reviews,
+            review.positions
+          )
+        );
         setDialogMode(DialogMode.Update);
       },
       onFailure: async (response) => {},

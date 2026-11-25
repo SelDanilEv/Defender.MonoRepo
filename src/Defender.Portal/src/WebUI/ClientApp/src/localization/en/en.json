@@ -140,7 +140,6 @@
   "role_user": "User",
   "role_guest": "Guest",
   "Notification_Success": "Success",
-  "double_click_tooltip": "Double click",
   "table_rows_per_page_label": "Rows per page:",
   "table_actions_column": "Actions"
 }

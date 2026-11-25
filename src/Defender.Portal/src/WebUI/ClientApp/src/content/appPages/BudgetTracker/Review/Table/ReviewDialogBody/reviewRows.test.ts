@@ -10,6 +10,7 @@ import {
   getNextRowId,
   getPreviousAmount,
   stripRowIds,
+  selectNewReviewPreviousPositions,
   totalsByCurrency,
   withRowIds,
 } from "./reviewRows";
@@ -168,5 +169,26 @@ describe("findPreviousPositions", () => {
 
   it("findPreviousPositions returns empty array for unknown id", () => {
     expect(findPreviousPositions(reviews, "zzz")).toEqual([]);
+  });
+});
+
+describe("selectNewReviewPreviousPositions", () => {
+  const latest = { id: "latest", positions: [position({ name: "Latest" })] };
+  const template = [position({ name: "Template" })];
+
+  it("uses the first review positions on the first page", () => {
+    expect(
+      selectNewReviewPreviousPositions(0, [latest as never], template),
+    ).toEqual(latest.positions);
+  });
+
+  it("is empty on the first page when there are no reviews", () => {
+    expect(selectNewReviewPreviousPositions(0, [], template)).toEqual([]);
+  });
+
+  it("falls back to template positions on later pages", () => {
+    expect(
+      selectNewReviewPreviousPositions(2, [latest as never], template),
+    ).toBe(template);
   });
 });

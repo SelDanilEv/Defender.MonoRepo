@@ -140,7 +140,6 @@
   "role_user": "Пользователь",
   "role_guest": "Гость",
   "Notification_Success": "Успешно",
-  "double_click_tooltip": "Двойной клик",
   "table_rows_per_page_label": "Строк на странице:",
   "table_actions_column": "Действия"
 }

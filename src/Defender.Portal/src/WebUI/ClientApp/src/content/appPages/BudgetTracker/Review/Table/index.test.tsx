@@ -100,7 +100,7 @@ const renderTable = (reviews: BudgetReview[] = [newerReview, olderReview]) => {
         <ReviewsTable
           reviews={reviews}
           applyPagination={vi.fn()}
-          pagination={{ totalItemsCount: 2 } as never}
+          pagination={{ totalItemsCount: 100 } as never}
           refresh={vi.fn()}
         />
       </ThemeProvider>
@@ -184,6 +184,17 @@ describe("ReviewsTable review editor wiring", () => {
       dialogBodyProps.latest?.previousPositions,
     );
     expect(getPreviousAmount(previous, templateReview.positions[0])).toBeUndefined();
+  });
+
+  it("passes template positions as previous positions on a later page", async () => {
+    renderTable();
+    fireEvent.click(screen.getByRole("button", { name: "Go to next page" }));
+
+    await openTemplate();
+
+    expect(dialogBodyProps.latest?.previousPositions).toEqual(
+      templateReview.positions,
+    );
   });
 
   it("passes empty previous positions for a new review when no reviews exist", async () => {
