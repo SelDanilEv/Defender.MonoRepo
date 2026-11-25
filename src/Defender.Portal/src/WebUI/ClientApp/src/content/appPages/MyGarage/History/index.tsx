@@ -13,7 +13,6 @@ import {
   LinearProgress,
   MenuItem,
   Select,
-  Stack,
   TablePagination,
   TextField,
   Typography,
@@ -149,11 +148,11 @@ export default function HistoryPage() {
 
   return (
     <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 2 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{detail.vehicle.displayName}</Button>
-        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("fields.vehicleHistory")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.recordService")} sx={{ minHeight: 44 }}>{t("actions.recordService")}</Button>
-      </Stack>
+      <Grid container spacing={2} sx={{ alignItems: "center", mb: 2 }}>
+        <Grid size={{ xs: 12, sm: "auto" }} sx={{ minWidth: 0 }}><Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{detail.vehicle.displayName}</Button></Grid>
+        <Grid size={{ xs: 12, sm: "grow" }} sx={{ minWidth: 0 }}><Typography component="h1" variant="h4">{t("fields.vehicleHistory")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Grid>
+        <Grid size={{ xs: 12, sm: "auto" }}><Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.recordService")} sx={{ minHeight: 44 }}>{t("actions.recordService")}</Button></Grid>
+      </Grid>
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
 
