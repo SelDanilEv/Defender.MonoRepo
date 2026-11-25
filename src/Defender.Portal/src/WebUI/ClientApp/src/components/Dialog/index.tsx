@@ -24,6 +24,7 @@ interface DialogProps {
   onClose: () => void;
   children: React.ReactNode;
   disableBackdropClick?: boolean;
+  fullScreen?: boolean;
 }
 
 export default function CustomDialog({
@@ -32,10 +33,12 @@ export default function CustomDialog({
   onClose,
   children,
   disableBackdropClick = false,
+  fullScreen = false,
 }: DialogProps) {
   return (
     <Dialog
       open={open}
+      fullScreen={fullScreen}
       keepMounted
       onClose={disableBackdropClick ? undefined : onClose}
       slots={{
@@ -71,6 +74,7 @@ export default function CustomDialog({
           alignItems: "center",
           py: { xs: "0.5em", sm: "1em", md: "1.2em" },
           px: { xs: "1.5em", sm: "3em", md: "5em" },
+          ...(fullScreen && { width: "100%", boxSizing: "border-box" }),
         }}
       >
         {children}
