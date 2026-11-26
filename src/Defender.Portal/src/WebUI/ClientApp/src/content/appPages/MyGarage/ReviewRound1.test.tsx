@@ -232,6 +232,17 @@ describe("My Garage review round 1", () => {
     expect(within(currentOdometerLabel.parentElement!).getByText("-")).toBeTruthy();
   });
 
+  test("overview_WhenLoaded_StretchesAllSixSummaryCards", async () => {
+    renderRoute("/my-garage/vehicles/:vehicleId", <VehicleOverviewPage />);
+
+    const odometerCard = (await screen.findByText("Current odometer")).closest(".MuiCard-root");
+    const summaryGrid = odometerCard?.parentElement?.parentElement;
+    const cards = summaryGrid?.querySelectorAll(".MuiCard-root") ?? [];
+
+    expect(cards).toHaveLength(6);
+    expect(Array.from(cards, (card) => getComputedStyle(card).height)).toEqual(Array(6).fill("100%"));
+  });
+
   test("overview_WhenVehicleIsMissing_ShowsLocalizedNotFoundState", async () => {
     api.getVehicle.mockRejectedValue({ status: 404, code: "CAR_VEHICLE_NOT_FOUND" });
     api.getHistory.mockRejectedValue({ status: 404, code: "CAR_VEHICLE_NOT_FOUND" });

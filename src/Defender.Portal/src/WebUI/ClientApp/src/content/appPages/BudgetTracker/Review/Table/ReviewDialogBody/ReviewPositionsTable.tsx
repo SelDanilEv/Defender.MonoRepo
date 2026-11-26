@@ -23,6 +23,14 @@ import { formatPositionLabel } from "../../../positionLabel";
 import { amountToShow, parseAmountInput } from "./reviewAmount";
 import { PreviousAmounts, ReviewRow, getPreviousAmount } from "./reviewRows";
 
+const columnWidths = {
+  normal: ["28%", "9%", "17%", "17%", "29%"],
+  advanced: ["24%", "9%", "16%", "15%", "28%", "8%"],
+};
+
+const compactCellSx = { px: 1, py: 0.75, overflowWrap: "anywhere" };
+const compactActionCellSx = { ...compactCellSx, px: 0 };
+
 export interface ReviewPositionsTableProps {
   rows: ReviewRow[];
   previousAmounts: PreviousAmounts;
@@ -53,6 +61,9 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
   } = props;
 
   const columnCount = isAdvancedMode ? 6 : 5;
+  const activeColumnWidths = isAdvancedMode
+    ? columnWidths.advanced
+    : columnWidths.normal;
   const amountLabel = u.t("budgetTracker:review_dialog_position_amount_label");
 
   const renderPreviousAmount = (row: ReviewRow): string => {
@@ -62,7 +73,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
 
   const renderRow = (row: ReviewRow) => (
     <TableRow hover key={row.rowId}>
-      <TableCell>
+      <TableCell sx={compactCellSx}>
         {isAdvancedMode ? (
           <LockedTextField
             fullWidth
@@ -83,7 +94,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
           </Typography>
         )}
       </TableCell>
-      <TableCell>
+      <TableCell sx={compactCellSx}>
         {isAdvancedMode ? (
           <LockedSelect
             disabled={disabled}
@@ -102,7 +113,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
           <Typography variant="body2">{row.currency}</Typography>
         )}
       </TableCell>
-      <TableCell>
+      <TableCell sx={compactCellSx}>
         <LockedTextField
           disabled={disabled}
           size="small"
@@ -126,8 +137,8 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
           slotProps={{ htmlInput: { "aria-label": amountLabel } }}
         />
       </TableCell>
-      <TableCell>{renderPreviousAmount(row)}</TableCell>
-      <TableCell>
+      <TableCell sx={compactCellSx}>{renderPreviousAmount(row)}</TableCell>
+      <TableCell sx={compactCellSx}>
         {isAdvancedMode ? (
           <LockedChipList
             disabled={disabled}
@@ -150,13 +161,14 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
         )}
       </TableCell>
       {isAdvancedMode && (
-        <TableCell>
+        <TableCell sx={compactActionCellSx}>
           <LockedButton
             color="error"
             size="small"
             disabled={disabled}
             onClick={() => onDeleteRequest(row.rowId)}
             variant="outlined"
+            sx={{ width: "100%", minWidth: 40, minHeight: 48 }}
           >
             {u.t("X")}
           </LockedButton>
@@ -166,21 +178,34 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
   );
 
   return (
-    <TableContainer sx={{ overflow: "visible" }}>
-      <Table size="small" stickyHeader>
+    <TableContainer
+      sx={{
+        maxWidth: 1200,
+        mx: "auto",
+        overflow: "visible",
+        width: "100%",
+      }}
+    >
+      <Table size="small" stickyHeader sx={{ tableLayout: "fixed", width: "100%" }}>
+        <colgroup>
+          {activeColumnWidths.map((width, index) => (
+            <col key={`${index}-${width}`} style={{ width }} />
+          ))}
+        </colgroup>
         <TableHead>
           <TableRow>
-            <TableCell>{u.t("budgetTracker:positions_table_name_column")}</TableCell>
-            <TableCell>
+            <TableCell sx={compactCellSx}>{u.t("budgetTracker:positions_table_name_column")}</TableCell>
+            <TableCell sx={compactCellSx}>
               {u.t("budgetTracker:positions_table_currency_column")}
             </TableCell>
-            <TableCell>{amountLabel}</TableCell>
-            <TableCell>
+            <TableCell sx={compactCellSx}>{amountLabel}</TableCell>
+            <TableCell sx={compactCellSx}>
               {u.t("budgetTracker:reviews_dialog_previous_amount_column")}
             </TableCell>
-            <TableCell>{u.t("budgetTracker:positions_table_tags_column")}</TableCell>
+            <TableCell sx={compactCellSx}>{u.t("budgetTracker:positions_table_tags_column")}</TableCell>
             {isAdvancedMode && (
               <TableCell
+                sx={compactCellSx}
                 aria-label={u.t("budgetTracker:reviews_dialog_delete_column")}
               />
             )}
@@ -189,7 +214,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
         <TableBody>
           {rows.length === 0 ? (
             <TableRow>
-              <TableCell colSpan={columnCount} align="center">
+              <TableCell colSpan={columnCount} align="center" sx={compactCellSx}>
                 {u.t("budgetTracker:reviews_dialog_no_matches")}
               </TableCell>
             </TableRow>

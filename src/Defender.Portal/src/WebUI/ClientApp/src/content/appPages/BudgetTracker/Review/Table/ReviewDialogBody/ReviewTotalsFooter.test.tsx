@@ -41,6 +41,23 @@ describe("ReviewTotalsFooter", () => {
     expect(screen.getByRole("button", { name: "Publish" })).not.toBeNull();
   });
 
+  it("keeps footer content inside 16px horizontal gutters", () => {
+    const { container } = renderFooter();
+
+    const style = getComputedStyle(container.firstElementChild as Element);
+    expect(style.paddingLeft).toBe("16px");
+    expect(style.paddingRight).toBe("16px");
+  });
+
+  it("lets totals chips wrap within the footer width", () => {
+    renderFooter();
+
+    const totals = screen.getByText("50 €").closest(".MuiGrid-root") as HTMLElement;
+    const style = getComputedStyle(totals);
+    expect(style.minWidth).toBe("0px");
+    expect(style.maxWidth).toBe("100%");
+  });
+
   it("footer does not require sticky positioning", () => {
     const { container } = renderFooter();
 

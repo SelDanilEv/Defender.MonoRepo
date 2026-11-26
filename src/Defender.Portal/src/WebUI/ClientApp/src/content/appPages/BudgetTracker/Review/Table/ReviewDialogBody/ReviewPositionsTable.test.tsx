@@ -110,6 +110,47 @@ describe("ReviewPositionsTable", () => {
     expect(screen.getByText(previousColumn)).not.toBeNull();
   });
 
+  it("uses a bounded fixed table with compact normal mode columns", () => {
+    renderTable();
+
+    const table = screen.getByRole("table");
+    const container = table.parentElement as HTMLElement;
+
+    expect(getComputedStyle(container).maxWidth).toBe("1200px");
+    expect(getComputedStyle(table).tableLayout).toBe("fixed");
+    expect(
+      Array.from(table.querySelectorAll("col")).map((column) =>
+        (column as HTMLElement).style.width,
+      ),
+    ).toEqual(["28%", "9%", "17%", "17%", "29%"]);
+  });
+
+  it("reserves useful name, tag and action widths in advanced mode", () => {
+    renderTable({ isAdvancedMode: true });
+
+    const table = screen.getByRole("table");
+    expect(
+      Array.from(table.querySelectorAll("col")).map((column) =>
+        (column as HTMLElement).style.width,
+      ),
+    ).toEqual(["24%", "9%", "16%", "15%", "28%", "8%"]);
+  });
+
+  it("fits the advanced delete target inside its action column", () => {
+    renderTable({ isAdvancedMode: true });
+
+    const deleteButton = screen.getAllByRole("button", { name: "X" })[0];
+    const actionCell = deleteButton.closest("td") as HTMLElement;
+    const cellStyle = getComputedStyle(actionCell);
+    const buttonStyle = getComputedStyle(deleteButton);
+
+    expect(cellStyle.paddingLeft).toBe("0px");
+    expect(cellStyle.paddingRight).toBe("0px");
+    expect(buttonStyle.minWidth).toBe("40px");
+    expect(buttonStyle.minHeight).toBe("48px");
+    expect(buttonStyle.width).toBe("100%");
+  });
+
   it("calls onAmountEnter with row id when Enter pressed in amount field", () => {
     const props = renderTable();
 

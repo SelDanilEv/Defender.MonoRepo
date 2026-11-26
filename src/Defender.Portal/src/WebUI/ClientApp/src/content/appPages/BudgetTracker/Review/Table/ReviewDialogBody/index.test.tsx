@@ -319,6 +319,15 @@ describe("ReviewDialogBody", () => {
     expect(screen.queryByRole("table")).toBeNull();
   });
 
+  it("keeps publish accessible and full width on mobile", () => {
+    appUtilsState.isMobile = true;
+    render(buildUi(createReview(), vi.fn()));
+
+    const publishButton = screen.getByRole("button", { name: "Publish" });
+    expect(publishButton.classList.contains("MuiButton-fullWidth")).toBe(true);
+    expect(getComputedStyle(publishButton).minHeight).toBe("48px");
+  });
+
   it("renders a table when isMobile is false", () => {
     renderBody({ advanced: false });
 

@@ -21,16 +21,17 @@ const ReviewTotalsFooter = ({ totals, children }: ReviewTotalsFooterProps) => {
       sx={{
         bgcolor: "background.paper",
         py: 1,
+        px: 2,
         width: "100%",
         boxSizing: "border-box",
       }}
     >
-      <Grid>
+      <Grid size={{ xs: 12, sm: "auto" }}>
         <Typography variant="subtitle1">
           {u.t("budgetTracker:reviews_dialog_totals_label")}
         </Typography>
       </Grid>
-      <Grid size="grow">
+      <Grid size={{ xs: 12, sm: "grow" }} sx={{ minWidth: 0, maxWidth: "100%" }}>
         {totals.map(({ currency, total }) => (
           <Chip
             key={currency}
@@ -39,7 +40,7 @@ const ReviewTotalsFooter = ({ totals, children }: ReviewTotalsFooterProps) => {
           />
         ))}
       </Grid>
-      <Grid>{children}</Grid>
+      <Grid size={{ xs: 12, sm: "auto" }}>{children}</Grid>
     </Grid>
   );
 };

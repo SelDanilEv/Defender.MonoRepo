@@ -177,6 +177,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
           <LockedButton
             fullWidth={u.isMobile}
             disabled={!isModelValid}
+            sx={u.isMobile ? { minHeight: 48 } : undefined}
             onClick={() => {
               PublishReview(
                 { ...model, positions: stripRowIds(rows) },
@@ -194,6 +195,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
           <LockedButton
             color="error"
             fullWidth={u.isMobile}
+            sx={u.isMobile ? { minHeight: 48 } : undefined}
             onClick={() => {
               DeleteReview(model, u, closeDialog);
             }}
