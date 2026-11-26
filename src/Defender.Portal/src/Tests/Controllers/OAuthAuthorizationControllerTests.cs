@@ -120,6 +120,62 @@ public class OAuthAuthorizationControllerTests
         Assert.DoesNotContain("Signed in as", html);
     }
 
+    [Fact]
+    public void RenderConsentPage_WhenClientIdIsLong_CarriesFullNameInChipTitleAndClientIdLine()
+    {
+        const string longClientId = "mcp-a36b1fd2a049425daee69e3f78adf8e4";
+
+        var html = RenderConsentPage(longClientId, PortalOAuthScopes.All);
+
+        Assert.Contains($"title=\"{longClientId}\"", html);
+        Assert.Contains($"<code>{longClientId}</code>", html);
+        Assert.Contains($"Allow <span class=\"client\">{longClientId}</span> to access your Portal?", html);
+    }
+
+    [Fact]
+    public void RenderConsentPage_WhenClientIdContainsMarkup_EncodesChipTitleAttribute()
+    {
+        var html = RenderConsentPage("a\"onmouseover=\"x", ["mcp:portal:read"]);
+
+        Assert.DoesNotContain("title=\"a\"onmouseover", html);
+        Assert.Contains("title=\"a&quot;onmouseover=&quot;x\"", html);
+    }
+
+    [Fact]
+    public void RenderConsentPage_WhenClientIdMissing_OmitsClientIdLine()
+    {
+        var html = RenderConsentPage(null, ["mcp:portal:read"]);
+
+        Assert.DoesNotContain("Client ID", html);
+        Assert.Contains("MCP client", html);
+    }
+
+    [Fact]
+    public void RenderConsentPage_WhenFourOrMoreScopesRequested_UsesTwoColumnScopeGrid()
+    {
+        var html = RenderConsentPage("defender-mcp", PortalOAuthScopes.All);
+
+        Assert.Contains("class=\"scopes scopes-grid\"", html);
+    }
+
+    [Fact]
+    public void RenderConsentPage_WhenFewerThanFourScopesRequested_UsesSingleColumnScopeList()
+    {
+        var html = RenderConsentPage("defender-mcp", [PortalOAuthScopes.Read, PortalOAuthScopes.BudgetWrite]);
+
+        Assert.DoesNotContain("scopes-grid\"", html);
+    }
+
+    [Fact]
+    public void RenderConsentPage_WhenAllScopesRequested_ListsEveryScopeInsideForm()
+    {
+        var html = RenderConsentPage("defender-mcp", PortalOAuthScopes.All);
+
+        var formStart = html.IndexOf("<form", StringComparison.Ordinal);
+        var formEnd = html.IndexOf("</form>", StringComparison.Ordinal);
+        Assert.Equal(PortalOAuthScopes.All.Length, html[formStart..formEnd].Split("<li class=\"scope").Length - 1);
+    }
+
     private static string RenderConsentPage(
         string? clientId,
         IEnumerable<string> scopes,

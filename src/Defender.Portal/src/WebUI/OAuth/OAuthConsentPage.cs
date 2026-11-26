@@ -5,6 +5,7 @@ namespace Defender.Portal.WebUI.OAuth;
 public static class OAuthConsentPage
 {
     private const string DefaultClientName = "MCP client";
+    private const int MinScopesForGrid = 4;
 
     public static string Render(
         string formAction,
@@ -17,14 +18,19 @@ public static class OAuthConsentPage
         var encodedClient = Encode(clientName);
         var encodedAction = Encode(formAction);
         var avatar = Encode(char.ToUpperInvariant(clientName[0]).ToString());
+        var clientIdLine = string.IsNullOrWhiteSpace(clientId)
+            ? string.Empty
+            : $"""<p class="meta">Client ID<code>{encodedClient}</code></p>""";
         var signedIn = string.IsNullOrWhiteSpace(userName)
             ? string.Empty
-            : $"""<p class="signed-in">Signed in as <strong>{Encode(userName)}</strong></p>""";
-        var scopeItems = string.Join(string.Empty, scopes
+            : $"""<p class="meta signed-in">Signed in as <strong>{Encode(userName)}</strong></p>""";
+        var scopeDescriptions = scopes
             .Distinct(StringComparer.Ordinal)
-            .Select(scope => (Scope: scope, Description: PortalOAuthScopeDescriptions.Describe(scope)))
-            .OrderBy(item => item.Description.Risk)
-            .Select(item => RenderScope(item.Description)));
+            .Select(PortalOAuthScopeDescriptions.Describe)
+            .OrderBy(description => description.Risk)
+            .ToList();
+        var scopeItems = string.Join(string.Empty, scopeDescriptions.Select(RenderScope));
+        var scopeListClass = scopeDescriptions.Count >= MinScopesForGrid ? "scopes scopes-grid" : "scopes";
         var hiddenInputs = string.Join(string.Empty, authorizationParameters.Select(parameter =>
             $"""<input type="hidden" name="{Encode(parameter.Key)}" value="{Encode(parameter.Value)}">"""));
 
@@ -33,7 +39,7 @@ public static class OAuthConsentPage
             <html lang="en">
             <head>
             <meta charset="utf-8">
-            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
             <meta name="color-scheme" content="dark light">
             <meta name="robots" content="noindex">
             <title>Authorize access - Defender Portal</title>
@@ -90,32 +96,30 @@ public static class OAuthConsentPage
               display: flex;
               align-items: center;
               justify-content: center;
-              padding: 24px 16px;
+              padding: 16px 0;
               font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif;
               font-size: 15px;
               line-height: 1.5;
               color: var(--text);
             }
-            .card {
-              width: 100%;
-              max-width: 480px;
-              padding: 28px;
+            .shell {
+              width: calc(100% - 32px);
+              display: grid;
+              grid-template-columns: minmax(0, 1fr);
+              gap: 16px;
+            }
+            .pane {
+              min-width: 0;
+              padding: 20px;
               background: var(--card);
               border: 1px solid var(--border);
               border-radius: 16px;
               box-shadow: var(--shadow);
             }
-            .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 24px; }
+            .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
             .brand svg { width: 32px; height: 32px; flex: none; }
             .brand span { font-weight: 700; font-size: 16px; letter-spacing: 0.01em; color: var(--heading); }
-            .connection {
-              display: flex;
-              flex-wrap: nowrap;
-              align-items: center;
-              justify-content: center;
-              gap: 10px;
-              margin-bottom: 24px;
-            }
+            .connection { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; margin-bottom: 16px; max-width: 100%; }
             .chip {
               display: inline-flex;
               align-items: center;
@@ -144,19 +148,35 @@ public static class OAuthConsentPage
               font-weight: 700;
             }
             .chip svg { width: 28px; height: 28px; flex: none; }
-            .link { flex: none; display: inline-flex; align-items: center; gap: 6px; color: var(--text-secondary); }
-            .link .dots { width: 32px; border-top: 2px dotted var(--text-secondary); opacity: 0.7; }
+            .link { display: inline-flex; align-items: center; gap: 6px; margin-left: 14px; color: var(--text-secondary); }
+            .link .dots { height: 14px; border-left: 2px dotted var(--text-secondary); opacity: 0.7; }
             .link svg { width: 16px; height: 16px; color: var(--primary-text); }
-            h1 { margin: 0 0 8px; font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--heading); overflow-wrap: anywhere; }
-            .signed-in { margin: 0 0 20px; color: var(--text-secondary); font-size: 14px; overflow-wrap: anywhere; }
-            .signed-in strong { color: var(--text); font-weight: 600; }
+            h1 { margin: 0 0 12px; font-size: 22px; line-height: 1.3; font-weight: 700; color: var(--heading); overflow-wrap: anywhere; }
+            h1 .client { font-size: 0.82em; color: var(--primary-text); }
+            .meta { margin: 0 0 8px; font-size: 14px; color: var(--text-secondary); overflow-wrap: anywhere; }
+            .meta strong { color: var(--text); font-weight: 600; }
+            .meta code {
+              display: block;
+              margin-top: 2px;
+              padding: 6px 10px;
+              font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+              font-size: 13px;
+              color: var(--text);
+              background: var(--row-bg);
+              border: 1px solid var(--border);
+              border-radius: 8px;
+              overflow-wrap: anywhere;
+            }
+            .trust { margin: 16px 0 0; font-size: 13px; color: var(--text-secondary); }
+            .trust strong { display: block; color: var(--text); font-weight: 600; }
             .lead { margin: 0 0 12px; font-size: 14px; color: var(--text-secondary); }
-            ul.scopes { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+            ul.scopes { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
             .scope {
               display: flex;
               flex-wrap: nowrap;
               align-items: flex-start;
               gap: 12px;
+              min-width: 0;
               padding: 12px;
               background: var(--row-bg);
               border: 1px solid var(--border);
@@ -176,7 +196,7 @@ public static class OAuthConsentPage
             .scope .icon svg { width: 20px; height: 20px; }
             .scope .text { flex: 1 1 0; min-width: 0; }
             .scope .label { display: block; font-weight: 600; color: var(--heading); overflow-wrap: anywhere; }
-            .scope .desc { display: block; font-size: 13px; color: var(--text-secondary); }
+            .scope .desc { display: block; font-size: 13px; color: var(--text-secondary); overflow-wrap: anywhere; }
             .pill {
               flex: none;
               padding: 2px 10px;
@@ -192,9 +212,21 @@ public static class OAuthConsentPage
             .risk-delete { --risk: var(--error); }
             .risk-unknown { --risk: var(--neutral); }
             form { margin: 0; }
-            .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+            .actions {
+              position: sticky;
+              bottom: 0;
+              z-index: 1;
+              display: flex;
+              flex-direction: row-reverse;
+              gap: 12px;
+              margin: 16px -20px -20px;
+              padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+              background: var(--card);
+              border-top: 1px solid var(--border);
+              border-radius: 0 0 16px 16px;
+            }
             .btn {
-              flex: 1 1 140px;
+              flex: 1 1 0;
               appearance: none;
               padding: 12px 20px;
               border-radius: 10px;
@@ -209,38 +241,44 @@ public static class OAuthConsentPage
             .btn-secondary { color: var(--text); background: transparent; border-color: var(--border); }
             .btn-secondary:hover { background: var(--row-bg); }
             .btn:focus-visible { outline: 3px solid var(--info); outline-offset: 2px; }
-            .footer { margin: 20px 0 0; text-align: center; font-size: 13px; color: var(--text-secondary); }
-            @media (max-width: 480px) {
-              .card { padding: 20px; }
-              .connection { gap: 6px; }
-              .link .dots { width: 14px; }
-              .chip-portal { padding-right: 6px; }
-              .chip-portal .name { display: none; }
-              .actions { flex-direction: column; }
-              .btn { flex-basis: auto; width: 100%; }
+            @media (min-width: 640px) {
+              .shell { width: calc(100% - 48px); max-width: 720px; gap: 20px; }
+              .pane { padding: 28px; }
+              .actions { margin: 20px -28px -28px; padding: 16px 28px calc(16px + env(safe-area-inset-bottom)); }
+              ul.scopes.scopes-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            }
+            @media (min-width: 960px) {
+              body { padding: 32px 0; }
+              .shell { width: calc(100% - 64px); max-width: 1160px; grid-template-columns: minmax(300px, 380px) minmax(0, 1fr); gap: 40px; align-items: start; }
+              .intro { position: sticky; top: 32px; }
+              .actions { position: static; justify-content: flex-start; margin: 24px 0 0; padding: 20px 0 0; background: transparent; border-radius: 0; }
+              .btn { flex: 0 0 auto; min-width: 160px; }
             }
             </style>
             </head>
             <body>
-            <main class="card">
+            <main class="shell">
+            <section class="pane intro">
             <div class="brand">{{ShieldIcon}}<span>Defender Portal</span></div>
             <div class="connection" aria-hidden="true">
-            <span class="chip"><span class="avatar">{{avatar}}</span><span class="name">{{encodedClient}}</span></span>
+            <span class="chip" title="{{encodedClient}}"><span class="avatar">{{avatar}}</span><span class="name">{{encodedClient}}</span></span>
             <span class="link"><span class="dots"></span>{{LockIcon}}<span class="dots"></span></span>
-            <span class="chip chip-portal">{{ShieldIcon}}<span class="name">Defender Portal</span></span>
+            <span class="chip chip-portal" title="Defender Portal">{{ShieldIcon}}<span class="name">Defender Portal</span></span>
             </div>
-            <h1>Allow {{encodedClient}} to access your Portal?</h1>
+            <h1>Allow <span class="client">{{encodedClient}}</span> to access your Portal?</h1>
+            {{clientIdLine}}
             {{signedIn}}
-            <p class="lead">This client is requesting permission to:</p>
-            <form method="post" action="{{encodedAction}}">
+            <p class="trust"><strong>Only approve clients you trust.</strong>Allow grants the access listed here. Deny cancels the request.</p>
+            </section>
+            <form class="pane request" method="post" action="{{encodedAction}}">
             {{hiddenInputs}}
-            <ul class="scopes">{{scopeItems}}</ul>
+            <p class="lead">This client is requesting permission to:</p>
+            <ul class="{{scopeListClass}}">{{scopeItems}}</ul>
             <div class="actions">
             <button class="btn btn-primary" type="submit" name="consent" value="approve">Allow</button>
             <button class="btn btn-secondary" type="submit" name="consent" value="deny">Deny</button>
             </div>
             </form>
-            <p class="footer">Only approve clients you trust.</p>
             </main>
             </body>
             </html>
