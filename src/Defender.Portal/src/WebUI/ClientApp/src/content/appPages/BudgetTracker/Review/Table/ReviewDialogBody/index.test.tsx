@@ -35,6 +35,7 @@ const amountLabel = "budgetTracker:review_dialog_position_amount_label";
 const tagsLabel = "budgetTracker:positions_dialog_tags_label";
 const nameLabel = "budgetTracker:positions_table_name_column";
 const searchLabel = "budgetTracker:reviews_dialog_search_label";
+const advancedLabel = "budgetTracker:reviews_dialog_advanced_mode_label";
 
 const createReview = (id = "review-1"): BudgetReview =>
   ({
@@ -112,6 +113,15 @@ const nameValues = () =>
   screen
     .getAllByLabelText(nameLabel)
     .map((input) => (input as HTMLInputElement).value);
+
+const visibleRowNames = () =>
+  Array.from(screen.getByRole("table").querySelectorAll("tbody tr")).map((row) => {
+    const nameInput = row.querySelector(`input[aria-label="${nameLabel}"]`);
+    const name = nameInput
+      ? (nameInput as HTMLInputElement).value
+      : row.querySelector("td")?.textContent?.replace(/\s+\(\d+\)$/, "");
+    return name;
+  });
 
 const amountInputs = () =>
   screen.getAllByLabelText(amountLabel) as HTMLInputElement[];
@@ -221,6 +231,21 @@ describe("ReviewDialogBody", () => {
     expect(nameValues()).toEqual(["Rent"]);
   });
 
+  it("advanced toggle preserves search results", () => {
+    renderBody({ advanced: false });
+    search("home");
+
+    fireEvent.click(screen.getByLabelText(advancedLabel));
+
+    expect(visibleRowNames()).toEqual(["Rent"]);
+    expect(screen.getAllByLabelText(tagsLabel)).toHaveLength(1);
+
+    fireEvent.click(screen.getByLabelText(advancedLabel));
+
+    expect(visibleRowNames()).toEqual(["Rent"]);
+    expect(screen.queryByLabelText(tagsLabel)).toBeNull();
+  });
+
   it("publish sends all rows including hidden ones", () => {
     renderBody();
     search("home");
@@ -266,6 +291,17 @@ describe("ReviewDialogBody", () => {
     expect(screen.getByText("62 $")).not.toBeNull();
   });
 
+  it("keeps totals footer outside the row scroller", () => {
+    renderBody();
+
+    const rowScroller = document.querySelector(".MuiDialogContent-root");
+    const footer = screen
+      .getByText("budgetTracker:reviews_dialog_totals_label")
+      .closest(".MuiGrid-root.MuiGrid-container");
+
+    expect(rowScroller?.nextElementSibling).toBe(footer);
+  });
+
   it("footer totals stay finite while an amount is mid-edit", () => {
     renderBody();
 
@@ -303,6 +339,6 @@ describe("ReviewDialogBody", () => {
     );
 
     const foodRow = screen.getByText("Food (1)").closest("tr") as HTMLElement;
-    expect(within(foodRow).getAllByRole("cell")[4].textContent).toBe("7");
+    expect(within(foodRow).getAllByRole("cell")[3].textContent).toBe("7");
   });
 });

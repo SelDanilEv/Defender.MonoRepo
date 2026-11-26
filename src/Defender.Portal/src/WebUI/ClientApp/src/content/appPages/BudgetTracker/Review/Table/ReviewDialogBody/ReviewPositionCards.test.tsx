@@ -68,6 +68,27 @@ const getCard = (name: string) =>
   screen.getByText(name, { exact: false }).closest(".MuiCard-root") as HTMLElement;
 
 describe("ReviewPositionCards", () => {
+  it("keeps review fields in name, currency, amount, previous, tags order", () => {
+    renderCards();
+
+    const card = getCard("Food (3)");
+    const cardGrid = card.querySelector(".MuiCardContent-root > .MuiGrid-root");
+    const fieldOrder = Array.from(cardGrid?.children ?? [])
+      .map((field) => {
+        if (field.querySelector(`[aria-label="${amountLabel}"]`)) return "Amount";
+        if (field.querySelector(".MuiChip-root")) return "Tags";
+
+        const text = field.textContent?.trim();
+        if (text === "Food (3)") return "Name";
+        if (text === "USD") return "Currency";
+        if (text === "10") return "Previous";
+        return undefined;
+      })
+      .filter(Boolean);
+
+    expect(fieldOrder).toEqual(["Name", "Currency", "Amount", "Previous", "Tags"]);
+  });
+
   it("cards render the same fields as the table for each row", () => {
     renderCards();
 

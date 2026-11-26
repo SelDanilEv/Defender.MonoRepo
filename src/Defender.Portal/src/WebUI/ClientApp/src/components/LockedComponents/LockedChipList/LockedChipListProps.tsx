@@ -5,6 +5,7 @@ type LockedChipListProps = Omit<TextFieldProps, "onChange" | "value"> & {
   dispatch?: unknown;
   initialChips?: string[];
   onChange?: (chips: string[]) => void;
+  splitOnWhitespace?: boolean;
 };
 
 export default LockedChipListProps;

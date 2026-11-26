@@ -350,6 +350,7 @@ const GroupsTable = (props: GroupsTableProps) => {
       </Box>
       <CustomDialog
         title={u.t("budgetTracker:groups_dialog_title")}
+        fullScreen
         open={OpenDialog(dialogMode)}
         onClose={() => {
           setDialogMode(DialogMode.Hide);

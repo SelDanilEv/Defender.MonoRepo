@@ -41,11 +41,10 @@ describe("ReviewTotalsFooter", () => {
     expect(screen.getByRole("button", { name: "Publish" })).not.toBeNull();
   });
 
-  it("footer is sticky at the bottom", () => {
+  it("footer does not require sticky positioning", () => {
     const { container } = renderFooter();
 
     const style = getComputedStyle(container.firstElementChild as Element);
-    expect(style.position).toBe("sticky");
-    expect(style.bottom).toBe("0px");
+    expect(style.position).toBe("static");
   });
 });

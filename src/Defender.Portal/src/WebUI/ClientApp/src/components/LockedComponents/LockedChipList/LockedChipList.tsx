@@ -12,6 +12,7 @@ const LockedChipList = ({
   dispatch,
   initialChips: chips,
   onChange,
+  splitOnWhitespace = false,
   ...restProps
 }: LockedChipListProps) => {
   const [chipData, setChipData] = useState<string[]>(chips ?? []);
@@ -23,14 +24,22 @@ const LockedChipList = ({
   };
 
   const handleKeyDown = (event: KeyboardEvent<HTMLInputElement>) => {
-    if (event.key === "Enter" && inputValue.trim() !== "") {
-      event.preventDefault();
-      const newChip = inputValue.trim();
-      if (!chipData.includes(newChip)) {
-        commitChips([...chipData, newChip]);
-      }
-      setInputValue("");
+    if (event.nativeEvent.isComposing || event.nativeEvent.keyCode === 229) return;
+    if (event.key !== "Enter" || inputValue.trim() === "") return;
+
+    event.preventDefault();
+    const newChips = splitOnWhitespace
+      ? inputValue.trim().split(/\s+/)
+      : [inputValue.trim()];
+    const nextChips = newChips.reduce(
+      (chips, chip) => chips.includes(chip) ? chips : [...chips, chip],
+      chipData,
+    );
+
+    if (nextChips.length > chipData.length) {
+      commitChips(nextChips);
     }
+    setInputValue("");
   };
 
   const handleDelete = (chipToDelete: string) => () => {

@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import { ThemeProvider } from "@mui/material/styles";
 import { configureStore } from "@reduxjs/toolkit";
 import { Provider } from "react-redux";
@@ -18,6 +18,16 @@ vi.mock("src/appUtils", () => ({
 
 vi.mock("./PositionDialogBody", () => ({
   default: () => null,
+}));
+
+vi.mock("src/components/Dialog", () => ({
+  default: ({ open, fullScreen }: { open: boolean; fullScreen?: boolean }) => (
+    <div
+      data-testid="dialog"
+      data-open={String(open)}
+      data-fullscreen={String(Boolean(fullScreen))}
+    />
+  ),
 }));
 
 const loadingReducer = (state = { loading: false }, _action: unknown) => state;
@@ -69,5 +79,16 @@ describe("PositionsTable", () => {
       (node) => node.textContent,
     );
     expect(chipTexts).toEqual(["A", "b", "PLN"]);
+  });
+
+  it("opens the position editor full screen", () => {
+    renderTable();
+
+    fireEvent.click(
+      screen.getByRole("button", { name: "budgetTracker:positions_dialog_title" }),
+    );
+
+    expect(screen.getByTestId("dialog").getAttribute("data-open")).toBe("true");
+    expect(screen.getByTestId("dialog").getAttribute("data-fullscreen")).toBe("true");
   });
 });

@@ -276,6 +276,7 @@ const PositionsTable = (props: PositionsTableProps) => {
       </Box>
       <CustomDialog
         title={u.t("budgetTracker:positions_dialog_title")}
+        fullScreen
         open={OpenDialog(dialogMode)}
         onClose={() => {
           setDialogMode(DialogMode.Hide);

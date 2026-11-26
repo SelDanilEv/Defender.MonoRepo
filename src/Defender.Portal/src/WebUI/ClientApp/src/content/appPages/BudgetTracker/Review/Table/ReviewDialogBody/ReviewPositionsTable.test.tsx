@@ -19,6 +19,9 @@ vi.mock("src/appUtils", () => ({
 
 const amountLabel = "budgetTracker:review_dialog_position_amount_label";
 const previousColumn = "budgetTracker:reviews_dialog_previous_amount_column";
+const nameColumn = "budgetTracker:positions_table_name_column";
+const currencyColumn = "budgetTracker:positions_table_currency_column";
+const tagsColumn = "budgetTracker:positions_table_tags_column";
 
 const rows: ReviewRow[] = [
   {
@@ -70,31 +73,35 @@ const getRow = (name: string) =>
   screen.getByText(name, { exact: false }).closest("tr") as HTMLElement;
 
 describe("ReviewPositionsTable", () => {
-  it("renders name with priority, sorted tags, currency and amount per row", () => {
+  it("renders fields in name, currency, amount, previous, tags order", () => {
     renderTable();
 
-    const foodRow = getRow("Food (3)");
-    const cells = within(foodRow).getAllByRole("cell");
-    expect(cells[0].textContent).toBe("Food (3)");
-    expect(cells[1].textContent).toBe("AlphaUSDzeta");
-    expect(cells[2].textContent).toBe("USD");
     expect(
-      (within(foodRow).getByLabelText(amountLabel) as HTMLInputElement).value,
+      screen.getAllByRole("columnheader").map((header) => header.textContent),
+    ).toEqual([nameColumn, currencyColumn, amountLabel, previousColumn, tagsColumn]);
+
+    const cells = within(getRow("Food (3)")).getAllByRole("cell");
+    expect(cells[0].textContent).toBe("Food (3)");
+    expect(cells[1].textContent).toBe("USD");
+    expect(
+      (within(cells[2]).getByLabelText(amountLabel) as HTMLInputElement).value,
     ).toBe("12.5");
+    expect(cells[3].textContent).toBe("10");
+    expect(cells[4].textContent).toBe("AlphaUSDzeta");
   });
 
   it("renders previous amount from lookup", () => {
     renderTable();
 
     const cells = within(getRow("Food (3)")).getAllByRole("cell");
-    expect(cells[4].textContent).toBe("10");
+    expect(cells[3].textContent).toBe("10");
   });
 
   it("renders empty previous cell when no previous amount exists", () => {
     renderTable();
 
     const cells = within(getRow("Rent (1)")).getAllByRole("cell");
-    expect(cells[4].textContent).toBe("");
+    expect(cells[3].textContent).toBe("");
   });
 
   it("renders previous column header", () => {
@@ -177,10 +184,14 @@ describe("ReviewPositionsTable", () => {
     ).toHaveLength(2);
   });
 
-  it("limits table container height so the sticky header can pin", () => {
+  it("leaves vertical scrolling to the dialog content", () => {
     renderTable();
 
     const container = screen.getByRole("table").parentElement as HTMLElement;
-    expect(getComputedStyle(container).maxHeight).toBe("60vh");
+    expect(getComputedStyle(container).maxHeight).toBe("none");
+    expect(getComputedStyle(container).overflow).toBe("visible");
+    expect(
+      getComputedStyle(screen.getAllByRole("columnheader")[0]).position,
+    ).toBe("sticky");
   });
 });

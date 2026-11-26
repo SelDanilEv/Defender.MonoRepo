@@ -312,6 +312,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
         }}
         disableBackdropClick={true}
         fullScreen
+        contentLayout="fullHeight"
         children={
           <ReviewDialogBody
             closeDialog={() => {

@@ -18,13 +18,11 @@ const ReviewTotalsFooter = ({ totals, children }: ReviewTotalsFooterProps) => {
     <Grid
       container
       spacing={1}
-      size={12}
       sx={{
-        position: "sticky",
-        bottom: 0,
         bgcolor: "background.paper",
-        zIndex: 1,
         py: 1,
+        width: "100%",
+        boxSizing: "border-box",
       }}
     >
       <Grid>

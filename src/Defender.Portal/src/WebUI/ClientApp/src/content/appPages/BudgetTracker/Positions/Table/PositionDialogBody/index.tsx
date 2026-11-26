@@ -188,6 +188,7 @@ const PositionDialogBody = (props: PositionDialogBodyProps) => {
               fullWidth
               label={u.t("budgetTracker:positions_dialog_tags_label")}
               variant="standard"
+              splitOnWhitespace
               initialChips={inputModel.tags}
               onChange={onChipsChange}
             />

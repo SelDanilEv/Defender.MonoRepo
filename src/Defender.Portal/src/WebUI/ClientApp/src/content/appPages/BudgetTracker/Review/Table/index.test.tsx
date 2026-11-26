@@ -40,16 +40,19 @@ vi.mock("src/components/Dialog", () => ({
   default: ({
     open,
     fullScreen,
+    contentLayout,
     children,
   }: {
     open: boolean;
     fullScreen?: boolean;
+    contentLayout?: string;
     children: React.ReactNode;
   }) => (
     <div
       data-testid="dialog"
       data-open={String(open)}
       data-fullscreen={String(Boolean(fullScreen))}
+      data-content-layout={contentLayout}
     >
       {children}
     </div>
@@ -132,6 +135,7 @@ describe("ReviewsTable review editor wiring", () => {
     await openTemplate();
 
     expect(dialogElement().dataset.fullscreen).toBe("true");
+    expect(dialogElement().dataset.contentLayout).toBe("fullHeight");
   });
 
   it("opens the review dialog in full screen when editing", () => {

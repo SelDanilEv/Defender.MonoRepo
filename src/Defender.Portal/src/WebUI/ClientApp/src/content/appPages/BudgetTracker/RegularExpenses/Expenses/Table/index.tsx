@@ -199,6 +199,7 @@ const ExpensesTable = ({ expenses, pagination, applyPagination, refresh }: Expen
       </Box>
       <CustomDialog
         title={u.t("budgetTracker:regular_expenses_dialog_title")}
+        fullScreen
         open={OpenDialog(dialogMode)}
         onClose={() => setDialogMode(DialogMode.Hide)}
         children={<ExpenseDialog dialogMode={dialogMode} inputModel={selectedExpense} closeDialog={closeDialog} />}

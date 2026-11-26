@@ -41,7 +41,7 @@ const ReviewPositionCards = (props: ReviewPositionsTableProps) => {
       <Card variant="outlined">
         <CardContent>
           <Grid container spacing={1}>
-            <Grid size={isAdvancedMode ? 10 : 12}>
+            <Grid size={12}>
               {isAdvancedMode ? (
                 <LockedTextField
                   fullWidth
@@ -62,41 +62,29 @@ const ReviewPositionCards = (props: ReviewPositionsTableProps) => {
                 </Typography>
               )}
             </Grid>
-            {isAdvancedMode && (
-              <Grid size={2}>
-                <LockedIconButton
-                  color="error"
-                  size="small"
-                  disabled={disabled}
-                  aria-label={u.t("Delete")}
-                  onClick={() => onDeleteRequest(row.rowId)}
-                >
-                  <DeleteIcon fontSize="small" />
-                </LockedIconButton>
-              </Grid>
-            )}
             <Grid size={12}>
               {isAdvancedMode ? (
-                <LockedChipList
+                <LockedSelect
                   disabled={disabled}
                   fullWidth
+                  size="small"
                   variant="standard"
-                  initialChips={row.tags}
-                  onChange={(tags) => onRowChange(row.rowId, "tags", tags)}
-                  slotProps={{ htmlInput: { "aria-label": u.t("budgetTracker:positions_dialog_tags_label") } }}
-                />
+                  value={row.currency}
+                  onChange={(e) =>
+                    onRowChange(row.rowId, "currency", e.target.value)
+                  }
+                >
+                  {BudgetTrackerAvailableCurrencies.map((currency) => (
+                    <MenuItem key={currency} value={currency}>
+                      {currency}
+                    </MenuItem>
+                  ))}
+                </LockedSelect>
               ) : (
-                sortTags(row.tags).map((tag, index) => (
-                  <TagChip
-                    sx={{ mr: 0.5, my: 0.25 }}
-                    key={`${tag}-${index}`}
-                    label={tag}
-                    size="small"
-                  />
-                ))
+                <Typography variant="body2">{row.currency}</Typography>
               )}
             </Grid>
-            <Grid size={6}>
+            <Grid size={12}>
               <LockedTextField
                 fullWidth
                 disabled={disabled}
@@ -121,32 +109,46 @@ const ReviewPositionCards = (props: ReviewPositionsTableProps) => {
                 slotProps={{ htmlInput: { "aria-label": amountLabel } }}
               />
             </Grid>
-            <Grid size={3}>
-              {isAdvancedMode ? (
-                <LockedSelect
-                  disabled={disabled}
-                  size="small"
-                  variant="standard"
-                  value={row.currency}
-                  onChange={(e) =>
-                    onRowChange(row.rowId, "currency", e.target.value)
-                  }
-                >
-                  {BudgetTrackerAvailableCurrencies.map((currency) => (
-                    <MenuItem key={currency} value={currency}>
-                      {currency}
-                    </MenuItem>
-                  ))}
-                </LockedSelect>
-              ) : (
-                <Typography variant="body2">{row.currency}</Typography>
-              )}
-            </Grid>
-            <Grid size={3}>
+            <Grid size={12}>
               <Typography variant="body2" color="text.secondary">
                 {renderPreviousAmount(row)}
               </Typography>
             </Grid>
+            <Grid size={12}>
+              {isAdvancedMode ? (
+                <LockedChipList
+                  disabled={disabled}
+                  fullWidth
+                  variant="standard"
+                  splitOnWhitespace
+                  initialChips={row.tags}
+                  onChange={(tags) => onRowChange(row.rowId, "tags", tags)}
+                  slotProps={{ htmlInput: { "aria-label": u.t("budgetTracker:positions_dialog_tags_label") } }}
+                />
+              ) : (
+                sortTags(row.tags).map((tag, index) => (
+                  <TagChip
+                    sx={{ mr: 0.5, my: 0.25 }}
+                    key={`${tag}-${index}`}
+                    label={tag}
+                    size="small"
+                  />
+                ))
+              )}
+            </Grid>
+            {isAdvancedMode && (
+              <Grid size={12}>
+                <LockedIconButton
+                  color="error"
+                  size="small"
+                  disabled={disabled}
+                  aria-label={u.t("Delete")}
+                  onClick={() => onDeleteRequest(row.rowId)}
+                >
+                  <DeleteIcon fontSize="small" />
+                </LockedIconButton>
+              </Grid>
+            )}
           </Grid>
         </CardContent>
       </Card>

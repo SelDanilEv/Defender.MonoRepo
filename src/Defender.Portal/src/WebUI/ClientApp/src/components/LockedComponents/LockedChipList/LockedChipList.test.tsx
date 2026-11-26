@@ -56,6 +56,110 @@ describe("LockedChipList", () => {
     expect(onChange).toHaveBeenCalledWith(["a", "b", "c"]);
   });
 
+  it("splits typed tags on whitespace when Enter is pressed", () => {
+    const onChange = vi.fn();
+    render(
+      wrap(
+        <LockedChipList
+          initialChips={[]}
+          onChange={onChange}
+          splitOnWhitespace
+        />,
+      ),
+    );
+
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "car  PLN   unavailable" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(["car", "PLN", "unavailable"]);
+    expect(chipLabels()).toEqual(["car", "PLN", "unavailable"]);
+  });
+
+  it("deduplicates existing and repeated tags after whitespace splitting", () => {
+    const onChange = vi.fn();
+    render(
+      wrap(
+        <LockedChipList
+          initialChips={["PLN"]}
+          onChange={onChange}
+          splitOnWhitespace
+        />,
+      ),
+    );
+
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "car PLN unavailable car" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenCalledWith(["car", "PLN", "unavailable"]);
+    expect(chipLabels()).toEqual(["car", "PLN", "unavailable"]);
+  });
+
+  it("keeps multiword Enter tags intact unless whitespace splitting is enabled", () => {
+    const onChange = vi.fn();
+    render(wrap(<LockedChipList initialChips={[]} onChange={onChange} />));
+
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "Bank PKO" } });
+    fireEvent.keyDown(input, { key: "Enter" });
+
+    expect(onChange).toHaveBeenCalledWith(["Bank PKO"]);
+    expect(chipLabels()).toEqual(["Bank PKO"]);
+  });
+
+  it("keeps persisted multiword tags intact when whitespace splitting is enabled", () => {
+    render(
+      wrap(
+        <LockedChipList initialChips={["Bank PKO"]} splitOnWhitespace />,
+      ),
+    );
+
+    expect(chipLabels()).toEqual(["Bank PKO"]);
+  });
+
+  it("does not submit Enter while an IME composition is active", () => {
+    const onChange = vi.fn();
+    render(
+      wrap(
+        <LockedChipList
+          initialChips={[]}
+          onChange={onChange}
+          splitOnWhitespace
+        />,
+      ),
+    );
+
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "car PLN" } });
+    fireEvent.keyDown(input, { key: "Enter", isComposing: true });
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect((input as HTMLInputElement).value).toBe("car PLN");
+  });
+
+  it("does not submit an IME Enter key with keyCode 229", () => {
+    const onChange = vi.fn();
+    render(
+      wrap(
+        <LockedChipList
+          initialChips={[]}
+          onChange={onChange}
+          splitOnWhitespace
+        />,
+      ),
+    );
+
+    const input = screen.getByRole("textbox");
+    fireEvent.change(input, { target: { value: "car PLN" } });
+    fireEvent.keyDown(input, { key: "Enter", keyCode: 229 });
+
+    expect(onChange).not.toHaveBeenCalled();
+    expect((input as HTMLInputElement).value).toBe("car PLN");
+  });
+
   it("calls onChange with remaining tags when a chip is deleted", () => {
     const onChange = vi.fn();
     render(wrap(<LockedChipList initialChips={["a", "b"]} onChange={onChange} />));

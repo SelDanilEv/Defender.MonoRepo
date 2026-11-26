@@ -25,6 +25,7 @@ interface DialogProps {
   children: React.ReactNode;
   disableBackdropClick?: boolean;
   fullScreen?: boolean;
+  contentLayout?: "centered" | "fullHeight";
 }
 
 export default function CustomDialog({
@@ -34,6 +35,7 @@ export default function CustomDialog({
   children,
   disableBackdropClick = false,
   fullScreen = false,
+  contentLayout = "centered",
 }: DialogProps) {
   return (
     <Dialog
@@ -67,18 +69,22 @@ export default function CustomDialog({
           </DialogActions>
         </Toolbar>
       </AppBar>
-      <Box
-        sx={{
-          display: "flex",
-          justifyContent: "center",
-          alignItems: "center",
-          py: { xs: "0.5em", sm: "1em", md: "1.2em" },
-          px: { xs: "1.5em", sm: "3em", md: "5em" },
-          ...(fullScreen && { width: "100%", boxSizing: "border-box" }),
-        }}
-      >
-        {children}
-      </Box>
+      {contentLayout === "fullHeight" ? (
+        children
+      ) : (
+        <Box
+          sx={{
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            py: { xs: "0.5em", sm: "1em", md: "1.2em" },
+            px: { xs: "1.5em", sm: "3em", md: "5em" },
+            ...(fullScreen && { width: "100%", boxSizing: "border-box" }),
+          }}
+        >
+          {children}
+        </Box>
+      )}
     </Dialog>
   );
 }

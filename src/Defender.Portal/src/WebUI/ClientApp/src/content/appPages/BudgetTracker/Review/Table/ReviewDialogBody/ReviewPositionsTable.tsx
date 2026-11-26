@@ -85,27 +85,6 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
       </TableCell>
       <TableCell>
         {isAdvancedMode ? (
-          <LockedChipList
-            disabled={disabled}
-            fullWidth
-            variant="standard"
-            initialChips={row.tags}
-            onChange={(tags) => onRowChange(row.rowId, "tags", tags)}
-            slotProps={{ htmlInput: { "aria-label": u.t("budgetTracker:positions_dialog_tags_label") } }}
-          />
-        ) : (
-          sortTags(row.tags).map((tag, index) => (
-            <TagChip
-              sx={{ mx: 0.25, my: 0.25 }}
-              key={`${tag}-${index}`}
-              label={tag}
-              size="small"
-            />
-          ))
-        )}
-      </TableCell>
-      <TableCell>
-        {isAdvancedMode ? (
           <LockedSelect
             disabled={disabled}
             size="small"
@@ -148,6 +127,28 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
         />
       </TableCell>
       <TableCell>{renderPreviousAmount(row)}</TableCell>
+      <TableCell>
+        {isAdvancedMode ? (
+          <LockedChipList
+            disabled={disabled}
+            fullWidth
+            variant="standard"
+            splitOnWhitespace
+            initialChips={row.tags}
+            onChange={(tags) => onRowChange(row.rowId, "tags", tags)}
+            slotProps={{ htmlInput: { "aria-label": u.t("budgetTracker:positions_dialog_tags_label") } }}
+          />
+        ) : (
+          sortTags(row.tags).map((tag, index) => (
+            <TagChip
+              sx={{ mx: 0.25, my: 0.25 }}
+              key={`${tag}-${index}`}
+              label={tag}
+              size="small"
+            />
+          ))
+        )}
+      </TableCell>
       {isAdvancedMode && (
         <TableCell>
           <LockedButton
@@ -165,12 +166,11 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
   );
 
   return (
-    <TableContainer sx={{ maxHeight: "60vh" }}>
+    <TableContainer sx={{ overflow: "visible" }}>
       <Table size="small" stickyHeader>
         <TableHead>
           <TableRow>
             <TableCell>{u.t("budgetTracker:positions_table_name_column")}</TableCell>
-            <TableCell>{u.t("budgetTracker:positions_table_tags_column")}</TableCell>
             <TableCell>
               {u.t("budgetTracker:positions_table_currency_column")}
             </TableCell>
@@ -178,6 +178,7 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
             <TableCell>
               {u.t("budgetTracker:reviews_dialog_previous_amount_column")}
             </TableCell>
+            <TableCell>{u.t("budgetTracker:positions_table_tags_column")}</TableCell>
             {isAdvancedMode && (
               <TableCell
                 aria-label={u.t("budgetTracker:reviews_dialog_delete_column")}

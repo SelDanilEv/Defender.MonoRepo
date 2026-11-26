@@ -149,6 +149,7 @@ const ReviewsTable = ({
       </Box>
       <CustomDialog
         title={u.t("budgetTracker:regular_expenses_create_review")}
+        fullScreen
         open={OpenDialog(dialogMode)}
         onClose={() => { setDialogMode(DialogMode.Hide); setSelectedReview(undefined); }}
         disableBackdropClick={dialogMode !== DialogMode.Create}

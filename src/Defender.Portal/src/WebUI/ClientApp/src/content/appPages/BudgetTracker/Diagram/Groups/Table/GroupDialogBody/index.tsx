@@ -218,6 +218,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
               variant="standard"
               initialChips={inputModel.tags}
               onChange={onChipsChange}
+              splitOnWhitespace
             />
           </Grid>
 

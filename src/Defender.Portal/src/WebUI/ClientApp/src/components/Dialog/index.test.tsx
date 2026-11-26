@@ -39,6 +39,13 @@ describe("CustomDialog", () => {
     expect(document.querySelector(".MuiDialog-paperFullScreen")).toBeNull();
   });
 
+  it("renders full-height content as a direct paper child", () => {
+    renderDialog({ fullScreen: true, contentLayout: "fullHeight" });
+
+    const paper = document.querySelector(".MuiDialog-paper");
+    expect(screen.getByText("content").parentElement).toBe(paper);
+  });
+
   it("calls onClose when close button clicked", () => {
     const { onClose } = renderDialog();
 
