@@ -8,7 +8,7 @@
     "y": -245,
     "w": 225,
     "h": 104,
-    "title": "Defender Exchange",
+    "title": "Defender Data Exchange",
     "subtitle": "192.168.1.40:8091 / :8092 -> 8080",
     "meta": "Ubuntu Docker VM 200",
     "details": [

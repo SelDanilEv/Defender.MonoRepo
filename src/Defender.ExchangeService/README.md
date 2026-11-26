@@ -1,6 +1,6 @@
-# Defender Exchange Service
+# Defender Data Exchange Service
 
-Defender Exchange transfers short-lived text and files by four-digit code. Transfers can allow single or multiple redemptions.
+Defender Data Exchange transfers short-lived text and files by four-digit code. Transfers can allow single or multiple redemptions.
 
 ## Build and test
 

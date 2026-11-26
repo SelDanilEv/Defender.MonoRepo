@@ -1,4 +1,4 @@
-# Defender Exchange offline deployment package
+# Defender Data Exchange offline deployment package
 
 This folder holds Compose, firewall, Traefik, and HomeServer topology templates. It makes no HomeServer or live infrastructure changes.
 
