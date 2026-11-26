@@ -40,6 +40,8 @@ public sealed class PortalOpenIddictServerOptions(
         options.Scopes.Add(PortalOAuthScopes.BudgetDelete);
         options.Scopes.Add(PortalOAuthScopes.TravelWrite);
         options.Scopes.Add(PortalOAuthScopes.TravelDelete);
+        options.Scopes.Add(PortalOAuthScopes.GarageWrite);
+        options.Scopes.Add(PortalOAuthScopes.GarageDelete);
         options.DisableAccessTokenEncryption = true;
         options.EncryptionCredentials.Add(
             new EncryptingCredentials(

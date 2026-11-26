@@ -3,6 +3,7 @@ import { z } from "zod";
 import { PortalMcpScopes, PortalReadResources, type PortalReadResource } from "../constants.js";
 import { PortalBffClient } from "../services/portal-bff-client.js";
 import { errorResult, executePortalTool } from "../tool-results.js";
+import { registerGarageTools } from "./garage-tools.js";
 import { registerTravelTools } from "./travel-tools.js";
 
 export interface PortalToolContext {
@@ -13,6 +14,7 @@ export interface PortalToolContext {
 
 export function registerPortalTools(server: McpServer, context: PortalToolContext): void {
   registerTravelTools(server, context);
+  registerGarageTools(server, context);
   registerCalendarTools(server, context);
   registerRegularExpenseTools(server, context);
   registerPortalReadTool(server, context);

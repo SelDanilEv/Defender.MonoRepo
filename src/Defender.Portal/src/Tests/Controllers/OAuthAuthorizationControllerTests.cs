@@ -84,6 +84,18 @@ public class OAuthAuthorizationControllerTests
     }
 
     [Fact]
+    public void RenderConsentPage_WhenGarageScopesRequested_ShowsGarageLabelsAndRisk()
+    {
+        var html = RenderConsentPage("defender-mcp", [PortalOAuthScopes.GarageDelete, PortalOAuthScopes.GarageWrite]);
+
+        Assert.Contains("Edit My Garage", html);
+        Assert.Contains("Delete My Garage records", html);
+        Assert.Contains("risk-write", html);
+        Assert.Contains("risk-delete", html);
+        Assert.DoesNotContain("scope risk-unknown", html);
+    }
+
+    [Fact]
     public void RenderConsentPage_WhenUnknownScopeRequested_ShowsRawScopeWithNeutralStyle()
     {
         var html = RenderConsentPage("defender-mcp", ["custom:x"]);

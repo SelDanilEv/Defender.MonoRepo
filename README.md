@@ -500,7 +500,7 @@ CarService.
 ### Production Services
 
 1. Defender.Portal - Main UI and BFF
-2. Defender.Portal.Mcp - Remote Streamable HTTP MCP service for Portal OAuth and Travel Calendar access
+2. Defender.Portal.Mcp - Remote Streamable HTTP MCP service for Portal OAuth and Travel Calendar, BudgetTracker, and My Garage access
 3. Defender.IdentityService - Authentication and authorization
 4. Defender.UserManagementService - User profile management
 5. Defender.WalletService - Wallets and transactions

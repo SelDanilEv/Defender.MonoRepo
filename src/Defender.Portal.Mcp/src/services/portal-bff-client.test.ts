@@ -172,3 +172,16 @@ test("portalBffRequest_WhenUpstreamSucceeds_KeepsMcpSuccessShape", async () => {
     structuredContent: { data: payload },
   });
 });
+
+test("request_WhenPortalReturnsNoContent_ResolvesWithoutParsingBody", async () => {
+  const originalFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response(null, { status: 204 });
+
+  try {
+    const client = new PortalBffClient("https://portal.test");
+    const result = await client.request("/api/my-garage/vehicles/x/history/y", { method: "DELETE" }, "bff-token");
+    assert.equal(result, undefined);
+  } finally {
+    globalThis.fetch = originalFetch;
+  }
+});

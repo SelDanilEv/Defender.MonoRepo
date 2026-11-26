@@ -195,7 +195,7 @@ public class PortalOAuthOptionsTests
     }
 
     [Fact]
-    public void Configure_WhenCalled_RegistersBudgetScopesAlongsideExistingMcpScopes()
+    public void Configure_WhenCalled_RegistersBudgetTravelAndGarageScopesAlongsideExistingMcpScopes()
     {
         var options = new OpenIddictServerOptions();
         var sut = new PortalOpenIddictServerOptions(
@@ -217,10 +217,14 @@ public class PortalOAuthOptionsTests
         Assert.Contains("mcp:budget:delete", options.Scopes);
         Assert.Contains("mcp:travel:write", options.Scopes);
         Assert.Contains("mcp:travel:delete", options.Scopes);
+        Assert.Contains("mcp:garage:write", options.Scopes);
+        Assert.Contains("mcp:garage:delete", options.Scopes);
         Assert.Contains(PortalOAuthScopes.BudgetWrite, PortalOAuthScopes.All);
         Assert.Contains(PortalOAuthScopes.BudgetDelete, PortalOAuthScopes.All);
         Assert.Contains("mcp:travel:write", PortalOAuthScopes.All);
         Assert.Contains("mcp:travel:delete", PortalOAuthScopes.All);
+        Assert.Contains("mcp:garage:write", PortalOAuthScopes.All);
+        Assert.Contains("mcp:garage:delete", PortalOAuthScopes.All);
     }
 
     private static IConfiguration BuildConfiguration() => new ConfigurationBuilder()

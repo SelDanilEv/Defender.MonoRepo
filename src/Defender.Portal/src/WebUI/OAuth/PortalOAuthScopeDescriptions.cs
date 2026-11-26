@@ -14,6 +14,7 @@ public enum PortalOAuthScopeArea
     Calendar,
     Budget,
     Travel,
+    Garage,
     Custom,
 }
 
@@ -62,6 +63,16 @@ public static class PortalOAuthScopeDescriptions
             "Permanently remove places, stops and legs of your trips.",
             PortalOAuthScopeRisk.Delete,
             PortalOAuthScopeArea.Travel),
+        [PortalOAuthScopes.GarageWrite] = new(
+            "Edit My Garage",
+            "Create and change vehicles, maintenance items, service history and insurance policies.",
+            PortalOAuthScopeRisk.Write,
+            PortalOAuthScopeArea.Garage),
+        [PortalOAuthScopes.GarageDelete] = new(
+            "Delete My Garage records",
+            "Permanently remove maintenance items, service history and insurance policies.",
+            PortalOAuthScopeRisk.Delete,
+            PortalOAuthScopeArea.Garage),
     };
 
     public static PortalOAuthScopeDescription Describe(string scope) =>

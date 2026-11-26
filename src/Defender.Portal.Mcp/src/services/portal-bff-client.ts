@@ -41,6 +41,7 @@ export class PortalBffClient {
       headers: { ...init.headers, authorization: `Bearer ${accessToken}`, accept: "application/json" },
     });
     if (!response.ok) throw await createProblemError(response);
+    if (response.status === 204) return undefined as T;
     return (await response.json()) as T;
   }
 }

@@ -259,6 +259,7 @@ public static class OAuthConsentPage
         PortalOAuthScopeArea.Calendar => StrokeIcon("<rect x=\"3\" y=\"5\" width=\"18\" height=\"16\" rx=\"2\"/><path d=\"M16 3v4M8 3v4M3 10h18\"/>"),
         PortalOAuthScopeArea.Budget => StrokeIcon("<path d=\"M3 7a2 2 0 0 1 2-2h13v4\"/><path d=\"M3 7v11a2 2 0 0 0 2 2h14a1 1 0 0 0 1-1v-9a1 1 0 0 0-1-1H5a2 2 0 0 1-2-2z\"/><circle cx=\"16.5\" cy=\"14.5\" r=\"1\"/>"),
         PortalOAuthScopeArea.Travel => StrokeIcon("<path d=\"M21 15.5 13.5 11V5a1.5 1.5 0 0 0-3 0v6L3 15.5V18l7.5-2v3L9 20.5V22l3-.8 3 .8v-1.5L13.5 19v-3L21 18z\"/>"),
+        PortalOAuthScopeArea.Garage => StrokeIcon("<path d=\"M5 16V11l2-5h10l2 5v5\"/><path d=\"M3 16h18v3H3z\"/><circle cx=\"7.5\" cy=\"13.5\" r=\"1\"/><circle cx=\"16.5\" cy=\"13.5\" r=\"1\"/>"),
         PortalOAuthScopeArea.Portal => StrokeIcon("<path d=\"M1.5 12S5.5 5 12 5s10.5 7 10.5 7-4 7-10.5 7S1.5 12 1.5 12z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>"),
         _ => StrokeIcon("<circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 8v4M12 16h.01\"/>"),
     };
