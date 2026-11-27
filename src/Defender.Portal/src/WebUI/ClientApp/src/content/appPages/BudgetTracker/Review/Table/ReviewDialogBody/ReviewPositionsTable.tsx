@@ -21,6 +21,7 @@ import { BudgetTrackerAvailableCurrencies } from "src/models/shared/Currency";
 
 import { formatPositionLabel } from "../../../positionLabel";
 import { amountToShow, parseAmountInput } from "./reviewAmount";
+import { reviewContentColumnSx } from "./reviewLayout";
 import { PreviousAmounts, ReviewRow, getPreviousAmount } from "./reviewRows";
 
 const columnWidths = {
@@ -180,10 +181,8 @@ const ReviewPositionsTable = (props: ReviewPositionsTableProps) => {
   return (
     <TableContainer
       sx={{
-        maxWidth: 1200,
-        mx: "auto",
+        ...reviewContentColumnSx,
         overflow: "visible",
-        width: "100%",
       }}
     >
       <Table size="small" stickyHeader sx={{ tableLayout: "fixed", width: "100%" }}>

@@ -215,6 +215,18 @@ describe("ReviewDialogBody", () => {
     });
   });
 
+  it("centers the filter bar within the table max width", () => {
+    renderBody();
+
+    const filterBar = screen
+      .getByLabelText("budgetTracker:reviews_dialog_search_label")
+      .closest(".MuiGrid-container") as HTMLElement;
+    const style = getComputedStyle(filterBar);
+    expect(style.maxWidth).toBe("1200px");
+    expect(style.marginLeft).toBe("auto");
+    expect(style.marginRight).toBe("auto");
+  });
+
   it("search filters visible rows by name", () => {
     renderBody();
 
@@ -295,11 +307,12 @@ describe("ReviewDialogBody", () => {
     renderBody();
 
     const rowScroller = document.querySelector(".MuiDialogContent-root");
-    const footer = screen
-      .getByText("budgetTracker:reviews_dialog_totals_label")
-      .closest(".MuiGrid-root.MuiGrid-container");
+    const footerTotals = screen.getByText(
+      "budgetTracker:reviews_dialog_totals_label",
+    );
 
-    expect(rowScroller?.nextElementSibling).toBe(footer);
+    expect(rowScroller?.contains(footerTotals)).toBe(false);
+    expect(rowScroller?.nextElementSibling?.contains(footerTotals)).toBe(true);
   });
 
   it("footer totals stay finite while an amount is mid-edit", () => {

@@ -1,4 +1,5 @@
 import {
+  Box,
   Checkbox,
   DialogContent,
   Divider,
@@ -32,6 +33,7 @@ import { PublishReview, DeleteReview } from "./actions";
 import ReviewPositionCards from "./ReviewPositionCards";
 import ReviewPositionsTable from "./ReviewPositionsTable";
 import ReviewTotalsFooter from "./ReviewTotalsFooter";
+import { reviewContentColumnSx } from "./reviewLayout";
 import {
   ReviewRow,
   buildPreviousAmounts,
@@ -215,58 +217,60 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
     <>
       {model && (
         <>
-          <Grid
-            container
-            spacing={2}
-            sx={{ p: 2, width: "100%", boxSizing: "border-box" }}
-          >
+          <Box sx={{ p: 2, width: "100%", boxSizing: "border-box" }}>
             <Grid
               container
-              spacing={1}
-              size={{
-                xs: 12,
-                md: "auto",
-              }}
-              sx={{ alignItems: "center" }}
+              spacing={2}
+              sx={{ ...reviewContentColumnSx, alignItems: "center" }}
             >
-              <Grid size={{ xs: 12, sm: "auto" }}>
-                <LockedDatePicker
-                  sx={{
-                    width: { xs: "100%", sm: 280 },
-                    maxWidth: "100%",
-                  }}
-                  disabled={dialogMode === DialogMode.Delete}
-                  label={u.t("budgetTracker:reviews_table_date_column")}
-                  value={new Date(model.date) || dayjs().toDate()}
-                  onChange={updateDate}
-                  maxDate={dayjs().toDate()}
-                />
+              <Grid
+                container
+                spacing={1}
+                size={{
+                  xs: 12,
+                  md: "auto",
+                }}
+                sx={{ alignItems: "center" }}
+              >
+                <Grid size={{ xs: 12, sm: "auto" }}>
+                  <LockedDatePicker
+                    sx={{
+                      width: { xs: "100%", sm: 280 },
+                      maxWidth: "100%",
+                    }}
+                    disabled={dialogMode === DialogMode.Delete}
+                    label={u.t("budgetTracker:reviews_table_date_column")}
+                    value={new Date(model.date) || dayjs().toDate()}
+                    onChange={updateDate}
+                    maxDate={dayjs().toDate()}
+                  />
+                </Grid>
+
+                <Grid size="auto">
+                  <FormControlLabel
+                    control={
+                      <Checkbox
+                        checked={isAdvancedMode}
+                        onChange={(e) => setIsAdvancedMode(e.target.checked)}
+                      />
+                    }
+                    labelPlacement="end"
+                    label={u.t("budgetTracker:reviews_dialog_advanced_mode_label")}
+                  />
+                </Grid>
               </Grid>
 
-              <Grid size="auto">
-                <FormControlLabel
-                  control={
-                    <Checkbox
-                      checked={isAdvancedMode}
-                      onChange={(e) => setIsAdvancedMode(e.target.checked)}
-                    />
-                  }
-                  labelPlacement="end"
-                  label={u.t("budgetTracker:reviews_dialog_advanced_mode_label")}
+              <Grid size={{ xs: 12, md: "grow" }}>
+                <LockedTextField
+                  fullWidth
+                  size="small"
+                  label={u.t("budgetTracker:reviews_dialog_search_label")}
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
                 />
               </Grid>
             </Grid>
-
-            <Grid size={{ xs: 12, md: "grow" }}>
-              <LockedTextField
-                fullWidth
-                size="small"
-                label={u.t("budgetTracker:reviews_dialog_search_label")}
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-              />
-            </Grid>
-          </Grid>
+          </Box>
 
           <DialogContent
             sx={{

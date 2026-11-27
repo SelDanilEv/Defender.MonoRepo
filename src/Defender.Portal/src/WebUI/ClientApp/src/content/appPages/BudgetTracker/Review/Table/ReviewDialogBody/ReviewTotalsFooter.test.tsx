@@ -49,6 +49,18 @@ describe("ReviewTotalsFooter", () => {
     expect(style.paddingRight).toBe("16px");
   });
 
+  it("centers footer content within the table max width", () => {
+    renderFooter();
+
+    const row = screen
+      .getByText("budgetTracker:reviews_dialog_totals_label")
+      .closest(".MuiGrid-container") as HTMLElement;
+    const style = getComputedStyle(row);
+    expect(style.maxWidth).toBe("1200px");
+    expect(style.marginLeft).toBe("auto");
+    expect(style.marginRight).toBe("auto");
+  });
+
   it("lets totals chips wrap within the footer width", () => {
     renderFooter();
 
