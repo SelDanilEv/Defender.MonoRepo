@@ -11,7 +11,7 @@ import {
   getLabelName,
   getTrendLineName,
 } from "./convention";
-import { hasData } from "./dataset";
+import { formatWholeAmount, hasData } from "./dataset";
 
 export const generateSeries = (
   dataset: DatasetItem[],
@@ -37,6 +37,7 @@ export const generateSeries = (
       color: colors[index],
       connectNulls: true,
       curve: "monotoneX",
+      valueFormatter: formatWholeAmount,
       showMark: ({ index }) =>
         index % (Math.round(dataset.length / 25) || 1) === 0,
     }));
@@ -56,6 +57,7 @@ export const generateSeries = (
           color: chroma(trendLineColors[index]).alpha(0.4).css(),
           connectNulls: true,
           curve: "linear",
+          valueFormatter: formatWholeAmount,
           showMark: false,
         });
       });

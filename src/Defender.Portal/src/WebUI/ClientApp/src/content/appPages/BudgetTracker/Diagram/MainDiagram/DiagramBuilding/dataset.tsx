@@ -35,13 +35,18 @@ export const mapToDataset = (
         const currencySum = records.reduce((sum, r) => sum + r.amount, 0);
 
         datasetItems[buildDatasetItemId(currency, group.id)] =
-          currencySum === 0 ? null : Math.round(currencySum) / 100;
+          currencySum === 0 ? null : Math.floor(currencySum / 100);
       });
     });
 
     return datasetItems as DatasetItem;
   });
 };
+
+export const formatWholeAmount = (value: number | null): string =>
+  value === null || value === undefined
+    ? ""
+    : Math.floor(value).toLocaleString();
 
 export const hasData = (
   currency: Currency,

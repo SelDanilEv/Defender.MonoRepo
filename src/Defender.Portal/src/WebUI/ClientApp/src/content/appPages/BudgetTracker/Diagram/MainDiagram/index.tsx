@@ -22,7 +22,7 @@ import apiUrls from "src/api/apiUrls";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import RequestParamsBuilder from "src/api/APIWrapper/RequestParamsBuilder";
 
-import { mapToDataset } from "./DiagramBuilding/dataset";
+import { formatWholeAmount, mapToDataset } from "./DiagramBuilding/dataset";
 import { generateSeries } from "./DiagramBuilding/series";
 import { buildDatasetItemId } from "./DiagramBuilding/convention";
 import { getMainDiagramLayout } from "./chartLayout";
@@ -166,6 +166,12 @@ const MainDiagram = (props: MainDiagramProps) => {
             scaleType: "time",
             dataKey: "date",
             valueFormatter: (value) => value.toLocaleDateString(),
+          },
+        ]}
+        yAxis={[
+          {
+            width: "auto",
+            valueFormatter: (value: number) => formatWholeAmount(value),
           },
         ]}
         grid={{ horizontal: true }}

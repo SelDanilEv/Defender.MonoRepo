@@ -104,6 +104,21 @@ describe("generateSeries trend line", () => {
     }
   });
 
+  test("WhenValueHasFraction_FormatsEverySeriesValueFlooredToWholeAmount", () => {
+    const dataset: DatasetItem[] = [3, 2].map((days, index) => ({
+      date: dayjs().subtract(days, "day").toDate(),
+      [dataKey]: 100 + index,
+    })) as DatasetItem[];
+
+    const series = generateSeries(dataset, [buildGroup()], buildUtils());
+
+    expect(series).toHaveLength(2);
+    series.forEach((s) => {
+      expect(s.valueFormatter(1234.99)).toBe((1234).toLocaleString());
+      expect(s.valueFormatter(null)).toBe("");
+    });
+  });
+
   test("WhenFewerThanTwoHistoricalPointsHaveData_ReturnsEmptySeriesData", () => {
     const dataset: DatasetItem[] = [
       {
