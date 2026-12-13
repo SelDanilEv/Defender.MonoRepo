@@ -23,7 +23,7 @@ import apiUrls from "src/api/apiUrls";
 import RequestParamsBuilder from "src/api/APIWrapper/RequestParamsBuilder";
 import WarningToast from "src/components/Toast/WarningToast";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
-import { loginFormLayout } from "../../Login/loginFormLayout";
+import { authActionButtonLayout, loginFormLayout } from "../../Login/loginFormLayout";
 
 const ResetPasswordForm = (props: any) => {
   const u = useUtils();
@@ -369,7 +369,7 @@ const ResetPasswordForm = (props: any) => {
           >
             {!elements[ElementNames.BackButton].hidden && (
               <LockedButton
-                sx={{ fontSize: "1em" }}
+                sx={authActionButtonLayout}
                 disabled={elements[ElementNames.BackButton].disabled}
                 variant="outlined"
                 fullWidth
@@ -389,7 +389,7 @@ const ResetPasswordForm = (props: any) => {
             }}
           >
             <LockedButton
-              sx={{ minHeight: 48, fontSize: "1rem", fontWeight: 700 }}
+              sx={authActionButtonLayout}
               disabled={elements[ElementNames.ContinueButton].disabled}
               variant="contained"
               fullWidth

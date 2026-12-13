@@ -21,6 +21,7 @@ import useUtils from "src/appUtils";
 import { Session } from "src/models/Session";
 import AuthorizationService from "src/services/AuthorizationService";
 import {
+  authActionButtonLayout,
   loginFormLayout,
   loginInputAutoComplete,
   passwordVisibilityButtonLayout,
@@ -142,7 +143,7 @@ const LoginForm = (props: any) => {
         </Box>
 
         <LockedButton
-          sx={{ minHeight: 48, fontSize: 16, fontWeight: 700, bgcolor: "primary.dark", "&:hover": { bgcolor: "primary.dark" } }}
+          sx={{ ...authActionButtonLayout, bgcolor: "primary.dark", "&:hover": { bgcolor: "primary.dark" } }}
           variant="contained"
           fullWidth
           onClick={() => login()}

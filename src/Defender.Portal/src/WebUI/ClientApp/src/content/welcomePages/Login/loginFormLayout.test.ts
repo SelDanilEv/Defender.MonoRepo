@@ -1,4 +1,5 @@
 import {
+  authActionButtonLayout,
   googleLoginButtonLayout,
   loginFormLayout,
   loginInputAutoComplete,
@@ -10,8 +11,9 @@ describe("loginFormLayout", () => {
   test("LoginForm_WhenRendered_UsesAccessibleFullWidthControls", () => {
     expect(loginFormLayout.width).toBe("100%");
     expect(googleLoginButtonLayout.width).toBe("100%");
-    expect(googleLoginButtonLayout.minHeight).toBe(48);
-    expect(googleLoginButtonLayout.fontSize).toBe(16);
+    expect(authActionButtonLayout).toEqual({ minHeight: 44, fontSize: 14, fontWeight: 700 });
+    expect(googleLoginButtonLayout.minHeight).toBe(authActionButtonLayout.minHeight);
+    expect(googleLoginButtonLayout.fontSize).toBe(authActionButtonLayout.fontSize);
     expect(loginInputAutoComplete).toEqual({
       login: "username",
       password: "current-password",

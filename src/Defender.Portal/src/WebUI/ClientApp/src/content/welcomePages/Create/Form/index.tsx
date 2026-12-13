@@ -19,6 +19,7 @@ import useUtils from "src/appUtils";
 import APIRequestValidator from "src/validators/APIRequestValidator";
 import AuthorizationService from "src/services/AuthorizationService";
 import {
+  authActionButtonLayout,
   loginFormLayout,
   passwordVisibilityButtonLayout,
 } from "../../Login/loginFormLayout";
@@ -154,7 +155,7 @@ const CreateForm = (props: any) => {
           />
         </FormControl>
         <LockedButton
-          sx={{ minHeight: 48, fontSize: 16, fontWeight: 700, bgcolor: "primary.dark", "&:hover": { bgcolor: "primary.dark" } }}
+          sx={{ ...authActionButtonLayout, bgcolor: "primary.dark", "&:hover": { bgcolor: "primary.dark" } }}
           variant="contained"
           fullWidth
           type="submit"

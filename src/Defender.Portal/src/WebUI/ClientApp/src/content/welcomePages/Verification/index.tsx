@@ -7,6 +7,7 @@ import apiUrls from "src/api/apiUrls";
 import useUtils from "src/appUtils";
 
 import AuthPageShell from "../Components/AuthPageShell";
+import { authActionButtonLayout } from "../Login/loginFormLayout";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 import { logout } from "src/actions/sessionActions";
@@ -96,7 +97,7 @@ const Verification = (props: any) => {
         {u.t("welcome:email_verification_description")}
       </Typography>
       <LockedButton
-        sx={{ minHeight: 48, fontSize: "1rem", fontWeight: 700 }}
+        sx={authActionButtonLayout}
         variant="contained"
         fullWidth
         onClick={resendVerification}

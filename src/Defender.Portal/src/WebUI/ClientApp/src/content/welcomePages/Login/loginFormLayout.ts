@@ -5,13 +5,17 @@ export const loginFormLayout = {
   gap: 2,
 };
 
+export const authActionButtonLayout = {
+  minHeight: 44,
+  fontSize: 14,
+  fontWeight: 700,
+};
+
 export const googleLoginButtonLayout = {
+  ...authActionButtonLayout,
   width: "100%",
-  minHeight: 48,
-  fontSize: 16,
   justifyContent: "center",
   gap: 1.5,
-  fontWeight: 700,
   textTransform: "none",
   backgroundColor: (theme: Theme) =>
     theme.palette.mode === "dark" ? "#131314" : "#fff",
