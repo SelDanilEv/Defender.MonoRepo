@@ -35,5 +35,6 @@
   "SenderAndRecipientAreTheSame": "Wallet not found",
   "RecipientCurrencyAccountIsNotExist": "The recipient does not have an account in the selected currency.",
   "NotEnoughFunds": "Not enough funds",
-  "CurrencyAccountNotFound": "Currency account not found"
+  "CurrencyAccountNotFound": "Currency account not found",
+  "EmailServiceUnavailable": "Email service is temporarily unavailable. Please try again later."
 }

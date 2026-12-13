@@ -6,7 +6,11 @@ public static class ErrorMappingHelper
 {
     public static string MapErrorCode(string message)
     {
-        return Map(message).ToString();
+        return ErrorCodeHelper.ToErrorCode(message) switch
+        {
+            ErrorCode.ES_SendinBlueIssue => PortalUIErrorCodes.EmailServiceUnavailable,
+            _ => Map(message).ToString()
+        };
     }
 
     private static UIErrorCodes Map(string message)
@@ -118,7 +122,6 @@ public static class ErrorMappingHelper
             ErrorCode.BR_PTL_UserActivityMustHaveUserId or
             ErrorCode.VL_USM_EmptyUserId or
             ErrorCode.ES_GoogleAPIIssue or
-            ErrorCode.ES_SendinBlueIssue or
             ErrorCode.ES_WalutomatIssue or
             ErrorCode.VL_ACC_EmptyGoogleToken or
             ErrorCode.VL_ACC_EmptyUserId or

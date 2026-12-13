@@ -35,5 +35,6 @@
   "SenderAndRecipientAreTheSame": "Кошелек не найден",
   "RecipientCurrencyAccountIsNotExist": "У получателя нет счета в выбранной валюте.",
   "NotEnoughFunds": "Недостаточно средств",
-  "CurrencyAccountNotFound": "Валютый счет не найден"
+  "CurrencyAccountNotFound": "Валютый счет не найден",
+  "EmailServiceUnavailable": "Почтовый сервис временно недоступен. Попробуйте позже."
 }
