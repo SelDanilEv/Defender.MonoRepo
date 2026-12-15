@@ -170,10 +170,10 @@ Persist the rules with `exchange-firewall.service`:
 install `scripts/exchange-firewall-apply.sh` as `/usr/local/sbin/exchange-firewall-apply.sh` (mode 0755) and `systemd/exchange-firewall.service` under `/etc/systemd/system/`, then run `systemctl enable --now exchange-firewall`.
 The unit is a oneshot that runs after `docker.service` and re-runs when Docker restarts. The script is idempotent.
 
-The Compose limits each slot and migration job to `268435456` bytes, 128 processes, and 75 seconds shutdown grace.
-Two running slots reserve up to 512 MiB before Docker and database overhead.
+The Compose limits each slot and migration job to `671088640` bytes, 128 processes, and 75 seconds shutdown grace.
+Two running slots reserve up to 1.25 GiB before Docker and database overhead.
 The HomeServer source records an 8 GiB RAM and 64 GiB disk Docker VM.
-Require at least 1.5 GiB `MemAvailable` before a two-slot rollout and at least 20% free disk on the Docker and PostgreSQL volumes.
+Require at least 2.5 GiB `MemAvailable` before a two-slot rollout and at least 20% free disk on the Docker and PostgreSQL volumes.
 Stop if either check fails or if required recovery space is unavailable.
 
 ## Blue-green rollout
@@ -235,8 +235,8 @@ SELECT pg_database_size('defender_exchange');
 
 Cleanup runs at startup and every five minutes. Each run deletes at most 100 expired transfers.
 Track expired-row count and oldest `expires_at` as cleanup lag.
-Track `reserved_codes` against 50 and `reserved_bytes` against 67,108,864.
-Track accepted hourly bytes against 134,217,728 and investigate unexpected plateaus or drops.
+Track `reserved_codes` against 50 and `reserved_bytes` against 536,870,912.
+Track accepted hourly bytes against 268,435,456 and investigate unexpected plateaus or drops.
 Track Docker VM and PostgreSQL volume free bytes, Docker log usage, and backup age.
 Use `docker system df` and `df -h`; do not prune Exchange images or database volumes during recovery.
 

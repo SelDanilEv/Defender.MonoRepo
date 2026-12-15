@@ -20,10 +20,10 @@ internal static class TransferEndpoints
     private const int MaximumMultipartHeaderBytes = 4096;
     private const int MaximumBundleFiles = 16;
     internal const int MaximumRequestBodyBytes = MaximumPayloadBytes + MaximumEnvelopeBytes;
-    private static readonly TimeSpan RequestTimeout = TimeSpan.FromSeconds(60);
+    private static readonly TimeSpan RequestTimeout = TimeSpan.FromMinutes(5);
     private static readonly UTF8Encoding StrictUtf8 = new(false, true);
-    private static readonly SemaphoreSlim UploadSlots = new(4, 4);
-    private static readonly SemaphoreSlim RedeemSlots = new(8, 8);
+    private static readonly SemaphoreSlim UploadSlots = new(2, 2);
+    private static readonly SemaphoreSlim RedeemSlots = new(4, 4);
 
     public static IEndpointRouteBuilder MapTransferEndpoints(this IEndpointRouteBuilder endpoints)
     {
@@ -38,7 +38,10 @@ internal static class TransferEndpoints
     {
         if (!UploadSlots.Wait(0))
         {
-            return Results.StatusCode(StatusCodes.Status429TooManyRequests);
+            return Problem(
+                StatusCodes.Status429TooManyRequests,
+                "server_busy",
+                "The server is handling other uploads right now. Wait a few seconds and try again.");
         }
 
         var timeout = CreateRequestTimeout(context.RequestAborted);
@@ -47,7 +50,7 @@ internal static class TransferEndpoints
         {
             if (context.Request.ContentLength > MaximumRequestBodyBytes)
             {
-                return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+                return PayloadTooLargeProblem();
             }
 
             var upload = await ReadUploadAsync(context, timeout.Token);
@@ -62,13 +65,7 @@ internal static class TransferEndpoints
                 return new ResponsePermitResult(response, UploadSlots, timeout);
             }
 
-            return result.Rejection switch
-            {
-                TransferCreateRejection.ReservedCodeLimit => Results.StatusCode(StatusCodes.Status503ServiceUnavailable),
-                TransferCreateRejection.ReservedPayloadLimit => Results.StatusCode(StatusCodes.Status503ServiceUnavailable),
-                TransferCreateRejection.AcceptedPayloadLimit => Results.StatusCode(StatusCodes.Status429TooManyRequests),
-                _ => Results.StatusCode(StatusCodes.Status503ServiceUnavailable),
-            };
+            return RejectionProblem(result.Rejection);
         }
         catch (OperationCanceledException) when (context.RequestAborted.IsCancellationRequested)
         {
@@ -76,29 +73,44 @@ internal static class TransferEndpoints
         }
         catch (OperationCanceledException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return Problem(
+                StatusCodes.Status503ServiceUnavailable,
+                "upload_timeout",
+                $"The upload did not finish within {RequestTimeout.TotalMinutes:0} minutes. Check your connection and try again.");
         }
         catch (RequestBodyTooLargeException)
         {
-            return Results.StatusCode(StatusCodes.Status413PayloadTooLarge);
+            return PayloadTooLargeProblem();
+        }
+        catch (UploadProblemException exception)
+        {
+            return Problem(exception.StatusCode, exception.Code, exception.Message);
         }
         catch (TransferValidationException exception)
         {
-            return Results.StatusCode(exception.Error == TransferValidationError.PayloadTooLarge
-                ? StatusCodes.Status413PayloadTooLarge
-                : StatusCodes.Status400BadRequest);
+            return ValidationProblem(exception.Error);
+        }
+        catch (DecoderFallbackException)
+        {
+            return Problem(
+                StatusCodes.Status400BadRequest,
+                "invalid_text_encoding",
+                "The text is not valid UTF-8. Save it as UTF-8 or send it as a file.");
         }
         catch (Exception exception) when (IsInvalidUpload(exception))
         {
-            return Results.StatusCode(StatusCodes.Status400BadRequest);
+            return Problem(
+                StatusCodes.Status400BadRequest,
+                "malformed_upload",
+                "The upload was interrupted or malformed. Reload the page and try again.");
         }
         catch (NpgsqlException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return DatabaseUnavailableProblem();
         }
         catch (TimeoutException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return DatabaseUnavailableProblem();
         }
         finally
         {
@@ -114,7 +126,10 @@ internal static class TransferEndpoints
     {
         if (!RedeemSlots.Wait(0))
         {
-            return Results.StatusCode(StatusCodes.Status429TooManyRequests);
+            return Problem(
+                StatusCodes.Status429TooManyRequests,
+                "server_busy",
+                "The server is handling other downloads right now. Wait a few seconds and try again.");
         }
 
         var timeout = CreateRequestTimeout(context.RequestAborted);
@@ -126,7 +141,13 @@ internal static class TransferEndpoints
             if (payload is null)
             {
                 permitReleased = true;
-                return new ResponsePermitResult(Results.NotFound(), RedeemSlots, timeout);
+                return new ResponsePermitResult(
+                    Problem(
+                        StatusCodes.Status404NotFound,
+                        "transfer_not_found",
+                        "No active transfer matches this code. It may have expired, been used already (single-use), or been typed wrong."),
+                    RedeemSlots,
+                    timeout);
             }
 
             if (payload.Kind == TransferKind.Text)
@@ -156,27 +177,33 @@ internal static class TransferEndpoints
         }
         catch (OperationCanceledException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return Problem(
+                StatusCodes.Status503ServiceUnavailable,
+                "download_timeout",
+                $"The server could not prepare the transfer within {RequestTimeout.TotalMinutes:0} minutes. Try again.");
         }
         catch (RequestBodyTooLargeException)
         {
-            return Results.StatusCode(StatusCodes.Status400BadRequest);
+            return InvalidCodeProblem();
         }
         catch (Exception exception) when (IsInvalidRedeemRequest(exception))
         {
-            return Results.StatusCode(StatusCodes.Status400BadRequest);
+            return InvalidCodeProblem();
         }
         catch (DecoderFallbackException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return Problem(
+                StatusCodes.Status500InternalServerError,
+                "stored_text_corrupt",
+                "The stored text could not be decoded. Ask the sender to create a new transfer.");
         }
         catch (NpgsqlException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return DatabaseUnavailableProblem();
         }
         catch (TimeoutException)
         {
-            return Results.StatusCode(StatusCodes.Status503ServiceUnavailable);
+            return DatabaseUnavailableProblem();
         }
         finally
         {
@@ -217,13 +244,19 @@ internal static class TransferEndpoints
         if (!MediaTypeHeaderValue.TryParse(context.Request.ContentType, out var contentType)
             || !contentType.MediaType.Equals("multipart/form-data", StringComparison.OrdinalIgnoreCase))
         {
-            throw new InvalidDataException();
+            throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "invalid_content_type",
+                "The upload must be sent as multipart/form-data. Use the web page form.");
         }
 
         var boundary = HeaderUtilities.RemoveQuotes(contentType.Boundary).Value;
         if (string.IsNullOrWhiteSpace(boundary) || boundary.Length > 128)
         {
-            throw new InvalidDataException();
+            throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "invalid_multipart_boundary",
+                "The upload has a missing or oversized multipart boundary.");
         }
 
         using var boundedBody = new RequestBodyLimitStream(context.Request.Body, MaximumRequestBodyBytes);
@@ -259,13 +292,19 @@ internal static class TransferEndpoints
                 || disposition is null
                 || !disposition.DispositionType.Equals("form-data", StringComparison.OrdinalIgnoreCase))
             {
-                throw new InvalidDataException();
+                throw new UploadProblemException(
+                    StatusCodes.Status400BadRequest,
+                    "invalid_multipart_section",
+                    "One part of the upload has no valid form-data header.");
             }
 
             var name = HeaderUtilities.RemoveQuotes(disposition.Name).Value;
             if (name is null)
             {
-                throw new InvalidDataException();
+                throw new UploadProblemException(
+                    StatusCodes.Status400BadRequest,
+                    "invalid_multipart_section",
+                    "One part of the upload has no field name.");
             }
 
             if (name is "payload" or "file" or "message")
@@ -280,7 +319,25 @@ internal static class TransferEndpoints
                 };
                 if (!validPart)
                 {
-                    throw new InvalidDataException();
+                    throw name switch
+                    {
+                        "payload" => new UploadProblemException(
+                            StatusCodes.Status400BadRequest,
+                            "duplicate_payload",
+                            "The upload contains more than one payload."),
+                        "file" when files.Count >= MaximumBundleFiles => new UploadProblemException(
+                            StatusCodes.Status400BadRequest,
+                            "too_many_files",
+                            $"A transfer can contain at most {MaximumBundleFiles} files."),
+                        "file" => new UploadProblemException(
+                            StatusCodes.Status400BadRequest,
+                            "file_name_missing",
+                            "A file in the upload has no file name."),
+                        _ => new UploadProblemException(
+                            StatusCodes.Status400BadRequest,
+                            "duplicate_message",
+                            "The upload contains more than one text message."),
+                    };
                 }
 
                 var bytes = await ReadBoundedBytesAsync(
@@ -324,7 +381,10 @@ internal static class TransferEndpoints
                     ttlMinutes = metadata;
                     break;
                 default:
-                    throw new InvalidDataException();
+                    throw new UploadProblemException(
+                        StatusCodes.Status400BadRequest,
+                        "unexpected_field",
+                        $"The upload has an unknown or repeated field: {DescribeFieldName(name)}.");
             }
         }
 
@@ -332,13 +392,19 @@ internal static class TransferEndpoints
         {
             null or "single" => TransferMode.SingleUse,
             "multi" => TransferMode.MultiUse,
-            _ => throw new InvalidDataException(),
+            _ => throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "invalid_mode",
+                "The usage mode must be \"single\" (once) or \"multi\" (more than once)."),
         };
         var ttl = ttlMinutes is null
             ? TimeSpan.FromMinutes(15)
             : int.TryParse(ttlMinutes, NumberStyles.None, CultureInfo.InvariantCulture, out var value)
                 ? TimeSpan.FromMinutes(value)
-                : throw new InvalidDataException();
+                : throw new UploadProblemException(
+                    StatusCodes.Status400BadRequest,
+                    "invalid_ttl",
+                    "The expiry must be a whole number of minutes.");
 
         if (kind == "bundle" && payload is null)
         {
@@ -347,7 +413,10 @@ internal static class TransferEndpoints
 
         if (payload is null || files.Count != 0 || message is not null)
         {
-            throw new InvalidDataException();
+            throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "missing_payload",
+                "The upload has no content. Choose a file or enter some text.");
         }
 
         return kind switch
@@ -355,7 +424,14 @@ internal static class TransferEndpoints
             "text" => new TransferUpload(TransferKind.Text, null, transferMode, TrimText(payload), ttl),
             "file" when payloadFileName is not null => new TransferUpload(
                 TransferKind.File, SanitizeFileName(payloadFileName), transferMode, payload, ttl),
-            _ => throw new InvalidDataException(),
+            "file" => throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "file_name_missing",
+                "The uploaded file has no file name."),
+            _ => throw new UploadProblemException(
+                StatusCodes.Status400BadRequest,
+                "invalid_kind",
+                "The transfer type must be text, file or bundle."),
         };
     }
 
@@ -378,7 +454,10 @@ internal static class TransferEndpoints
         {
             if (text.Length == 0)
             {
-                throw new InvalidDataException();
+                throw new UploadProblemException(
+                    StatusCodes.Status400BadRequest,
+                    "empty_transfer",
+                    "Add a file or enter some text before creating a code.");
             }
 
             return new TransferUpload(TransferKind.Text, null, mode, text, ttl);
@@ -519,6 +598,63 @@ internal static class TransferEndpoints
         return safeName is "" or "." or ".." ? "download" : safeName;
     }
 
+    private static string DescribeFieldName(string name) =>
+        name.Length <= 32 && name.All(character => char.IsAsciiLetterOrDigit(character) || character is '_' or '-')
+            ? name
+            : "(invalid name)";
+
+    private static IResult Problem(int statusCode, string code, string message) =>
+        Results.Json(new ErrorResponse(code, message), statusCode: statusCode);
+
+    private static IResult PayloadTooLargeProblem() => Problem(
+        StatusCodes.Status413PayloadTooLarge,
+        "payload_too_large",
+        $"The transfer is larger than the {MaximumPayloadBytes / (1024 * 1024)} MB limit. Remove a file or send less data.");
+
+    private static IResult InvalidCodeProblem() => Problem(
+        StatusCodes.Status400BadRequest,
+        "invalid_code",
+        "The code must be exactly four digits.");
+
+    private static IResult DatabaseUnavailableProblem() => Problem(
+        StatusCodes.Status503ServiceUnavailable,
+        "storage_unavailable",
+        "The server cannot reach its storage right now. Nothing was lost on your side. Try again in a minute.");
+
+    private static IResult ValidationProblem(TransferValidationError error) => error switch
+    {
+        TransferValidationError.PayloadTooLarge => PayloadTooLargeProblem(),
+        TransferValidationError.TimeToLiveOutOfRange => Problem(
+            StatusCodes.Status400BadRequest,
+            "ttl_out_of_range",
+            "The expiry must be between 1 minute and 24 hours (1440 minutes)."),
+        TransferValidationError.InvalidKind => Problem(
+            StatusCodes.Status400BadRequest,
+            "invalid_kind",
+            "The transfer type is not supported."),
+        _ => Problem(
+            StatusCodes.Status400BadRequest,
+            "invalid_mode",
+            "The usage mode is not supported."),
+    };
+
+    private static IResult RejectionProblem(TransferCreateRejection? rejection) => rejection switch
+    {
+        TransferCreateRejection.ReservedCodeLimit => Problem(
+            StatusCodes.Status503ServiceUnavailable,
+            "codes_exhausted",
+            "All transfer codes are in use. Try again after some transfers are received or expire."),
+        TransferCreateRejection.ReservedPayloadLimit => Problem(
+            StatusCodes.Status503ServiceUnavailable,
+            "storage_full",
+            "Server storage is full with other transfers. Try a smaller upload or try again after some are received or expire."),
+        TransferCreateRejection.AcceptedPayloadLimit => Problem(
+            StatusCodes.Status429TooManyRequests,
+            "hourly_quota_reached",
+            "The hourly upload quota of the whole service is used up. Try again within the next hour."),
+        _ => DatabaseUnavailableProblem(),
+    };
+
     private static bool IsInvalidUpload(Exception exception) => exception is InvalidDataException
         or IOException
         or DecoderFallbackException
@@ -539,6 +675,15 @@ internal static class TransferEndpoints
     }
 
     private sealed record CreateTransferResponse(string Code, DateTimeOffset ExpiresAt);
+
+    private sealed record ErrorResponse(string Error, string Message);
+
+    private sealed class UploadProblemException(int statusCode, string code, string message) : Exception(message)
+    {
+        public int StatusCode { get; } = statusCode;
+
+        public string Code { get; } = code;
+    }
 
     internal sealed class ResponsePermitResult(
         IResult result,

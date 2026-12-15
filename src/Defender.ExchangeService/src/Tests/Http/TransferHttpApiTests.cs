@@ -87,8 +87,8 @@ public sealed class TransferHttpApiTests
     }
 
     [Theory]
-    [InlineData(5_000_000)]
-    [InlineData(5_000_001)]
+    [InlineData(26_214_400)]
+    [InlineData(26_214_401)]
     public async Task CreateBundle_WhenZipOrRawTotalExceedsLimit_Returns413(int bytes)
     {
         using var factory = new ExchangeWebApplicationFactory();
@@ -184,7 +184,7 @@ public sealed class TransferHttpApiTests
         using var factory = new ExchangeWebApplicationFactory();
         using var client = factory.CreateClient();
         factory.Store.CreateResult = TransferCreateResult.Created("0900", ExpiresAt);
-        using var request = CreateFileRequest([1, 2, 3], "..\\folder\\report.txt", mode: "multi", ttlMinutes: "60");
+        using var request = CreateFileRequest([1, 2, 3], "..\\folder\\report.txt", mode: "multi", ttlMinutes: "1440");
 
         using var response = await client.SendAsync(request);
 
@@ -193,7 +193,7 @@ public sealed class TransferHttpApiTests
         Assert.Equal(TransferKind.File, upload.Kind);
         Assert.Equal("report.txt", upload.FileName);
         Assert.Equal(TransferMode.MultiUse, upload.Mode);
-        Assert.Equal(TimeSpan.FromMinutes(60), upload.TimeToLive);
+        Assert.Equal(TimeSpan.FromMinutes(1440), upload.TimeToLive);
         Assert.Equal([1, 2, 3], upload.Payload);
     }
 
@@ -213,32 +213,62 @@ public sealed class TransferHttpApiTests
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task CreateText_WhenPayloadHasExactlyFiveMillionBytes_AcceptsPayload(bool omitContentLength)
+    public async Task CreateText_WhenPayloadHasExactlyMaximumBytes_AcceptsPayload(bool omitContentLength)
     {
         using var factory = new ExchangeWebApplicationFactory();
         using var client = factory.CreateClient();
         factory.Store.CreateResult = TransferCreateResult.Created("0001", ExpiresAt);
-        var payload = Enumerable.Repeat((byte)'a', 5_000_000).ToArray();
+        var payload = Enumerable.Repeat((byte)'a', 26_214_400).ToArray();
         using var request = CreateTextRequest(payload);
         using var response = await SendAsync(client, request, omitContentLength);
 
         Assert.Equal(HttpStatusCode.Created, response.StatusCode);
-        Assert.Equal(5_000_000, factory.Store.LastUpload?.Payload.Length);
+        Assert.Equal(26_214_400, factory.Store.LastUpload?.Payload.Length);
     }
 
     [Theory]
     [InlineData(false)]
     [InlineData(true)]
-    public async Task CreateText_WhenPayloadExceedsFiveMillionBytes_Returns413(bool omitContentLength)
+    public async Task CreateText_WhenPayloadExceedsMaximumBytes_Returns413(bool omitContentLength)
     {
         using var factory = new ExchangeWebApplicationFactory();
         using var client = factory.CreateClient();
-        var payload = Enumerable.Repeat((byte)'a', 5_000_001).ToArray();
+        var payload = Enumerable.Repeat((byte)'a', 26_214_401).ToArray();
         using var request = CreateTextRequest(payload);
         using var response = await SendAsync(client, request, omitContentLength);
 
         Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
         Assert.Equal(0, factory.Store.CreateCalls);
+    }
+
+    [Fact]
+    public async Task CreateText_WhenPayloadExceedsMaximum_ReturnsJsonErrorWithExplanation()
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        using var request = CreateTextRequest(new byte[26_214_401]);
+
+        using var response = await client.SendAsync(request);
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.RequestEntityTooLarge, response.StatusCode);
+        Assert.Contains("\"error\":\"payload_too_large\"", body);
+        Assert.Contains("25 MB", body);
+    }
+
+    [Fact]
+    public async Task CreateText_WhenTtlExceedsOneDay_ReturnsJsonErrorWithExplanation()
+    {
+        using var factory = new ExchangeWebApplicationFactory();
+        using var client = factory.CreateClient();
+        factory.Store.CreateResult = TransferCreateResult.Created("0001", ExpiresAt);
+        using var content = CreateTextForm([1], ttlMinutes: "1441");
+
+        using var response = await client.PostAsync("/api/transfers", content);
+        var body = await response.Content.ReadAsStringAsync();
+
+        Assert.Equal(HttpStatusCode.BadRequest, response.StatusCode);
+        Assert.Contains("\"error\":\"ttl_out_of_range\"", body);
     }
 
     [Fact]
@@ -300,7 +330,7 @@ public sealed class TransferHttpApiTests
     [InlineData("other", "single", "15")]
     [InlineData("text", "repeat", "15")]
     [InlineData("text", "single", "0")]
-    [InlineData("text", "single", "61")]
+    [InlineData("text", "single", "1441")]
     [InlineData("text", "single", "1.5")]
     public async Task CreateText_WhenMetadataIsInvalid_Returns400(string kind, string mode, string ttlMinutes)
     {
@@ -488,7 +518,7 @@ public sealed class TransferHttpApiTests
     }
 
     [Fact]
-    public async Task Create_WhenFourUploadsAreActive_RejectsFifthWithoutQueueing()
+    public async Task Create_WhenTwoUploadsAreActive_RejectsThirdWithoutQueueing()
     {
         using var factory = new ExchangeWebApplicationFactory();
         using var client = factory.CreateClient();
@@ -496,14 +526,14 @@ public sealed class TransferHttpApiTests
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         factory.Store.CreateHandler = async (_, cancellationToken) =>
         {
-            if (factory.Store.IncrementStarted() == 4)
+            if (factory.Store.IncrementStarted() == 2)
             {
                 started.TrySetResult();
             }
             await release.Task.WaitAsync(cancellationToken);
             return TransferCreateResult.Created("1111", ExpiresAt);
         };
-        var requests = Enumerable.Range(0, 4)
+        var requests = Enumerable.Range(0, 2)
             .Select(_ => client.SendAsync(CreateTextRequest([1])))
             .ToArray();
 
@@ -522,7 +552,7 @@ public sealed class TransferHttpApiTests
     }
 
     [Fact]
-    public async Task Redeem_WhenEightRequestsAreActive_RejectsNinthWithoutQueueing()
+    public async Task Redeem_WhenFourRequestsAreActive_RejectsFifthWithoutQueueing()
     {
         using var factory = new ExchangeWebApplicationFactory();
         using var client = factory.CreateClient();
@@ -530,14 +560,14 @@ public sealed class TransferHttpApiTests
         var started = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
         factory.Store.RedeemHandler = async (_, cancellationToken) =>
         {
-            if (factory.Store.IncrementStarted() == 8)
+            if (factory.Store.IncrementStarted() == 4)
             {
                 started.TrySetResult();
             }
             await release.Task.WaitAsync(cancellationToken);
             return null;
         };
-        var requests = Enumerable.Range(0, 8)
+        var requests = Enumerable.Range(0, 4)
             .Select(_ => client.PostAsJsonAsync("/api/transfers/redeem", new { code = "1234" }))
             .ToArray();
 

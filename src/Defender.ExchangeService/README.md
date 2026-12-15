@@ -2,6 +2,16 @@
 
 Defender Data Exchange transfers short-lived text and files by four-digit code. Transfers can allow single or multiple redemptions.
 
+## Limits
+
+- Payload: 25 MiB per transfer (a bundle counts all files plus text, and its ZIP must also stay under 25 MiB).
+- Expiry: 1 minute to 24 hours (1440 minutes), default 15 minutes. Cleanup deletes a transfer only after it expires.
+- Storage caps: 512 MiB of stored payloads at once, 256 MiB accepted per hour, 50 active codes.
+- Concurrency: 2 uploads and 4 downloads at once per instance, 5 minute request timeout.
+- Failed requests return JSON `{ "error": "<code>", "message": "<explanation>" }`. The UI shows `message` and the HTTP status.
+
+Migration `002_larger_payloads_longer_ttl.sql` raises the database CHECK limits. Run `migrate` before starting the new image.
+
 ## Build and test
 
 ```bash

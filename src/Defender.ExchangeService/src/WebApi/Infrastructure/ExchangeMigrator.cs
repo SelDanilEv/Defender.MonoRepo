@@ -7,11 +7,13 @@ namespace Defender.ExchangeService.Infrastructure;
 public static class ExchangeMigrator
 {
     private const long MigrationLockKey = 6_482_760_315_300_042_117;
-    private const string InitialMigrationResource = "Defender.ExchangeService.Infrastructure.Migrations.001_initial.sql";
-    private static readonly string InitialMigrationSql = ReadMigrationSql();
-    private static readonly string InitialMigrationChecksum = Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(InitialMigrationSql)));
+    private static readonly Migration[] Migrations =
+    [
+        Migration.Load(1, "Defender.ExchangeService.Infrastructure.Migrations.001_initial.sql"),
+        Migration.Load(2, "Defender.ExchangeService.Infrastructure.Migrations.002_larger_payloads_longer_ttl.sql"),
+    ];
 
-    internal static string CurrentChecksum => InitialMigrationChecksum;
+    internal static string CurrentChecksum => Migrations[0].Checksum;
 
     public static async Task MigrateAsync(
         NpgsqlDataSource dataSource,
@@ -37,20 +39,27 @@ public static class ExchangeMigrator
         }
 
         var applied = await ReadAppliedMigrationsAsync(connection, transaction, cancellationToken);
-        if (applied.Keys.Any(version => version > 1 || version < 1))
+        var knownVersions = Migrations.Select(migration => migration.Version).ToHashSet();
+        if (applied.Keys.Any(version => !knownVersions.Contains(version)))
             throw new InvalidOperationException("Exchange database contains an unsupported migration version.");
-        if (applied.TryGetValue(1, out var checksum) && !StringComparer.Ordinal.Equals(checksum, InitialMigrationChecksum))
-            throw new InvalidOperationException("Exchange migration 1 checksum does not match the current migration.");
 
-        if (!applied.ContainsKey(1))
+        foreach (var migration in Migrations)
         {
-            await using var migrationCommand = new NpgsqlCommand(InitialMigrationSql, connection, transaction);
+            if (applied.TryGetValue(migration.Version, out var checksum))
+            {
+                if (!StringComparer.Ordinal.Equals(checksum, migration.Checksum))
+                    throw new InvalidOperationException($"Exchange migration {migration.Version} checksum does not match the current migration.");
+                continue;
+            }
+
+            await using var migrationCommand = new NpgsqlCommand(migration.Sql, connection, transaction);
             await migrationCommand.ExecuteNonQueryAsync(cancellationToken);
             await using var recordCommand = new NpgsqlCommand(
-                "INSERT INTO exchange.schema_migrations (version, checksum) VALUES (1, @checksum);",
+                "INSERT INTO exchange.schema_migrations (version, checksum) VALUES (@version, @checksum);",
                 connection,
                 transaction);
-            recordCommand.Parameters.AddWithValue("checksum", InitialMigrationChecksum);
+            recordCommand.Parameters.AddWithValue("version", migration.Version);
+            recordCommand.Parameters.AddWithValue("checksum", migration.Checksum);
             await recordCommand.ExecuteNonQueryAsync(cancellationToken);
         }
 
@@ -95,11 +104,15 @@ public static class ExchangeMigrator
         await grantCommand.ExecuteNonQueryAsync(cancellationToken);
     }
 
-    private static string ReadMigrationSql()
+    private sealed record Migration(int Version, string Sql, string Checksum)
     {
-        using var stream = typeof(ExchangeMigrator).Assembly.GetManifestResourceStream(InitialMigrationResource)
-            ?? throw new InvalidOperationException($"Missing embedded migration resource {InitialMigrationResource}.");
-        using var reader = new StreamReader(stream, Encoding.UTF8);
-        return reader.ReadToEnd();
+        public static Migration Load(int version, string resourceName)
+        {
+            using var stream = typeof(ExchangeMigrator).Assembly.GetManifestResourceStream(resourceName)
+                ?? throw new InvalidOperationException($"Missing embedded migration resource {resourceName}.");
+            using var reader = new StreamReader(stream, Encoding.UTF8);
+            var sql = reader.ReadToEnd();
+            return new Migration(version, sql, Convert.ToHexString(SHA256.HashData(Encoding.UTF8.GetBytes(sql))));
+        }
     }
 }

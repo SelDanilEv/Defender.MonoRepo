@@ -59,7 +59,7 @@
                         </div>
                         <p id="file-selection" class="field-hint" role="status"></p>
                         <button id="clear-files" class="secondary-button" type="button" hidden>Clear files</button>
-                        <p id="file-limit-hint" class="field-hint">Maximum file size: 5 MB.</p>
+                        <p id="file-limit-hint" class="field-hint">Maximum file size: 25 MB.</p>
                     </div>
 
                     <div class="field-row">
@@ -72,8 +72,9 @@
                         </div>
                         <div class="field-block">
                             <label for="ttl-minutes">Expires after</label>
-                            <input id="ttl-minutes" name="ttlMinutes" type="number" min="1" max="60" value="15" required>
+                            <input id="ttl-minutes" name="ttlMinutes" type="number" min="1" max="1440" value="15" required aria-describedby="ttl-hint">
                             <span class="field-suffix">minutes</span>
+                            <span id="ttl-hint" class="field-hint">Up to 1440 minutes (24 hours).</span>
                         </div>
                     </div>
 

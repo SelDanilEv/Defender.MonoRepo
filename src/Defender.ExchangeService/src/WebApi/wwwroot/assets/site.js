@@ -11,7 +11,8 @@ const filePayload = document.querySelector("#file-payload");
 const codeInput = receiveForm.elements.code;
 const dropZone = document.querySelector("#file-drop-zone");
 const clearFiles = document.querySelector("#clear-files");
-const maximumPayloadBytes = 5_000_000;
+const maximumPayloadBytes = 25 * 1024 * 1024;
+const maximumTtlMinutes = 1440;
 const maximumBundleFiles = 16;
 
 function updatePayloadKind() {
@@ -26,8 +27,8 @@ function updatePayloadKind() {
     document.querySelector("#file-label").textContent = bundle ? "Files (optional)" : "File";
     document.querySelector("#file-drop-hint").textContent = bundle ? "Or drop files here." : "Or drop a file here.";
     document.querySelector("#file-limit-hint").textContent = bundle
-        ? `Up to ${maximumBundleFiles} files and 5 MB combined, including text. Any ZIP must be under 5 MB.`
-        : "Maximum file size: 5 MB.";
+        ? `Up to ${maximumBundleFiles} files and 25 MB combined, including text. Any ZIP must be under 25 MB.`
+        : "Maximum file size: 25 MB.";
 }
 
 function updateFileSelection() {
@@ -92,7 +93,13 @@ sendForm.addEventListener("submit", async (event) => {
     const formData = new FormData();
     formData.append("kind", kind);
     formData.append("mode", sendForm.elements.mode.value);
-    formData.append("ttlMinutes", sendForm.elements.ttlMinutes.value);
+    const ttlMinutes = Number(sendForm.elements.ttlMinutes.value);
+    if (!Number.isInteger(ttlMinutes) || ttlMinutes < 1 || ttlMinutes > maximumTtlMinutes) {
+        setStatus(sendStatus, `Expiry must be a whole number from 1 to ${maximumTtlMinutes} minutes (24 hours). You entered "${sendForm.elements.ttlMinutes.value}".`, true);
+        sendForm.elements.ttlMinutes.focus();
+        return;
+    }
+    formData.append("ttlMinutes", String(ttlMinutes));
 
     if (kind === "file") {
         if (files.length !== 1) {
@@ -102,7 +109,7 @@ sendForm.addEventListener("submit", async (event) => {
         }
         const [file] = files;
         if (file.size > maximumPayloadBytes) {
-            setStatus(sendStatus, "File must be 5 MB or smaller.", true);
+            setStatus(sendStatus, `"${file.name}" is ${formatBytes(file.size)}. The limit is ${formatBytes(maximumPayloadBytes)} per transfer.`, true);
             filePayload.focus();
             return;
         }
@@ -119,7 +126,7 @@ sendForm.addEventListener("submit", async (event) => {
         const messageBlob = new Blob([message], { type: "text/plain;charset=utf-8" });
         const totalBytes = files.reduce((total, file) => total + file.size, messageBlob.size);
         if (totalBytes > maximumPayloadBytes) {
-            setStatus(sendStatus, "Files and text must total 5 MB or less.", true);
+            setStatus(sendStatus, `Files and text total ${formatBytes(totalBytes)}. The limit is ${formatBytes(maximumPayloadBytes)} per transfer.`, true);
             return;
         }
         for (const file of files) {
@@ -140,10 +147,7 @@ sendForm.addEventListener("submit", async (event) => {
         });
 
         if (!response.ok) {
-            const error = kind === "bundle" && response.status === 413
-                ? "The transfer is too large. Remove a file or shorten the text and try again."
-                : messageForStatus(response.status);
-            setStatus(sendStatus, error, true);
+            setStatus(sendStatus, await describeFailure(response, "upload"), true);
             return;
         }
 
@@ -153,8 +157,8 @@ sendForm.addEventListener("submit", async (event) => {
         createdResult.hidden = false;
         setStatus(sendStatus, "Transfer ready.");
         createdResult.querySelector("#created-heading").focus({ preventScroll: false });
-    } catch {
-        setStatus(sendStatus, "Could not reach the service. Try again.", true);
+    } catch (error) {
+        setStatus(sendStatus, describeNetworkFailure(error, "upload"), true);
     }
 });
 
@@ -195,7 +199,7 @@ receiveForm.addEventListener("submit", async (event) => {
         });
 
         if (!response.ok) {
-            setStatus(receiveStatus, messageForStatus(response.status), true);
+            setStatus(receiveStatus, await describeFailure(response, "download"), true);
             return;
         }
 
@@ -220,8 +224,8 @@ receiveForm.addEventListener("submit", async (event) => {
         link.remove();
         window.setTimeout(() => URL.revokeObjectURL(url), 1000);
         setStatus(receiveStatus, `File downloaded: ${fileName}`);
-    } catch {
-        setStatus(receiveStatus, "Could not reach the service. Try again.", true);
+    } catch (error) {
+        setStatus(receiveStatus, describeNetworkFailure(error, "download"), true);
     }
 });
 
@@ -245,13 +249,44 @@ function isValidCode(code) {
     return /^[0-9]{4}$/.test(code);
 }
 
-function messageForStatus(status) {
-    if (status === 400) return "Check the fields and try again.";
+async function describeFailure(response, action) {
+    const serverMessage = await readServerMessage(response);
+    const generic = messageForStatus(response.status, action);
+    return serverMessage ? `${serverMessage} (HTTP ${response.status})` : `${generic} (HTTP ${response.status})`;
+}
+
+async function readServerMessage(response) {
+    const contentType = response.headers.get("Content-Type") || "";
+    if (!contentType.toLowerCase().includes("json")) return "";
+    try {
+        const body = await response.json();
+        return typeof body?.message === "string" ? body.message : "";
+    } catch {
+        return "";
+    }
+}
+
+function messageForStatus(status, action) {
+    if (status === 400) return "The request was rejected as invalid. Check the fields and try again.";
     if (status === 404) return "No active transfer matches that code.";
-    if (status === 413) return "The transfer is larger than 5 MB.";
-    if (status === 429) return "Service is busy. Try again later.";
-    if (status === 503) return "Service is unavailable. Try again later.";
-    return "Transfer failed. Try again.";
+    if (status === 408) return "The server gave up waiting for your data. Check your connection and try again.";
+    if (status === 413) return `The transfer is larger than ${formatBytes(maximumPayloadBytes)}, or a proxy in front of the service refused the size.`;
+    if (status === 429) return action === "upload"
+        ? "Too many uploads from your connection or from all users. Wait a minute and try again."
+        : "Too many attempts from your connection or from all users. Wait a minute and try again.";
+    if (status === 502 || status === 503 || status === 504) return "The service is temporarily unavailable or restarting. Try again in a minute.";
+    if (status >= 500) return "The service failed unexpectedly. Try again; if it keeps failing, the sender should create a new transfer.";
+    return `The ${action} failed unexpectedly.`;
+}
+
+function describeNetworkFailure(error, action) {
+    if (error?.name === "AbortError") return `The ${action} was cancelled.`;
+    if (navigator.onLine === false) return `You appear to be offline, so the ${action} could not complete. Reconnect and try again.`;
+    return `The ${action} did not reach the service. Your connection may have dropped or a proxy closed it (large transfers are more likely to hit this). Try again.`;
+}
+
+function formatBytes(bytes) {
+    return bytes >= 1024 * 1024 ? `${(bytes / (1024 * 1024)).toFixed(1)} MB` : `${Math.max(1, Math.round(bytes / 1024))} KB`;
 }
 
 function formatExpiry(value) {

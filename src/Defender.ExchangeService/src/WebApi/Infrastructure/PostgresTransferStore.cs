@@ -9,8 +9,8 @@ public sealed class PostgresTransferStore : ITransferStore
 {
     private const long QuotaLockKey = 6_482_760_315_300_042_118;
     private const int MaximumReservedCodes = 50;
-    private const long MaximumReservedBytes = 67_108_864;
-    private const long MaximumAcceptedBytesPerHour = 134_217_728;
+    private const long MaximumReservedBytes = 536_870_912;
+    private const long MaximumAcceptedBytesPerHour = 268_435_456;
     private const int MaximumCodeAttempts = 100;
     private const string DatabaseClockSql = """
         WITH database_clock AS MATERIALIZED (

@@ -2,7 +2,9 @@ namespace Defender.ExchangeService.Application;
 
 public static class TransferRules
 {
-    public const int MaximumPayloadBytes = 5_000_000;
+    public const int MaximumPayloadBytes = 25 * 1024 * 1024;
+    public static readonly TimeSpan MinimumTimeToLive = TimeSpan.FromMinutes(1);
+    public static readonly TimeSpan MaximumTimeToLive = TimeSpan.FromHours(24);
 
     public static void Validate(TransferUpload upload)
     {
@@ -11,7 +13,7 @@ public static class TransferRules
 
         if (upload.Payload.Length > MaximumPayloadBytes)
             throw new TransferValidationException(TransferValidationError.PayloadTooLarge);
-        if (upload.TimeToLive < TimeSpan.FromMinutes(1) || upload.TimeToLive > TimeSpan.FromMinutes(60))
+        if (upload.TimeToLive < MinimumTimeToLive || upload.TimeToLive > MaximumTimeToLive)
             throw new TransferValidationException(TransferValidationError.TimeToLiveOutOfRange);
         if (!Enum.IsDefined(upload.Kind))
             throw new TransferValidationException(TransferValidationError.InvalidKind);

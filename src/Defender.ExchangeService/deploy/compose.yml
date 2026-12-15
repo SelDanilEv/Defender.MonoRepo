@@ -17,7 +17,7 @@ services:
         published: "8091"
         host_ip: ${EXCHANGE_HOST_IP:?Set the Docker host LAN address}
         protocol: tcp
-    mem_limit: 268435456
+    mem_limit: 671088640
     pids_limit: 128
     stop_grace_period: 75s
     cap_drop:
@@ -62,7 +62,7 @@ services:
         published: "8092"
         host_ip: ${EXCHANGE_HOST_IP:?Set the Docker host LAN address}
         protocol: tcp
-    mem_limit: 268435456
+    mem_limit: 671088640
     pids_limit: 128
     stop_grace_period: 75s
     cap_drop:
@@ -103,7 +103,7 @@ services:
       - 192.168.1.31
     env_file:
       - ${EXCHANGE_MIGRATION_ENV_FILE:-./migration.env}
-    mem_limit: 268435456
+    mem_limit: 671088640
     pids_limit: 128
     stop_grace_period: 75s
     cap_drop:

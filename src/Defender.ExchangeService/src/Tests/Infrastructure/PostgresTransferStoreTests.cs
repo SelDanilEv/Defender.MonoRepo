@@ -174,7 +174,7 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
     [Fact]
     public async Task CreateAsync_WhenReservedBytesReachExactLimit_RejectsNextByte()
     {
-        await ExecuteAsync("UPDATE exchange.reservation_counters SET reserved_bytes = 67108861 WHERE singleton = TRUE;");
+        await ExecuteAsync("UPDATE exchange.reservation_counters SET reserved_bytes = 536870909 WHERE singleton = TRUE;");
         var store = new PostgresTransferStore(fixture.DataSource);
 
         var accepted = await store.CreateAsync(CreateUpload([1, 2, 3]), CancellationToken.None);
@@ -182,13 +182,13 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
 
         Assert.True(accepted.Succeeded);
         Assert.Equal(TransferCreateRejection.ReservedPayloadLimit, rejected.Rejection);
-        Assert.Equal(67_108_864, await ReadLongAsync("SELECT reserved_bytes FROM exchange.reservation_counters WHERE singleton = TRUE;"));
+        Assert.Equal(536_870_912, await ReadLongAsync("SELECT reserved_bytes FROM exchange.reservation_counters WHERE singleton = TRUE;"));
     }
 
     [Fact]
     public async Task CreateAsync_WhenHourlyAcceptedBytesReachExactLimit_RejectsNextByte()
     {
-        await ExecuteAsync("INSERT INTO exchange.accepted_hourly_usage (hour_started, accepted_bytes) VALUES ((date_trunc('hour', clock_timestamp() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'), 134217725);");
+        await ExecuteAsync("INSERT INTO exchange.accepted_hourly_usage (hour_started, accepted_bytes) VALUES ((date_trunc('hour', clock_timestamp() AT TIME ZONE 'UTC') AT TIME ZONE 'UTC'), 268435453);");
         var store = new PostgresTransferStore(fixture.DataSource);
 
         var accepted = await store.CreateAsync(CreateUpload([1, 2, 3]), CancellationToken.None);
@@ -196,7 +196,7 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
 
         Assert.True(accepted.Succeeded);
         Assert.Equal(TransferCreateRejection.AcceptedPayloadLimit, rejected.Rejection);
-        Assert.Equal(134_217_728, await ReadLongAsync("SELECT accepted_bytes FROM exchange.accepted_hourly_usage ORDER BY hour_started DESC LIMIT 1;"));
+        Assert.Equal(268_435_456, await ReadLongAsync("SELECT accepted_bytes FROM exchange.accepted_hourly_usage ORDER BY hour_started DESC LIMIT 1;"));
     }
 
     [Fact]
@@ -240,19 +240,19 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
     }
 
     [Fact]
-    public async Task Database_WhenTtlExceedsSixtyMinutes_RejectsTransfer()
+    public async Task Database_WhenTtlExceedsTwentyFourHours_RejectsTransfer()
     {
         var exception = await Assert.ThrowsAsync<PostgresException>(() => ExecuteAsync(
-            "WITH database_clock AS (SELECT clock_timestamp() AS now) INSERT INTO exchange.transfers (code, kind, mode, payload, payload_size, created_at, expires_at) SELECT '9999', 'Text', 'SingleUse', decode('01', 'hex'), 1, database_clock.now, database_clock.now + interval '61 minutes' FROM database_clock;"));
+            "WITH database_clock AS (SELECT clock_timestamp() AS now) INSERT INTO exchange.transfers (code, kind, mode, payload, payload_size, created_at, expires_at) SELECT '9999', 'Text', 'SingleUse', decode('01', 'hex'), 1, database_clock.now, database_clock.now + interval '25 hours' FROM database_clock;"));
 
         Assert.Equal("23514", exception.SqlState);
     }
 
     [Fact]
-    public async Task Database_WhenPayloadSizeExceedsFiveMillionBytes_RejectsTransfer()
+    public async Task Database_WhenPayloadSizeExceedsMaximum_RejectsTransfer()
     {
         var exception = await Assert.ThrowsAsync<PostgresException>(() => ExecuteAsync(
-            "WITH database_clock AS MATERIALIZED (SELECT clock_timestamp() AS now) INSERT INTO exchange.transfers (code, kind, mode, payload, payload_size, created_at, expires_at) SELECT '9998', 'Text', 'SingleUse', decode('01', 'hex'), 5000001, database_clock.now, database_clock.now + interval '1 minute' FROM database_clock;"));
+            "WITH database_clock AS MATERIALIZED (SELECT clock_timestamp() AS now) INSERT INTO exchange.transfers (code, kind, mode, payload, payload_size, created_at, expires_at) SELECT '9998', 'Text', 'SingleUse', decode('01', 'hex'), 26214401, database_clock.now, database_clock.now + interval '1 minute' FROM database_clock;"));
 
         Assert.Equal("23514", exception.SqlState);
     }

@@ -7,9 +7,10 @@ public sealed class TransferRulesTests
     [Theory]
     [InlineData(1)]
     [InlineData(60)]
+    [InlineData(1440)]
     public void Validate_WhenTtlIsAtInclusiveBoundary_AcceptsUpload(int minutes)
     {
-        var upload = CreateUpload(5_000_000, TimeSpan.FromMinutes(minutes));
+        var upload = CreateUpload(26_214_400, TimeSpan.FromMinutes(minutes));
 
         TransferRules.Validate(upload);
     }
@@ -17,7 +18,7 @@ public sealed class TransferRulesTests
     [Fact]
     public void Validate_WhenPayloadIsExactlyMaximum_AcceptsUpload()
     {
-        var upload = CreateUpload(5_000_000, TimeSpan.FromMinutes(5));
+        var upload = CreateUpload(26_214_400, TimeSpan.FromMinutes(5));
 
         TransferRules.Validate(upload);
     }
@@ -25,7 +26,7 @@ public sealed class TransferRulesTests
     [Fact]
     public void Validate_WhenPayloadExceedsMaximum_ThrowsPayloadTooLarge()
     {
-        var upload = CreateUpload(5_000_001, TimeSpan.FromMinutes(5));
+        var upload = CreateUpload(26_214_401, TimeSpan.FromMinutes(5));
 
         var exception = Assert.Throws<TransferValidationException>(() => TransferRules.Validate(upload));
 
@@ -34,7 +35,7 @@ public sealed class TransferRulesTests
 
     [Theory]
     [InlineData(59)]
-    [InlineData(3601)]
+    [InlineData(86401)]
     public void Validate_WhenTtlIsOutsideBounds_ThrowsTimeToLiveOutOfRange(int seconds)
     {
         var upload = CreateUpload(1, TimeSpan.FromSeconds(seconds));
