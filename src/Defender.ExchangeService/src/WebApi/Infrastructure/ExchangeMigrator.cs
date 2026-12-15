@@ -11,6 +11,7 @@ public static class ExchangeMigrator
     [
         Migration.Load(1, "Defender.ExchangeService.Infrastructure.Migrations.001_initial.sql"),
         Migration.Load(2, "Defender.ExchangeService.Infrastructure.Migrations.002_larger_payloads_longer_ttl.sql"),
+        Migration.Load(3, "Defender.ExchangeService.Infrastructure.Migrations.003_drop_legacy_ttl_check.sql"),
     ];
 
     internal static string CurrentChecksum => Migrations[0].Checksum;

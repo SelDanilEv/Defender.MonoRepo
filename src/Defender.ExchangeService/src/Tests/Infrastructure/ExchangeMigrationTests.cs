@@ -18,14 +18,14 @@ public sealed class ExchangeMigrationTests(PostgresExchangeFixture fixture) : IA
         var store = new PostgresTransferStore(fixture.DataSource);
 
         Assert.True(await store.CheckHealthAsync(CancellationToken.None));
-        Assert.Equal(2, await ReadIntAsync("SELECT count(*)::int FROM exchange.schema_migrations;"));
+        Assert.Equal(3, await ReadIntAsync("SELECT count(*)::int FROM exchange.schema_migrations;"));
     }
 
     [Fact]
     public async Task CheckHealthAsync_WhenAdditiveFutureVersionExists_AcceptsCompatibleSchema()
     {
         await ExchangeMigrator.MigrateAsync(fixture.DataSource, null, CancellationToken.None);
-        await ExecuteAsync("INSERT INTO exchange.schema_migrations (version, checksum) VALUES (3, 'future-additive');");
+        await ExecuteAsync("INSERT INTO exchange.schema_migrations (version, checksum) VALUES (4, 'future-additive');");
         var store = new PostgresTransferStore(fixture.DataSource);
 
         Assert.True(await store.CheckHealthAsync(CancellationToken.None));

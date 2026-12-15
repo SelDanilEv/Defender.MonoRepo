@@ -249,6 +249,25 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
     }
 
     [Fact]
+    public async Task Database_WhenTtlIsExactlyTwentyFourHours_AcceptsTransfer()
+    {
+        await ExecuteAsync(
+            "WITH database_clock AS (SELECT clock_timestamp() AS now) INSERT INTO exchange.transfers (code, kind, mode, payload, payload_size, created_at, expires_at) SELECT '9997', 'Text', 'SingleUse', decode('01', 'hex'), 1, database_clock.now, database_clock.now + interval '24 hours' FROM database_clock;");
+
+        Assert.Equal(1, await ReadIntAsync("SELECT count(*)::int FROM exchange.transfers WHERE code = '9997';"));
+    }
+
+    [Fact]
+    public async Task CreateAsync_WhenTtlIsTwentyFourHours_StoresTransfer()
+    {
+        var store = new PostgresTransferStore(fixture.DataSource);
+
+        var result = await store.CreateAsync(CreateUpload([1, 2, 3], timeToLive: TimeSpan.FromHours(24)), CancellationToken.None);
+
+        Assert.True(result.Succeeded);
+    }
+
+    [Fact]
     public async Task Database_WhenPayloadSizeExceedsMaximum_RejectsTransfer()
     {
         var exception = await Assert.ThrowsAsync<PostgresException>(() => ExecuteAsync(
@@ -273,8 +292,9 @@ public sealed class PostgresTransferStoreTests(PostgresExchangeFixture fixture) 
         byte[] payload,
         TransferMode mode = TransferMode.SingleUse,
         TransferKind kind = TransferKind.Text,
-        string? fileName = null) =>
-        new(kind, fileName, mode, payload, TimeSpan.FromMinutes(5));
+        string? fileName = null,
+        TimeSpan? timeToLive = null) =>
+        new(kind, fileName, mode, payload, timeToLive ?? TimeSpan.FromMinutes(5));
 
     private async Task<int> ReadIntAsync(string sql, string? code = null)
     {
