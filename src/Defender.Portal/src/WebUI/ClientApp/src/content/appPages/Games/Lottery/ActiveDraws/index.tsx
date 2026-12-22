@@ -1,5 +1,4 @@
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
-import CachedIcon from "@mui/icons-material/Cached";
 import CasinoIcon from "@mui/icons-material/Casino";
 import { Box, Card, Chip, Grid, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
@@ -8,8 +7,7 @@ import { connect } from "react-redux";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import RequestParamsBuilder from "src/api/APIWrapper/RequestParamsBuilder";
 import useUtils from "src/appUtils";
-import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
+import RefreshButton from "src/components/Buttons/RefreshButton";
 import apiUrls from "src/api/apiUrls";
 import { PaginationRequest } from "src/models/base/PaginationRequest";
 import LotteryDraw from "src/models/games/lottery/LotteryDraw";
@@ -126,14 +124,7 @@ const ActiveDraws = (props: ActiveDrawsProps) => {
             />
           </Grid>
           <Grid size={{ xs: 2, sm: 2 }}>
-            <LockedButton
-              aria-label="Refresh active draws"
-              variant="outlined"
-              onClick={reloadActiveDraws}
-              sx={compactIconButtonLayout}
-            >
-              <CachedIcon />
-            </LockedButton>
+            <RefreshButton aria-label="Refresh active draws" onClick={reloadActiveDraws} />
           </Grid>
         </Grid>
         <Grid size={12}>

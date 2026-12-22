@@ -1,21 +1,6 @@
-import { Button } from "@mui/material";
-import { connect } from "react-redux";
+import type { ElementType } from "react";
+import { Button, type ButtonProps } from "@mui/material";
 
-import LockedButtonProps from "./LockedButtonProps";
+import withLoadingLock from "../withLoadingLock";
 
-const LockedButton = ({
-  isLoading,
-  dispatch,
-  ...restProps
-}: LockedButtonProps) => {
-  const { disabled, ...otherProps } = restProps;
-  return <Button disabled={isLoading || disabled} {...otherProps} />;
-};
-
-const mapStateToProps = (state: any) => {
-  return {
-    isLoading: state.loading.loading,
-  };
-};
-
-export default connect(mapStateToProps)(LockedButton);
+export default withLoadingLock<ButtonProps & { component?: ElementType; to?: string }>(Button);

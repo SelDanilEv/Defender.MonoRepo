@@ -14,6 +14,7 @@ import { connect } from "react-redux";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import APICallProps from "src/api/APIWrapper/interfaces/APICallProps";
 import useUtils from "src/appUtils";
+import FieldLabelCell from "../FieldLabelCell";
 import { logout, updateUserInfo } from "src/actions/sessionActions";
 import apiUrls from "src/api/apiUrls";
 
@@ -223,19 +224,7 @@ const EditSensitiveUserInfo = (props: any) => {
 
     return (
       <>
-        <Grid
-          container
-          sx={{
-            alignContent: "center",
-            justifyContent: { xs: "left", sm: "center" }
-          }}
-          size={{
-            xs: 12,
-            sm: 4,
-            md: 3
-          }}>
-          <Grid>{u.t("personal_info_page__verification_code_field")}:</Grid>
-        </Grid>
+        <FieldLabelCell label={u.t("personal_info_page__verification_code_field")} />
         <Grid
           size={{
             xs: 12,
@@ -312,19 +301,7 @@ const EditSensitiveUserInfo = (props: any) => {
       <CardContent sx={{ p: 4 }}>
         <Typography variant="subtitle2">
           <Grid container spacing={2} sx={{ fontSize: "1.2em" }}>
-            <Grid
-              container
-              sx={{
-                alignContent: "center",
-                justifyContent: { xs: "left", sm: "center" }
-              }}
-              size={{
-                xs: 12,
-                sm: 4,
-                md: 3
-              }}>
-              <Grid>{u.t("personal_info_page__email_field")}:</Grid>
-            </Grid>
+            <FieldLabelCell label={u.t("personal_info_page__email_field")} />
             <Grid
               size={{
                 xs: 12,
@@ -344,19 +321,7 @@ const EditSensitiveUserInfo = (props: any) => {
                 }}
               />
             </Grid>
-            <Grid
-              container
-              sx={{
-                alignContent: "center",
-                justifyContent: { xs: "left", sm: "center" }
-              }}
-              size={{
-                xs: 12,
-                sm: 4,
-                md: 3
-              }}>
-              <Grid>{u.t("personal_info_page__password_field")}:</Grid>
-            </Grid>
+            <FieldLabelCell label={u.t("personal_info_page__password_field")} />
             <Grid
               size={{
                 xs: 12,

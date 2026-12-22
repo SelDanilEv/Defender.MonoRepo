@@ -6,13 +6,8 @@ import useMediaQuery from "@mui/material/useMediaQuery";
 import {
   Box,
   Button,
-  Checkbox,
   Chip,
   Collapse,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   Divider,
   IconButton,
   LinearProgress,
@@ -31,6 +26,11 @@ import KeyboardDoubleArrowLeftIcon from "@mui/icons-material/KeyboardDoubleArrow
 import KeyboardDoubleArrowRightIcon from "@mui/icons-material/KeyboardDoubleArrowRight";
 
 import { touchTargetLayout } from "src/components/Buttons/buttonLayouts";
+import FormDialog from "src/components/FormDialog";
+import LockedCheckbox from "src/components/LockedComponents/LockedCheckbox/LockedCheckbox";
+import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
+import { pagePaddingLayout } from "src/components/layouts/pageLayouts";
+import { formatMoney } from "./formatMoney";
 import { MonthGrid } from "./components/MonthGrid";
 import { EventDrawer } from "./components/EventDrawer";
 import { InvitationPanel } from "./components/InvitationPanel";
@@ -60,7 +60,6 @@ export default function TravelCalendarPage() {
   const theme = useTheme();
   const laptop = useMediaQuery(theme.breakpoints.up("md"));
   const locale = i18n.language === "ru" ? "ru-RU" : "en-US";
-  const formatMoney = (value: number) => value.toLocaleString(locale);
   const visibleMonthCount = visibleCalendarMonthCount(laptop);
   const [firstMonth, setFirstMonth] = useState(currentCalendarMonth);
   const state = useTravelCalendar(visibleMonthCount);
@@ -157,7 +156,7 @@ export default function TravelCalendarPage() {
     },
     {
       type: "Family",
-      color: "#ef719c",
+      color: theme.colors.category.family,
       icon: "💗",
       title: t("travelCalendar:legend.Family.title"),
       note: t("travelCalendar:legend.Family.note"),
@@ -170,10 +169,10 @@ export default function TravelCalendarPage() {
         "--tc-drawer": alpha(theme.palette.background.paper, 0.92),
         "--tc-text": theme.palette.text.primary,
         "--tc-muted": theme.palette.text.secondary,
-        "--tc-border": alpha(theme.palette.common.white, 0.1),
+        "--tc-border": theme.colors.alpha.trueWhite["10"],
         "--tc-accent": theme.colors.primary.main,
         "--tc-accent-soft": alpha(theme.colors.primary.main, 0.16),
-        "--tc-weekend": alpha(theme.palette.common.white, 0.035),
+        "--tc-weekend": theme.colors.alpha.trueWhite["5"],
       }
     : {
         "--tc-bg": theme.palette.background.default,
@@ -197,7 +196,7 @@ export default function TravelCalendarPage() {
         minHeight: "100%",
         bgcolor: "var(--tc-bg)",
         color: "var(--tc-text)",
-        p: { xs: 2, sm: 3, lg: 4 },
+        ...pagePaddingLayout,
         position: "relative",
         overflow: "hidden",
         transition: ".3s",
@@ -218,7 +217,7 @@ export default function TravelCalendarPage() {
         "& .MuiButton-root": { color: "var(--tc-accent)" },
         "& .MuiButton-contained": {
           bgcolor: "var(--tc-accent)",
-          color: "#fff",
+          color: theme.palette.primary.contrastText,
           "&:hover": { bgcolor: theme.colors.primary.dark },
         },
         "& .MuiInputBase-root,& .MuiInputLabel-root,& .MuiIconButton-root,& .MuiCheckbox-root":
@@ -257,7 +256,7 @@ export default function TravelCalendarPage() {
                   display: "grid",
                   placeItems: "center",
                   bgcolor: "var(--tc-accent)",
-                  color: "white",
+                  color: "primary.contrastText",
                   boxShadow: `0 12px 30px ${alpha(theme.colors.primary.main, 0.28)}`,
                 }}
               >
@@ -410,7 +409,7 @@ export default function TravelCalendarPage() {
                     fontWeight: 900,
                     color: "var(--tc-accent)"
                   }}>
-                  {formatMoney(calendar.summary.grandTotalPln)} PLN
+                  {formatMoney(calendar.summary.grandTotalPln, locale)} PLN
                 </Typography>
               </Stack>
               <Box
@@ -460,7 +459,7 @@ export default function TravelCalendarPage() {
                   }}>
                     {t("travelCalendar:budget.hotels")}
                   </Typography>
-                  <b>{formatMoney(calendar.summary.hotelTotalPln)} PLN</b>
+                  <b>{formatMoney(calendar.summary.hotelTotalPln, locale)} PLN</b>
                 </Stack>
                 <Stack direction="row" sx={{
                   justifyContent: "space-between"
@@ -470,7 +469,7 @@ export default function TravelCalendarPage() {
                   }}>
                     {t("travelCalendar:budget.transport")}
                   </Typography>
-                  <b>{formatMoney(calendar.summary.transportTotalPln)} PLN</b>
+                  <b>{formatMoney(calendar.summary.transportTotalPln, locale)} PLN</b>
                 </Stack>
                 <Stack direction="row" sx={{
                   justifyContent: "space-between"
@@ -480,7 +479,7 @@ export default function TravelCalendarPage() {
                   }}>
                     {t("travelCalendar:budget.other")}
                   </Typography>
-                  <b>{formatMoney(calendar.summary.otherTotalPln)} PLN</b>
+                  <b>{formatMoney(calendar.summary.otherTotalPln, locale)} PLN</b>
                 </Stack>
               </Stack>
               <Button
@@ -515,7 +514,7 @@ export default function TravelCalendarPage() {
                         fontSize: 12,
                         fontWeight: 800
                       }}>
-                      {formatMoney(item.totalPln)} PLN
+                      {formatMoney(item.totalPln, locale)} PLN
                     </Typography>
                   </Stack>
                 ))}
@@ -535,7 +534,7 @@ export default function TravelCalendarPage() {
                   <Stack key={item.id} direction="row" spacing={0.5} sx={{
                     alignItems: "center"
                   }}>
-                    <Checkbox
+                    <LockedCheckbox
                       checked={item.isChecked}
                       onChange={(e) =>
                         state.updatePacking(item.id, {
@@ -551,13 +550,13 @@ export default function TravelCalendarPage() {
                       }}>
                       {item.text}
                     </Typography>
-                    <IconButton
+                    <LockedIconButton
                       size="small"
                       aria-label={t("travelCalendar:packing.removeItem")}
                       onClick={() => state.removePacking(item.id)}
                     >
                       <DeleteOutlineIcon fontSize="small" />
-                    </IconButton>
+                    </LockedIconButton>
                   </Stack>
                 ))}
               </Stack>
@@ -575,7 +574,7 @@ export default function TravelCalendarPage() {
                     }
                   }}
                 />
-                <IconButton
+                <LockedIconButton
                   aria-label={t("travelCalendar:packing.addItem")}
                   onClick={() => {
                     if (packing.trim()) {
@@ -585,7 +584,7 @@ export default function TravelCalendarPage() {
                   }}
                 >
                   <AddIcon />
-                </IconButton>
+                </LockedIconButton>
               </Stack>
             </Panel>
 
@@ -715,37 +714,30 @@ export default function TravelCalendarPage() {
           </Stack>
         </Box>
       </Box>
-      <Dialog open={tripDialog} onClose={() => setTripDialog(false)}>
-        <DialogTitle>{t("travelCalendar:addPlaceDialog.title")}</DialogTitle>
-        <DialogContent>
-          <TextField
-            autoFocus
-            fullWidth
-            label={t("travelCalendar:addPlaceDialog.label")}
-            value={tripTitle}
-            onChange={(e) => setTripTitle(e.target.value)}
-            sx={{ mt: 1 }}
-          />
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={() => setTripDialog(false)}>
-            {t("travelCalendar:addPlaceDialog.cancel")}
-          </Button>
-          <Button
-            variant="contained"
-            disabled={!tripTitle.trim()}
-            onClick={async () => {
-              const result = await state.addTrip(tripTitle);
-              if (result) {
-                setTripDialog(false);
-                setTripTitle("");
-              }
-            }}
-          >
-            {t("travelCalendar:addPlaceDialog.add")}
-          </Button>
-        </DialogActions>
-      </Dialog>
+      <FormDialog
+        open={tripDialog}
+        title={t("travelCalendar:addPlaceDialog.title")}
+        submitLabel={t("travelCalendar:addPlaceDialog.add")}
+        cancelLabel={t("travelCalendar:addPlaceDialog.cancel")}
+        submitDisabled={!tripTitle.trim()}
+        onClose={() => setTripDialog(false)}
+        onSubmit={async () => {
+          const result = await state.addTrip(tripTitle);
+          if (result) {
+            setTripDialog(false);
+            setTripTitle("");
+          }
+        }}
+      >
+        <TextField
+          autoFocus
+          fullWidth
+          label={t("travelCalendar:addPlaceDialog.label")}
+          value={tripTitle}
+          onChange={(e) => setTripTitle(e.target.value)}
+          sx={{ mt: 1 }}
+        />
+      </FormDialog>
       <EventDrawer
         event={state.activeEvent}
         calendar={calendar}

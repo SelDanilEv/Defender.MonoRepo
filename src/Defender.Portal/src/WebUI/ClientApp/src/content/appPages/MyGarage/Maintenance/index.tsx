@@ -5,14 +5,9 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   Grid,
-  LinearProgress,
-  Stack,
   Typography,
 } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
@@ -23,13 +18,19 @@ import type { CreateMaintenanceItemRequest } from "src/models/myGarage/CarReques
 import type { MaintenanceItem, VehicleDetail } from "src/models/myGarage/CarModels";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
+import AppTooltip from "src/components/AppTooltip";
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import PageHeader from "src/components/PageHeader";
+import PageState from "src/components/PageState";
+import { pagePaddingLayout } from "src/components/layouts/pageLayouts";
 import ConfirmDialog from "src/components/ConfirmDialog";
+import GarageCard from "../components/GarageCard";
+import { recordNameLayout } from "../components/garageStyles";
+import { formatDate } from "../helpers/date";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import MaintenanceDialog from "../components/MaintenanceDialog";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
-
-const formatDate = (value: string | null, locale: string) => value ? new Intl.DateTimeFormat(locale).format(new Date(`${value}T00:00:00`)) : "-";
 
 export default function MaintenancePage() {
   const { vehicleId } = useParams();
@@ -117,22 +118,33 @@ export default function MaintenancePage() {
     }
   };
 
-  if (loading) return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><LinearProgress /></Box>;
-  if (error || !detail || !vehicleId) return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><Alert severity="error" action={<Button color="inherit" onClick={() => void load()}>{t("retry")}</Button>}>{error || t("errors.CAR_VEHICLE_NOT_FOUND")}</Alert></Box>;
+  if (loading || error || !detail || !vehicleId) {
+    return (
+      <PageState
+        loading={loading}
+        errorMessage={error || t("errors.CAR_VEHICLE_NOT_FOUND")}
+        retryLabel={t("retry")}
+        onRetry={() => void load()}
+      />
+    );
+  }
 
   const { vehicle, maintenanceItems } = detail;
   const readOnly = vehicle.archived;
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{vehicle.displayName}</Button>
-        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("actions.addMaintenance")}</Typography><Typography color="text.secondary">{vehicle.make} {vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addMaintenance")} sx={{ minHeight: 44 }}>{t("actions.addMaintenance")}</Button>
-      </Stack>
+    <Box sx={pagePaddingLayout}>
+      <PageHeader
+        title={t("actions.addMaintenance")}
+        subtitle={`${vehicle.make} ${vehicle.model}`}
+        back={{ label: vehicle.displayName, onClick: () => navigate(`/my-garage/vehicles/${vehicle.id}`), disabled: mutating }}
+        actions={(
+          <Button fullWidth variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addMaintenance")} sx={actionButtonLayout}>{t("actions.addMaintenance")}</Button>
+        )}
+      />
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
-      <Card><CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
+      <GarageCard>
         <GarageTable
           ariaLabel={t("actions.addMaintenance")}
           headers={[t("fields.name"), t("fields.intervalMonths"), t("fields.intervalThousandKm"), t("fields.lastDate"), t("fields.nextDate"), t("fields.status"), t("table_actions_column")]}
@@ -141,7 +153,7 @@ export default function MaintenancePage() {
             return {
               id: item.id,
               cells: [
-                <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{item.name}</Typography>,
+                <Typography sx={recordNameLayout}>{item.name}</Typography>,
                 item.intervalMonths ?? "-",
                 item.intervalThousandKm ?? "-",
                 formatDate(item.lastDate, locale),
@@ -149,7 +161,13 @@ export default function MaintenancePage() {
                 <StatusBadge status={item.status} />,
                 <Grid container spacing={1} sx={{ alignItems: "center" }}>
                   <Grid size="auto"><Button size="small" onClick={() => openEdit(item)} disabled={mutating || readOnly} aria-label={`${t("actions.editMaintenance")}: ${item.name}`}><EditOutlinedIcon fontSize="small" /></Button></Grid>
-                  <Grid size="auto"><Button size="small" color="error" onClick={() => setDeleteTarget(item)} disabled={mutating || readOnly || referenced} title={referenced ? t("conflicts.maintenanceReferenced") : undefined} aria-label={`${t("actions.deleteMaintenance")}: ${item.name}`}><DeleteOutlineIcon fontSize="small" /></Button></Grid>
+                  <Grid size="auto">
+                    <AppTooltip title={referenced ? t("conflicts.maintenanceReferenced") : ""} describeChild>
+                      <span>
+                        <Button size="small" color="error" onClick={() => setDeleteTarget(item)} disabled={mutating || readOnly || referenced} aria-label={`${t("actions.deleteMaintenance")}: ${item.name}`}><DeleteOutlineIcon fontSize="small" /></Button>
+                      </span>
+                    </AppTooltip>
+                  </Grid>
                 </Grid>,
               ],
             };
@@ -157,7 +175,7 @@ export default function MaintenancePage() {
           empty={maintenanceItems.length === 0}
           emptyMessage={t("empty.maintenance")}
         />
-      </CardContent></Card>
+      </GarageCard>
 
       <MaintenanceDialog open={dialogOpen} item={selectedItem} baselineLocked={Boolean(selectedItem?.hasLinkedHistory)} busy={mutating} submitError={submitError} onClose={() => setDialogOpen(false)} onSubmit={submit} />
       <ConfirmDialog

@@ -32,15 +32,15 @@ const TagChip = ({ tone = "neutral", sx, ...props }: TagChipProps) => {
             backgroundColor: isPositive
               ? theme.palette.success.main
               : neutralBackground,
-            color: isPositive ? theme.palette.common.white : theme.palette.text.primary,
+            color: isPositive ? theme.colors.onSuccess : theme.palette.text.primary,
             "& .MuiChip-deleteIcon": {
               color: isPositive
-                ? alpha(theme.palette.common.white, 0.82)
+                ? alpha(theme.colors.onSuccess, 0.82)
                 : alpha(theme.palette.text.primary, 0.6),
             },
             "& .MuiChip-deleteIcon:hover": {
               color: isPositive
-                ? theme.palette.common.white
+                ? theme.colors.onSuccess
                 : theme.palette.text.primary,
             },
           };

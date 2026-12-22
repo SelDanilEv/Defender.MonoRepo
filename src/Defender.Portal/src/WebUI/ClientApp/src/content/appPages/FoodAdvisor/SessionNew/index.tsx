@@ -25,6 +25,7 @@ import { useNavigate } from "react-router";
 
 import useUtils from "src/appUtils";
 import { foodAdvisorApi, MenuSessionDto } from "src/api/foodAdvisor";
+import PageHeader from "src/components/PageHeader";
 
 const MAX_IMAGES = 10;
 const AUTO_POLL_INTERVAL_MS = 15_000;
@@ -248,20 +249,12 @@ const FoodAdvisorSessionNewPage = () => {
 
   return (
     <Box sx={{ pt: 1 }}>
-      <Box sx={{ mb: 2.5, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {u.t("foodAdvisor:new_session")}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{
-            color: "text.secondary",
-            maxWidth: 560,
-            mx: "auto"
-          }}>
-          {u.t("foodAdvisor:session_new_hint")}
-        </Typography>
-      </Box>
+      <PageHeader
+        align="center"
+        headingLevel={4}
+        title={u.t("foodAdvisor:new_session")}
+        subtitle={u.t("foodAdvisor:session_new_hint")}
+      />
       <Grid container spacing={2}>
         <Grid
           size={{

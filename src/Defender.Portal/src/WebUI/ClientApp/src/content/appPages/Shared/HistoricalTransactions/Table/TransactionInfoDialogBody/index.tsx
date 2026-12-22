@@ -1,22 +1,18 @@
-import { Divider, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
 import { format } from "date-fns";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import DetailRow from "src/components/DetailRow";
+import SectionDivider from "src/components/SectionDivider";
+import { dialogBodySx } from "src/components/Dialog/layout";
+import { formatMinorUnits } from "src/helpers/money";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import DateLocales from "src/consts/DateLocales";
 import mapTransactionPurpose from "src/mappers/banking/mapTransactionPurpose";
 import mapTransactionStatus from "src/mappers/banking/mapTransactionStatus";
 import mapTransactionType from "src/mappers/banking/mapTransactionType";
 import Transaction from "src/models/banking/Transaction";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid style={{ paddingTop: 0 }} size={12}>
-      <Divider />
-    </Grid>
-  );
-};
 
 const TransactionInfoDialogBody = (props: any) => {
   const u = useUtils();
@@ -37,12 +33,7 @@ const TransactionInfoDialogBody = (props: any) => {
     <Grid
       container
       spacing={3}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       {transaction.transactionId && (
         <>
           <Grid
@@ -56,7 +47,7 @@ const TransactionInfoDialogBody = (props: any) => {
       )}
       {transactionPurpose && (
         <>
-          {HorizontalDivider()}
+          <SectionDivider />
           <Grid
             size={{
               xs: 12,
@@ -64,134 +55,67 @@ const TransactionInfoDialogBody = (props: any) => {
             }}>
             {transactionPurpose}
           </Grid>
-          {HorizontalDivider()}
+          <SectionDivider />
         </>
       )}
       {transaction.transactionType && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_type_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {mapTransactionType(u, transaction.transactionType)}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_type_label")}
+            value={mapTransactionType(u, transaction.transactionType)}
+          />
         </>
       )}
       {transaction.transactionStatus && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_status_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {mapTransactionStatus(u, transaction.transactionStatus)}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_status_label")}
+            value={mapTransactionStatus(u, transaction.transactionStatus)}
+          />
         </>
       )}
       {transaction.fromWallet > 0 && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_from_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {transaction.fromWallet}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_from_label")}
+            value={transaction.fromWallet}
+          />
         </>
       )}
       {transaction.toWallet > 0 && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_to_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {transaction.toWallet}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_to_label")}
+            value={transaction.toWallet}
+          />
         </>
       )}
       {transaction.amount && transaction.currency && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_amount_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {transaction.amount / 100}{" "}
-            {CurrencySymbolsMap[transaction.currency]}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_amount_label")}
+            value={formatMinorUnits(transaction.amount, CurrencySymbolsMap[transaction.currency])}
+          />
         </>
       )}
       {transaction.utcTransactionDate && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("banking_page__trans_info_dialog_date_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {format(
-              new Date(transaction.utcTransactionDate),
-              "dd MMMM yyyy  hh:mm",
-              {
-                locale: DateLocales[currentLanguage],
-              }
-            )}
-          </Grid>
-          {HorizontalDivider()}
+          <SectionDivider />
+          <DetailRow
+            label={u.t("banking_page__trans_info_dialog_date_label")}
+            value={format(new Date(transaction.utcTransactionDate), "dd MMMM yyyy  hh:mm", { locale: DateLocales[currentLanguage] })}
+          />
+          <SectionDivider />
         </>
       )}
       {transaction.comment && (
         <>
-          {HorizontalDivider()}
+          <SectionDivider />
           <Grid
             size={{
               xs: 12,
@@ -200,7 +124,7 @@ const TransactionInfoDialogBody = (props: any) => {
             {u.t("banking_page__trans_info_dialog_comment_label")}:
             {"  " + transaction.comment}
           </Grid>
-          {HorizontalDivider()}
+          <SectionDivider />
         </>
       )}
     </Grid>

@@ -1,8 +1,10 @@
-import { Divider, Grid, MenuItem } from "@mui/material";
+import { Grid, MenuItem } from "@mui/material";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import { centeredCellProps, dialogBodySx } from "src/components/Dialog/layout";
+import SectionDivider from "src/components/SectionDivider";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import LockedChipList from "src/components/LockedComponents/LockedChipList/LockedChipList";
 import LockedSelect from "src/components/LockedComponents/LockedSelect/LockedSelect";
@@ -13,20 +15,6 @@ import { BudgetTrackerAvailableCurrencies } from "src/models/shared/Currency";
 import { DialogMode } from "src/models/shared/DialogMode";
 
 import { CreatePosition, DeletePosition, UpdatePosition } from "./actions";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid style={{ paddingTop: 5 }} size={12}>
-      <Divider />
-    </Grid>
-  );
-};
-
-const gridItem = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-} as any;
 
 interface PositionDialogBodyProps {
   dialogMode: DialogMode;
@@ -118,16 +106,11 @@ const PositionDialogBody = (props: PositionDialogBodyProps) => {
     <Grid
       container
       spacing={2}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       {model && (
         <>
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 12,
               sm: 7
@@ -143,7 +126,7 @@ const PositionDialogBody = (props: PositionDialogBodyProps) => {
           </Grid>
 
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 6,
               sm: 3
@@ -177,7 +160,7 @@ const PositionDialogBody = (props: PositionDialogBodyProps) => {
             />
           </Grid>
 
-          {HorizontalDivider()}
+          <SectionDivider spacing="top" />
 
           <Grid
             size={{
@@ -194,10 +177,10 @@ const PositionDialogBody = (props: PositionDialogBodyProps) => {
             />
           </Grid>
 
-          {HorizontalDivider()}
+          <SectionDivider spacing="top" />
 
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 12,
               sm: 12

@@ -9,7 +9,7 @@ import {
 import { useEffect, useRef, useState } from "react";
 
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
-import PendingStatusLabel from "src/components/Label/StatusLabels/Pending";
+import StatusLabel from "src/components/Label/StatusLabel";
 import apiUrls from "src/api/apiUrls";
 import useUtils from "src/appUtils";
 
@@ -47,7 +47,7 @@ const Configuration = (props: any) => {
             sm: 12,
             md: 12
           }}>
-          <PendingStatusLabel text={u.t("Pending")} />
+          <StatusLabel status="pending" text={u.t("Pending")} />
         </Grid>
       );
     }
@@ -65,7 +65,7 @@ const Configuration = (props: any) => {
             sm: 12,
             md: 12
           }}>
-          <PendingStatusLabel text={u.t("NoData")} />
+          <StatusLabel status="pending" text={u.t("NoData")} />
         </Grid>
       );
     }

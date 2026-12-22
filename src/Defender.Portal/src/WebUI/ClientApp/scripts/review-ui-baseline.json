@@ -2,12 +2,6 @@
   "version": 1,
   "violations": [
     {
-      "file": "components/Buttons/CheckBoxButton/index.tsx",
-      "rule": "feature-color",
-      "fingerprint": "8a3aed041156ffc19e0160d6028f29aaa11f1ac65b65d1eec7392fab31bf3492",
-      "count": 1
-    },
-    {
       "file": "components/Dialog/index.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
@@ -57,12 +51,6 @@
     },
     {
       "file": "components/ErrorBoundary/index.tsx",
-      "rule": "feature-color",
-      "fingerprint": "732ad7ebb3c11e4df302ca228bca6dee546f0706793161e02497ad15c41bec1e",
-      "count": 2
-    },
-    {
-      "file": "components/ErrorBoundary/index.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 1
@@ -71,12 +59,6 @@
       "file": "components/ErrorBoundary/index.tsx",
       "rule": "stack-import",
       "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "components/Footer/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "ba03643f956443c2f04d244818b6504d9c5505c9a926ece83bcae30c675ae7c6",
       "count": 1
     },
     {
@@ -113,12 +95,6 @@
       "file": "components/LockedComponents/LockedChipList/LockedChipList.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "components/LogoSign/index.tsx",
-      "rule": "feature-color",
-      "fingerprint": "bbd635b9896a9ba241b5bd79d5bdf5061027408f8dfe69786677e5b2b7a90dec",
       "count": 1
     },
     {
@@ -188,42 +164,6 @@
       "count": 1
     },
     {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "9e213b8f9394d02ad61a47f2485978af1525172a0b72dfbda7b4c0645df5ab5e",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "9e213b8f9394d02ad61a47f2485978af1525172a0b72dfbda7b4c0645df5ab5e",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
-    },
-    {
       "file": "content/appPages/Admin/Users/UserInfoTabs/UserTab/BasicInfo/index.tsx",
       "rule": "box-layout",
       "fingerprint": "a62b9d7d1cab5c9621bd2fabe88a0a6e2ae07ac47171dccd8f68e7502c8cdd83",
@@ -260,42 +200,6 @@
       "count": 4
     },
     {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/WalletTab/WalletAccountsInfo/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserInfoTabs/WalletTab/WalletAccountsInfo/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Admin/Users/UserList/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
       "file": "content/appPages/Banking/index.tsx",
       "rule": "box-layout",
       "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
@@ -315,12 +219,6 @@
     },
     {
       "file": "content/appPages/Banking/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/GroupDialogBody/index.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 1
@@ -341,7 +239,7 @@
       "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
+      "count": 1
     },
     {
       "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
@@ -353,7 +251,7 @@
       "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
+      "count": 1
     },
     {
       "file": "content/appPages/BudgetTracker/Diagram/Groups/Table/index.tsx",
@@ -362,36 +260,6 @@
       "count": 1
     },
     {
-      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Positions/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Positions/Table/PositionDialogBody/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
       "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
       "rule": "box-layout",
       "fingerprint": "0e76cda9bb4cad89c1f25f549e546c5c291bf52e44273813ed947d4ec1e2e669",
@@ -399,44 +267,14 @@
     },
     {
       "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "dfd2a24be9c91a26114899454731819f674bcf63ae04339ea7cc6459c534d1bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
       "rule": "layout-display",
       "fingerprint": "0e76cda9bb4cad89c1f25f549e546c5c291bf52e44273813ed947d4ec1e2e669",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Diagram/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "3e27d1fe6601a148082bb030f71a1a008ed14c6863313e12f8ee6f59d6e594f0",
       "count": 1
     },
     {
       "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/ExpenseDialog.tsx",
       "rule": "layout-display",
       "fingerprint": "f2bcea2854c9fe6367d1fe5dc0b1be0675c58e640521c020ff8b0cf930b489bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Expenses/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
       "count": 1
     },
     {
@@ -449,54 +287,6 @@
       "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/ReviewDialog.tsx",
       "rule": "layout-display",
       "fingerprint": "f30fd9f82accf98b7eef9b2b60a70c2cd3bd8751e6d48a27e0d45c430ede9c17",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/RegularExpenses/Reviews/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "ce7bb297dcf7426d9809843b65b93770fef29f6d37f645fcba51cc99a6c2b010",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Review/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/BudgetTracker/Review/Table/ReviewDialogBody/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 1
     },
     {
@@ -611,7 +401,7 @@
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
       "rule": "box-layout",
       "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 3
+      "count": 2
     },
     {
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
@@ -623,7 +413,7 @@
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 6
+      "count": 4
     },
     {
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
@@ -641,7 +431,7 @@
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
       "rule": "flex-property",
       "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 3
+      "count": 2
     },
     {
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
@@ -659,7 +449,7 @@
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 6
+      "count": 4
     },
     {
       "file": "content/appPages/FoodAdvisor/Sessions/index.tsx",
@@ -724,12 +514,6 @@
     {
       "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
       "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
-      "rule": "box-layout",
       "fingerprint": "99685907ed64fd7fdc95303e2571ff5309ed9f1f03e26a45ed23dbe2a08fb934",
       "count": 1
     },
@@ -737,12 +521,6 @@
       "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
       "count": 1
     },
     {
@@ -755,7 +533,7 @@
       "file": "content/appPages/Games/Lottery/HistoricalTickets/Table/index.tsx",
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
+      "count": 1
     },
     {
       "file": "content/appPages/Games/Lottery/LatestTickets/index.tsx",
@@ -863,24 +641,6 @@
       "file": "content/appPages/HealthCare/HealthCareChart.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
-      "rule": "feature-color",
-      "fingerprint": "0d3c039fa303bbfa89555309b2cfaf44b5b61c57d769456402ddd7ac9e7ff2c5",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
-      "rule": "feature-color",
-      "fingerprint": "5924b4c0beae2bf9b34c677f8da9d9feacf606fbcb4f08271c86ac75ee5268bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/HealthCareChart.tsx",
-      "rule": "feature-color",
-      "fingerprint": "61bdb8ee4eef0d57580decf137989aea9f77e7df66761c041598fe0809d2ff43",
       "count": 1
     },
     {
@@ -909,26 +669,8 @@
     },
     {
       "file": "content/appPages/HealthCare/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/index.tsx",
       "rule": "css-custom-property",
       "fingerprint": "ae8fe6a92e1ffe326ce85aae35fe86ffb000a8bd5ec461d282a84cf1d1efb17e",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
       "count": 1
     },
     {
@@ -939,38 +681,8 @@
     },
     {
       "file": "content/appPages/HealthCare/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/index.tsx",
       "rule": "stack-import",
       "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/Share.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/Share.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/Share.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/HealthCare/Share.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 1
     },
     {
@@ -1034,138 +746,6 @@
       "count": 1
     },
     {
-      "file": "content/appPages/MyGarage/components/GarageTable.tsx",
-      "rule": "box-layout",
-      "fingerprint": "8ba1eb70bdcf21750edb0ea39641581c69f31ffe90b9d95cb3a1a9527f96d053",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/components/GarageTable.tsx",
-      "rule": "layout-display",
-      "fingerprint": "8ba1eb70bdcf21750edb0ea39641581c69f31ffe90b9d95cb3a1a9527f96d053",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/History/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "31e36e3c0992a861d63e50f19ff49c34b8363f81eaf2140ebeb56d9c85b50771",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/History/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "31e36e3c0992a861d63e50f19ff49c34b8363f81eaf2140ebeb56d9c85b50771",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/History/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Insurance/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "b614e556f8e1c4eb819679ce83d2c3964f1212f2d225c26da201a10588440695",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Insurance/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "b614e556f8e1c4eb819679ce83d2c3964f1212f2d225c26da201a10588440695",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Insurance/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "088f7e5544a49a33caca047c407d55c327195bf0c89a69c47dd506b5157518d0",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "088f7e5544a49a33caca047c407d55c327195bf0c89a69c47dd506b5157518d0",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Maintenance/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "7338122c97b25bc8f403dfdacf3cf34f1d04943f3b746bdfe0f02ed446ac25b1",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "7338122c97b25bc8f403dfdacf3cf34f1d04943f3b746bdfe0f02ed446ac25b1",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/VehicleOverview/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "23a4af2723a6d14b92120ec08c4174761d750ab9dc1a1aadb59e6268b81cd0ed",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "23a4af2723a6d14b92120ec08c4174761d750ab9dc1a1aadb59e6268b81cd0ed",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "278791d4eb4bd32f66fd96e4cca1a7c99049422496a6ee73b5d1ab52f81ea5c3",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/MyGarage/Vehicles/index.tsx",
-      "rule": "stack-import",
-      "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "72e84ce7decbdbc68f5134ea4809f36bef093319f2f5f5216459309e11e103d4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Shared/HistoricalTransactions/Table/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 1
-    },
-    {
       "file": "content/appPages/Shared/WalletAccountsInfo/CreateAccountDialogBody/index.tsx",
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
@@ -1176,30 +756,6 @@
       "rule": "layout-display",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 2
-    },
-    {
-      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
-      "rule": "box-layout",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "37b3f71f0196c11971dca78fc4dd69c49a0ebbd8c54f038ed2d53f0a971b15b4",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "917c750295a41c58174d3145d71fd2931e56a616c26fea9d7a688379d474fa61",
-      "count": 2
-    },
-    {
-      "file": "content/appPages/Shared/WalletAccountsInfo/index.tsx",
-      "rule": "layout-display",
-      "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
-      "count": 5
     },
     {
       "file": "content/appPages/Shared/WalletAccountsInfo/RechargeOrRefundDialogBody/index.tsx",
@@ -1329,12 +885,6 @@
     },
     {
       "file": "content/appPages/TravelCalendar/components/MonthGrid.tsx",
-      "rule": "feature-color",
-      "fingerprint": "c9b7db135159a6a1a166d6d61e32fff153bcf2baac73d16caec82d84bf7d4c9e",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/components/MonthGrid.tsx",
       "rule": "layout-display",
       "fingerprint": "f42c13f05eb4fce9dcda302286c6a565064185a7b902b6bde6bd4e4ab89df5f6",
       "count": 1
@@ -1356,12 +906,6 @@
       "rule": "box-layout",
       "fingerprint": "d7ad1bd579d41efbe841adafe634934504a71c9b714a5d10b019b2525b2749bd",
       "count": 2
-    },
-    {
-      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
-      "rule": "css-custom-property",
-      "fingerprint": "3d13bd8f085babff927c81905232da733a41ecabe794faeddef1fbbd8e71e54c",
-      "count": 1
     },
     {
       "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
@@ -1407,30 +951,6 @@
     },
     {
       "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
-      "rule": "css-custom-property",
-      "fingerprint": "f7158ce1802c9a08852921d6f6111a3e793bac7f4a8d90dab12ceb146bb5c103",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
-      "rule": "feature-color",
-      "fingerprint": "6fa3407ac908f0cb82284d7153edd81ae3a30f5b44b59eb44ed2f9bce86748c2",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
-      "rule": "feature-color",
-      "fingerprint": "d63d3dec651f7dabeaca49db56e589e7cb677449461c0747646014fd309fc71d",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
-      "rule": "feature-color",
-      "fingerprint": "d71d345903356cc2e8dd6d44f45138640a9fd796628dba3aa6adf3a8ba6e35cd",
-      "count": 1
-    },
-    {
-      "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
       "rule": "flex-property",
       "fingerprint": "649f9eeb607ae3d3cabb491d7549e711974f5394e3a91490ee0648ab96f08ef4",
       "count": 3
@@ -1463,54 +983,6 @@
       "file": "content/appPages/TravelCalendar/TravelCalendarPage.tsx",
       "rule": "stack-import",
       "fingerprint": "e0cbdab303939db3db5ed1394f8cc7d9c814984d13f730431eb0cabd77c9e204",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/ComingSoon/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/ComingSoon/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Maintenance/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Maintenance/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Status404/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Status404/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Status500/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "01d606c157c2b9733fc52016361b16e02a5e556c9f502c7a5cd7d4791cfc4a9b",
-      "count": 1
-    },
-    {
-      "file": "content/basePages/Status/Status500/index.tsx",
-      "rule": "flex-property",
-      "fingerprint": "126244f1351e828fa142bc135932b33f4151f4e9aa9044bbfe399db58637ff29",
       "count": 1
     },
     {
@@ -1548,36 +1020,6 @@
       "rule": "layout-display",
       "fingerprint": "ecdfc48b1fcdb4850d6f3d7b30962d256427782eaf60e5646d7bd05e9cb71bfb",
       "count": 1
-    },
-    {
-      "file": "content/welcomePages/Login/loginFormLayout.ts",
-      "rule": "feature-color",
-      "fingerprint": "0e452844a13a3ad09a289ff55966b2bf5e99f15a3e66a951fa591e5d452a223a",
-      "count": 2
-    },
-    {
-      "file": "content/welcomePages/Login/loginFormLayout.ts",
-      "rule": "feature-color",
-      "fingerprint": "30a7ce692fd8202496ca68d65f71eece7b29b5cd1e24f8fb816ea9c178c7e1db",
-      "count": 2
-    },
-    {
-      "file": "content/welcomePages/Login/loginFormLayout.ts",
-      "rule": "feature-color",
-      "fingerprint": "491ce7cfdabdb2ec315cc593f0454f9c025300112d9c1f87720251d509848935",
-      "count": 2
-    },
-    {
-      "file": "content/welcomePages/Login/loginFormLayout.ts",
-      "rule": "feature-color",
-      "fingerprint": "59dbec0736367cd334a573238390a315a0c524e57b7e0b81939d203f074bd060",
-      "count": 2
-    },
-    {
-      "file": "content/welcomePages/Login/loginFormLayout.ts",
-      "rule": "feature-color",
-      "fingerprint": "abd1d5178b9c21ab4f835fc4feb2e1f3418acc09e17d98201d3f8f3ef5a7b296",
-      "count": 2
     },
     {
       "file": "content/welcomePages/Login/loginFormLayout.ts",
@@ -1713,12 +1155,6 @@
     },
     {
       "file": "layouts/SidebarLayout/Header/index.tsx",
-      "rule": "feature-color",
-      "fingerprint": "dea82baa69dd05b569a7842df4018ba242789f11c974f4c84e9fcf6a9acc3216",
-      "count": 2
-    },
-    {
-      "file": "layouts/SidebarLayout/Header/index.tsx",
       "rule": "flex-property",
       "fingerprint": "5327c59aaf62866df78936ce5e95508a9db4874aef85386f4883f5ec68af1d92",
       "count": 1
@@ -1757,12 +1193,6 @@
       "file": "layouts/SidebarLayout/index.tsx",
       "rule": "box-layout",
       "fingerprint": "de13755af4a4214501e9e5424cc150d8c61d9e4c117e92c1e06acb02c6f49b81",
-      "count": 2
-    },
-    {
-      "file": "layouts/SidebarLayout/index.tsx",
-      "rule": "feature-color",
-      "fingerprint": "88c2b6f512ad4d8e5e8b873f4c2fa3d8e8278160d578b95337ce5218ea1c4c35",
       "count": 2
     },
     {
@@ -1868,12 +1298,6 @@
       "count": 1
     },
     {
-      "file": "theme/schemes/NebulaFighterLightTheme.ts",
-      "rule": "css-custom-property",
-      "fingerprint": "3afc000919d27c52c34aff91683b6373d0f16d3260cb703b7c4986635d361a2e",
-      "count": 1
-    },
-    {
       "file": "theme/schemes/NebulaFighterTheme.ts",
       "rule": "css-custom-property",
       "fingerprint": "076f77567d383835a8f6c919c43b6d6fe38b53320af318004e8e910897eb7a66",
@@ -1883,12 +1307,6 @@
       "file": "theme/schemes/NebulaFighterTheme.ts",
       "rule": "css-custom-property",
       "fingerprint": "652dec30fafa260c87cb2d44f59d495b32fd0df7d56ec223245d1444e14000d5",
-      "count": 1
-    },
-    {
-      "file": "theme/schemes/NebulaFighterTheme.ts",
-      "rule": "css-custom-property",
-      "fingerprint": "9ab909a27c50a6cdf0ad009bf218e7860bc366656bbc756182b175e3f8c62a67",
       "count": 1
     },
     {

@@ -1,9 +1,22 @@
 import { useEffect, useRef, useState } from "react";
-import { Alert, Box, Card, CardContent, CardHeader, CircularProgress, FormControl, Grid, InputLabel, MenuItem, Stack, Typography, useTheme } from "@mui/material";
+import {
+  Alert,
+  Box,
+  Card,
+  CardContent,
+  CircularProgress,
+  FormControl,
+  Grid,
+  InputLabel,
+  MenuItem,
+  Typography,
+  useTheme,
+} from "@mui/material";
 import { LineChart } from "@mui/x-charts/LineChart";
 import dayjs from "dayjs";
 
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
 import LockedSelect from "src/components/LockedComponents/LockedSelect/LockedSelect";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
@@ -20,12 +33,11 @@ import {
   normalizeMonth,
   saveRegularExpenseDiagramSetup,
 } from "../api";
+import { currentMonth } from "../month";
 import { buildRegularExpenseChartDataset } from "./chartData";
 
 const DEFAULT_LAST_MONTHS = 12;
 const DEFAULT_MAIN_CURRENCY = Currency.USD;
-
-const currentMonth = (): string => dayjs().startOf("month").format("YYYY-MM");
 
 const normalizeSetup = (
   setup?: Partial<RegularExpenseDiagramSetup> | null,
@@ -186,13 +198,7 @@ const RegularExpensesDiagramPage = () => {
   return (
     <Box sx={{ width: "100%" }}>
       <Card>
-        <CardHeader
-          title={
-            <Typography sx={{ fontSize: "1.7em", fontWeight: "bold" }}>
-              {u.t("budgetTracker:regular_expenses_chart_title")}
-            </Typography>
-          }
-        />
+        <TableCardHeader title={u.t("budgetTracker:regular_expenses_chart_title")} />
         <CardContent>
           <Grid container spacing={2}>
             <Grid size={{ xs: 12, sm: 4 }}>
@@ -261,14 +267,18 @@ const RegularExpensesDiagramPage = () => {
         <Card sx={{ mt: 2 }}>
           {latest && (
             <CardContent sx={{ pb: 0 }}>
-              <Stack direction={{ xs: "column", sm: "row" }} spacing={1} useFlexGap sx={{ flexWrap: "wrap" }}>
-                <Typography sx={{ fontWeight: "bold" }}>
-                  {formatMonth(latest.month)}: {formatAmount(latest.totalComfort, setup.mainCurrency)}
-                </Typography>
-                <Typography color="text.secondary">
-                  {u.t("budgetTracker:regular_expenses_chart_total")} ({currencySymbol})
-                </Typography>
-              </Stack>
+              <Grid container spacing={1}>
+                <Grid size={{ xs: 12, sm: "auto" }}>
+                  <Typography sx={{ fontWeight: "bold" }}>
+                    {formatMonth(latest.month)}: {formatAmount(latest.totalComfort, setup.mainCurrency)}
+                  </Typography>
+                </Grid>
+                <Grid size={{ xs: 12, sm: "auto" }}>
+                  <Typography color="text.secondary">
+                    {u.t("budgetTracker:regular_expenses_chart_total")} ({currencySymbol})
+                  </Typography>
+                </Grid>
+              </Grid>
             </CardContent>
           )}
           <Box role="img" aria-label={u.t("budgetTracker:regular_expenses_chart_title")} sx={{ width: "100%", overflowX: "auto", px: { xs: 0, xl: 2 } }}>

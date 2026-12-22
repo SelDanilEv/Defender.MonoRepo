@@ -1,11 +1,11 @@
-import { Card, Typography, Box, CardContent, Tabs, Tab } from "@mui/material";
+import { Card, Typography, Box, CardContent, Grid, Tabs, Tab } from "@mui/material";
 
 import useUtils from "src/appUtils";
+import RefreshButton from "src/components/Buttons/RefreshButton";
 import { SyntheticEvent, useState } from "react";
 
 import { FullUserInfoForAdmin } from "src/models/admin/FullUserInfoForAdmin";
 import UserTab from "./UserTab";
-import CachedIcon from "@mui/icons-material/Cached";
 import LoginIcon from "@mui/icons-material/Login";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import WalletTab from "./WalletTab";
@@ -87,12 +87,8 @@ const UserInfoTabs = (props: UserInfoTabsProps) => {
     <>
       <Card>
         <CardContent>
-          <Box
-            sx={{
-              display: "flex",
-              flexDirection: "row"
-            }}>
-            <Box sx={{ maxWidth: "60%", overflow: "hidden" }}>
+          <Grid container wrap="nowrap">
+            <Grid sx={{ maxWidth: "60%", overflow: "hidden" }}>
               <Tabs
                 variant="standard"
                 textColor="primary"
@@ -109,15 +105,16 @@ const UserInfoTabs = (props: UserInfoTabsProps) => {
                   label={u.t("admin_users_page__info_wallet_tab_title")}
                 />
               </Tabs>
-            </Box>
-            <Box
+            </Grid>
+            <Grid
+              container
+              wrap="nowrap"
               sx={{
                 minWidth: "20%",
                 maxWidth: "220px",
-                marginLeft: "auto",
-                display: "flex",
-                flexDirection: "row",
-                gap: u.isMobile ? "10%" : "10px",
+                ml: "auto",
+                columnGap: u.isMobile ? "10%" : "10px",
+                alignItems: "center",
                 justifyContent: "flex-end",
               }}
             >
@@ -134,19 +131,13 @@ const UserInfoTabs = (props: UserInfoTabsProps) => {
                   <LoginIcon fontSize="small" />
                 </LockedButton>
               )}
-              <LockedButton
+              <RefreshButton
+                aria-label={u.t("Refresh")}
                 disabled={!fullUserInfo?.user?.id}
-                sx={{
-                  minWidth: u.isMobile ? "45%" : "60px",
-                  maxWidth: u.isMobile ? "45%" : "100px",
-                }}
-                variant="outlined"
                 onClick={refresh}
-              >
-                <CachedIcon fontSize="small" />
-              </LockedButton>
-            </Box>
-          </Box>
+              />
+            </Grid>
+          </Grid>
           {fullUserInfo && (
             <>
               {fullUserInfo.user && (

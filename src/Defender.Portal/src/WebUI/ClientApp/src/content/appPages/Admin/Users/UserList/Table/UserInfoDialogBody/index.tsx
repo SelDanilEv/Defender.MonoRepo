@@ -1,18 +1,13 @@
-import { Divider, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
 import { format } from "date-fns";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import DetailRow from "src/components/DetailRow";
+import SectionDivider from "src/components/SectionDivider";
+import { dialogBodySx } from "src/components/Dialog/layout";
 import DateLocales from "src/consts/DateLocales";
 import { UserOnlyInfo } from "src/models/UserOnlyInfo";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid style={{ paddingTop: 0 }} size={12}>
-      <Divider />
-    </Grid>
-  );
-};
 
 const UserInfoDialogBody = (props: any) => {
   const u = useUtils();
@@ -28,12 +23,7 @@ const UserInfoDialogBody = (props: any) => {
     <Grid
       container
       spacing={3}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       {user.id && (
         <>
           <Grid
@@ -47,81 +37,39 @@ const UserInfoDialogBody = (props: any) => {
       )}
       {user.email && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("admin_users_page__user_info_dialog_email_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {user.email}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("admin_users_page__user_info_dialog_email_label")}
+            value={user.email}
+          />
         </>
       )}
       {user.nickname && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("admin_users_page__user_info_dialog_nickname_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {user.nickname}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("admin_users_page__user_info_dialog_nickname_label")}
+            value={user.nickname}
+          />
         </>
       )}
       {user.phoneNumber && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("admin_users_page__user_info_dialog_phone_number_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {user.phoneNumber}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("admin_users_page__user_info_dialog_phone_number_label")}
+            value={user.phoneNumber}
+          />
         </>
       )}
       {user.createdDate && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("admin_users_page__user_info_dialog_created_date_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {format(new Date(user.createdDate), "dd MMMM yyyy  hh:mm", {
-              locale: DateLocales[currentLanguage],
-            })}
-          </Grid>
-          {HorizontalDivider()}
+          <SectionDivider />
+          <DetailRow
+            label={u.t("admin_users_page__user_info_dialog_created_date_label")}
+            value={format(new Date(user.createdDate), "dd MMMM yyyy  hh:mm", { locale: DateLocales[currentLanguage], })}
+          />
+          <SectionDivider />
         </>
       )}
     </Grid>

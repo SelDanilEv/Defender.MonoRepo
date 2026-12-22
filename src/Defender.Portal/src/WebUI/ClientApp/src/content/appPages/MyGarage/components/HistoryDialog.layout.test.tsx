@@ -3,15 +3,16 @@ import { describe, expect, test } from "vitest";
 
 import ThemeProvider from "src/theme/ThemeProvider";
 import "src/localization/i18n";
+import LoadingStoreProvider from "../testing/LoadingStoreProvider";
 
 import HistoryDialog from "./HistoryDialog";
 
 describe("HistoryDialog mobile layout", () => {
   test("titleAndActions_WhenOpen_WrapTitleAndMeetTouchTargetSize", () => {
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <HistoryDialog open maintenanceItems={[]} onClose={() => undefined} onSubmit={() => undefined} />
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     const title = screen.getByRole("textbox", { name: /title/i });

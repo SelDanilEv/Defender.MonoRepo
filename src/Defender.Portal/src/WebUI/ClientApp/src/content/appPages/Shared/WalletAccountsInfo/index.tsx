@@ -1,10 +1,8 @@
 import {
-  Box,
   Typography,
   Grid,
   Divider,
   Card,
-  CardHeader,
   CardActionArea,
 } from "@mui/material";
 import { connect } from "react-redux";
@@ -16,24 +14,19 @@ import { useEffect, useRef, useState } from "react";
 import { WalletInfo } from "src/models/banking/WalletInfo";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import apiUrls from "src/api/apiUrls";
-import {
-  AvatarAddWrapper,
-  CardAddAction,
-  CardCc,
-  CardLogo,
-} from "./styledComponents";
+import { AvatarAddWrapper, CardAddAction } from "./styledComponents";
+import CurrencyAccountCard from "./CurrencyAccountCard";
+import TableCardHeader from "src/components/TableCardHeader";
+import RefreshButton from "src/components/Buttons/RefreshButton";
 import CustomDialog from "src/components/Dialog";
 import CreateAccountDialogBody from "./CreateAccountDialogBody";
 import { BankingSupportedCurrencies } from "src/consts/SupportedCurrencies";
 import RechargeOrRefundDialogBody from "./RechargeOrRefundDialogBody";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 
 import HomeIcon from "@mui/icons-material/Home";
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
-import CachedIcon from "@mui/icons-material/Cached";
 import { updateWalletInfo } from "src/actions/walletActions";
-import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 
 const WalletAccountsInfo = (props: any) => {
   const u = useUtils();
@@ -120,30 +113,7 @@ const WalletAccountsInfo = (props: any) => {
               sm: 6,
               md: 2
             }}>
-            <CardCc>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center"
-                }}>
-                <CardLogo>{account.currency}</CardLogo>
-                <Box
-                  sx={{
-                    marginLeft: "auto",
-                    marginRight: { xs: "1em", sm: "1.25em" }
-                  }}>
-                  <Typography
-                    variant="h5"
-                    sx={{
-                      fontWeight: "normal",
-                      whiteSpace: "nowrap"
-                    }}>
-                    {account.balance / 100 +
-                      CurrencySymbolsMap[account.currency]}
-                  </Typography>
-                </Box>
-              </Box>
-            </CardCc>
+            <CurrencyAccountCard currency={account.currency} balance={account.balance} />
           </Grid>
         );
       }
@@ -165,25 +135,14 @@ const WalletAccountsInfo = (props: any) => {
                   minHeight: "inherit",
                   px: 1,
                   py: 0,
-                  display: "flex",
-                  flexDirection: "row",
-                  alignItems: "center",
-                  justifyContent: "center",
                   gap: 0.75,
                   textAlign: "center",
                 }}
                 onClick={createNewAccount}
               >
-                <Box
-                  sx={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center"
-                  }}>
-                  <AvatarAddWrapper>
-                    <AddTwoToneIcon sx={{ fontSize: 18 }} />
-                  </AvatarAddWrapper>
-                </Box>
+                <AvatarAddWrapper>
+                  <AddTwoToneIcon sx={{ fontSize: 18 }} />
+                </AvatarAddWrapper>
                 <Typography
                   align="center"
                   sx={{ fontSize: "0.82rem", lineHeight: 1.05 }}
@@ -232,58 +191,34 @@ const WalletAccountsInfo = (props: any) => {
   return (
     <>
       <Card>
-        <CardHeader
-          title={
-            u.t("banking_page__wallet_title") +
-            " " +
-            (wallet.walletNumber ?? "******")
-          }
-          action={
-            <Box
-              sx={{
-                display: "flex",
-
-                flexDirection: {
-                  xs: "column",
-                  sm: "row",
-                },
-
-                gap: 1
-              }}>
-              <Box
-                sx={{
-                  display: "flex",
-
-                  flexDirection: {
-                    xs: "row",
-                  },
-
-                  gap: 1
-                }}>
-                {renderNavigationButton()}
+        <TableCardHeader
+          title={u.t("banking_page__wallet_title") + " " + (wallet.walletNumber ?? "******")}
+          actions={
+            <Grid container spacing={1} sx={{ width: { xs: "min-content", sm: "auto" } }}>
+              <Grid size={{ xs: 12, sm: "auto" }}>
+                <Grid container spacing={1} wrap="nowrap">
+                  <Grid>{renderNavigationButton()}</Grid>
+                  <Grid>
+                    <RefreshButton
+                      aria-label={u.t("banking_page__wallet_button_refresh")}
+                      onClick={updateWalletInfo}
+                    />
+                  </Grid>
+                </Grid>
+              </Grid>
+              <Grid size={{ xs: 12, sm: "auto" }}>
                 <LockedButton
+                  fullWidth={u.isMobile}
+                  sx={{ whiteSpace: "nowrap" }}
                   variant="outlined"
-                  aria-label={u.t("banking_page__wallet_button_refresh")}
-                  onClick={updateWalletInfo}
-                  sx={compactIconButtonLayout}
+                  color="primary"
+                  onClick={() => setShowRechargeOrRefundAccountDialog(true)}
                 >
-                  <CachedIcon />
+                  {u.t("banking_page__wallet_button_recharge_or_refund")}
                 </LockedButton>
-              </Box>
-              <LockedButton
-                variant="outlined"
-                color="primary"
-                onClick={() => setShowRechargeOrRefundAccountDialog(true)}
-              >
-                {u.t("banking_page__wallet_button_recharge_or_refund")}
-              </LockedButton>
-            </Box>
+              </Grid>
+            </Grid>
           }
-          slotProps={{
-            title: {
-              style: { fontSize: u.isMobile ? "1.15rem" : "1.35rem" },
-            }
-          }}
         />
         <Divider />
         <Grid container spacing={0.5}>

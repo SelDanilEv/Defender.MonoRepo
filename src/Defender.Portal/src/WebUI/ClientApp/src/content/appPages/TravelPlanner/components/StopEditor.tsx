@@ -4,6 +4,7 @@ import Grid from "@mui/material/Grid";
 import { useTranslation } from "react-i18next";
 import { ItineraryStop, ItineraryStopInput, STOP_KINDS, StopKind, toStopInput } from "src/api/travelItinerary";
 import { ZonedDateTimeField } from "./ZonedDateTimeField";
+import { emptyToNull } from "../emptyToNull";
 
 export interface StopEditorProps {
   stop: ItineraryStop;
@@ -12,8 +13,6 @@ export interface StopEditorProps {
   onSave: (stop: ItineraryStopInput) => void;
   onClose: () => void;
 }
-
-const emptyToNull = (value: string | null | undefined) => (value && value.trim() !== "" ? value : null);
 
 export const StopEditor = ({ stop, busy, readOnly, onSave, onClose }: StopEditorProps) => {
   const { t } = useTranslation();

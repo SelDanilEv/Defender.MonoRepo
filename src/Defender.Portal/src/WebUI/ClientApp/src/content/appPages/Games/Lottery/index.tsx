@@ -1,5 +1,5 @@
 import BoltIcon from "@mui/icons-material/Bolt";
-import { Box, Card, Chip, Grid, Typography } from "@mui/material";
+import { alpha, Box, Card, Chip, Grid, Typography } from "@mui/material";
 import { useState } from "react";
 
 import useUtils from "src/appUtils";
@@ -34,7 +34,7 @@ const LotteryHomePage = () => {
           position: "relative",
           overflow: "hidden",
           color: theme.colors.alpha.trueWhite[100],
-          background: `radial-gradient(circle at 82% 18%, ${theme.colors.info.main}44, transparent 28%), radial-gradient(circle at 10% 105%, ${theme.colors.primary.main}66, transparent 36%), ${theme.colors.gradients.blue3}`,
+          background: `radial-gradient(circle at 82% 18%, ${alpha(theme.colors.info.main, 0.27)}, transparent 28%), radial-gradient(circle at 10% 105%, ${alpha(theme.colors.primary.main, 0.4)}, transparent 36%), ${theme.colors.gradients.blue3}`,
           boxShadow: theme.colors.shadows.primary,
           "&::before": {
             content: '""',

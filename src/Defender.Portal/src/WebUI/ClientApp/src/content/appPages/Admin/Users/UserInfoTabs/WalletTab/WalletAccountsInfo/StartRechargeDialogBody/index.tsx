@@ -6,6 +6,7 @@ import RequestParamsBuilder from "src/api/APIWrapper/RequestParamsBuilder";
 import apiUrls from "src/api/apiUrls";
 
 import useUtils from "src/appUtils";
+import { dialogBodySx } from "src/components/Dialog/layout";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import { PositiveCurrencyAmountMaskRegex } from "src/consts/Regexes";
@@ -73,12 +74,7 @@ const StartRechargeDialogBody = (props: StartRechargeDialogBodyProps) => {
     <Grid
       container
       spacing={3}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       <Grid
         size={{
           xs: 10,

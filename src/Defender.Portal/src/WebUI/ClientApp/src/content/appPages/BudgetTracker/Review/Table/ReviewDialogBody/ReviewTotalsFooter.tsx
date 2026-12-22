@@ -1,9 +1,9 @@
-import { Box, Chip, Grid, Typography } from "@mui/material";
+import { Box, Grid, Typography } from "@mui/material";
 import { ReactNode } from "react";
 
 import useUtils from "src/appUtils";
-import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 
+import CurrencyTotalChips from "../../../CurrencyTotalChips";
 import { reviewContentColumnSx } from "./reviewLayout";
 import { CurrencyTotal } from "./reviewRows";
 
@@ -36,13 +36,7 @@ const ReviewTotalsFooter = ({ totals, children }: ReviewTotalsFooterProps) => {
           </Typography>
         </Grid>
         <Grid size={{ xs: 12, sm: "grow" }} sx={{ minWidth: 0, maxWidth: "100%" }}>
-          {totals.map(({ currency, total }) => (
-            <Chip
-              key={currency}
-              sx={{ mr: 0.5, my: 0.25 }}
-              label={`${total / 100} ${CurrencySymbolsMap[currency]}`}
-            />
-          ))}
+          <CurrencyTotalChips totals={totals} sx={{ mr: 0.5, my: 0.25 }} />
         </Grid>
         <Grid size={{ xs: 12, sm: "auto" }}>{children}</Grid>
       </Grid>

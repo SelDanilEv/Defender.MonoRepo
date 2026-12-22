@@ -4,6 +4,7 @@ import { Box, Card, Chip, Grid, Typography } from "@mui/material";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import { formatMinorUnits } from "src/helpers/money";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import { mapTicketStatusColor } from "src/mappers/games/lottery/mapTicketStatus";
 import mapTicketStatus from "src/mappers/games/lottery/mapTicketStatus";
@@ -117,8 +118,7 @@ const LatestTickets = (props: LatestTicketsProps) => {
                           }}
                         />
                         <Typography variant="caption" sx={{ display: "block" }} color="text.secondary">
-                          {ticket.amount / 100}
-                          {CurrencySymbolsMap[ticket.currency]}
+                          {formatMinorUnits(ticket.amount) + CurrencySymbolsMap[ticket.currency]}
                         </Typography>
                       </Grid>
                     </Grid>

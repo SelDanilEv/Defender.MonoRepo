@@ -16,7 +16,6 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TablePagination,
   TableRow,
   TextField,
   Typography,
@@ -37,6 +36,9 @@ import {
 } from "src/api/healthCare";
 import useUtils from "src/appUtils";
 import { useAppSelector } from "src/state/hooks";
+import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
+import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
 import {
   buildHealthCareChartData,
   paginateHealthEvents,
@@ -514,13 +516,13 @@ const HealthCarePage = () => {
               <Stack direction="row" sx={{
                 gap: 1
               }}>
-                <Button
+                <LockedButton
                   variant="contained"
                   onClick={saveEvent}
                   sx={{ "--variant-containedBg": "primary.dark" }}
                 >
                   {editingEventId ? u.t("healthCare:save") : u.t("healthCare:add")}
-                </Button>
+                </LockedButton>
                 {editingEventId && (
                   <Button variant="outlined" onClick={resetForm}>{u.t("healthCare:cancel")}</Button>
                 )}
@@ -593,10 +595,12 @@ const HealthCarePage = () => {
                             <EditIcon fontSize="small" />
                           </IconButton>
                         </AppTooltip>
-                        <AppTooltip title={u.t("healthCare:delete")}>
-                          <IconButton size="small" onClick={() => deleteEvent(event.id)}>
-                            <DeleteIcon fontSize="small" />
-                          </IconButton>
+                        <AppTooltip title={u.t("healthCare:delete")} describeChild>
+                          <span>
+                            <LockedIconButton size="small" aria-label={u.t("healthCare:delete")} onClick={() => deleteEvent(event.id)}>
+                              <DeleteIcon fontSize="small" />
+                            </LockedIconButton>
+                          </span>
                         </AppTooltip>
                       </TableCell>
                     </TableRow>
@@ -614,36 +618,14 @@ const HealthCarePage = () => {
               </Table>
             </TableContainer>
             {visibleEvents.length > 0 && (
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "flex-end",
-                  flexWrap: "wrap",
-                  gap: 0.5,
-                  px: 1.5,
-                  pt: 0.5,
-                }}
-              >
-                <Typography
-                  variant="body2"
-                  sx={{
-                    textAlign: "center",
-                  }}
-                >
-                  {u.t("table_rows_per_page_label")}
-                </Typography>
-                <TablePagination
-                  component="div"
-                  count={visibleEvents.length}
-                  page={page}
-                  onPageChange={handleChangePage}
-                  rowsPerPage={rowsPerPage}
-                  onRowsPerPageChange={handleChangeRowsPerPage}
-                  rowsPerPageOptions={[10, 25, 50]}
-                  labelRowsPerPage=""
-                />
-              </Box>
+              <TablePaginationFooter
+                count={visibleEvents.length}
+                page={page}
+                onPageChange={handleChangePage}
+                rowsPerPage={rowsPerPage}
+                onRowsPerPageChange={handleChangeRowsPerPage}
+                rowsPerPageOptions={[10, 25, 50]}
+              />
             )}
           </CardContent></Card>
         </Grid>

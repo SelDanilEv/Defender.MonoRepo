@@ -1,6 +1,8 @@
-import { Card, Grid, TextField, CardHeader } from "@mui/material";
+import { Card, Grid, TextField } from "@mui/material";
 
 import useUtils from "src/appUtils";
+import { searchButtonSx } from "src/content/appPages/Admin/Users/searchButtonSx";
+import TableCardHeader from "src/components/TableCardHeader";
 import { useEffect, useState } from "react";
 
 import { UserAccountInfo } from "src/models/UserAccountInfo";
@@ -144,9 +146,7 @@ const UpdateUserInfo = (props: UpdateUserInfoProps) => {
   return (
     <>
       <Card>
-        <CardHeader
-          title={u.t("admin_users_page__info_user_tab_user_info_title")}
-        />
+        <TableCardHeader title={u.t("admin_users_page__info_user_tab_user_info_title")} />
         <Grid container spacing={2} sx={{
           p: 1.5
         }}>
@@ -208,7 +208,7 @@ const UpdateUserInfo = (props: UpdateUserInfoProps) => {
               onClick={handleUpdate}
               variant="outlined"
               fullWidth
-              sx={{ height: { xs: "55px", sm: "100%" } }}
+              sx={searchButtonSx}
             >
               {u.t("admin_users_page__info_user_tab_user_info_update_button")}
             </LockedButton>

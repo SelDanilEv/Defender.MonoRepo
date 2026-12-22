@@ -4,6 +4,7 @@ import Grid from "@mui/material/Grid";
 import { useTranslation } from "react-i18next";
 import { ItineraryPlace, ItineraryPlaceInput, ItineraryStop, toPlaceInput } from "src/api/travelItinerary";
 import { ZonedDateTimeField } from "./ZonedDateTimeField";
+import { emptyToNull } from "../emptyToNull";
 
 export interface PlaceEditorProps {
   place: ItineraryPlace;
@@ -14,8 +15,6 @@ export interface PlaceEditorProps {
   onRemove: () => void;
   onClose: () => void;
 }
-
-const emptyToNull = (value: string | null | undefined) => (value && value.trim() !== "" ? value.trim() : null);
 
 export const PlaceEditor = ({ place, stops, busy, readOnly, onSave, onRemove, onClose }: PlaceEditorProps) => {
   const { t } = useTranslation();

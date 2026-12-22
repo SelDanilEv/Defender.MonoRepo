@@ -2,32 +2,30 @@ import { ChangeEvent, useRef, useState } from "react";
 import { format } from "date-fns";
 import {
   Divider,
-  Box,
   Card,
-  IconButton,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
   useTheme,
-  CardHeader,
 } from "@mui/material";
-import AppTooltip from "src/components/AppTooltip";
 
 import InfoIcon from "@mui/icons-material/Info";
 import { CurrentPagination } from "src/models/base/CurrentPagination";
 import React from "react";
 import { connect } from "react-redux";
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
+import { formatMinorUnits } from "src/helpers/money";
 import DateLocales from "src/consts/DateLocales";
 import TransactionInfoDialogBody from "./TransactionInfoDialogBody";
 import CustomDialog from "src/components/Dialog";
-import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import CachedIcon from "@mui/icons-material/Cached";
 import { mapTransactionStatusLabel } from "src/mappers/banking/mapTransactionStatus";
 import mapTransactionType from "src/mappers/banking/mapTransactionType";
 import Transaction from "src/models/banking/Transaction";
@@ -81,8 +79,8 @@ const HistoricalTransactionsTable = (
       const walletNumber = props.targetWalletNumber ?? userWalletNumber;
       const isCredit = transaction.fromWallet === walletNumber;
       const amount = isCredit
-        ? -transaction.amount / 100
-        : `+${transaction.amount / 100}`;
+        ? formatMinorUnits(-transaction.amount)
+        : `+${formatMinorUnits(transaction.amount)}`;
 
       return (
         <TableRow hover key={transaction.transactionId}>
@@ -135,26 +133,16 @@ const HistoricalTransactionsTable = (
             {mapTransactionStatusLabel(u, transaction.transactionStatus)}
           </TableCell>
           <TableCell align="center">
-            <AppTooltip
-              title={u.t("banking_page__trans_info_table_action_info")}
-              arrow
-            >
-              <IconButton
-                aria-label={u.t("banking_page__trans_info_table_action_info")}
-                sx={{
-                  "&:hover": { background: theme.colors.info.lighter },
-                  color: theme.palette.info.dark,
-                }}
-                onClick={() => {
-                  setSelectedTransaction(transaction);
-                  setShowInfoDialog(true);
-                }}
-                color="inherit"
-                size="small"
-              >
-                <InfoIcon fontSize="small" />
-              </IconButton>
-            </AppTooltip>
+            <RowActionButton
+              tone="info"
+              icon={<InfoIcon fontSize="small" />}
+              aria-label={u.t("banking_page__trans_info_table_action_info")}
+              tooltip={u.t("banking_page__trans_info_table_action_info")}
+              onClick={() => {
+                setSelectedTransaction(transaction);
+                setShowInfoDialog(true);
+              }}
+            />
           </TableCell>
         </TableRow>
       );
@@ -163,27 +151,9 @@ const HistoricalTransactionsTable = (
 
   return (
     <Card>
-      <CardHeader
-        action={
-          <LockedButton
-            aria-label={u.t("banking_page__wallet_button_refresh")}
-            sx={{ mr: "1em" }}
-            variant="outlined"
-            onClick={refresh}
-          >
-            <CachedIcon />
-          </LockedButton>
-        }
-        title={
-          <Typography sx={{ fontSize: "1.7em", fontWeight: "bold" }}>
-            {u.t("banking_page__trans_info_table_title")}
-          </Typography>
-        }
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-          }
-        }}
+      <TableCardHeader
+        title={u.t("banking_page__trans_info_table_title")}
+        actions={<RefreshButton aria-label={u.t("banking_page__wallet_button_refresh")} onClick={refresh} />}
       />
       <Divider />
       <TableContainer>
@@ -212,46 +182,14 @@ const HistoricalTransactionsTable = (
           <TableBody>{transactions.map(renderTransactionInfo)}</TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexWrap: "wrap",
-          gap: 0.5,
-          px: 1.5,
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-            fontSize: u.isMobile ? "0.68rem" : "0.8rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={page}
-          rowsPerPage={limit}
-          rowsPerPageOptions={[5, 10, 25, 30]}
-          labelRowsPerPage=""
-          slotProps={{
-            select: {
-              inputProps: {
-                "aria-label": u.t("table_rows_per_page_label"),
-              },
-            },
-          }}
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={page}
+        rowsPerPage={limit}
+        rowsPerPageOptions={[5, 10, 25, 30]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("banking_page__trans_info_dialog_title")}
         open={showInfoDialog}

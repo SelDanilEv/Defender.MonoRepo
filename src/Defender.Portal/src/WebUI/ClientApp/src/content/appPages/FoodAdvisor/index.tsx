@@ -19,6 +19,7 @@ import { useNavigate } from "react-router";
 import useUtils from "src/appUtils";
 import { foodAdvisorApi, PreferencesDto } from "src/api/foodAdvisor";
 import TagChip from "src/components/TagChip";
+import PageHeader from "src/components/PageHeader";
 
 const normalizeItems = (items: string[]): string[] =>
   Array.from(
@@ -106,20 +107,12 @@ const FoodAdvisorHomePage = () => {
 
   return (
     <Box sx={{ pt: 1 }}>
-      <Box sx={{ mb: 2.5, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {u.t("foodAdvisor:page_title")}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{
-            color: "text.secondary",
-            maxWidth: 560,
-            mx: "auto"
-          }}>
-          {u.t("foodAdvisor:home_subtitle")}
-        </Typography>
-      </Box>
+      <PageHeader
+        align="center"
+        headingLevel={4}
+        title={u.t("foodAdvisor:page_title")}
+        subtitle={u.t("foodAdvisor:home_subtitle")}
+      />
       <Grid container spacing={2}>
         <Grid
           size={{

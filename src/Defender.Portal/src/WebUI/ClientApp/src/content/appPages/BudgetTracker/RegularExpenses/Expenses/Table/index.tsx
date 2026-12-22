@@ -1,27 +1,26 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
-  Box,
   Card,
-  CardHeader,
   Divider,
   Table,
   TableBody,
   TableCell,
   TableContainer,
   TableHead,
-  TablePagination,
   TableRow,
   Typography,
-  useTheme,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
+import { formatMinorUnits } from "src/helpers/money";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
 import CustomDialog from "src/components/Dialog";
 import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
@@ -35,7 +34,6 @@ import {
 import { DialogMode, OpenDialog } from "src/models/shared/DialogMode";
 
 import ExpenseDialog from "../ExpenseDialog";
-import { minorToMajor } from "../../money";
 
 interface ExpensesTableProps {
   expenses: RegularExpense[];
@@ -62,7 +60,6 @@ const typeLabelKey = (type: RegularExpenseType): string =>
 
 const ExpensesTable = ({ expenses, pagination, applyPagination, refresh }: ExpensesTableProps) => {
   const u = useUtils();
-  const theme = useTheme();
   const applyPaginationRef = useRef(applyPagination);
   applyPaginationRef.current = applyPagination;
   const [tablePagination, setTablePagination] = useState<PaginationRequest>({
@@ -83,8 +80,9 @@ const ExpensesTable = ({ expenses, pagination, applyPagination, refresh }: Expen
 
   return (
     <Card>
-      <CardHeader
-        action={
+      <TableCardHeader
+        title={u.t("budgetTracker:regular_expenses_table_title")}
+        actions={
           <>
             <LockedButton
               aria-label={u.t("budgetTracker:regular_expenses_dialog_title")}
@@ -98,20 +96,8 @@ const ExpensesTable = ({ expenses, pagination, applyPagination, refresh }: Expen
             >
               <AddIcon />
             </LockedButton>
-            <LockedButton
-              aria-label={u.t("Refresh")}
-              sx={{ ...compactIconButtonLayout, mr: 1 }}
-              variant="outlined"
-              onClick={refresh}
-            >
-              <CachedIcon />
-            </LockedButton>
+            <RefreshButton aria-label={u.t("Refresh")} onClick={refresh} />
           </>
-        }
-        title={
-          <Typography sx={{ fontSize: "1.7em", fontWeight: "bold" }}>
-            {u.t("budgetTracker:regular_expenses_table_title")}
-          </Typography>
         }
       />
       <Divider />
@@ -144,59 +130,47 @@ const ExpensesTable = ({ expenses, pagination, applyPagination, refresh }: Expen
                   <TableCell>{u.t(typeLabelKey(expense.type))}</TableCell>
                 )}
                 <TableCell>
-                  <Typography component="span">{minorToMajor(expense.defaultAmount)} {expense.currency}</Typography>
+                  <Typography component="span">{formatMinorUnits(expense.defaultAmount, expense.currency)}</Typography>
                   {expense.type === RegularExpenseType.Annual && (
                     <Typography component="span" variant="caption" color="text.secondary" sx={{ display: "block" }}>
-                      {u.t("budgetTracker:regular_expenses_monthly_contribution_column")}: {minorToMajor(expense.defaultAmount / 12)} {expense.currency}
+                      {u.t("budgetTracker:regular_expenses_monthly_contribution_column")}: {formatMinorUnits(expense.defaultAmount / 12, expense.currency)}
                     </Typography>
                   )}
                 </TableCell>
                 {!u.isMobile && <TableCell>{expense.orderPriority}</TableCell>}
                 <TableCell align="center">
-                  <LockedIconButton
+                  <RowActionButton
+                    tone="warning"
+                    icon={<EditNoteIcon fontSize="small" />}
                     aria-label={`${u.t("Update")} ${expense.name}`}
-                    sx={{ "&:hover": { background: theme.colors.warning.lighter }, color: theme.palette.warning.dark }}
                     onClick={() => {
                       setSelectedExpense(expense);
                       setDialogMode(DialogMode.Update);
                     }}
-                    size="small"
-                  >
-                    <EditNoteIcon fontSize="small" />
-                  </LockedIconButton>
-                  <LockedIconButton
+                  />
+                  <RowActionButton
+                    tone="error"
+                    icon={<DeleteIcon fontSize="small" />}
                     aria-label={`${u.t("Delete")} ${expense.name}`}
-                    sx={{ "&:hover": { background: theme.colors.error.lighter }, color: theme.palette.error.dark }}
                     onClick={() => {
                       setSelectedExpense(expense);
                       setDialogMode(DialogMode.Delete);
                     }}
-                    size="small"
-                  >
-                    <DeleteIcon fontSize="small" />
-                  </LockedIconButton>
+                  />
                 </TableCell>
               </TableRow>
             ))}
           </TableBody>
         </Table>
       </TableContainer>
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", flexWrap: "wrap", gap: 0.5, px: 1.5, pt: 0.5, pb: 0.75 }}>
-        <Typography variant="body2">
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          onPageChange={(_event, page) => setTablePagination((current) => ({ ...current, page }))}
-          onRowsPerPageChange={(event: ChangeEvent<HTMLInputElement>) => setTablePagination({ page: 0, pageSize: parseInt(event.target.value, 10) })}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          labelRowsPerPage=""
-          slotProps={{ select: { inputProps: { "aria-label": u.t("table_rows_per_page_label") } } }}
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[10, 25, 50, 100]}
+        onPageChange={(_event, page) => setTablePagination((current) => ({ ...current, page }))}
+        onRowsPerPageChange={(event: ChangeEvent<HTMLInputElement>) => setTablePagination({ page: 0, pageSize: parseInt(event.target.value, 10) })}
+      />
       <CustomDialog
         title={u.t("budgetTracker:regular_expenses_dialog_title")}
         fullScreen

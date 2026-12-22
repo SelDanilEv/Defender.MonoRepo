@@ -1,5 +1,7 @@
 import React from "react";
 import { act } from "react";
+import { configureStore } from "@reduxjs/toolkit";
+import { Provider } from "react-redux";
 import { createRoot, Root } from "react-dom/client";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 
@@ -59,6 +61,12 @@ const props = {
   onRespond: vi.fn(),
 };
 
+const Drawer = ({ loading = false, ...drawerProps }: React.ComponentProps<typeof EventDrawer> & { loading?: boolean }) => (
+  <Provider store={configureStore({ reducer: { loading: () => ({ loading }) } })}>
+    <EventDrawer {...drawerProps} />
+  </Provider>
+);
+
 describe("EventDrawer", () => {
   let container: HTMLDivElement;
   let root: Root;
@@ -79,7 +87,7 @@ describe("EventDrawer", () => {
 
   test("Draft_WhenSameEventRefreshes_PreservesUnsavedFields", () => {
     act(() => {
-      root.render(<EventDrawer {...props} event={event} />);
+      root.render(<Drawer {...props} event={event} />);
     });
 
     const titleInput = document.querySelector<HTMLInputElement>('input[value="Original title"]');
@@ -93,7 +101,7 @@ describe("EventDrawer", () => {
 
     act(() => {
       root.render(
-        <EventDrawer
+        <Drawer
           {...props}
           event={{ ...event, version: 2, participants: [{ userId: "33333333-3333-4333-8333-333333333333", displayName: "Guest", status: "Pending" }] }}
         />
@@ -107,7 +115,7 @@ describe("EventDrawer", () => {
     const tripEvent: TravelEvent = { ...event, type: "DayTrip", transportCostPln: 0, otherCostPln: 50 };
 
     act(() => {
-      root.render(<EventDrawer {...props} event={tripEvent} />);
+      root.render(<Drawer {...props} event={tripEvent} />);
     });
 
     const transportInput = document.querySelectorAll<HTMLInputElement>('input[type="number"]')[0];
@@ -127,7 +135,7 @@ describe("EventDrawer budget fields", () => {
   const spinbuttons = () => screen.getAllByRole("spinbutton") as HTMLInputElement[];
 
   test("Budget_WhenEventHasZeroCosts_ShowsBlankInputsInsteadOfZero", () => {
-    render(<EventDrawer {...props} event={overnightEvent} />);
+    render(<Drawer {...props} event={overnightEvent} />);
 
     const inputs = spinbuttons();
     expect(inputs.length).toBe(3);
@@ -137,14 +145,14 @@ describe("EventDrawer budget fields", () => {
   });
 
   test("Budget_WhenInputsAreBlank_StillRendersZeroTotal", () => {
-    render(<EventDrawer {...props} event={overnightEvent} />);
+    render(<Drawer {...props} event={overnightEvent} />);
 
     expect(document.body.textContent).toContain("0 PLN");
   });
 
   test("Budget_WhenAmountIsTypedThenCleared_SavesZero", async () => {
     const onSave = vi.fn().mockResolvedValue(undefined);
-    render(<EventDrawer {...props} event={overnightEvent} onSave={onSave} />);
+    render(<Drawer {...props} event={overnightEvent} onSave={onSave} />);
 
     const [hotelInput] = spinbuttons();
     fireEvent.change(hotelInput, { target: { value: "250" } });
@@ -160,7 +168,7 @@ describe("EventDrawer budget fields", () => {
 
   test("Budget_WhenAmountsAreTyped_SavesNumericPayload", async () => {
     const onSave = vi.fn().mockResolvedValue(undefined);
-    render(<EventDrawer {...props} event={overnightEvent} onSave={onSave} />);
+    render(<Drawer {...props} event={overnightEvent} onSave={onSave} />);
 
     const [hotelInput, transportInput, otherInput] = spinbuttons();
     fireEvent.change(hotelInput, { target: { value: "300" } });
@@ -177,7 +185,7 @@ describe("EventDrawer budget fields", () => {
   });
 
   test("Budget_WhenAmountsAreTyped_UpdatesLiveTotal", () => {
-    render(<EventDrawer {...props} event={overnightEvent} />);
+    render(<Drawer {...props} event={overnightEvent} />);
 
     const [hotelInput, transportInput, otherInput] = spinbuttons();
     fireEvent.change(hotelInput, { target: { value: "100" } });
@@ -191,7 +199,7 @@ describe("EventDrawer budget fields", () => {
 describe("EventDrawer planner action", () => {
   test("PlannerAction_WhenEventIsSaved_RendersBelowHeaderAndKeepsDeleteInFooter", () => {
     const onOpenPlanner = vi.fn();
-    render(<EventDrawer {...props} event={event} onOpenPlanner={onOpenPlanner} />);
+    render(<Drawer {...props} event={event} onOpenPlanner={onOpenPlanner} />);
 
     const plannerButton = screen.getByRole("button", { name: "Open trip planner" });
     const titleInput = screen.getByRole("textbox", { name: "Title" });
@@ -206,5 +214,27 @@ describe("EventDrawer planner action", () => {
     expect(onOpenPlanner).toHaveBeenCalledOnce();
 
     expect(lastBudgetField.compareDocumentPosition(deleteButton) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+});
+
+describe("EventDrawer mutation lock", () => {
+  const participant = { userId: "33333333-3333-4333-8333-333333333333", displayName: "Guest", status: "Pending" as const };
+  const names = ["Remove", "Delete", "Accept", "Decline", "Add place", "Remove place"];
+  const ownerEvent: TravelEvent = { ...event, participants: [participant], points: [{ id: "point-1", text: "Museum", isChecked: false }] };
+  const invitedEvent: TravelEvent = { ...event, canEdit: false, canRespond: true };
+
+  test.each([true, false])("mutationControls_WhenLoadingIs%s_MatchDisabledState", (loading) => {
+    const owner = render(<Drawer {...props} event={ownerEvent} loading={loading} />);
+    const ownerControls = names.filter((name) => !["Accept", "Decline"].includes(name)).map((name) => screen.getByRole("button", { name }));
+    const pointCheckbox = screen.getByRole("checkbox");
+    for (const control of [...ownerControls, pointCheckbox]) {
+      expect(control.matches(":disabled, .Mui-disabled")).toBe(loading);
+    }
+    owner.unmount();
+
+    render(<Drawer {...props} event={invitedEvent} loading={loading} />);
+    for (const name of ["Accept", "Decline"]) {
+      expect(screen.getByRole("button", { name }).matches(":disabled, .Mui-disabled")).toBe(loading);
+    }
   });
 });

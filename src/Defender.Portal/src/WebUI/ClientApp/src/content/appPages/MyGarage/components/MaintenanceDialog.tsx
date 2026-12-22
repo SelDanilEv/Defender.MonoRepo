@@ -1,16 +1,12 @@
 import { useEffect, useState } from "react";
 import {
-  Button,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   FormHelperText,
   Grid,
   TextField,
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
+import FormDialog from "src/components/FormDialog";
 import type { CreateMaintenanceItemRequest } from "src/models/myGarage/CarRequests";
 import type { MaintenanceItem } from "src/models/myGarage/CarModels";
 
@@ -69,8 +65,7 @@ export default function MaintenanceDialog({
     return Number.isInteger(parsed) && parsed > 0 ? parsed : null;
   };
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const submit = async () => {
     const intervalMonths = parsePositive(form.intervalMonths);
     const intervalThousandKm = parsePositive(form.intervalThousandKm);
     if (!form.name.trim()) {
@@ -102,35 +97,34 @@ export default function MaintenanceDialog({
   const editing = Boolean(item);
 
   return (
-    <Dialog open={open} onClose={busy ? undefined : onClose} fullWidth maxWidth="sm">
-      <form onSubmit={submit} noValidate>
-        <DialogTitle>{t(editing ? "actions.editMaintenance" : "actions.addMaintenance")}</DialogTitle>
-        <DialogContent>
-          <Grid container spacing={2} sx={{ pt: 1 }}>
-            <Grid size={{ xs: 12 }}>
-              <TextField autoFocus fullWidth required label={t("fields.name")} value={form.name} onChange={(event) => update("name", event.target.value)} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth type="number" label={t("fields.intervalMonths")} value={form.intervalMonths} onChange={(event) => update("intervalMonths", event.target.value)} slotProps={{ htmlInput: { min: 1, step: 1 } }} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth type="number" label={t("fields.intervalThousandKm")} value={form.intervalThousandKm} onChange={(event) => update("intervalThousandKm", event.target.value)} slotProps={{ htmlInput: { min: 1, step: 1 } }} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth type="date" label={t("fields.lastDate")} value={form.lastDate} onChange={(event) => update("lastDate", event.target.value)} slotProps={{ inputLabel: { shrink: true } }} disabled={baselineLocked || busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth type="number" label={t("fields.lastOdometerKm")} value={form.lastOdometerKm} onChange={(event) => update("lastOdometerKm", event.target.value)} slotProps={{ htmlInput: { min: 0, step: 1 } }} disabled={baselineLocked || busy} />
-            </Grid>
-            {baselineLocked ? <Grid size={{ xs: 12 }}><FormHelperText>{t("conflicts.baselineLocked")}</FormHelperText></Grid> : null}
-            {error || submitError ? <Grid size={{ xs: 12 }}><div role="alert">{submitError || error}</div></Grid> : null}
-          </Grid>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={onClose} disabled={busy}>{t("actions.cancel")}</Button>
-          <Button type="submit" variant="contained" disabled={busy}>{t("actions.save")}</Button>
-        </DialogActions>
-      </form>
-    </Dialog>
+    <FormDialog
+      open={open}
+      title={t(editing ? "actions.editMaintenance" : "actions.addMaintenance")}
+      submitLabel={t("actions.save")}
+      cancelLabel={t("actions.cancel")}
+      busy={busy}
+      onSubmit={submit}
+      onClose={onClose}
+    >
+    <Grid container spacing={2} sx={{ pt: 1 }}>
+      <Grid size={{ xs: 12 }}>
+        <TextField autoFocus fullWidth required label={t("fields.name")} value={form.name} onChange={(event) => update("name", event.target.value)} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth type="number" label={t("fields.intervalMonths")} value={form.intervalMonths} onChange={(event) => update("intervalMonths", event.target.value)} slotProps={{ htmlInput: { min: 1, step: 1 } }} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth type="number" label={t("fields.intervalThousandKm")} value={form.intervalThousandKm} onChange={(event) => update("intervalThousandKm", event.target.value)} slotProps={{ htmlInput: { min: 1, step: 1 } }} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth type="date" label={t("fields.lastDate")} value={form.lastDate} onChange={(event) => update("lastDate", event.target.value)} slotProps={{ inputLabel: { shrink: true } }} disabled={baselineLocked || busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth type="number" label={t("fields.lastOdometerKm")} value={form.lastOdometerKm} onChange={(event) => update("lastOdometerKm", event.target.value)} slotProps={{ htmlInput: { min: 0, step: 1 } }} disabled={baselineLocked || busy} />
+      </Grid>
+      {baselineLocked ? <Grid size={{ xs: 12 }}><FormHelperText>{t("conflicts.baselineLocked")}</FormHelperText></Grid> : null}
+      {error || submitError ? <Grid size={{ xs: 12 }}><div role="alert">{submitError || error}</div></Grid> : null}
+    </Grid>
+    </FormDialog>
   );
 }

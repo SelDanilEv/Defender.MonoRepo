@@ -6,6 +6,7 @@ import SearchIcon from "@mui/icons-material/Search";
 import { Box, ButtonBase, Chip, Grid, LinearProgress, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import useUtils from "src/appUtils";
+import { formatMinorUnits } from "src/helpers/money";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import { Currency } from "src/models/shared/Currency";
@@ -517,7 +518,7 @@ const TicketSelection = (props: TicketSelectionProps) => {
             }}>
             <AutoAwesomeIcon sx={{ mr: 0.5, verticalAlign: "middle", color: theme.palette.warning.main }} />
             {u.t("lottery:draw_available_tickets_total_bet")}
-            <strong>{totalBet / 100} {CurrencySymbolsMap[currency]}</strong>
+            <strong>{formatMinorUnits(totalBet, CurrencySymbolsMap[currency])}</strong>
           </Typography>
         </Grid>
         <Grid

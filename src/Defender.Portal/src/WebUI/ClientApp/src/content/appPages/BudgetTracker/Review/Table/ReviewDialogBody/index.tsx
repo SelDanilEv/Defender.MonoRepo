@@ -2,7 +2,6 @@ import {
   Box,
   Checkbox,
   DialogContent,
-  Divider,
   FormControlLabel,
   Grid,
   Paper,
@@ -14,6 +13,8 @@ import { format } from "date-fns";
 import dayjs from "dayjs";
 
 import useUtils from "src/appUtils";
+import { centeredCellProps } from "src/components/Dialog/layout";
+import SectionDivider from "src/components/SectionDivider";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
 import { Currency } from "src/models/shared/Currency";
@@ -25,7 +26,7 @@ import {
 import "src/helpers/dateExtensions";
 import LockedDatePicker from "src/components/LockedComponents/LockedDatePicker/LockedDatePicker";
 import { GetEntities } from "src/customTypes";
-import WarningStatusLabel from "src/components/Label/StatusLabels/Warning";
+import StatusLabel from "src/components/Label/StatusLabel";
 import ConfirmDialog from "src/components/ConfirmDialog";
 import { swapCurrencyTag } from "src/helpers/tags";
 
@@ -44,24 +45,6 @@ import {
   totalsByCurrency,
   withRowIds,
 } from "./reviewRows";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid
-      sx={{
-        py: 1
-      }}
-      size={12}>
-      <Divider />
-    </Grid>
-  );
-};
-
-const gridItem = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-} as any;
 
 interface ReviewDialogBodyProps {
   dialogMode: DialogMode;
@@ -294,7 +277,7 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                   onAmountEnter={handleAmountEnter}
                 />
                 {isAdvancedMode && (
-                  <Grid style={gridItem} size={12}>
+                  <Grid {...centeredCellProps} size={12}>
                     <LockedButton
                       disabled={dialogMode === DialogMode.Delete}
                       color="success"
@@ -313,22 +296,22 @@ const ReviewDialogBody = (props: ReviewDialogBodyProps) => {
                 )}
               </Grid>
 
-              <Grid size={12}>{HorizontalDivider()}</Grid>
+              <SectionDivider spacing="block" />
 
               <Grid container spacing={1} size={12}>
-                <Grid style={gridItem} size={12}>
+                <Grid {...centeredCellProps} size={12}>
                   <Typography variant="h6" gutterBottom>
                     {u.t("budgetTracker:reviews_dialog_rates_to_label")}
                     {model.baseCurrency}
                   </Typography>
                 </Grid>
                 {inputModel.date !== model.date && (
-                  <Grid style={gridItem} size={12}>
-                    <WarningStatusLabel>
+                  <Grid {...centeredCellProps} size={12}>
+                    <StatusLabel status="warning">
                       {u.t("budgetTracker:reviews_dialog_not_valid_rates_label")}
                       {inputModel.date &&
                         format(new Date(inputModel.date), "MM.dd.yyyy")}
-                    </WarningStatusLabel>
+                    </StatusLabel>
                   </Grid>
                 )}
                 {GetEntities(model.rates)

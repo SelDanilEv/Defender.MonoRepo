@@ -9,7 +9,6 @@ import {
   Grid,
   IconButton,
   TextField,
-  Typography,
 } from "@mui/material";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import { useEffect, useRef, useState } from "react";
@@ -18,6 +17,7 @@ import { useNavigate, useParams } from "react-router";
 
 import useUtils from "src/appUtils";
 import { foodAdvisorApi, MenuSessionDto } from "src/api/foodAdvisor";
+import PageHeader from "src/components/PageHeader";
 
 const FoodAdvisorSessionReviewPage = () => {
   const u = useUtils();
@@ -81,22 +81,12 @@ const FoodAdvisorSessionReviewPage = () => {
 
   return (
     <Box sx={{ pt: 1 }}>
-      <Box sx={{ mb: 2.5, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {u.t("foodAdvisor:review_title")}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{
-            color: "text.secondary",
-            maxWidth: 560,
-            mx: "auto"
-          }}>
-          {items.length === 0
-            ? u.t("foodAdvisor:review_no_items_detected")
-            : u.t("foodAdvisor:review_edit_hint")}
-        </Typography>
-      </Box>
+      <PageHeader
+        align="center"
+        headingLevel={4}
+        title={u.t("foodAdvisor:review_title")}
+        subtitle={items.length === 0 ? u.t("foodAdvisor:review_no_items_detected") : u.t("foodAdvisor:review_edit_hint")}
+      />
       {cleanedItems.length !== items.length && (
         <Alert severity="info" sx={{ mb: 2 }}>
           {u.t("foodAdvisor:review_duplicate_entries_warning")}

@@ -3,19 +3,15 @@ import {
   Divider,
   Box,
   Card,
-  IconButton,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
   useTheme,
-  CardHeader,
 } from "@mui/material";
-import AppTooltip from "src/components/AppTooltip";
 
 import InfoIcon from "@mui/icons-material/Info";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
@@ -23,11 +19,13 @@ import { CurrentPagination } from "src/models/base/CurrentPagination";
 import React from "react";
 import { connect } from "react-redux";
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
+import { formatMinorUnits } from "src/helpers/money";
 import TicketInfoDialogBody from "./TicketInfoDialogBody";
 import CustomDialog from "src/components/Dialog";
-import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
-import CachedIcon from "@mui/icons-material/Cached";
 import LotteryTicket from "src/models/games/lottery/LotteryTicket";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import { mapTicketStatusLabel } from "src/mappers/games/lottery/mapTicketStatus";
@@ -77,30 +75,23 @@ const HistoricalTicketsTable = (props: HistoricalTicketsTableProps) => {
           <TableCell align="center">{ticket.ticketNumber}</TableCell>
           {!u.isMobile && (
             <TableCell align="center">
-              {ticket.amount / 100} {CurrencySymbolsMap[ticket.currency]}
+              {formatMinorUnits(ticket.amount, CurrencySymbolsMap[ticket.currency])}
             </TableCell>
           )}
           <TableCell align="center">
             {mapTicketStatusLabel(u, ticket.status)}
           </TableCell>
           <TableCell align="center">
-            <AppTooltip title={u.t("lottery:ticket_info_table_action_info")} arrow>
-              <IconButton
-                aria-label={u.t("lottery:ticket_info_table_action_info")}
-                sx={{
-                  "&:hover": { background: theme.colors.info.lighter },
-                  color: theme.palette.info.dark,
-                }}
-                onClick={() => {
-                  setSelectedTicket(ticket);
-                  setShowInfoDialog(true);
-                }}
-                color="inherit"
-                size="small"
-              >
-                <InfoIcon fontSize="small" />
-              </IconButton>
-            </AppTooltip>
+            <RowActionButton
+              tone="info"
+              icon={<InfoIcon fontSize="small" />}
+              aria-label={u.t("lottery:ticket_info_table_action_info")}
+              tooltip={u.t("lottery:ticket_info_table_action_info")}
+              onClick={() => {
+                setSelectedTicket(ticket);
+                setShowInfoDialog(true);
+              }}
+            />
           </TableCell>
         </TableRow>
       );
@@ -109,31 +100,9 @@ const HistoricalTicketsTable = (props: HistoricalTicketsTableProps) => {
 
   return (
     <Card>
-      <CardHeader
-        action={
-          <LockedButton
-            aria-label="Refresh tickets"
-            sx={{ ...compactIconButtonLayout, mr: 1 }}
-            variant="outlined"
-            onClick={refresh}
-          >
-            <CachedIcon />
-          </LockedButton>
-        }
-        title={
-          <Typography
-            sx={{
-              fontSize: "1.7em",
-              fontWeight: "bold"
-            }}>
-            {u.t("lottery:ticket_info_table_title")}
-          </Typography>
-        }
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-          }
-        }}
+      <TableCardHeader
+        title={u.t("lottery:ticket_info_table_title")}
+        actions={<RefreshButton aria-label={"Refresh tickets"} onClick={refresh} />}
       />
       <Divider />
       <TableContainer>
@@ -190,41 +159,14 @@ const HistoricalTicketsTable = (props: HistoricalTicketsTableProps) => {
           </TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexWrap: "wrap",
-          gap: 0.5,
-          px: 1.5,
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-            fontSize: u.isMobile ? "0.68rem" : "0.8rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={page}
-          rowsPerPage={limit}
-          rowsPerPageOptions={[10, 15, 30]}
-          labelRowsPerPage=""
-          slotProps={{ select: { inputProps: { "aria-label": u.t("table_rows_per_page_label") } } }}
-          getItemAriaLabel={(type) => `${type} page`}
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={page}
+        rowsPerPage={limit}
+        rowsPerPageOptions={[10, 15, 30]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("lottery:ticket_info_dialog_title")}
         open={showInfoDialog}

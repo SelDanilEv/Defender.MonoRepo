@@ -1,31 +1,28 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   Divider,
-  Box,
   Card,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
-  useTheme,
-  CardHeader,
-  Chip,
 } from "@mui/material";
 import { connect } from "react-redux";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import { format } from "date-fns";
 
 import { CurrentPagination } from "src/models/base/CurrentPagination";
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
 import CustomDialog from "src/components/Dialog";
 import { PaginationRequest } from "src/models/base/PaginationRequest";
 import {
@@ -35,9 +32,9 @@ import {
 import { DialogMode, OpenDialog } from "src/models/shared/DialogMode";
 import apiUrls from "src/api/apiUrls";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
-import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
 
+import CurrencyTotalChips from "../../CurrencyTotalChips";
 import ReviewDialogBody from "./ReviewDialogBody";
 import {
   findPreviousPositions,
@@ -52,18 +49,8 @@ interface ReviewsTableProps {
   refresh: () => void;
 }
 
-const renderCurrencyChips = (positions: BudgetReviewedPosition[]) =>
-  totalsByCurrency(positions).map(({ currency, total }) => (
-    <Chip
-      key={currency}
-      label={`${total / 100} ${CurrencySymbolsMap[currency]}`}
-      style={{ margin: "0 4px" }}
-    />
-  ));
-
 const ReviewsTable = (props: ReviewsTableProps) => {
   const u = useUtils();
-  const theme = useTheme();
 
   const {
     reviews: reviews,
@@ -154,7 +141,7 @@ const ReviewsTable = (props: ReviewsTableProps) => {
                 fontWeight: "bold",
                 color: "text.primary"
               }}>
-              {renderCurrencyChips(model.positions)}
+              <CurrencyTotalChips totals={totalsByCurrency(model.positions)} sx={{ mx: 0.5 }} />
             </Typography>
           </TableCell>
           {u.isMobile ? null : (
@@ -171,38 +158,26 @@ const ReviewsTable = (props: ReviewsTableProps) => {
             </TableCell>
           )}
           <TableCell align="center">
-            <LockedIconButton
-              sx={{
-                "&:hover": { background: theme.colors.warning.lighter },
-                color: theme.palette.warning.dark,
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
+            <RowActionButton
+              tone="warning"
+              icon={<EditNoteIcon fontSize="small" />}
+              aria-label={`${u.t("Update")} ${model.date && format(new Date(model.date), "MM.dd.yyyy")}`}
+              onClick={() => {
                 setModelToUpdate(model);
                 setPreviousPositions(findPreviousPositions(reviews, model.id));
                 setDialogMode(DialogMode.Update);
               }}
-              color="inherit"
-              size="small"
-            >
-              <EditNoteIcon fontSize="small" />
-            </LockedIconButton>
-            <LockedIconButton
-              sx={{
-                "&:hover": { background: theme.colors.error.lighter },
-                color: theme.palette.error.dark,
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
+            />
+            <RowActionButton
+              tone="error"
+              icon={<DeleteIcon fontSize="small" />}
+              aria-label={`${u.t("Delete")} ${model.date && format(new Date(model.date), "MM.dd.yyyy")}`}
+              onClick={() => {
                 setModelToUpdate(model);
                 setPreviousPositions([]);
                 setDialogMode(DialogMode.Delete);
               }}
-              color="inherit"
-              size="small"
-            >
-              <DeleteIcon fontSize="small" />
-            </LockedIconButton>
+            />
           </TableCell>
         </TableRow>
       );
@@ -211,10 +186,12 @@ const ReviewsTable = (props: ReviewsTableProps) => {
 
   return (
     <Card>
-      <CardHeader
-        action={
+      <TableCardHeader
+        title={u.t("budgetTracker:reviews_table_title")}
+        actions={
           <>
             <LockedButton
+              aria-label={u.t("budgetTracker:reviews_dialog_title")}
               sx={{ mr: "1em" }}
               variant="outlined"
               color="success"
@@ -222,29 +199,9 @@ const ReviewsTable = (props: ReviewsTableProps) => {
             >
               <AddIcon />
             </LockedButton>
-            <LockedButton
-              sx={{ mr: "1em" }}
-              variant="outlined"
-              onClick={refresh}
-            >
-              <CachedIcon />
-            </LockedButton>
+            <RefreshButton aria-label={u.t("Refresh")} onClick={refresh} />
           </>
         }
-        title={
-          <Typography
-            sx={{
-              fontSize: "1.7em",
-              fontWeight: "bold"
-            }}>
-            {u.t("budgetTracker:reviews_table_title")}
-          </Typography>
-        }
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-          }
-        }}
       />
       <Divider />
       <TableContainer>
@@ -270,39 +227,14 @@ const ReviewsTable = (props: ReviewsTableProps) => {
           <TableBody>{reviews.map(renderRowInfo)}</TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexWrap: "wrap",
-          gap: 0.5,
-          px: 1.5,
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-            fontSize: u.isMobile ? "0.68rem" : "0.8rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          labelRowsPerPage=""
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[10, 25, 50, 100]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("budgetTracker:reviews_dialog_title")}
         open={OpenDialog(dialogMode)}

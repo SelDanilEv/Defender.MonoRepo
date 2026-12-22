@@ -34,3 +34,5 @@ export const touchTargetLayout = (theme: Theme) => ({
     },
   },
 });
+
+export const actionButtonLayout = { minHeight: 44 };

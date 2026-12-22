@@ -3,7 +3,6 @@ import {
   Autocomplete,
   Box,
   Button,
-  Checkbox,
   Chip,
   Divider,
   Drawer,
@@ -23,7 +22,11 @@ import MapOutlinedIcon from "@mui/icons-material/MapOutlined";
 import PersonAddAlt1Icon from "@mui/icons-material/PersonAddAlt1";
 import { useTranslation } from "react-i18next";
 import { TravelCalendar, TravelCalendarUserOption, TravelEvent, TravelParticipantStatus, TravelEventType, UpdateEventRequest } from "src/api/travelCalendar";
+import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
+import LockedCheckbox from "src/components/LockedComponents/LockedCheckbox/LockedCheckbox";
+import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
 import { liveTotal } from "../budgetMath";
+import { formatMoney } from "../formatMoney";
 import { createEventDraft, toAmount, toUpdateEventRequest } from "./eventDrawerDraft";
 import { getEventDrawerPaperSx } from "./eventDrawerStyles";
 import { participantColor } from "./participantStatus";
@@ -66,7 +69,6 @@ export const EventDrawer = ({
   const { t, i18n } = useTranslation();
   const theme = useTheme();
   const locale = i18n.language === "ru" ? "ru-RU" : "en-US";
-  const formatMoney = (value: number) => value.toLocaleString(locale);
   const types: { value: TravelEventType; label: string; icon: string }[] = [
     { value: "OvernightTrip", label: t("travelCalendar:types.OvernightTrip"), icon: "🚗" },
     { value: "DayTrip", label: t("travelCalendar:types.DayTrip"), icon: "☀️" },
@@ -204,7 +206,7 @@ export const EventDrawer = ({
                   fontSize: 12,
                   color: "var(--tc-muted)"
                 }}>{t(`travelCalendar:statuses.${participant.status}`)}</Typography>
-              {event.canEdit && <Button size="small" color="inherit" onClick={() => onRemoveParticipant(participant.userId)}>{t("travelCalendar:drawer.removeParticipant")}</Button>}
+              {event.canEdit && <LockedButton size="small" color="inherit" onClick={() => onRemoveParticipant(participant.userId)}>{t("travelCalendar:drawer.removeParticipant")}</LockedButton>}
             </Stack>)}
           </Stack>
           {event.canEdit && <Autocomplete
@@ -262,15 +264,15 @@ export const EventDrawer = ({
             alignItems: "center",
             mt: 0.5
           }}>
-            <Checkbox checked={item.isChecked} disabled={!event.canEdit} onChange={(e) => onUpdatePoint(item.id, { isChecked: e.target.checked })} />
+            <LockedCheckbox checked={item.isChecked} disabled={!event.canEdit} onChange={(e) => onUpdatePoint(item.id, { isChecked: e.target.checked })} />
             <Typography sx={{ flex: 1, textDecoration: item.isChecked ? "line-through" : "none" }}>{item.text}</Typography>
-            {event.canEdit && <IconButton size="small" aria-label={t("travelCalendar:drawer.removePoint")} onClick={() => onRemovePoint(item.id)}><CloseIcon fontSize="small" /></IconButton>}
+            {event.canEdit && <LockedIconButton size="small" aria-label={t("travelCalendar:drawer.removePoint")} onClick={() => onRemovePoint(item.id)}><CloseIcon fontSize="small" /></LockedIconButton>}
           </Stack>)}
           {event.canEdit && <Stack direction="row" spacing={0.5} sx={{
             mt: 1
           }}>
             <TextField size="small" fullWidth placeholder={t("travelCalendar:drawer.addPointPlaceholder")} value={point} onChange={(e) => setPoint(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter" && point.trim()) { onAddPoint(point); setPoint(""); } }} />
-            <IconButton aria-label={t("travelCalendar:drawer.addPoint")} onClick={() => { if (point.trim()) { onAddPoint(point); setPoint(""); } }}><AddIcon /></IconButton>
+            <LockedIconButton aria-label={t("travelCalendar:drawer.addPoint")} onClick={() => { if (point.trim()) { onAddPoint(point); setPoint(""); } }}><AddIcon /></LockedIconButton>
           </Stack>}
         </Box>}
 
@@ -296,14 +298,14 @@ export const EventDrawer = ({
             sx={{
               fontWeight: 900,
               color: "var(--tc-accent)"
-            }}>{formatMoney(total)} PLN</Typography></Stack>
+            }}>{formatMoney(total, locale)} PLN</Typography></Stack>
         </Box>
 
         <Grid container spacing={1} sx={{ alignItems: "center" }}>
-          {event.canEdit && !isDraft && <Grid><Button color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</Button></Grid>}
+          {event.canEdit && !isDraft && <Grid><LockedButton color="error" variant="outlined" startIcon={<DeleteOutlineIcon />} onClick={onRemove}>{t("travelCalendar:drawer.delete")}</LockedButton></Grid>}
           {!event.canEdit && event.canRespond && <>
-            <Grid><Button variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</Button></Grid>
-            <Grid><Button variant="outlined" color="warning" onClick={() => onRespond("Declined")}>{t("travelCalendar:drawer.decline")}</Button></Grid>
+            <Grid><LockedButton variant="contained" color="success" onClick={() => onRespond("Accepted")}>{t("travelCalendar:drawer.accept")}</LockedButton></Grid>
+            <Grid><LockedButton variant="outlined" color="warning" onClick={() => onRespond("Declined")}>{t("travelCalendar:drawer.decline")}</LockedButton></Grid>
           </>}
           <Grid size="grow" />
           <Grid><Button onClick={onClose}>{t("travelCalendar:drawer.close")}</Button></Grid>

@@ -1,6 +1,8 @@
-import { Grid, Divider, Card, CardHeader, TextField } from "@mui/material";
+import { Grid, Divider, Card, TextField } from "@mui/material";
 
 import useUtils from "src/appUtils";
+import { searchButtonSx } from "src/content/appPages/Admin/Users/searchButtonSx";
+import TableCardHeader from "src/components/TableCardHeader";
 import { useEffect, useState } from "react";
 
 import { AdminSearchUserRequest } from "src/models/requests/admin/searchUser/AdminSearchUserRequest";
@@ -98,14 +100,7 @@ const SearchUserPannel = (props: SearchUserPannelProps) => {
   return (
     <>
       <Card>
-        <CardHeader
-          title={u.t("admin_users_page__search_title")}
-          slotProps={{
-            title: {
-              style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-            }
-          }}
-        />
+        <TableCardHeader title={u.t("admin_users_page__search_title")} />
         <Divider />
         <Grid container spacing={3} sx={{
           p: 2
@@ -164,7 +159,7 @@ const SearchUserPannel = (props: SearchUserPannelProps) => {
               onClick={handleSearch}
               variant="outlined"
               fullWidth
-              sx={{ height: { xs: "55px", sm: "100%" } }}
+              sx={searchButtonSx}
             >
               {u.t("admin_users_page__search_button_search")}
             </LockedButton>

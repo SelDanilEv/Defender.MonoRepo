@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import ThemeProvider from "src/theme/ThemeProvider";
 import { InsuranceStatus } from "src/models/myGarage/CarModels";
 import "src/localization/i18n";
+import LoadingStoreProvider from "./testing/LoadingStoreProvider";
 
 import InsurancePage from "./Insurance";
 
@@ -33,13 +34,13 @@ describe("My Garage insurance page", () => {
 
   test("insurance_WhenLoaded_ShowsStatusAndDeleteControl", async () => {
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <MemoryRouter initialEntries={["/my-garage/vehicles/vehicle-1/insurance"]}>
           <Routes>
             <Route path="/my-garage/vehicles/:vehicleId/insurance" element={<InsurancePage />} />
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     await waitFor(() => expect(screen.getByText("Safe Cover")).toBeTruthy());

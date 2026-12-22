@@ -7,9 +7,7 @@ import apiUrls from "src/api/apiUrls";
 import useUtils from "src/appUtils";
 
 import AuthPageShell from "../../Components/AuthPageShell";
-import ErrorStatusLabel from "src/components/Label/StatusLabels/Error";
-import SuccessStatusLabel from "src/components/Label/StatusLabels/Success";
-import PendingStatusLabel from "src/components/Label/StatusLabels/Pending";
+import StatusLabel from "src/components/Label/StatusLabel";
 
 const Verification = (props: any) => {
   const u = useUtils();
@@ -76,24 +74,21 @@ const Verification = (props: any) => {
     switch (verificationStatus) {
       case Status.Error:
         return (
-          <ErrorStatusLabel
+          <StatusLabel status="error"
             text={u.t("welcome:email_verification_error_label")}
-            size="medium"
-          ></ErrorStatusLabel>
+          ></StatusLabel>
         );
       case Status.Success:
         return (
-          <SuccessStatusLabel
+          <StatusLabel status="success"
             text={u.t("welcome:email_verification_success_label")}
-            size="medium"
-          ></SuccessStatusLabel>
+          ></StatusLabel>
         );
       default:
         return (
-          <PendingStatusLabel
+          <StatusLabel status="pending"
             text={u.t("welcome:email_verification_pending_label")}
-            size="medium"
-          ></PendingStatusLabel>
+          ></StatusLabel>
         );
     }
   };

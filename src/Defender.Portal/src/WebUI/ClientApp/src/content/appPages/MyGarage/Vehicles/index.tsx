@@ -5,15 +5,11 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   Chip,
   FormControlLabel,
   Grid,
   LinearProgress,
-  Stack,
   Switch,
-  TablePagination,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
@@ -28,7 +24,13 @@ import type { APICallFailure } from "src/api/APIWrapper/interfaces/APICallProps"
 import type { CreateVehicleRequest } from "src/models/myGarage/CarRequests";
 import type { VehiclePage, VehicleSummary } from "src/models/myGarage/CarModels";
 
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import PageHeader from "src/components/PageHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import { pagePaddingLayout } from "src/components/layouts/pageLayouts";
 import ConfirmDialog from "src/components/ConfirmDialog";
+import GarageCard from "../components/GarageCard";
+import { recordNameLayout } from "../components/garageStyles";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import VehicleDialog from "../components/VehicleDialog";
 import StatusBadge from "../components/StatusBadge";
@@ -135,23 +137,26 @@ export default function VehiclesPage() {
   };
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Box sx={{ flex: 1 }}>
-          <Typography component="h1" variant="h4">{t("title")}</Typography>
-          <Typography color="text.secondary">{t("subtitle")}</Typography>
-        </Box>
-        <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ alignItems: { sm: "center" } }}>
-          <FormControlLabel control={<Switch checked={includeArchived} onChange={(event) => { setPage(0); setIncludeArchived(event.target.checked); }} disabled={mutating} slotProps={{ input: { "aria-label": t("actions.includeArchived") } }} />} label={t("actions.includeArchived")} />
-          <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating} aria-label={t("actions.addVehicle")} sx={{ minHeight: 44 }}>{t("actions.addVehicle")}</Button>
-        </Stack>
-      </Stack>
+    <Box sx={pagePaddingLayout}>
+      <PageHeader
+        title={t("title")}
+        subtitle={t("subtitle")}
+        actions={(
+          <Grid container spacing={1} sx={{ alignItems: "center" }}>
+            <Grid size={{ xs: 12, sm: "auto" }}>
+              <FormControlLabel control={<Switch checked={includeArchived} onChange={(event) => { setPage(0); setIncludeArchived(event.target.checked); }} disabled={mutating} slotProps={{ input: { "aria-label": t("actions.includeArchived") } }} />} label={t("actions.includeArchived")} />
+            </Grid>
+            <Grid size={{ xs: 12, sm: "auto" }}>
+              <Button fullWidth variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating} aria-label={t("actions.addVehicle")} sx={actionButtonLayout}>{t("actions.addVehicle")}</Button>
+            </Grid>
+          </Grid>
+        )}
+      />
 
       {error ? <Alert severity="error" sx={{ mb: 2 }} action={<Button color="inherit" onClick={() => void load()}>{t("retry")}</Button>}>{error}</Alert> : null}
       {loading ? <LinearProgress sx={{ mb: 2 }} /> : null}
 
-      <Card>
-        <CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
+      <GarageCard>
           <GarageTable
             ariaLabel={t("title")}
             headers={[
@@ -167,7 +172,7 @@ export default function VehiclesPage() {
               id: vehicle.id,
               cells: [
                 <>
-                  <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }} title={vehicle.displayName}>{vehicle.displayName}</Typography>
+                  <Typography sx={recordNameLayout} title={vehicle.displayName}>{vehicle.displayName}</Typography>
                   <Typography variant="caption" color="text.secondary">{vehicle.year} · {vehicle.plate}</Typography>
                   {vehicle.archived ? <Chip size="small" label={t("actions.includeArchived")} sx={{ ml: 1 }} /> : null}
                 </>,
@@ -193,21 +198,17 @@ export default function VehiclesPage() {
             loading={loading}
           />
           {vehiclePage ? (
-            <TablePagination
-              component="div"
+            <TablePaginationFooter
               count={vehiclePage.totalItemsCount}
               page={vehiclePage.currentPage}
               rowsPerPage={Math.min(vehiclePage.pageSize, 100)}
               rowsPerPageOptions={[25, 50, 100]}
               onPageChange={(_, nextPage) => setPage(nextPage)}
               onRowsPerPageChange={(event) => { setPage(0); setPageSize(Math.min(Number(event.target.value), 100)); }}
-              labelRowsPerPage={t("table_rows_per_page_label")}
               disabled={mutating}
-              slotProps={{ select: { inputProps: { "aria-label": t("table_rows_per_page_label") } } }}
             />
           ) : null}
-        </CardContent>
-      </Card>
+      </GarageCard>
 
       <VehicleDialog open={dialogOpen} vehicle={selectedVehicle} busy={mutating} submitError={submitError} onClose={() => setDialogOpen(false)} onSubmit={submitVehicle} />
       <ConfirmDialog

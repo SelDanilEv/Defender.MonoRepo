@@ -10,7 +10,6 @@ import {
   Grid,
   LinearProgress,
   Stack,
-  TablePagination,
   Typography,
 } from "@mui/material";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -24,9 +23,11 @@ import {
   foodAdvisorApi,
   MenuSessionDto,
 } from "src/api/foodAdvisor";
-import CustomDialog from "src/components/Dialog";
+import ConfirmDialog from "src/components/ConfirmDialog";
 import DishRatingDialog from "src/components/DishRatingDialog";
 import TagChip from "src/components/TagChip";
+import PageHeader from "src/components/PageHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
 
 const normalizeDishName = (dishName: string) => dishName.trim().toLowerCase();
 
@@ -229,20 +230,12 @@ export const FoodAdvisorSessionsPage = () => {
 
   return (
     <Box sx={{ pt: 1 }}>
-      <Box sx={{ mb: 2.5, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {u.t("foodAdvisor:sessions_title")}
-        </Typography>
-        <Typography
-          variant="body2"
-          sx={{
-            color: "text.secondary",
-            maxWidth: 560,
-            mx: "auto"
-          }}>
-          {u.t("foodAdvisor:sessions_subtitle")}
-        </Typography>
-      </Box>
+      <PageHeader
+        align="center"
+        headingLevel={4}
+        title={u.t("foodAdvisor:sessions_title")}
+        subtitle={u.t("foodAdvisor:sessions_subtitle")}
+      />
       <Box
         sx={{
           display: "flex",
@@ -519,39 +512,14 @@ export const FoodAdvisorSessionsPage = () => {
         })}
       </Grid>
       {!loading && sessions.length > 0 && (
-        <Box
-          sx={{
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "flex-end",
-            flexWrap: "wrap",
-            gap: 0.5,
-            px: 1.5,
-            pt: 0.5,
-            pb: 0.75,
-          }}
-        >
-          <Typography
-            variant="body2"
-            sx={{
-              textAlign: "center",
-              fontSize: { xs: "0.68rem", sm: "0.8rem" },
-              lineHeight: 1.2,
-            }}
-          >
-            {u.t("table_rows_per_page_label")}
-          </Typography>
-          <TablePagination
-            component="div"
-            count={sessions.length}
-            page={page}
-            onPageChange={handleChangePage}
-            rowsPerPage={rowsPerPage}
-            onRowsPerPageChange={handleChangeRowsPerPage}
-            rowsPerPageOptions={[5, 10, 20]}
-            labelRowsPerPage=""
-          />
-        </Box>
+        <TablePaginationFooter
+          count={sessions.length}
+          page={page}
+          onPageChange={handleChangePage}
+          rowsPerPage={rowsPerPage}
+          onRowsPerPageChange={handleChangeRowsPerPage}
+          rowsPerPageOptions={[5, 10, 20]}
+        />
       )}
       <DishRatingDialog
         open={!!ratingTarget}
@@ -569,49 +537,18 @@ export const FoodAdvisorSessionsPage = () => {
         onClose={() => setRatingTarget(null)}
         onSubmit={handleSubmitRating}
       />
-      <CustomDialog
-        title={u.t("foodAdvisor:sessions_delete_title")}
+      <ConfirmDialog
         open={!!deleteTarget}
-        onClose={() => {
-          if (!deletingSessionId) {
-            setDeleteTarget(null);
-          }
-        }}
-      >
-        <Stack spacing={2.5} sx={{ minWidth: { xs: 280, sm: 420 } }}>
-          <Typography variant="subtitle1">
-            {u.t("foodAdvisor:sessions_delete_confirm")}
-          </Typography>
-          <Typography variant="body2" sx={{
-            color: "text.secondary"
-          }}>
-            {u.t("foodAdvisor:sessions_delete_warning")}
-          </Typography>
-          <Box
-            sx={{
-              display: "flex",
-              gap: 1,
-              justifyContent: "flex-end"
-            }}>
-            <Button
-              onClick={() => setDeleteTarget(null)}
-              disabled={!!deletingSessionId}
-            >
-              {u.t("foodAdvisor:sessions_keep")}
-            </Button>
-            <Button
-              variant="contained"
-              color="error"
-              onClick={handleConfirmDelete}
-              disabled={!!deletingSessionId}
-            >
-              {deletingSessionId && deletingSessionId === deleteTarget?.id
-                ? u.t("foodAdvisor:polling")
-                : u.t("foodAdvisor:sessions_delete_submit")}
-            </Button>
-          </Box>
-        </Stack>
-      </CustomDialog>
+        title={u.t("foodAdvisor:sessions_delete_title")}
+        message={`${u.t("foodAdvisor:sessions_delete_confirm")} ${u.t("foodAdvisor:sessions_delete_warning")}`}
+        confirmLabel={deletingSessionId && deletingSessionId === deleteTarget?.id
+          ? u.t("foodAdvisor:polling")
+          : u.t("foodAdvisor:sessions_delete_submit")}
+        cancelLabel={u.t("foodAdvisor:sessions_keep")}
+        busy={!!deletingSessionId}
+        onCancel={() => setDeleteTarget(null)}
+        onConfirm={handleConfirmDelete}
+      />
     </Box>
   );
 };

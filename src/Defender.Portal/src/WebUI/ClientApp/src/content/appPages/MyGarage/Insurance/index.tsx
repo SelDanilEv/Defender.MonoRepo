@@ -5,15 +5,10 @@ import {
   Alert,
   Box,
   Button,
-  Card,
-  CardContent,
   Grid,
-  LinearProgress,
-  Stack,
   Typography,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlined";
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
 
@@ -23,13 +18,18 @@ import type { CreateInsurancePolicyRequest } from "src/models/myGarage/CarReques
 import type { InsurancePolicy, VehicleDetail } from "src/models/myGarage/CarModels";
 import SuccessToast from "src/components/Toast/DefaultSuccessToast";
 
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import PageHeader from "src/components/PageHeader";
+import PageState from "src/components/PageState";
+import { pagePaddingLayout } from "src/components/layouts/pageLayouts";
 import ConfirmDialog from "src/components/ConfirmDialog";
+import GarageCard from "../components/GarageCard";
+import { recordNameLayout } from "../components/garageStyles";
+import { formatDate } from "../helpers/date";
 import GarageTable, { type GarageTableRowData } from "../components/GarageTable";
 import InsuranceDialog from "../components/InsuranceDialog";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
-
-const formatDate = (value: string, locale: string) => new Intl.DateTimeFormat(locale).format(new Date(`${value}T00:00:00`));
 
 export default function InsurancePage() {
   const { vehicleId } = useParams();
@@ -125,21 +125,32 @@ export default function InsurancePage() {
     }
   };
 
-  if (loading) return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><LinearProgress /></Box>;
-  if (error || !detail || !vehicleId) return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><Alert severity="error" action={<Button color="inherit" onClick={() => void load()}>{t("retry")}</Button>}>{error || t("errors.CAR_VEHICLE_NOT_FOUND")}</Alert></Box>;
+  if (loading || error || !detail || !vehicleId) {
+    return (
+      <PageState
+        loading={loading}
+        errorMessage={error || t("errors.CAR_VEHICLE_NOT_FOUND")}
+        retryLabel={t("retry")}
+        onRetry={() => void load()}
+      />
+    );
+  }
 
   const readOnly = detail.vehicle.archived;
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicleId}`)} disabled={mutating} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal", overflowWrap: "anywhere", textAlign: "left" }}>{detail.vehicle.displayName}</Button>
-        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4">{t("actions.addInsurance")}</Typography><Typography color="text.secondary">{detail.vehicle.make} {detail.vehicle.model}</Typography></Box>
-        <Button variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addInsurance")} sx={{ minHeight: 44 }}>{t("actions.addInsurance")}</Button>
-      </Stack>
+    <Box sx={pagePaddingLayout}>
+      <PageHeader
+        title={t("actions.addInsurance")}
+        subtitle={`${detail.vehicle.make} ${detail.vehicle.model}`}
+        back={{ label: detail.vehicle.displayName, onClick: () => navigate(`/my-garage/vehicles/${vehicleId}`), disabled: mutating }}
+        actions={(
+          <Button fullWidth variant="contained" startIcon={<AddIcon />} onClick={openCreate} disabled={mutating || readOnly} aria-label={t("actions.addInsurance")} sx={actionButtonLayout}>{t("actions.addInsurance")}</Button>
+        )}
+      />
       {readOnly ? <Alert severity="info" sx={{ mb: 2 }}>{t("conflicts.vehicleArchived")}</Alert> : null}
       {error ? <Alert severity="error" sx={{ mb: 2 }}>{error}</Alert> : null}
-      <Card><CardContent sx={{ p: 0, "&:last-child": { pb: 0 } }}>
+      <GarageCard>
         <GarageTable
           ariaLabel={t("actions.addInsurance")}
           headers={[t("fields.provider"), t("fields.policyNumber"), t("fields.coverageType"), t("fields.startDate"), t("fields.endDate"), t("fields.status"), t("table_actions_column")]}
@@ -147,7 +158,7 @@ export default function InsurancePage() {
             id: policy.id,
             cells: [
               <>
-                <Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{policy.provider}</Typography>
+                <Typography sx={recordNameLayout}>{policy.provider}</Typography>
                 {policy.notes ? <Typography variant="caption" color="text.secondary" sx={{ display: "block", overflowWrap: "anywhere" }}>{policy.notes}</Typography> : null}
               </>,
               policy.policyNumber || "-",
@@ -164,7 +175,7 @@ export default function InsurancePage() {
           empty={sortedPolicies.length === 0}
           emptyMessage={t("empty.insurance")}
         />
-      </CardContent></Card>
+      </GarageCard>
 
       <InsuranceDialog open={dialogOpen} policy={selectedPolicy} busy={mutating} submitError={submitError} onClose={() => setDialogOpen(false)} onSubmit={submit} />
       <ConfirmDialog

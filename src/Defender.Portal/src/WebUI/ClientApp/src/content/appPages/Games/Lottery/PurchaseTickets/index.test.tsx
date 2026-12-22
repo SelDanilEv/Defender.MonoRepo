@@ -15,7 +15,7 @@ vi.mock("src/appUtils", () => ({
       navigate,
       theme: {
         colors: {
-          primary: { lighter: "rgba(100, 100, 200, 0.2)" },
+          primary: { lighter: "rgba(100, 100, 200, 0.2)", main: "#512da8" },
           info: { main: "#1976d2" },
           warning: { main: "#ed6c02" },
           alpha: { trueWhite: { 100: "#fff", 70: "#fff", 50: "#fff", 30: "#fff", 10: "#fff", 5: "#fff" } },

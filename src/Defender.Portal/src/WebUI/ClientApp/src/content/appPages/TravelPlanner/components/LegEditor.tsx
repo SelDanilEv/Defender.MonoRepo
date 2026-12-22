@@ -17,6 +17,7 @@ import {
 import { TransportModeIcon } from "../TransportModeIcon";
 import { WarningIndicator, warningsFor } from "./WarningIndicator";
 import { ZonedDateTimeField } from "./ZonedDateTimeField";
+import { emptyToNull } from "../emptyToNull";
 
 interface LegEditorCommonProps {
   fromStop: ItineraryStop;
@@ -31,8 +32,6 @@ export type LegEditorProps = LegEditorCommonProps & (
   | { mode: "edit"; leg: ItineraryLeg; warnings: ItineraryWarning[]; onRemove: () => void; onComputeRoute: () => void }
   | { mode: "create"; draft: ItineraryLegInput; stops: ItineraryStop[]; onDraftChange: (draft: ItineraryLegInput) => void }
 );
-
-const emptyToNull = (value: string | null | undefined) => (value && value.trim() !== "" ? value.trim() : null);
 
 export const LegEditor = (props: LegEditorProps) => {
   const { t } = useTranslation();

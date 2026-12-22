@@ -20,7 +20,7 @@ const LogoInnerStyled = styled(Box)(
     width: ${(props) => props.width || theme.spacing(15)};
     height: ${(props) => props.height || theme.spacing(15)};
     border-radius: 20%;
-    background-color: #e5f7f3;
+    background-color: ${theme.colors.brand.logoBackground};
     flex-shrink: 0;
     display: flex;
     align-items: center;
@@ -69,7 +69,7 @@ const Logo = (props: any) => {
           borderColor: (theme) => alpha(theme.palette.primary.main, 0.42),
           bgcolor: (theme) => alpha(theme.palette.background.paper, 0.94),
           color: "text.primary",
-          boxShadow: (theme) => `0 4px 12px ${alpha(theme.palette.common.black, 0.18)}`,
+          boxShadow: (theme) => `0 4px 12px ${alpha(theme.colors.alpha.black[100], 0.18)}`,
           backdropFilter: "blur(8px)",
           "& .MuiChip-label": {
             px: 0.8,

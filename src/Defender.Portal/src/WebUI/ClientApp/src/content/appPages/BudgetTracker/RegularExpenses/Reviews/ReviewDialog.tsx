@@ -2,6 +2,7 @@ import { CircularProgress, Divider, Grid, Paper, Typography } from "@mui/materia
 import { useEffect, useMemo, useState } from "react";
 
 import useUtils from "src/appUtils";
+import { formatMinorUnits, majorToMinor } from "src/helpers/money";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
@@ -19,7 +20,7 @@ import {
   normalizeMonth,
   saveRegularExpenseReview,
 } from "../api";
-import { majorToMinor, minorToMajor } from "../money";
+import { currentMonth } from "../month";
 import { reviewExpenseMonthlyMajor } from "./reviewData";
 
 interface ReviewDialogProps {
@@ -27,11 +28,6 @@ interface ReviewDialogProps {
   inputModel?: RegularExpenseReview;
   closeDialog: () => void;
 }
-
-const currentMonth = (): string => {
-  const now = new Date();
-  return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-};
 
 const typeLabelKey = (type: ReviewedRegularExpense["type"]): string => {
   switch (type) {
@@ -68,7 +64,7 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
     setTemplateError(false);
     setAmountInputs(
       Object.fromEntries(
-        (inputModel?.expenses ?? []).map((expense) => [expense.regularExpenseId, minorToMajor(expense.amount)]),
+        (inputModel?.expenses ?? []).map((expense) => [expense.regularExpenseId, formatMinorUnits(expense.amount)]),
       ),
     );
   }, [inputModel]);
@@ -85,7 +81,7 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
         setMonth(monthInputValue(template.month) || month);
         setAmountInputs(
           Object.fromEntries(
-            (template.expenses ?? []).map((expense) => [expense.regularExpenseId, minorToMajor(expense.amount)]),
+            (template.expenses ?? []).map((expense) => [expense.regularExpenseId, formatMinorUnits(expense.amount)]),
           ),
         );
       })
@@ -100,7 +96,7 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
   const expenseInputs = useMemo(
     () => (review?.expenses ?? []).map((expense) => ({
       expense,
-      amountMinor: majorToMinor(amountInputs[expense.regularExpenseId] ?? minorToMajor(expense.amount)),
+      amountMinor: majorToMinor(amountInputs[expense.regularExpenseId] ?? formatMinorUnits(expense.amount)),
     })),
     [review, amountInputs],
   );
@@ -131,7 +127,7 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
         month: normalizeMonth(month),
         expenses: review.expenses.map((expense) => ({
           ...expense,
-          amount: majorToMinor(amountInputs[expense.regularExpenseId] ?? minorToMajor(expense.amount)) ?? 0,
+          amount: majorToMinor(amountInputs[expense.regularExpenseId] ?? formatMinorUnits(expense.amount)) ?? 0,
         })),
       });
       closeDialog();
@@ -201,10 +197,10 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
                     label={u.t(amountLabelKey(expense.type))}
                     type="number"
                     slotProps={{ htmlInput: { min: 0, step: "0.01", inputMode: "decimal" } }}
-                    value={amountInputs[expense.regularExpenseId] ?? minorToMajor(expense.amount)}
+                    value={amountInputs[expense.regularExpenseId] ?? formatMinorUnits(expense.amount)}
                     onChange={(event) => updateAmount(expense, event.target.value)}
                     disabled={isDelete}
-                    error={majorToMinor(amountInputs[expense.regularExpenseId] ?? minorToMajor(expense.amount)) === null}
+                    error={majorToMinor(amountInputs[expense.regularExpenseId] ?? formatMinorUnits(expense.amount)) === null}
                     variant="standard"
                   />
                 </Grid>
@@ -215,7 +211,7 @@ const ReviewDialog = ({ dialogMode, inputModel, closeDialog }: ReviewDialogProps
                   <Typography sx={{ fontWeight: "bold" }}>
                     {reviewExpenseMonthlyMajor({
                       ...expense,
-                      amount: majorToMinor(amountInputs[expense.regularExpenseId] ?? minorToMajor(expense.amount)) ?? expense.amount,
+                      amount: majorToMinor(amountInputs[expense.regularExpenseId] ?? formatMinorUnits(expense.amount)) ?? expense.amount,
                     })} {CurrencySymbolsMap[expense.currency] || expense.currency}
                   </Typography>
                 </Grid>

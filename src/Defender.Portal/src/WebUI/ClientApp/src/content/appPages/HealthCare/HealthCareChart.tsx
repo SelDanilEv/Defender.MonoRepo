@@ -154,9 +154,9 @@ const HealthCareChart = ({
                   left: `${left}%`,
                   width: medicationLineWidth,
                   transform: "translateX(-50%)",
-                  bgcolor: "#ffffff",
-                  border: "1px solid rgba(15, 23, 42, 0.2)",
-                  boxShadow: "0 1px 4px rgba(15, 23, 42, 0.18)",
+                  bgcolor: (theme) => theme.colors.chart.medicationBar,
+                  border: (theme) => `1px solid ${theme.colors.chart.medicationBarBorder}`,
+                  boxShadow: (theme) => theme.colors.chart.medicationBarShadow,
                   borderRadius: 999,
                   pointerEvents: "auto"
                 }} />

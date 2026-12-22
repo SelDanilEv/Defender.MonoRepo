@@ -1,27 +1,24 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   Divider,
-  Box,
   Card,
-  IconButton,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
-  useTheme,
-  CardHeader,
 } from "@mui/material";
 
 import InfoIcon from "@mui/icons-material/Info";
 import { CurrentPagination } from "src/models/base/CurrentPagination";
 import { connect } from "react-redux";
 import useUtils from "src/appUtils";
-import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import CachedIcon from "@mui/icons-material/Cached";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
 import { UserOnlyInfo } from "src/models/UserOnlyInfo";
 import CustomDialog from "src/components/Dialog";
 import UserInfoDialogBody from "./UserInfoDialogBody";
@@ -37,7 +34,6 @@ interface UserListTableProps {
 
 const UserListTable = (props: UserListTableProps) => {
   const u = useUtils();
-  const theme = useTheme();
 
   const {
     users: users,
@@ -129,21 +125,15 @@ const UserListTable = (props: UserListTableProps) => {
             </TableCell>
           )}
           <TableCell align="center">
-            <IconButton
-              sx={{
-                "&:hover": { background: theme.colors.info.lighter },
-                color: theme.palette.info.dark,
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
+            <RowActionButton
+              tone="info"
+              icon={<InfoIcon fontSize="small" />}
+              aria-label={`${u.t("Details")} ${userInfo.email}`}
+              onClick={() => {
                 setUserForDetails(userInfo);
                 setShowInfoDialog(true);
               }}
-              color="inherit"
-              size="small"
-            >
-              <InfoIcon fontSize="small" />
-            </IconButton>
+            />
           </TableCell>
         </TableRow>
       );
@@ -152,26 +142,9 @@ const UserListTable = (props: UserListTableProps) => {
 
   return (
     <Card>
-      <CardHeader
-        action={
-          <LockedButton sx={{ mr: "1em" }} variant="outlined" onClick={refresh}>
-            <CachedIcon />
-          </LockedButton>
-        }
-        title={
-          <Typography
-            sx={{
-              fontSize: "1.7em",
-              fontWeight: "bold"
-            }}>
-            {u.t("admin_users_page__user_table_title")}
-          </Typography>
-        }
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-          }
-        }}
+      <TableCardHeader
+        title={u.t("admin_users_page__user_table_title")}
+        actions={<RefreshButton aria-label={u.t("Refresh")} onClick={refresh} />}
       />
       <Divider />
       <TableContainer>
@@ -202,39 +175,14 @@ const UserListTable = (props: UserListTableProps) => {
           <TableBody>{users.map(renderUserInfo)}</TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexWrap: "wrap",
-          gap: 0.5,
-          px: 1.5,
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-            fontSize: u.isMobile ? "0.68rem" : "0.8rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          rowsPerPageOptions={[5, 20, 50, 100]}
-          labelRowsPerPage=""
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[5, 20, 50, 100]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("admin_users_page__user_info_dialog_title")}
         open={showInfoDialog}

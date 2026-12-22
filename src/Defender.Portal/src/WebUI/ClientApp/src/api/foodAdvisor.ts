@@ -1,5 +1,6 @@
 import apiUrls from "src/api/apiUrls";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
+import { parseJsonSafe } from "src/api/parseJsonSafe";
 import type IUtils from "src/appUtils/interface";
 
 export interface PreferencesDto {
@@ -32,19 +33,6 @@ export interface DishRatingDto {
   createdAtUtc: string;
   updatedAtUtc: string | null;
 }
-
-const parseJsonSafe = async <T>(response: Response): Promise<T | null> => {
-  const text = await response.text();
-  if (!text) {
-    return null;
-  }
-
-  try {
-    return JSON.parse(text) as T;
-  } catch {
-    return null;
-  }
-};
 
 export const foodAdvisorApi = {
   getPreferences: (utils?: IUtils | null) =>

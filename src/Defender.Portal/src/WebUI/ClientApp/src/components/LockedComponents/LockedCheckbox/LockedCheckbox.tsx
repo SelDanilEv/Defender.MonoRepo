@@ -1,21 +1,5 @@
-import { Checkbox } from "@mui/material";
-import { connect } from "react-redux";
+import { Checkbox, type CheckboxProps } from "@mui/material";
 
-import LockedCheckboxProps from "./LockedCheckboxProps";
+import withLoadingLock from "../withLoadingLock";
 
-const LockedCheckbox = ({
-  isLoading,
-  dispatch,
-  ...restProps
-}: LockedCheckboxProps) => {
-  const { disabled, ...otherProps } = restProps;
-  return <Checkbox disabled={isLoading || disabled} {...otherProps} />;
-};
-
-const mapStateToProps = (state: any) => {
-  return {
-    isLoading: state.loading.loading,
-  };
-};
-
-export default connect(mapStateToProps)(LockedCheckbox);
+export default withLoadingLock<CheckboxProps>(Checkbox);

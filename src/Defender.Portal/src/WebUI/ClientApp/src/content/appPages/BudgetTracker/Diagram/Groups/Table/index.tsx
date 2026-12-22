@@ -7,18 +7,15 @@ import {
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
   useTheme,
-  CardHeader,
   Stack,
 } from "@mui/material";
 import { connect } from "react-redux";
 import chroma from "chroma-js";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
@@ -26,6 +23,10 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 
 import { CurrentPagination } from "src/models/base/CurrentPagination";
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import CustomDialog from "src/components/Dialog";
 import { PaginationRequest } from "src/models/base/PaginationRequest";
@@ -213,36 +214,24 @@ const GroupsTable = (props: GroupsTableProps) => {
                 </LockedIconButton>
               )}
 
-              <LockedIconButton
-                sx={{
-                  "&:hover": { background: theme.colors.warning.lighter },
-                  color: theme.palette.warning.dark,
-                }}
-                onClick={(event) => {
-                  event.stopPropagation();
+              <RowActionButton
+                tone="warning"
+                icon={<EditNoteIcon fontSize="small" />}
+                aria-label={`${u.t("Update")} ${model.name}`}
+                onClick={() => {
                   setModelToUpdate(model);
                   setDialogMode(DialogMode.Update);
                 }}
-                color="inherit"
-                size="small"
-              >
-                <EditNoteIcon fontSize="small" />
-              </LockedIconButton>
-              <LockedIconButton
-                sx={{
-                  "&:hover": { background: theme.colors.error.lighter },
-                  color: theme.palette.error.dark,
-                }}
-                onClick={(event) => {
-                  event.stopPropagation();
+              />
+              <RowActionButton
+                tone="error"
+                icon={<DeleteIcon fontSize="small" />}
+                aria-label={`${u.t("Delete")} ${model.name}`}
+                onClick={() => {
                   setModelToUpdate(model);
                   setDialogMode(DialogMode.Delete);
                 }}
-                color="inherit"
-                size="small"
-              >
-                <DeleteIcon fontSize="small" />
-              </LockedIconButton>
+              />
             </Stack>
           </TableCell>
         </TableRow>
@@ -252,10 +241,13 @@ const GroupsTable = (props: GroupsTableProps) => {
 
   return (
     <Card>
-      <CardHeader
-        action={
+      <TableCardHeader
+        sx={{ py: 1.25, px: { xs: 1, xl: 2 } }}
+        title={u.t("budgetTracker:groups_table_title")}
+        actions={
           <>
             <LockedButton
+              aria-label={u.t("budgetTracker:groups_dialog_title")}
               sx={{ ...compactIconButtonLayout, mr: 1 }}
               variant="outlined"
               color="success"
@@ -266,30 +258,9 @@ const GroupsTable = (props: GroupsTableProps) => {
             >
               <AddIcon />
             </LockedButton>
-            <LockedButton
-              sx={{ ...compactIconButtonLayout, mr: 1 }}
-              variant="outlined"
-              onClick={refresh}
-            >
-              <CachedIcon />
-            </LockedButton>
+            <RefreshButton aria-label={u.t("Refresh")} onClick={refresh} />
           </>
         }
-        title={
-          <Typography
-            sx={{
-              fontSize: "1.7em",
-              fontWeight: "bold"
-            }}>
-            {u.t("budgetTracker:groups_table_title")}
-          </Typography>
-        }
-        sx={{ py: 1.25, px: { xs: 1, xl: 2 } }}
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.3em" : "1.65em" },
-          }
-        }}
       />
       <Divider />
       <TableContainer>
@@ -318,36 +289,14 @@ const GroupsTable = (props: GroupsTableProps) => {
           <TableBody>{groups.map(renderRowInfo)}</TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "right",
-          gap: 0.5,
-          px: { xs: 1, xl: 1.5 },
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          labelRowsPerPage=""
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[10, 25, 50, 100]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("budgetTracker:groups_dialog_title")}
         fullScreen

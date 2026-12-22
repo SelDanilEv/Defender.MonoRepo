@@ -30,7 +30,7 @@ const TextWrapper = styled('span')(
       &.MuiText {
 
         &-black {
-          color: ${theme.palette.common.black}
+          color: ${theme.palette.text.primary}
         }
 
         &-primary {

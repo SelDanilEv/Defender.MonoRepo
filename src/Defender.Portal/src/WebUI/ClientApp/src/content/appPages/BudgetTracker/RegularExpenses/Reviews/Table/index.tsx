@@ -1,8 +1,6 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
-  Box,
   Card,
-  CardHeader,
   Chip,
   Divider,
   Table,
@@ -10,19 +8,19 @@ import {
   TableCell,
   TableContainer,
   TableHead,
-  TablePagination,
   TableRow,
   Typography,
-  useTheme,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
-import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
 import CustomDialog from "src/components/Dialog";
 import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
@@ -54,7 +52,6 @@ const ReviewsTable = ({
   displayCurrency,
 }: ReviewsTableProps) => {
   const u = useUtils();
-  const theme = useTheme();
   const applyPaginationRef = useRef(applyPagination);
   applyPaginationRef.current = applyPagination;
   const [tablePagination, setTablePagination] = useState<PaginationRequest>({
@@ -76,8 +73,9 @@ const ReviewsTable = ({
 
   return (
     <Card>
-      <CardHeader
-        action={
+      <TableCardHeader
+        title={u.t("budgetTracker:regular_expenses_create_review")}
+        actions={
           <>
             <LockedButton
               aria-label={u.t("budgetTracker:regular_expenses_create_review")}
@@ -88,16 +86,12 @@ const ReviewsTable = ({
                 setSelectedReview(undefined);
                 setDialogMode(DialogMode.Create);
               }}
-            ><AddIcon /></LockedButton>
-            <LockedButton
-              aria-label={u.t("Refresh")}
-              sx={{ ...compactIconButtonLayout, mr: 1 }}
-              variant="outlined"
-              onClick={refresh}
-            ><CachedIcon /></LockedButton>
+            >
+              <AddIcon />
+            </LockedButton>
+            <RefreshButton aria-label={u.t("Refresh")} onClick={refresh} />
           </>
         }
-        title={<Typography sx={{ fontSize: "1.7em", fontWeight: "bold" }}>{u.t("budgetTracker:regular_expenses_create_review")}</Typography>}
       />
       <Divider />
       <TableContainer sx={{ overflowX: "auto" }}>
@@ -124,8 +118,24 @@ const ReviewsTable = ({
                   <TableCell><Chip label={`${formattedTotal} ${CurrencySymbolsMap[currency] || currency}`} size="small" /></TableCell>
                   {!u.isMobile && <TableCell>{review.expenses.length}</TableCell>}
                   <TableCell align="center">
-                    <LockedIconButton aria-label={`${u.t("Update")} ${review.month.slice(0, 7)}`} sx={{ "&:hover": { background: theme.colors.warning.lighter }, color: theme.palette.warning.dark }} onClick={() => { setSelectedReview(review); setDialogMode(DialogMode.Update); }} size="small"><EditNoteIcon fontSize="small" /></LockedIconButton>
-                    <LockedIconButton aria-label={`${u.t("Delete")} ${review.month.slice(0, 7)}`} sx={{ "&:hover": { background: theme.colors.error.lighter }, color: theme.palette.error.dark }} onClick={() => { setSelectedReview(review); setDialogMode(DialogMode.Delete); }} size="small"><DeleteIcon fontSize="small" /></LockedIconButton>
+                    <RowActionButton
+                      tone="warning"
+                      icon={<EditNoteIcon fontSize="small" />}
+                      aria-label={`${u.t("Update")} ${review.month.slice(0, 7)}`}
+                      onClick={() => {
+                        setSelectedReview(review);
+                        setDialogMode(DialogMode.Update);
+                      }}
+                    />
+                    <RowActionButton
+                      tone="error"
+                      icon={<DeleteIcon fontSize="small" />}
+                      aria-label={`${u.t("Delete")} ${review.month.slice(0, 7)}`}
+                      onClick={() => {
+                        setSelectedReview(review);
+                        setDialogMode(DialogMode.Delete);
+                      }}
+                    />
                   </TableCell>
                 </TableRow>
               );
@@ -133,20 +143,14 @@ const ReviewsTable = ({
           </TableBody>
         </Table>
       </TableContainer>
-      <Box sx={{ display: "flex", alignItems: "center", justifyContent: "flex-end", flexWrap: "wrap", gap: 0.5, px: 1.5, pt: 0.5, pb: 0.75 }}>
-        <Typography variant="body2">{u.t("table_rows_per_page_label")}</Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          onPageChange={(_event, page) => setTablePagination((current) => ({ ...current, page }))}
-          onRowsPerPageChange={(event: ChangeEvent<HTMLInputElement>) => setTablePagination({ page: 0, pageSize: parseInt(event.target.value, 10) })}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          labelRowsPerPage=""
-          slotProps={{ select: { inputProps: { "aria-label": u.t("table_rows_per_page_label") } } }}
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[10, 25, 50, 100]}
+        onPageChange={(_event, page) => setTablePagination((current) => ({ ...current, page }))}
+        onRowsPerPageChange={(event: ChangeEvent<HTMLInputElement>) => setTablePagination({ page: 0, pageSize: parseInt(event.target.value, 10) })}
+      />
       <CustomDialog
         title={u.t("budgetTracker:regular_expenses_create_review")}
         fullScreen

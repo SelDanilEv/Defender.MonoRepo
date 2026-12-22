@@ -1,15 +1,9 @@
 import { toast } from "react-toastify";
 
+import toastOptions from "./toastOptions";
+
 const WarningToast = async (message: string) => {
-  return toast.warning(message, {
-    position: "top-right",
-    autoClose: 4000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-  });
+  return toast.warning(message, toastOptions(4000));
 };
 
 export default WarningToast;

@@ -1,7 +1,7 @@
-import { Button, ListItem } from "@mui/material";
+import { ListItem } from "@mui/material";
 import { useContext } from "react";
-import { connect } from "react-redux";
 import { NavLink as RouterLink } from "react-router";
+import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import { SidebarContext } from "src/contexts/SidebarContext";
 
 const MenuItem = (props: any) => {
@@ -9,9 +9,8 @@ const MenuItem = (props: any) => {
 
   return (
     <ListItem>
-      <Button
+      <LockedButton
         disableRipple
-        disabled={props.isLoading}
         component={RouterLink}
         onClick={closeSidebar}
         to={props.to}
@@ -19,15 +18,9 @@ const MenuItem = (props: any) => {
         sx={{ fontSize: 15, lineHeight: 1.2 }}
       >
         {props.text}
-      </Button>
+      </LockedButton>
     </ListItem>
   );
 };
 
-const mapStateToProps = (state: any) => {
-  return {
-    isLoading: state.loading.loading,
-  };
-};
-
-export default connect(mapStateToProps)(MenuItem);
+export default MenuItem;

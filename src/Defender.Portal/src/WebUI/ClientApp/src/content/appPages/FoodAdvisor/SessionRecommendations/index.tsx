@@ -15,6 +15,7 @@ import { useNavigate, useParams } from "react-router";
 import useUtils from "src/appUtils";
 import { foodAdvisorApi, MenuSessionDto } from "src/api/foodAdvisor";
 import DishRatingDialog from "src/components/DishRatingDialog";
+import PageHeader from "src/components/PageHeader";
 
 const TOP_RECOMMENDATIONS = 3;
 const AUTO_POLL_INTERVAL_MS = 15_000;
@@ -191,22 +192,12 @@ const FoodAdvisorSessionRecommendationsPage = () => {
 
   return (
     <Box sx={{ pt: 1 }}>
-      <Box sx={{ mb: 2.5, textAlign: "center" }}>
-        <Typography variant="h4" sx={{ mb: 1 }}>
-          {u.t("foodAdvisor:recommendations_title")}
-        </Typography>
-        {!!session && (
-          <Typography
-            variant="body2"
-            sx={{
-              color: "text.secondary",
-              maxWidth: 560,
-              mx: "auto"
-            }}>
-            {u.t("foodAdvisor:session_status")}: {getStatusLabel(session.status)}
-          </Typography>
-        )}
-      </Box>
+      <PageHeader
+        align="center"
+        headingLevel={4}
+        title={u.t("foodAdvisor:recommendations_title")}
+        subtitle={session ? `${u.t("foodAdvisor:session_status")}: ${getStatusLabel(session.status)}` : undefined}
+      />
       {loadingRecommendations && recommendations.length === 0 && (
         <LinearProgress aria-label={u.t("foodAdvisor:polling")} sx={{ mb: 2 }} />
       )}

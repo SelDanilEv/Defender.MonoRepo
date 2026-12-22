@@ -1,21 +1,5 @@
-import { IconButton } from "@mui/material";
-import { connect } from "react-redux";
+import { IconButton, type IconButtonProps } from "@mui/material";
 
-import LockedIconButtonProps from "./LockedIconButtonProps";
+import withLoadingLock from "../withLoadingLock";
 
-const LockedIconButton = ({
-  isLoading,
-  dispatch,
-  ...restProps
-}: LockedIconButtonProps) => {
-  const { disabled, ...otherProps } = restProps;
-  return <IconButton disabled={isLoading || disabled} {...otherProps} />;
-};
-
-const mapStateToProps = (state: any) => {
-  return {
-    isLoading: state.loading.loading,
-  };
-};
-
-export default connect(mapStateToProps)(LockedIconButton);
+export default withLoadingLock<IconButtonProps>(IconButton);

@@ -2,6 +2,7 @@ import { Divider, Grid, MenuItem, Typography } from "@mui/material";
 import { useEffect, useState } from "react";
 
 import useUtils from "src/appUtils";
+import { formatMinorUnits, majorToMinor } from "src/helpers/money";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import LockedSelect from "src/components/LockedComponents/LockedSelect/LockedSelect";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
@@ -18,7 +19,6 @@ import {
   deleteRegularExpense,
   updateRegularExpense,
 } from "../api";
-import { majorToMinor, minorToMajor } from "../money";
 
 interface ExpenseDialogProps {
   dialogMode: DialogMode;
@@ -54,13 +54,13 @@ const amountLabelKey = (type: RegularExpenseType): string =>
 const ExpenseDialog = ({ dialogMode, inputModel, closeDialog }: ExpenseDialogProps) => {
   const u = useUtils();
   const [model, setModel] = useState<RegularExpense>(inputModel ?? emptyExpense);
-  const [amountInput, setAmountInput] = useState(minorToMajor(inputModel?.defaultAmount ?? 0));
+  const [amountInput, setAmountInput] = useState(formatMinorUnits(inputModel?.defaultAmount ?? 0));
   const isDelete = dialogMode === DialogMode.Delete;
 
   useEffect(() => {
     const next = inputModel ?? emptyExpense;
     setModel(next);
-    setAmountInput(minorToMajor(next.defaultAmount ?? 0));
+    setAmountInput(formatMinorUnits(next.defaultAmount ?? 0));
   }, [inputModel]);
 
   if (dialogMode === DialogMode.Hide || !inputModel && dialogMode !== DialogMode.Create) {
@@ -187,7 +187,7 @@ const ExpenseDialog = ({ dialogMode, inputModel, closeDialog }: ExpenseDialogPro
       {model.type === RegularExpenseType.Annual && !isDelete && (
         <Grid size={{ xs: 12 }}>
           <Typography variant="caption" color="text.secondary">
-            {u.t("budgetTracker:regular_expenses_monthly_contribution_column")}: {amountMinor === null ? "—" : minorToMajor(amountMinor / 12)} {model.currency}
+            {u.t("budgetTracker:regular_expenses_monthly_contribution_column")}: {amountMinor === null ? "—" : formatMinorUnits(amountMinor / 12)} {model.currency}
           </Typography>
         </Grid>
       )}

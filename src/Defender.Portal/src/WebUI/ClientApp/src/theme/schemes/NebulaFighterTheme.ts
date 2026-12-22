@@ -1,4 +1,11 @@
-import { alpha, createTheme, darken } from "@mui/material";
+import {
+  alpha,
+  createTheme,
+  darken,
+  lighten,
+  Theme,
+  ThemeOptions,
+} from "@mui/material";
 
 const themeColors = {
   primary: "#8C7CF0",
@@ -11,327 +18,104 @@ const themeColors = {
   white: "#111633",
   primaryAlt: "#111633",
   trueWhite: "#ffffff",
+  bodyBg: "#070C27",
+  divider: "#272C48",
 };
 
-const colors = {
+export const alphaScale = (color: string) => ({
+  5: alpha(color, 0.02),
+  10: alpha(color, 0.1),
+  30: alpha(color, 0.3),
+  50: alpha(color, 0.5),
+  70: alpha(color, 0.7),
+  100: color,
+});
+
+export const colorScale = (color: string, lightOpacity = 0.3) => ({
+  lighter: alpha(color, 0.1),
+  light: alpha(color, lightOpacity),
+  main: color,
+  dark: darken(color, 0.2),
+});
+
+export const familyEventColor = "#ef719c";
+
+export const medicationChartColors = {
+  medicationBar: themeColors.trueWhite,
+  medicationBarBorder: "rgba(15, 23, 42, 0.2)",
+  medicationBarShadow: "0 1px 4px rgba(15, 23, 42, 0.18)",
+};
+
+const cardShadow = "0px 0px 2px #6A7199";
+
+const colorTokens = {
   gradients: {
-    blue1: "linear-gradient(135deg, #6B73FF 0%, #000DFF 100%)",
-    blue2: "linear-gradient(135deg, #ABDCFF 0%, #0396FF 100%)",
     blue3: "linear-gradient(127.55deg, #141E30 3.73%, #243B55 92.26%)",
-    blue4: "linear-gradient(-20deg, #2b5876 0%, #4e4376 100%)",
-    blue5: "linear-gradient(135deg, #97ABFF 10%, #123597 100%)",
     orange1: "linear-gradient(135deg, #FCCF31 0%, #F55555 100%)",
-    orange2: "linear-gradient(135deg, #FFD3A5 0%, #FD6585 100%)",
-    orange3: "linear-gradient(120deg, #f6d365 0%, #fda085 100%)",
-    purple1: "linear-gradient(135deg, #43CBFF 0%, #9708CC 100%)",
     purple3: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
-    pink1: "linear-gradient(135deg, #F6CEEC 0%, #D939CD 100%)",
-    pink2: "linear-gradient(135deg, #F761A1 0%, #8C1BAB 100%)",
-    green1: "linear-gradient(135deg, #FFF720 0%, #3CD500 100%)",
-    green2: "linear-gradient(to bottom, #00b09b, #96c93d)",
     black1: "linear-gradient(100.66deg, #434343 6.56%, #000000 93.57%)",
-    black2: "linear-gradient(60deg, #29323c 0%, #485563 100%)",
   },
   shadows: {
-    success:
-      "0px 1px 4px rgba(68, 214, 0, 0.25), 0px 3px 12px 2px rgba(68, 214, 0, 0.35)",
-    error:
-      "0px 1px 4px rgba(255, 25, 67, 0.25), 0px 3px 12px 2px rgba(255, 25, 67, 0.35)",
-    info: "0px 1px 4px rgba(51, 194, 255, 0.25), 0px 3px 12px 2px rgba(51, 194, 255, 0.35)",
     primary:
       "0px 1px 4px rgba(112, 99, 192, 0.25), 0px 3px 12px 2px rgba(112, 99, 192, 0.35)",
     warning:
       "0px 1px 4px rgba(255, 163, 25, 0.25), 0px 3px 12px 2px rgba(255, 163, 25, 0.35)",
-    card: "0px 0px 2px #6A7199",
-    cardSm: "0px 0px 2px #6A7199",
-    cardLg:
-      "0 0rem 14rem 0 rgb(255 255 255 / 20%), 0 0.8rem 2.3rem rgb(111 130 156 / 3%), 0 0.2rem 0.7rem rgb(17 29 57 / 15%)",
-  },
-  layout: {
-    general: {
-      bodyBg: "#070C27",
-    },
-    sidebar: {
-      background: themeColors.primaryAlt,
-      textColor: themeColors.secondary,
-      dividerBg: "#272C48",
-      menuItemColor: "#9EA4C1",
-      menuItemColorActive: "#ffffff",
-      menuItemBg: themeColors.primaryAlt,
-      menuItemBgActive: "rgba(43, 48, 77, .6)",
-      menuItemIconColor: "#444A6B",
-      menuItemIconColorActive: "#ffffff",
-      menuItemHeadingColor: themeColors.secondary,
-    },
+    header: `0 1px 0 ${alpha(lighten(themeColors.primary, 0.7), 0.15)}, 0px 2px 8px -3px rgba(0, 0, 0, 0.2), 0px 5px 22px -4px rgba(0, 0, 0, .1)`,
+    pageTitle: `0 1px 0 ${alpha(lighten(themeColors.primary, 0.7), 0.15)}, 0px 2px 4px -3px rgba(0, 0, 0, 0.2), 0px 5px 12px -4px rgba(0, 0, 0, .1)`,
   },
   alpha: {
-    white: {
-      5: alpha(themeColors.white, 0.02),
-      10: alpha(themeColors.white, 0.1),
-      30: alpha(themeColors.white, 0.3),
-      50: alpha(themeColors.white, 0.5),
-      70: alpha(themeColors.white, 0.7),
-      100: themeColors.white,
-    },
-    trueWhite: {
-      5: alpha(themeColors.trueWhite, 0.02),
-      10: alpha(themeColors.trueWhite, 0.1),
-      30: alpha(themeColors.trueWhite, 0.3),
-      50: alpha(themeColors.trueWhite, 0.5),
-      70: alpha(themeColors.trueWhite, 0.7),
-      100: themeColors.trueWhite,
-    },
-    black: {
-      5: alpha(themeColors.black, 0.02),
-      10: alpha(themeColors.black, 0.1),
-      30: alpha(themeColors.black, 0.3),
-      50: alpha(themeColors.black, 0.5),
-      70: alpha(themeColors.black, 0.7),
-      100: themeColors.black,
-    },
+    white: alphaScale(themeColors.white),
+    trueWhite: alphaScale(themeColors.trueWhite),
+    black: alphaScale(themeColors.black),
   },
-  secondary: {
-    lighter: alpha(themeColors.secondary, 0.85),
-    light: alpha(themeColors.secondary, 0.6),
-    main: themeColors.secondary,
-    dark: darken(themeColors.secondary, 0.2),
-  },
-  primary: {
-    lighter: alpha(themeColors.primary, 0.85),
-    light: alpha(themeColors.primary, 0.3),
-    main: themeColors.primary,
-    dark: darken(themeColors.primary, 0.2),
-  },
-  success: {
-    lighter: alpha(themeColors.success, 0.85),
-    light: alpha(themeColors.success, 0.3),
-    main: themeColors.success,
-    dark: darken(themeColors.success, 0.2),
-  },
-  warning: {
-    lighter: alpha(themeColors.warning, 0.85),
-    light: alpha(themeColors.warning, 0.3),
-    main: themeColors.warning,
-    dark: darken(themeColors.warning, 0.2),
-  },
-  error: {
-    lighter: alpha(themeColors.error, 0.85),
-    light: alpha(themeColors.error, 0.3),
-    main: themeColors.error,
-    dark: darken(themeColors.error, 0.2),
-  },
-  info: {
-    lighter: alpha(themeColors.info, 0.85),
-    light: alpha(themeColors.info, 0.3),
-    main: themeColors.info,
-    dark: darken(themeColors.info, 0.2),
-  },
+  secondary: colorScale(themeColors.secondary),
+  primary: colorScale(themeColors.primary),
+  success: colorScale(themeColors.success),
+  warning: colorScale(themeColors.warning),
+  error: colorScale(themeColors.error),
+  info: colorScale(themeColors.info),
+  onSuccess: themeColors.primaryAlt,
+  category: { family: familyEventColor },
+  brand: { logoBackground: "#e5f7f3" },
+  chart: medicationChartColors,
 };
 
-export const NebulaFighterTheme = createTheme({
-  // direction: i18n.dir(),
-  colors: {
-    gradients: {
-      blue1: colors.gradients.blue1,
-      blue2: colors.gradients.blue2,
-      blue3: colors.gradients.blue3,
-      blue4: colors.gradients.blue4,
-      blue5: colors.gradients.blue5,
-      orange1: colors.gradients.orange1,
-      orange2: colors.gradients.orange2,
-      orange3: colors.gradients.orange3,
-      purple1: colors.gradients.purple1,
-      purple3: colors.gradients.purple3,
-      pink1: colors.gradients.pink1,
-      pink2: colors.gradients.pink2,
-      green1: colors.gradients.green1,
-      green2: colors.gradients.green2,
-      black1: colors.gradients.black1,
-      black2: colors.gradients.black2,
-    },
-    shadows: {
-      success: colors.shadows.success,
-      error: colors.shadows.error,
-      primary: colors.shadows.primary,
-      info: colors.shadows.info,
-      warning: colors.shadows.warning,
-    },
-    alpha: {
-      white: {
-        5: alpha(themeColors.white, 0.02),
-        10: alpha(themeColors.white, 0.1),
-        30: alpha(themeColors.white, 0.3),
-        50: alpha(themeColors.white, 0.5),
-        70: alpha(themeColors.white, 0.7),
-        100: themeColors.white,
-      },
-      trueWhite: {
-        5: alpha(themeColors.trueWhite, 0.02),
-        10: alpha(themeColors.trueWhite, 0.1),
-        30: alpha(themeColors.trueWhite, 0.3),
-        50: alpha(themeColors.trueWhite, 0.5),
-        70: alpha(themeColors.trueWhite, 0.7),
-        100: themeColors.trueWhite,
-      },
-      black: {
-        5: alpha(themeColors.black, 0.02),
-        10: alpha(themeColors.black, 0.1),
-        30: alpha(themeColors.black, 0.3),
-        50: alpha(themeColors.black, 0.5),
-        70: alpha(themeColors.black, 0.7),
-        100: themeColors.black,
-      },
-    },
-    secondary: {
-      lighter: alpha(themeColors.secondary, 0.1),
-      light: alpha(themeColors.secondary, 0.3),
-      main: themeColors.secondary,
-      dark: darken(themeColors.secondary, 0.2),
-    },
-    primary: {
-      lighter: alpha(themeColors.primary, 0.1),
-      light: alpha(themeColors.primary, 0.3),
-      main: themeColors.primary,
-      dark: darken(themeColors.primary, 0.2),
-    },
-    success: {
-      lighter: alpha(themeColors.success, 0.1),
-      light: alpha(themeColors.success, 0.3),
-      main: themeColors.success,
-      dark: darken(themeColors.success, 0.2),
-    },
-    warning: {
-      lighter: alpha(themeColors.warning, 0.1),
-      light: alpha(themeColors.warning, 0.3),
-      main: themeColors.warning,
-      dark: darken(themeColors.warning, 0.2),
-    },
-    error: {
-      lighter: alpha(themeColors.error, 0.1),
-      light: alpha(themeColors.error, 0.3),
-      main: themeColors.error,
-      dark: darken(themeColors.error, 0.2),
-    },
-    info: {
-      lighter: alpha(themeColors.info, 0.1),
-      light: alpha(themeColors.info, 0.3),
-      main: themeColors.info,
-      dark: darken(themeColors.info, 0.2),
-    },
-  },
-  general: {
-    reactFrameworkColor: "#00D8FF",
-    borderRadiusSm: "4px",
-    borderRadius: "8px",
-    borderRadiusLg: "10px",
-    borderRadiusXl: "12px",
-  },
-  sidebar: {
-    background: colors.layout.sidebar.background,
-    textColor: colors.layout.sidebar.textColor,
-    dividerBg: colors.layout.sidebar.dividerBg,
-    menuItemColor: colors.layout.sidebar.menuItemColor,
-    menuItemColorActive: colors.layout.sidebar.menuItemColorActive,
-    menuItemBg: colors.layout.sidebar.menuItemBg,
-    menuItemBgActive: colors.layout.sidebar.menuItemBgActive,
-    menuItemIconColor: colors.layout.sidebar.menuItemIconColor,
-    menuItemIconColorActive: colors.layout.sidebar.menuItemIconColorActive,
-    menuItemHeadingColor: colors.layout.sidebar.menuItemHeadingColor,
-    boxShadow: "1px 0 0 #272C48",
-    width: "236px",
-  },
-  header: {
-    height: "68px",
-    background: themeColors.primaryAlt,
-    boxShadow: "0px 1px 0px #272C48",
-    textColor: colors.secondary.main,
-  },
-  auth: {
-    storyPanelBackground:
-      "radial-gradient(circle at 24% 28%, rgba(126, 104, 255, 0.48), transparent 34%), linear-gradient(145deg, #17124a 0%, #080d2b 68%)",
-    storyTextPrimary: themeColors.trueWhite,
-    storyTextSecondary: "rgba(255,255,255,0.76)",
-    formPanelBackground: colors.layout.general.bodyBg,
-  },
-  spacing: 8,
-  palette: {
-    common: {
-      black: colors.alpha.black[100],
-      white: colors.alpha.white[100],
-    },
-    mode: "dark",
-    primary: {
-      light: colors.primary.light,
-      main: colors.primary.main,
-      dark: colors.primary.dark,
-      contrastText: themeColors.trueWhite,
-    },
-    secondary: {
-      light: colors.secondary.light,
-      main: colors.secondary.main,
-      dark: colors.secondary.dark,
-    },
-    error: {
-      light: colors.error.light,
-      main: colors.error.main,
-      dark: colors.error.dark,
-      contrastText: themeColors.trueWhite,
-    },
-    success: {
-      light: colors.success.light,
-      main: colors.success.main,
-      dark: colors.success.dark,
-      contrastText: themeColors.trueWhite,
-    },
-    info: {
-      light: colors.info.light,
-      main: colors.info.main,
-      dark: colors.info.dark,
-      contrastText: themeColors.trueWhite,
-    },
-    warning: {
-      light: colors.warning.light,
-      main: colors.warning.main,
-      dark: colors.warning.dark,
-      contrastText: themeColors.trueWhite,
-    },
-    text: {
-      primary: colors.alpha.black[100],
-      secondary: colors.alpha.black[70],
-      disabled: colors.alpha.black[50],
-    },
-    background: {
-      paper: colors.alpha.white[100],
-      default: colors.layout.general.bodyBg,
-    },
-    action: {
-      active: colors.alpha.black[100],
-      hover: colors.primary.lighter,
-      hoverOpacity: 0.1,
-      selected: colors.alpha.black[10],
-      selectedOpacity: 0.1,
-      disabled: colors.alpha.black[50],
-      disabledBackground: colors.alpha.black[5],
-      disabledOpacity: 0.38,
-      focus: colors.alpha.black[10],
-      focusOpacity: 0.05,
-      activatedOpacity: 0.12,
-    },
-  },
-  breakpoints: {
-    values: {
-      xs: 0,
-      sm: 600,
-      md: 960,
-      lg: 1280,
-      xl: 1840,
-    },
-  },
-  components: {
+export interface ComponentScheme {
+  mode: "light" | "dark";
+  colors: Theme["colors"];
+  surfaceShadows: {
+    card: string;
+    cardSm: string;
+    cardLg: string;
+    outlined: string;
+    tooltip: string;
+  };
+  highlight: string;
+  backdrop: string;
+  dialogBackground: string;
+  helperText: string;
+  tabHover: string;
+  avatarBackground: string;
+}
+
+export const createComponents = ({
+  mode,
+  colors,
+  surfaceShadows,
+  highlight,
+  backdrop,
+  dialogBackground,
+  helperText,
+  tabHover,
+  avatarBackground,
+}: ComponentScheme): ThemeOptions["components"] => {
+  const strongPrimary = alpha(colors.primary.main, 0.85);
+
+  return {
     MuiBackdrop: {
       styleOverrides: {
         root: {
-          backgroundColor: alpha(darken("#070C27", 0.5), 0.4),
+          backgroundColor: backdrop,
           backdropFilter: "blur(2px)",
 
           "&.MuiBackdrop-invisible": {
@@ -349,14 +133,14 @@ export const NebulaFighterTheme = createTheme({
           marginRight: 6,
           fontWeight: "bold",
           fontSize: 12,
-          color: colors.alpha.trueWhite[70],
+          color: helperText,
         },
       },
     },
     MuiDialog: {
       styleOverrides: {
         paper: {
-          backgroundColor: darken(themeColors.primaryAlt, 0.5),
+          backgroundColor: dialogBackground,
         },
       },
     },
@@ -438,25 +222,24 @@ export const NebulaFighterTheme = createTheme({
           pointerEvents: "none",
         },
         "#nprogress .bar": {
-          background: colors.primary.lighter,
+          background: strongPrimary,
         },
         "#nprogress .spinner-icon": {
-          borderTopColor: colors.primary.lighter,
-          borderLeftColor: colors.primary.lighter,
+          borderTopColor: strongPrimary,
+          borderLeftColor: strongPrimary,
         },
         "#nprogress .peg": {
           boxShadow:
             "0 0 15px " +
-            colors.primary.lighter +
+            strongPrimary +
             ", 0 0 8px" +
             colors.primary.light,
         },
         ":root": {
-          "--swiper-theme-color": colors.primary.main,
-          colorScheme: "dark",
+            colorScheme: mode,
         },
         code: {
-          background: colors.info.lighter,
+          background: alpha(colors.info.main, 0.85),
           color: colors.alpha.black[100],
           borderRadius: 4,
           padding: 4,
@@ -608,8 +391,8 @@ export const NebulaFighterTheme = createTheme({
           fontWeight: "bold",
         },
         colorDefault: {
-          background: colors.alpha.black[30],
-          color: colors.alpha.trueWhite[100],
+          background: avatarBackground,
+          color: themeColors.trueWhite,
         },
       },
     },
@@ -675,21 +458,13 @@ export const NebulaFighterTheme = createTheme({
           ".MuiSvgIcon-root": {
             transition: "all .2s",
           },
-          "&.MuiButton-containedPrimary": {
+          "&.MuiButton-contained.MuiButton-colorPrimary": {
             "--variant-containedBg": colors.primary.dark,
             "--variant-containedColor": themeColors.trueWhite,
           },
-          "&.MuiButton-containedSecondary": {
-            backgroundColor: colors.secondary.main,
-            color: colors.alpha.white[100],
-            border: "1px solid " + colors.alpha.black[30],
-          },
-          "&.MuiButton-outlinedSecondary": {
-            backgroundColor: colors.alpha.white[100],
-
-            "&:hover, &.MuiSelected": {
-              backgroundColor: colors.alpha.black[5],
-              color: colors.alpha.black[100],
+          "@media (hover: hover)": {
+            "&.MuiButton-contained.MuiButton-colorPrimary:hover": {
+              backgroundColor: darken(colors.primary.main, 0.3),
             },
           },
           "&.MuiButton-textSizeSmall": { padding: "4px 8px" },
@@ -875,16 +650,16 @@ export const NebulaFighterTheme = createTheme({
           boxShadow: "none",
         },
         elevation: {
-          boxShadow: colors.shadows.card,
+          boxShadow: surfaceShadows.card,
         },
         elevation2: {
-          boxShadow: colors.shadows.cardSm,
+          boxShadow: surfaceShadows.cardSm,
         },
         elevation24: {
-          boxShadow: colors.shadows.cardLg,
+          boxShadow: surfaceShadows.cardLg,
         },
         outlined: {
-          boxShadow: colors.shadows.card,
+          boxShadow: surfaceShadows.outlined,
         },
       },
     },
@@ -935,7 +710,7 @@ export const NebulaFighterTheme = createTheme({
             backgroundColor: colors.alpha.black[10],
           },
           "& .MuiMenuItem-root.MuiButtonBase-root:active": {
-            backgroundColor: alpha(colors.primary.lighter, 0.2),
+            backgroundColor: highlight,
           },
           "& .MuiMenuItem-root.MuiButtonBase-root .MuiTouchRipple-root": {
             opacity: 0.2,
@@ -987,11 +762,11 @@ export const NebulaFighterTheme = createTheme({
             marginRight: 4,
           },
           "&.Mui-selected, &.Mui-selected:hover": {
-            color: colors.alpha.trueWhite[100],
+            color: themeColors.trueWhite,
             zIndex: 5,
           },
           "&:hover": {
-            color: colors.alpha.trueWhite[70],
+            color: tabHover,
           },
         },
       },
@@ -1017,7 +792,7 @@ export const NebulaFighterTheme = createTheme({
 
             "&:hover, &:active, &.active, &.Mui-selected": {
               color: colors.alpha.black[100],
-              background: alpha(colors.primary.lighter, 0.2),
+              background: highlight,
             },
           },
         },
@@ -1031,10 +806,10 @@ export const NebulaFighterTheme = createTheme({
 
           "&:hover, &:active, &.active, &.Mui-selected": {
             color: colors.alpha.black[100],
-            background: alpha(colors.primary.lighter, 0.2),
+            background: highlight,
           },
           "&.Mui-selected:hover": {
-            background: alpha(colors.primary.lighter, 0.2),
+            background: highlight,
           },
         },
       },
@@ -1047,7 +822,7 @@ export const NebulaFighterTheme = createTheme({
 
             "&:hover, &:active, &.active, &.Mui-selected": {
               color: colors.alpha.black[100],
-              background: alpha(colors.primary.lighter, 0.2),
+              background: highlight,
             },
           },
         },
@@ -1068,19 +843,19 @@ export const NebulaFighterTheme = createTheme({
             },
         },
         clearIndicator: {
-          background: alpha(colors.error.lighter, 0.2),
+          background: alpha(colors.error.main, 0.2),
           color: colors.error.main,
           marginRight: 8,
 
           "&:hover": {
-            background: alpha(colors.error.lighter, 0.3),
+            background: alpha(colors.error.main, 0.3),
           },
         },
         popupIndicator: {
           color: colors.alpha.black[70],
 
           "&:hover": {
-            background: alpha(colors.primary.lighter, 0.2),
+            background: highlight,
           },
         },
       },
@@ -1205,7 +980,7 @@ export const NebulaFighterTheme = createTheme({
           backgroundColor: colors.alpha.white["100"],
           color: colors.alpha.black["100"],
           border: `1px solid ${alpha(colors.alpha.black["100"], 0.12)}`,
-          boxShadow: colors.shadows.cardSm,
+          boxShadow: surfaceShadows.tooltip,
           padding: "6px 12px",
           fontSize: 12,
         },
@@ -1335,7 +1110,143 @@ export const NebulaFighterTheme = createTheme({
         },
       },
     },
+  };
+};
+
+export const NebulaFighterTheme = createTheme({
+  // direction: i18n.dir(),
+  colors: colorTokens,
+  general: {
+    borderRadiusSm: "4px",
+    borderRadius: "8px",
+    borderRadiusLg: "10px",
   },
+  sidebar: {
+    background: themeColors.primaryAlt,
+    textColor: themeColors.secondary,
+    dividerBg: themeColors.divider,
+    menuItemColor: themeColors.secondary,
+    menuItemColorActive: themeColors.trueWhite,
+    menuItemBg: themeColors.primaryAlt,
+    menuItemBgActive: "rgba(43, 48, 77, .6)",
+    menuItemIconColor: "#444A6B",
+    menuItemIconColorActive: themeColors.trueWhite,
+    menuItemHeadingColor: themeColors.secondary,
+    boxShadow: `1px 0 0 ${themeColors.divider}`,
+    width: "236px",
+  },
+  header: {
+    height: "68px",
+    background: themeColors.primaryAlt,
+    boxShadow: `0px 1px 0px ${themeColors.divider}`,
+    textColor: themeColors.secondary,
+  },
+  auth: {
+    storyPanelBackground:
+      "radial-gradient(circle at 24% 28%, rgba(126, 104, 255, 0.48), transparent 34%), linear-gradient(145deg, #17124a 0%, #080d2b 68%)",
+    storyTextPrimary: themeColors.trueWhite,
+    storyTextSecondary: "rgba(255,255,255,0.76)",
+    formPanelBackground: themeColors.bodyBg,
+    google: {
+      background: "#131314",
+      border: "#8E918F",
+      text: "#E3E3E3",
+      hoverBackground: "#1f1f20",
+      hoverBorder: "#A8ABAF",
+    },
+  },
+  spacing: 8,
+  palette: {
+    common: {
+      black: colorTokens.alpha.black[100],
+      white: colorTokens.alpha.white[100],
+    },
+    mode: "dark",
+    primary: {
+      light: colorTokens.primary.light,
+      main: colorTokens.primary.main,
+      dark: colorTokens.primary.dark,
+      contrastText: themeColors.trueWhite,
+    },
+    secondary: {
+      light: alpha(themeColors.secondary, 0.6),
+      main: colorTokens.secondary.main,
+      dark: colorTokens.secondary.dark,
+    },
+    error: {
+      light: colorTokens.error.light,
+      main: colorTokens.error.main,
+      dark: colorTokens.error.dark,
+      contrastText: themeColors.trueWhite,
+    },
+    success: {
+      light: colorTokens.success.light,
+      main: colorTokens.success.main,
+      dark: colorTokens.success.dark,
+      contrastText: themeColors.trueWhite,
+    },
+    info: {
+      light: colorTokens.info.light,
+      main: colorTokens.info.main,
+      dark: colorTokens.info.dark,
+      contrastText: themeColors.trueWhite,
+    },
+    warning: {
+      light: colorTokens.warning.light,
+      main: colorTokens.warning.main,
+      dark: colorTokens.warning.dark,
+      contrastText: themeColors.trueWhite,
+    },
+    text: {
+      primary: colorTokens.alpha.black[100],
+      secondary: colorTokens.alpha.black[70],
+      disabled: colorTokens.alpha.black[50],
+    },
+    background: {
+      paper: colorTokens.alpha.white[100],
+      default: themeColors.bodyBg,
+    },
+    action: {
+      active: colorTokens.alpha.black[100],
+      hover: alpha(themeColors.primary, 0.85),
+      hoverOpacity: 0.1,
+      selected: colorTokens.alpha.black[10],
+      selectedOpacity: 0.1,
+      disabled: colorTokens.alpha.black[50],
+      disabledBackground: colorTokens.alpha.black[5],
+      disabledOpacity: 0.38,
+      focus: colorTokens.alpha.black[10],
+      focusOpacity: 0.05,
+      activatedOpacity: 0.12,
+    },
+  },
+  breakpoints: {
+    values: {
+      xs: 0,
+      sm: 600,
+      md: 960,
+      lg: 1280,
+      xl: 1840,
+    },
+  },
+  components: createComponents({
+    mode: "dark",
+    colors: colorTokens,
+    surfaceShadows: {
+      card: cardShadow,
+      cardSm: cardShadow,
+      cardLg:
+        "0 0rem 14rem 0 rgb(255 255 255 / 20%), 0 0.8rem 2.3rem rgb(111 130 156 / 3%), 0 0.2rem 0.7rem rgb(17 29 57 / 15%)",
+      outlined: cardShadow,
+      tooltip: cardShadow,
+    },
+    highlight: alpha(themeColors.primary, 0.2),
+    backdrop: alpha(darken(themeColors.bodyBg, 0.5), 0.4),
+    dialogBackground: darken(themeColors.primaryAlt, 0.5),
+    helperText: alpha(themeColors.trueWhite, 0.7),
+    tabHover: alpha(themeColors.trueWhite, 0.7),
+    avatarBackground: alpha(themeColors.black, 0.3),
+  }),
   shape: {
     borderRadius: 8,
   },
@@ -1354,7 +1265,7 @@ export const NebulaFighterTheme = createTheme({
       fontWeight: 700,
       fontSize: 22,
       lineHeight: 1.4,
-      color: colors.alpha.black[100],
+      color: colorTokens.alpha.black[100],
     },
     h4: {
       fontWeight: 700,
@@ -1380,16 +1291,16 @@ export const NebulaFighterTheme = createTheme({
     caption: {
       fontSize: 12,
       textTransform: "uppercase",
-      color: colors.alpha.black[50],
+      color: colorTokens.alpha.black[50],
     },
     subtitle1: {
       fontSize: 13,
-      color: colors.alpha.black[70],
+      color: colorTokens.alpha.black[70],
     },
     subtitle2: {
       fontWeight: 400,
       fontSize: 13,
-      color: colors.alpha.black[70],
+      color: colorTokens.alpha.black[70],
     },
     overline: {
       fontSize: 12,

@@ -1,21 +1,5 @@
-import { Select } from "@mui/material";
-import { connect } from "react-redux";
+import { Select, type SelectProps } from "@mui/material";
 
-import LockedSelectProps from "./LockedSelectProps";
+import withLoadingLock from "../withLoadingLock";
 
-const LockedSelect = ({
-  isLoading,
-  dispatch,
-  ...restProps
-}: LockedSelectProps) => {
-  const { disabled, ...otherProps } = restProps;
-  return <Select disabled={isLoading || disabled} {...otherProps} />;
-};
-
-const mapStateToProps = (state: any) => {
-  return {
-    isLoading: state.loading.loading,
-  };
-};
-
-export default connect(mapStateToProps)(LockedSelect);
+export default withLoadingLock<SelectProps>(Select);

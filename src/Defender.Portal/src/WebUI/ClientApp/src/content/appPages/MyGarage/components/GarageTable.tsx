@@ -17,6 +17,9 @@ import { useTheme } from "@mui/material/styles";
 import type { Key, ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import { recordNameLayout } from "./garageStyles";
+
 export interface GarageTableRowData {
   id: Key;
   cells: ReactNode[];
@@ -72,7 +75,7 @@ export default function GarageTable({
                       size={{ xs: 12, sm: index === headers.length - 1 ? 12 : 6 }}
                       sx={{ minWidth: 0 }}
                     >
-                      <Typography component="dt" variant="caption" color="text.secondary" sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>
+                      <Typography component="dt" variant="caption" color="text.secondary" sx={recordNameLayout}>
                         {header}
                       </Typography>
                       <Box
@@ -82,7 +85,7 @@ export default function GarageTable({
                           minWidth: 0,
                           overflowWrap: "anywhere",
                           "& .MuiTypography-root": { overflowWrap: "anywhere" },
-                          "& .MuiButton-root": { minHeight: 44, minWidth: 44, whiteSpace: "normal" },
+                          "& .MuiButton-root": { ...actionButtonLayout, minWidth: 44, whiteSpace: "normal" },
                           "& .MuiChip-root": { maxWidth: "100%" },
                           "& .MuiChip-label": { whiteSpace: "normal", overflowWrap: "anywhere" },
                         }}
@@ -102,7 +105,7 @@ export default function GarageTable({
 
   return (
     <TableContainer sx={{ overflowX: "auto" }}>
-      <Table aria-label={ariaLabel} size="small" sx={{ minWidth: 760, "& th, & td": { overflowWrap: "break-word" }, "& .MuiButton-root": { minHeight: 44, minWidth: 44 } }}>
+      <Table aria-label={ariaLabel} size="small" sx={{ minWidth: 760, "& th, & td": { overflowWrap: "break-word" }, "& .MuiButton-root": { ...actionButtonLayout, minWidth: 44 } }}>
         <TableHead>
           <TableRow>
             {headers.map((header, index) => <TableCell key={index}>{header}</TableCell>)}

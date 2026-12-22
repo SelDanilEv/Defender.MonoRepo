@@ -2,7 +2,8 @@ import { describe, expect, test } from "vitest";
 
 import { Currency } from "src/models/myGarage/CarModels";
 
-import { formatMinorCost, majorToMinor, minorToMajor } from "./helpers/money";
+import { majorToMinor, minorToMajor } from "src/helpers/money";
+import { formatMinorCost } from "./helpers/cost";
 
 describe("My Garage money helpers", () => {
   test.each([

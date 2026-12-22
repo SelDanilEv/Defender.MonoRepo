@@ -4,16 +4,17 @@ import {
   CardContent,
   TextField,
   Divider,
-  Button,
+  Box,
 } from "@mui/material";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import APICallProps from "src/api/APIWrapper/interfaces/APICallProps";
 import useUtils from "src/appUtils";
+import FieldLabelCell from "../FieldLabelCell";
+import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import SaveIcon from "@mui/icons-material/Save";
 
-import Text from "src/components/Text";
 import { UserAccountInfo } from "src/models/UserAccountInfo";
 import { updateUserInfo } from "src/actions/sessionActions";
 import apiUrls from "src/api/apiUrls";
@@ -72,19 +73,7 @@ const EditUserInfo = (props: any) => {
       <CardContent sx={{ p: 4 }}>
         <Typography variant="subtitle2">
           <Grid container spacing={2} sx={{ fontSize: "1.2em" }}>
-            <Grid
-              container
-              sx={{
-                alignContent: "center",
-                justifyContent: { xs: "left", sm: "center" }
-              }}
-              size={{
-                xs: 12,
-                sm: 4,
-                md: 3
-              }}>
-              <Grid>{u.t("personal_info_page__name_field")}:</Grid>
-            </Grid>
+            <FieldLabelCell label={u.t("personal_info_page__name_field")} />
             <Grid
               size={{
                 xs: 12,
@@ -103,28 +92,16 @@ const EditUserInfo = (props: any) => {
                 }}
               />
             </Grid>
-            <Grid
-              container
-              sx={{
-                alignContent: "center",
-                justifyContent: { xs: "left", sm: "center" }
-              }}
-              size={{
-                xs: 12,
-                sm: 4,
-                md: 3
-              }}>
-              <Grid>{u.t("personal_info_page__created_date_field")}:</Grid>
-            </Grid>
+            <FieldLabelCell label={u.t("personal_info_page__created_date_field")} />
             <Grid
               size={{
                 xs: 12,
                 sm: 8,
                 md: 9
               }}>
-              <Text color="black">
+              <Box component="span" sx={{ color: "text.primary" }}>
                 {UserService.GetAccountCreatedUTCDate(sessionUser)}
-              </Text>
+              </Box>
             </Grid>
             <Grid
               sx={{
@@ -137,14 +114,14 @@ const EditUserInfo = (props: any) => {
             <Grid container sx={{
               justifyContent: "flex-end"
             }}>
-              <Button
+              <LockedButton
                 disabled={isSaveActionDisabled}
                 onClick={() => handleUpdateUserInfo()}
                 variant="outlined"
                 startIcon={<SaveIcon />}
               >
                 {u.t("personal_info_page__button_save")}
-              </Button>
+              </LockedButton>
             </Grid>
           </Grid>
         </Typography>

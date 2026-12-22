@@ -3,6 +3,7 @@ import { Card, Chip, Divider, Grid, MenuItem, Typography } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 import { connect } from "react-redux";
 import useUtils from "src/appUtils";
+import { formatMinorUnits } from "src/helpers/money";
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
 import apiUrls from "src/api/apiUrls";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
@@ -198,7 +199,7 @@ const SelectAndPayPanel = (props: SelectAndPayPanelProps) => {
                 <Typography variant="h6" sx={{ fontWeight: 900 }}>
                   {selectedCurrencyBalance === undefined
                     ? "—"
-                    : `${selectedCurrencyBalance / 100} ${CurrencySymbolsMap[purchaseTicketsRequest.currency]}`}
+                    : formatMinorUnits(selectedCurrencyBalance, CurrencySymbolsMap[purchaseTicketsRequest.currency])}
                 </Typography>
               </Grid>
             </Grid>

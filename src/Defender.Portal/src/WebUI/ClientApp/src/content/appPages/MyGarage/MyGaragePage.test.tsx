@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import ThemeProvider from "src/theme/ThemeProvider";
 import "src/localization/i18n";
+import LoadingStoreProvider from "./testing/LoadingStoreProvider";
 
 import MyGaragePage from "./index";
 
@@ -29,13 +30,13 @@ describe("My Garage page", () => {
 
   test("vehicles_WhenEmpty_ShowsCreateFirstVehicleState", async () => {
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <MemoryRouter initialEntries={["/my-garage/vehicles"]}>
           <Routes>
             <Route path="/my-garage/*" element={<MyGaragePage />} />
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     await waitFor(() => expect(screen.getByText(/No vehicles yet/i)).toBeTruthy());

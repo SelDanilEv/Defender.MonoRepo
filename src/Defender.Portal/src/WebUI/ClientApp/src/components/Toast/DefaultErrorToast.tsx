@@ -1,15 +1,9 @@
 import { toast } from "react-toastify";
 
+import toastOptions from "./toastOptions";
+
 const ErrorToast = async (message: string) => {
-  return toast.error(message, {
-    position: "top-right",
-    autoClose: 5000,
-    hideProgressBar: false,
-    closeOnClick: true,
-    pauseOnHover: true,
-    draggable: true,
-    progress: undefined,
-  });
+  return toast.error(message, toastOptions(5000));
 };
 
 export default ErrorToast;

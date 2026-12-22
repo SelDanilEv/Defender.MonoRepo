@@ -1,18 +1,14 @@
-import { Divider, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import DetailRow from "src/components/DetailRow";
+import SectionDivider from "src/components/SectionDivider";
+import { dialogBodySx } from "src/components/Dialog/layout";
+import { formatMinorUnits } from "src/helpers/money";
 import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
 import mapTicketStatus from "src/mappers/games/lottery/mapTicketStatus";
 import LotteryTicket from "src/models/games/lottery/LotteryTicket";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid style={{ paddingTop: 0 }} size={12}>
-      <Divider />
-    </Grid>
-  );
-};
 
 const TicketInfoDialogBody = (props: any) => {
   const u = useUtils();
@@ -28,143 +24,68 @@ const TicketInfoDialogBody = (props: any) => {
     <Grid
       container
       spacing={3}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       {ticket.drawNumber >= 0 && (
         <>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_draw_id_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.drawNumber}
-          </Grid>
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_draw_id_label")}
+            value={ticket.drawNumber}
+          />
         </>
       )}
       {ticket.ticketNumber && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_ticket_number_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.ticketNumber}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_ticket_number_label")}
+            value={ticket.ticketNumber}
+          />
         </>
       )}
       {ticket.amount && ticket.currency && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_amount_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.amount / 100} {CurrencySymbolsMap[ticket.currency]}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_amount_label")}
+            value={formatMinorUnits(ticket.amount, CurrencySymbolsMap[ticket.currency])}
+          />
         </>
       )}
       {ticket.paymentTransactionId && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_payment_trans_id_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.paymentTransactionId}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_payment_trans_id_label")}
+            value={ticket.paymentTransactionId}
+          />
         </>
       )}
       {ticket.prizeTransactionId && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_prize_trans_id_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.prizeTransactionId}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_prize_trans_id_label")}
+            value={ticket.prizeTransactionId}
+          />
         </>
       )}
       {ticket.prizePaidAmount > 0 && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_prize_amount_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {ticket.prizePaidAmount / 100} {CurrencySymbolsMap[ticket.currency]}
-          </Grid>
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_prize_amount_label")}
+            value={formatMinorUnits(ticket.prizePaidAmount, CurrencySymbolsMap[ticket.currency])}
+          />
         </>
       )}
       {ticket.status && (
         <>
-          {HorizontalDivider()}
-          <Grid
-            size={{
-              xs: 6,
-              sm: 5
-            }}>
-            {u.t("lottery:ticket_info_dialog_status_label")}:
-          </Grid>
-          <Grid
-            size={{
-              xs: 6,
-              sm: 7
-            }}>
-            {mapTicketStatus(u, ticket.status)}
-          </Grid>
-          {HorizontalDivider()}
+          <SectionDivider />
+          <DetailRow
+            label={u.t("lottery:ticket_info_dialog_status_label")}
+            value={mapTicketStatus(u, ticket.status)}
+          />
+          <SectionDivider />
         </>
       )}
     </Grid>

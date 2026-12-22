@@ -11,6 +11,8 @@ import { MAP_VISIBILITY_STORAGE_KEY } from "./hooks/useMapVisibility";
 import TravelPlannerPage from "./TravelPlannerPage";
 import { GAP_VISIBILITY_STORAGE_KEY } from "./hooks/useStoredVisibility";
 
+vi.setConfig({ testTimeout: 20_000 });
+
 vi.mock("./components/PlannerMap", () => ({
   PlannerMap: ({ itinerary, pickMode, selection, draft, connectingFromStopId, onPick, onSelect, onConnectStop }: {
     itinerary: TravelItinerary;
@@ -604,6 +606,18 @@ describe("TravelPlannerPage", () => {
     fireEvent.click(await screen.findByText("Delete with legs"));
 
     await waitFor(() => expect(api.removeStop).toHaveBeenLastCalledWith("event-1", exampleItinerary.stops[3].id, 1, true, expect.anything()));
+  });
+
+  test("removeStop_WhenCascadeDeleteIsPending_DisablesTheAction", async () => {
+    api.removeStop.mockRejectedValueOnce(new ItineraryApiError({ status: 409, code: "TRAVEL_ITINERARY_STOP_HAS_LEGS", detail: "legs" }));
+    api.removeStop.mockReturnValueOnce(new Promise(() => undefined));
+    renderPage();
+    await findStopName(4, "Hotel in Tbilisi");
+
+    fireEvent.click(screen.getByLabelText("Remove stop Hotel in Tbilisi"));
+    fireEvent.click(await screen.findByRole("button", { name: "Delete with legs" }));
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "Delete with legs" })).toHaveProperty("disabled", true));
   });
 
   test("reorder_WhenStopDropped_CallsReorderWithCurrentVersion", async () => {

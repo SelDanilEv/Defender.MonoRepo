@@ -5,6 +5,7 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 import ThemeProvider from "src/theme/ThemeProvider";
 import { Currency, HistoryType } from "src/models/myGarage/CarModels";
 import "src/localization/i18n";
+import LoadingStoreProvider from "./testing/LoadingStoreProvider";
 
 import HistoryPage from "./History";
 
@@ -39,13 +40,13 @@ describe("My Garage history page", () => {
 
   test("history_WhenLoaded_ShowsLinkedMaintenanceAndMinorCost", async () => {
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <MemoryRouter initialEntries={["/my-garage/vehicles/vehicle-1/history"]}>
           <Routes>
             <Route path="/my-garage/vehicles/:vehicleId/history" element={<HistoryPage />} />
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
@@ -55,13 +56,13 @@ describe("My Garage history page", () => {
 
   test("history_WhenCreatingAccident_SubmitsNamedTypeAndExistingFields", async () => {
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <MemoryRouter initialEntries={["/my-garage/vehicles/vehicle-1/history"]}>
           <Routes>
             <Route path="/my-garage/vehicles/:vehicleId/history" element={<HistoryPage />} />
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     await waitFor(() => expect(screen.getByText("Brake repair")).toBeTruthy());
@@ -113,13 +114,13 @@ describe("My Garage history page", () => {
     });
 
     render(
-      <ThemeProvider>
+      <LoadingStoreProvider><ThemeProvider>
         <MemoryRouter initialEntries={["/my-garage/vehicles/vehicle-1/history"]}>
           <Routes>
             <Route path="/my-garage/vehicles/:vehicleId/history" element={<HistoryPage />} />
           </Routes>
         </MemoryRouter>
-      </ThemeProvider>,
+      </ThemeProvider></LoadingStoreProvider>,
     );
 
     await waitFor(() => expect(screen.getByText("Accident repair")).toBeTruthy());

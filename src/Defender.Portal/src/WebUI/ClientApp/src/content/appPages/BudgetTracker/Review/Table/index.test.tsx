@@ -192,7 +192,7 @@ describe("ReviewsTable review editor wiring", () => {
 
   it("passes template positions as previous positions on a later page", async () => {
     renderTable();
-    fireEvent.click(screen.getByRole("button", { name: "Go to next page" }));
+    fireEvent.click(screen.getByRole("button", { name: "next page" }));
 
     await openTemplate();
 

@@ -67,7 +67,7 @@ const ErrorBoundaryFallback = ({
             }}>
               {description}
             </Typography>
-            <Alert severity="error" sx={{ backgroundColor: "#7f1d1d", color: "#ffffff" }}>
+            <Alert severity="error" sx={{ backgroundColor: "error.dark", color: "primary.contrastText" }}>
               The page hit an unexpected client-side error.
             </Alert>
           </Stack>

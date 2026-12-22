@@ -1,14 +1,8 @@
-import {
-  Grid,
-  Divider,
-  Card,
-  CardHeader,
-  TextField,
-  MenuItem,
-} from "@mui/material";
+import { Grid, Divider, Card, TextField, MenuItem } from "@mui/material";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
 import { useEffect, useState } from "react";
 import { CurrencyAccount, WalletInfo } from "src/models/banking/WalletInfo";
 
@@ -96,14 +90,7 @@ const TransfersPanel = (props: any) => {
   return (
     <>
       <Card>
-        <CardHeader
-          title={u.t("banking_page__transfer_title")}
-          slotProps={{
-            title: {
-              style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-            }
-          }}
-        />
+        <TableCardHeader title={u.t("banking_page__transfer_title")} />
         <Divider />
         <Grid container spacing={3} sx={{
           p: 2

@@ -17,17 +17,12 @@ export const googleLoginButtonLayout = {
   justifyContent: "center",
   gap: 1.5,
   textTransform: "none",
-  backgroundColor: (theme: Theme) =>
-    theme.palette.mode === "dark" ? "#131314" : "#fff",
-  borderColor: (theme: Theme) =>
-    theme.palette.mode === "dark" ? "#8E918F" : "#747775",
-  color: (theme: Theme) =>
-    theme.palette.mode === "dark" ? "#E3E3E3" : "#1F1F1F",
+  backgroundColor: (theme: Theme) => theme.auth.google.background,
+  borderColor: (theme: Theme) => theme.auth.google.border,
+  color: (theme: Theme) => theme.auth.google.text,
   "&:hover": {
-    backgroundColor: (theme: Theme) =>
-      theme.palette.mode === "dark" ? "#1f1f20" : "#f7f7f7",
-    borderColor: (theme: Theme) =>
-      theme.palette.mode === "dark" ? "#A8ABAF" : "#5f6368",
+    backgroundColor: (theme: Theme) => theme.auth.google.hoverBackground,
+    borderColor: (theme: Theme) => theme.auth.google.hoverBorder,
   },
 };
 

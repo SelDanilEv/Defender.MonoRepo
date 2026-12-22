@@ -1,8 +1,10 @@
-import { Divider, Grid } from "@mui/material";
+import { Grid } from "@mui/material";
 import { useEffect, useState } from "react";
 import { connect } from "react-redux";
 
 import useUtils from "src/appUtils";
+import { centeredCellProps, dialogBodySx } from "src/components/Dialog/layout";
+import SectionDivider from "src/components/SectionDivider";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import LockedChipList from "src/components/LockedComponents/LockedChipList/LockedChipList";
 import LockedTextField from "src/components/LockedComponents/LockedTextField/LockedTextField";
@@ -12,20 +14,6 @@ import LockedCheckbox from "src/components/LockedComponents/LockedCheckbox/Locke
 import { DialogMode } from "src/models/shared/DialogMode";
 
 import { CreateGroup, DeleteGroup, UpdateGroup } from "./actions";
-
-const HorizontalDivider = () => {
-  return (
-    <Grid style={{ paddingTop: 5 }} size={12}>
-      <Divider />
-    </Grid>
-  );
-};
-
-const gridItem = {
-  display: "flex",
-  alignItems: "center",
-  justifyContent: "center",
-} as any;
 
 interface GroupDialogBodyProps {
   dialogMode: DialogMode;
@@ -117,16 +105,11 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
     <Grid
       container
       spacing={2}
-      sx={{
-        p: 2,
-        justifyContent: "center",
-        alignContent: "center",
-        fontSize: "1.3em"
-      }}>
+      sx={dialogBodySx}>
       {model && (
         <>
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 12,
               sm: 12
@@ -143,7 +126,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
           </Grid>
 
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 6,
               sm: 3
@@ -151,7 +134,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
             {u.t("budgetTracker:groups_dialog_color_label")}
           </Grid>
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 6,
               sm: 3
@@ -168,7 +151,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
             />
           </Grid>
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 6,
               sm: 3
@@ -176,7 +159,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
             {u.t("budgetTracker:groups_dialog_trend_line_label")}
           </Grid>
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 6,
               sm: 3
@@ -204,7 +187,7 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
               disabled={dialogMode === DialogMode.Delete}
             />
           </Grid>
-          {HorizontalDivider()}
+          <SectionDivider spacing="top" />
 
           <Grid
             size={{
@@ -222,10 +205,10 @@ const GroupDialogBody = (props: GroupDialogBodyProps) => {
             />
           </Grid>
 
-          {HorizontalDivider()}
+          <SectionDivider spacing="top" />
 
           <Grid
-            style={gridItem}
+            {...centeredCellProps}
             size={{
               xs: 12,
               sm: 12

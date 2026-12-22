@@ -1,17 +1,10 @@
-import {
-  Box,
-  Typography,
-  Grid,
-  Divider,
-  Card,
-  CardHeader,
-} from "@mui/material";
+import { Grid, Divider, Card } from "@mui/material";
 
 import useUtils from "src/appUtils";
 import { WalletInfo } from "src/models/banking/WalletInfo";
-import { CardCc, CardLogo } from "./styledComponents";
 
-import CurrencySymbolsMap from "src/consts/CurrencySymbolsMap";
+import TableCardHeader from "src/components/TableCardHeader";
+import CurrencyAccountCard from "src/content/appPages/Shared/WalletAccountsInfo/CurrencyAccountCard";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 import AddIcon from "@mui/icons-material/Add";
@@ -59,41 +52,23 @@ const WalletAccountsInfo = (props: WalletAccountsInfoProps) => {
               sm: 6,
               md: 4
             }}>
-            <CardCc>
-              <Box
-                sx={{
-                  display: "flex",
-                  alignItems: "center"
-                }}>
-                <CardLogo>{account.currency}</CardLogo>
-                <Box
-                  sx={{
-                    marginLeft: "auto",
-                    marginRight: "2em"
-                  }}>
-                  <Typography variant="h3" sx={{
-                    fontWeight: "normal"
-                  }}>
-                    {account.balance / 100 +
-                      CurrencySymbolsMap[account.currency]}
-                  </Typography>
-                </Box>
-                {isSuperAdmin && (
-                  <Box sx={{
-                    marginRight: "2em"
-                  }}>
-                    <LockedButton
-                      onClick={() => startRecharge(account.currency)}
-                      color="success"
-                      sx={compactIconButtonLayout}
-                      variant="outlined"
-                    >
-                      <AddIcon />
-                    </LockedButton>
-                  </Box>
-                )}
-              </Box>
-            </CardCc>
+            <CurrencyAccountCard
+              currency={account.currency}
+              balance={account.balance}
+              action={
+                isSuperAdmin && (
+                  <LockedButton
+                    aria-label={`${u.t("admin_users_page__info_wallet_tab_recharge_dialog_title")} ${account.currency}`}
+                    onClick={() => startRecharge(account.currency)}
+                    color="success"
+                    sx={compactIconButtonLayout}
+                    variant="outlined"
+                  >
+                    <AddIcon />
+                  </LockedButton>
+                )
+              }
+            />
           </Grid>
         );
       }
@@ -105,18 +80,7 @@ const WalletAccountsInfo = (props: WalletAccountsInfoProps) => {
   return (
     <>
       <Card>
-        <CardHeader
-          title={
-            u.t("banking_page__wallet_title") +
-            " " +
-            (walletInfo.walletNumber ?? "******")
-          }
-          slotProps={{
-            title: {
-              style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-            }
-          }}
-        />
+        <TableCardHeader title={u.t("banking_page__wallet_title") + " " + (walletInfo.walletNumber ?? "******")} />
         <Divider />
         <Grid container spacing={1}>
           {displayAccounts()}

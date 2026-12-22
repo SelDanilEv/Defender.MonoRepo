@@ -258,7 +258,7 @@ export default function TravelPlannerPage() {
       severity={planner.error.kind === "stopHasLegs" ? "warning" : "error"}
       onClose={planner.dismissError}
       action={isOwner && planner.error.kind === "stopHasLegs" && pendingRemoveStopId.current ? (
-        <Button color="inherit" size="small" onClick={() => void planner.removeStop(pendingRemoveStopId.current!, true)}>
+        <Button color="inherit" size="small" disabled={planner.busy} onClick={() => void planner.removeStop(pendingRemoveStopId.current!, true)}>
           {t("travelPlanner:errors.removeWithLegs")}
         </Button>
       ) : undefined}

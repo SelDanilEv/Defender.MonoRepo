@@ -1,7 +1,7 @@
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import AutoAwesomeIcon from "@mui/icons-material/AutoAwesome";
 import ConfirmationNumberIcon from "@mui/icons-material/ConfirmationNumber";
-import { Box, Card, Chip, Grid, Typography } from "@mui/material";
+import { alpha, Box, Card, Chip, Grid, Typography } from "@mui/material";
 import { connect } from "react-redux";
 import useUtils from "src/appUtils";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
@@ -82,7 +82,7 @@ const PurchaseTickets = (props: PurchaseTicketsProps) => {
             position: "relative",
             overflow: "hidden",
             color: theme.colors.alpha.trueWhite[100],
-            background: `radial-gradient(circle at 84% 18%, ${theme.colors.info.main}44, transparent 28%), radial-gradient(circle at 12% 100%, ${theme.colors.primary.main}66, transparent 34%), ${theme.colors.gradients.blue3}`,
+            background: `radial-gradient(circle at 84% 18%, ${alpha(theme.colors.info.main, 0.27)}, transparent 28%), radial-gradient(circle at 12% 100%, ${alpha(theme.colors.primary.main, 0.4)}, transparent 34%), ${theme.colors.gradients.blue3}`,
             boxShadow: theme.colors.shadows.primary,
             "&::after": {
               content: '""',

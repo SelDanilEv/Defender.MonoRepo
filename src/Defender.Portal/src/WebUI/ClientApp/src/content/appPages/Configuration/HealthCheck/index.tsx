@@ -2,9 +2,7 @@ import { Grid, ListItem, ListItemText } from "@mui/material";
 import { useEffect, useRef, useState } from "react";
 
 import APICallWrapper from "src/api/APIWrapper/APICallWrapper";
-import PendingStatusLabel from "src/components/Label/StatusLabels/Pending";
-import SuccessStatusLabel from "src/components/Label/StatusLabels/Success";
-import ErrorStatusLabel from "src/components/Label/StatusLabels/Error";
+import StatusLabel from "src/components/Label/StatusLabel";
 import apiUrls from "src/api/apiUrls";
 import useUtils from "src/appUtils";
 
@@ -36,11 +34,11 @@ const HealthCheck = (props: any) => {
   const isHealthy = () => {
     switch (healthCheck) {
       case undefined:
-        return <PendingStatusLabel text={u.t("Pending")} />;
+        return <StatusLabel status="pending" text={u.t("Pending")} />;
       case true:
-        return <SuccessStatusLabel text={u.t("Healthy")} />;
+        return <StatusLabel status="success" text={u.t("Healthy")} />;
       case false:
-        return <ErrorStatusLabel text={u.t("Unhealthy")} />;
+        return <StatusLabel status="error" text={u.t("Unhealthy")} />;
     }
   };
 

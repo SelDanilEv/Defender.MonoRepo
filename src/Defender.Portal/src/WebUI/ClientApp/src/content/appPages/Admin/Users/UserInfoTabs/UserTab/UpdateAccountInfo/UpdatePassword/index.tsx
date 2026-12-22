@@ -1,6 +1,7 @@
 import { Grid, TextField } from "@mui/material";
 
 import useUtils from "src/appUtils";
+import { searchButtonSx } from "src/content/appPages/Admin/Users/searchButtonSx";
 import { useEffect, useState } from "react";
 
 import ParamsObjectBuilder from "src/helpers/ParamsObjectBuilder";
@@ -106,7 +107,7 @@ const UpdatePassword = (props: UpdatePasswordProps) => {
           onClick={handleUpdate}
           variant="outlined"
           fullWidth
-          sx={{ height: { xs: "55px", sm: "100%" } }}
+          sx={searchButtonSx}
         >
           {u.t(
             "admin_users_page__info_user_tab_account_info_update_password_button"

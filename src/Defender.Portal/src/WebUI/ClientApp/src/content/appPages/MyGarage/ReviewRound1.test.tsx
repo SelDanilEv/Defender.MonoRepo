@@ -6,7 +6,8 @@ import { beforeEach, describe, expect, test, vi } from "vitest";
 
 import ThemeProvider from "src/theme/ThemeProvider";
 import { Currency, HistoryType, InsuranceStatus, MaintenanceStatus } from "src/models/myGarage/CarModels";
-import "src/localization/i18n";
+import i18n from "src/localization/i18n";
+import LoadingStoreProvider from "./testing/LoadingStoreProvider";
 
 import MaintenancePage from "./Maintenance";
 import VehicleOverviewPage from "./VehicleOverview";
@@ -38,6 +39,7 @@ const api = vi.hoisted(() => ({
 vi.mock("src/api/myGarage", () => api);
 vi.mock("src/appUtils", () => ({
   default: () => ({
+    t: (key: string) => i18n.t(key),
     isMobile: true,
     isLargeScreen: false,
     searchParams: new URLSearchParams(),
@@ -118,11 +120,11 @@ const loadingReducer = (state = { loading: false }) => state;
 
 const renderRoute = (path: string, element: React.ReactNode) => render(
   <Provider store={configureStore({ reducer: { loading: loadingReducer } })}>
-    <ThemeProvider>
+    <LoadingStoreProvider><ThemeProvider>
       <MemoryRouter initialEntries={[path.replace(":vehicleId", "vehicle-1")]}>
         <Routes><Route path={path} element={element} /></Routes>
       </MemoryRouter>
-    </ThemeProvider>
+    </ThemeProvider></LoadingStoreProvider>
   </Provider>,
 );
 

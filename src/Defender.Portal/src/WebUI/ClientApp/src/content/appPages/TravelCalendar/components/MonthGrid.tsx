@@ -18,7 +18,7 @@ export const MonthGrid = ({ year, month, events, holidays, onDate, onEvent }: { 
     DayTrip: theme.colors.warning.main,
     Event: theme.colors.primary.main,
     Rest: theme.colors.info.main,
-    Family: "#ef719c",
+    Family: theme.colors.category.family,
   };
 
   return (

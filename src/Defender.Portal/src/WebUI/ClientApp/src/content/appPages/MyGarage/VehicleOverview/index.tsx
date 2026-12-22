@@ -1,19 +1,15 @@
-import { useCallback, useEffect, useState } from "react";
+import { type ComponentProps, type ReactNode, useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useNavigate, useParams } from "react-router";
 import {
-  Alert,
   Box,
   Button,
   Card,
   CardContent,
   Chip,
   Grid,
-  LinearProgress,
-  Stack,
   Typography,
 } from "@mui/material";
-import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import BuildOutlinedIcon from "@mui/icons-material/BuildOutlined";
 import HistoryOutlinedIcon from "@mui/icons-material/HistoryOutlined";
 import ShieldOutlinedIcon from "@mui/icons-material/ShieldOutlined";
@@ -22,11 +18,55 @@ import { getVehicle, getHistory } from "src/api/myGarage";
 import type { APICallFailure } from "src/api/APIWrapper/interfaces/APICallProps";
 import { InsuranceStatus, MaintenanceStatus, type ServiceHistoryPage, type VehicleDetail } from "src/models/myGarage/CarModels";
 
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import PageHeader from "src/components/PageHeader";
+import PageState from "src/components/PageState";
+import { pagePaddingLayout } from "src/components/layouts/pageLayouts";
+import { formatDate } from "../helpers/date";
+import { recordNameLayout } from "../components/garageStyles";
 import StatusBadge from "../components/StatusBadge";
 import { getGarageFailureMessage } from "../helpers/status";
-import { formatMinorCost } from "../helpers/money";
+import { formatMinorCost } from "../helpers/cost";
 
-const formatDate = (value: string, locale: string) => new Intl.DateTimeFormat(locale).format(new Date(`${value}T00:00:00`));
+const sectionActionKeys = {
+  maintenance: "actions.addMaintenance",
+  history: "actions.recordService",
+  insurance: "actions.addInsurance",
+} as const;
+
+interface OverviewCardProps {
+  title: string;
+  actionLabel: string;
+  actionIcon: ReactNode;
+  onAction: () => void;
+  emptyMessage: string;
+  rows: ReactNode[];
+}
+
+const OverviewCard = ({ title, actionLabel, actionIcon, onAction, emptyMessage, rows }: OverviewCardProps) => (
+  <Grid size={{ xs: 12, lg: 4 }}>
+    <Card sx={{ height: "100%" }}>
+      <CardContent>
+        <Grid container wrap="nowrap" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}>
+          <Grid sx={{ minWidth: 0 }}><Typography variant="h6">{title}</Typography></Grid>
+          <Grid sx={{ minWidth: 0 }}>
+            <Button size="small" startIcon={actionIcon} onClick={onAction} sx={{ ...actionButtonLayout, maxWidth: "100%", whiteSpace: "normal" }}>{actionLabel}</Button>
+          </Grid>
+        </Grid>
+        {rows.length === 0 ? <Typography color="text.secondary">{emptyMessage}</Typography> : <Grid container spacing={1}>{rows}</Grid>}
+      </CardContent>
+    </Card>
+  </Grid>
+);
+
+const StatusRow = ({ name, status }: { name: string; status: ComponentProps<typeof StatusBadge>["status"] }) => (
+  <Grid size={12}>
+    <Grid container spacing={1} wrap="nowrap" sx={{ justifyContent: "space-between" }}>
+      <Grid sx={{ minWidth: 0 }}><Typography sx={{ overflowWrap: "anywhere" }}>{name}</Typography></Grid>
+      <Grid size="auto"><StatusBadge status={status} /></Grid>
+    </Grid>
+  </Grid>
+);
 
 export default function VehicleOverviewPage() {
   const { vehicleId } = useParams();
@@ -62,9 +102,15 @@ export default function VehicleOverviewPage() {
     return () => controller.abort();
   }, [load]);
 
-  if (loading) return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><LinearProgress /></Box>;
-  if (error || !detail) {
-    return <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}><Alert severity="error" action={<Button color="inherit" onClick={() => void load()}>{t("retry")}</Button>}>{error || t("errors.CAR_VEHICLE_NOT_FOUND")}</Alert></Box>;
+  if (loading || error || !detail) {
+    return (
+      <PageState
+        loading={loading}
+        errorMessage={error || t("errors.CAR_VEHICLE_NOT_FOUND")}
+        retryLabel={t("retry")}
+        onRetry={() => void load()}
+      />
+    );
   }
 
   const { vehicle, maintenanceItems, insurancePolicies } = detail;
@@ -80,12 +126,13 @@ export default function VehicleOverviewPage() {
     ?? insurancePolicies[0]?.status;
 
   return (
-    <Box sx={{ p: { xs: 2, sm: 3, lg: 4 } }}>
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={2} sx={{ alignItems: { sm: "center" }, mb: 3 }}>
-        <Button startIcon={<ArrowBackIcon />} onClick={() => navigate("/my-garage/vehicles")} sx={{ minHeight: 44 }}>{t("actions.close")}</Button>
-        <Box sx={{ flex: 1 }}><Typography component="h1" variant="h4" sx={{ overflowWrap: "anywhere" }}>{vehicle.displayName}</Typography><Typography color="text.secondary">{vehicle.make} {vehicle.model} · {vehicle.year} · {vehicle.plate}</Typography></Box>
-        {vehicle.archived ? <Chip label={t("actions.includeArchived")} /> : null}
-      </Stack>
+    <Box sx={pagePaddingLayout}>
+      <PageHeader
+        title={vehicle.displayName}
+        subtitle={`${vehicle.make} ${vehicle.model} · ${vehicle.year} · ${vehicle.plate}`}
+        back={{ label: t("actions.close"), onClick: () => navigate("/my-garage/vehicles") }}
+        actions={vehicle.archived ? <Chip label={t("actions.includeArchived")} /> : undefined}
+      />
 
       <Grid container spacing={2} sx={{ mb: 2 }}>
         <Grid size={{ xs: 12, sm: 6, lg: 2 }}><Card sx={{ height: "100%" }}><CardContent><Typography color="text.secondary">{t("fields.currentOdometerKm")}</Typography><Typography variant="h5">{vehicle.currentOdometerKm == null ? "-" : `${vehicle.currentOdometerKm.toLocaleString(locale)} ${t("units.km")}`}</Typography></CardContent></Card></Grid>
@@ -97,22 +144,44 @@ export default function VehicleOverviewPage() {
       </Grid>
 
       <Grid container spacing={2}>
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <Card sx={{ height: "100%" }}><CardContent><Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}><Typography variant="h6">{t("fields.name")}</Typography><Button size="small" startIcon={<BuildOutlinedIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/maintenance`)} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal" }}>{t("actions.addMaintenance")}</Button></Stack>{maintenanceItems.length === 0 ? <Typography color="text.secondary">{t("empty.maintenance")}</Typography> : <Stack spacing={1}>{maintenanceItems.slice(0, 5).map((item) => <Stack key={item.id} direction="row" sx={{ justifyContent: "space-between", gap: 1 }}><Typography sx={{ overflowWrap: "anywhere" }}>{item.name}</Typography><StatusBadge status={item.status} /></Stack>)}</Stack>}</CardContent></Card>
-        </Grid>
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <Card sx={{ height: "100%" }}><CardContent><Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}><Typography variant="h6">{t("fields.vehicleHistory")}</Typography><Button size="small" startIcon={<HistoryOutlinedIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/history`)} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal" }}>{t("actions.recordService")}</Button></Stack>{historyItems.length === 0 ? <Typography color="text.secondary">{t("empty.overviewHistory")}</Typography> : <Stack spacing={1}>{historyItems.slice(0, 5).map((record) => <Box key={record.id}><Typography sx={{ fontWeight: 700, overflowWrap: "anywhere" }}>{record.title}</Typography><Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>{formatDate(record.date, locale)} · {record.odometerKm.toLocaleString(locale)} {t("units.km")}{record.costAmountMinor != null && record.costCurrency != null ? ` · ${formatMinorCost(record.costAmountMinor, record.costCurrency)}` : ""}</Typography></Box>)}</Stack>}</CardContent></Card>
-        </Grid>
-        <Grid size={{ xs: 12, lg: 4 }}>
-          <Card sx={{ height: "100%" }}><CardContent><Stack direction="row" sx={{ justifyContent: "space-between", alignItems: "center", mb: 1 }}><Typography variant="h6">{t("fields.provider")}</Typography><Button size="small" startIcon={<ShieldOutlinedIcon />} onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/insurance`)} sx={{ minHeight: 44, maxWidth: "100%", whiteSpace: "normal" }}>{t("actions.addInsurance")}</Button></Stack>{insurancePolicies.length === 0 ? <Typography color="text.secondary">{t("empty.insurance")}</Typography> : <Stack spacing={1}>{insurancePolicies.slice(0, 5).map((policy) => <Stack key={policy.id} direction="row" sx={{ justifyContent: "space-between", gap: 1 }}><Typography sx={{ overflowWrap: "anywhere" }}>{policy.provider}</Typography><StatusBadge status={policy.status} /></Stack>)}</Stack>}</CardContent></Card>
-        </Grid>
+        <OverviewCard
+          title={t("fields.name")}
+          actionLabel={t("actions.addMaintenance")}
+          actionIcon={<BuildOutlinedIcon />}
+          onAction={() => navigate(`/my-garage/vehicles/${vehicle.id}/maintenance`)}
+          emptyMessage={t("empty.maintenance")}
+          rows={maintenanceItems.slice(0, 5).map((item) => <StatusRow key={item.id} name={item.name} status={item.status} />)}
+        />
+        <OverviewCard
+          title={t("fields.vehicleHistory")}
+          actionLabel={t("actions.recordService")}
+          actionIcon={<HistoryOutlinedIcon />}
+          onAction={() => navigate(`/my-garage/vehicles/${vehicle.id}/history`)}
+          emptyMessage={t("empty.overviewHistory")}
+          rows={historyItems.slice(0, 5).map((record) => (
+            <Grid key={record.id} size={12}>
+              <Typography sx={recordNameLayout}>{record.title}</Typography>
+              <Typography variant="body2" color="text.secondary" sx={{ overflowWrap: "anywhere" }}>{formatDate(record.date, locale)} · {record.odometerKm.toLocaleString(locale)} {t("units.km")}{record.costAmountMinor != null && record.costCurrency != null ? ` · ${formatMinorCost(record.costAmountMinor, record.costCurrency)}` : ""}</Typography>
+            </Grid>
+          ))}
+        />
+        <OverviewCard
+          title={t("fields.provider")}
+          actionLabel={t("actions.addInsurance")}
+          actionIcon={<ShieldOutlinedIcon />}
+          onAction={() => navigate(`/my-garage/vehicles/${vehicle.id}/insurance`)}
+          emptyMessage={t("empty.insurance")}
+          rows={insurancePolicies.slice(0, 5).map((policy) => <StatusRow key={policy.id} name={policy.provider} status={policy.status} />)}
+        />
       </Grid>
 
-      <Stack direction={{ xs: "column", sm: "row" }} spacing={1} sx={{ mt: 3 }}>
-        <Button variant="outlined" onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/maintenance`)} sx={{ minHeight: 44 }}>{t("actions.addMaintenance")}</Button>
-        <Button variant="outlined" onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/history`)} sx={{ minHeight: 44 }}>{t("actions.recordService")}</Button>
-        <Button variant="outlined" onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/insurance`)} sx={{ minHeight: 44 }}>{t("actions.addInsurance")}</Button>
-      </Stack>
+      <Grid container spacing={1} sx={{ mt: 3 }}>
+        {(["maintenance", "history", "insurance"] as const).map((section) => (
+          <Grid key={section} size={{ xs: 12, sm: "auto" }}>
+            <Button fullWidth variant="outlined" onClick={() => navigate(`/my-garage/vehicles/${vehicle.id}/${section}`)} sx={actionButtonLayout}>{t(sectionActionKeys[section])}</Button>
+          </Grid>
+        ))}
+      </Grid>
     </Box>
   );
 }

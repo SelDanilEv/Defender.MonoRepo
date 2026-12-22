@@ -1,33 +1,31 @@
 import { ChangeEvent, useEffect, useRef, useState } from "react";
 import {
   Divider,
-  Box,
   Card,
   Table,
   TableBody,
   TableCell,
   TableHead,
-  TablePagination,
   TableRow,
   TableContainer,
   Typography,
-  useTheme,
-  CardHeader,
 } from "@mui/material";
 import AddIcon from "@mui/icons-material/Add";
-import CachedIcon from "@mui/icons-material/Cached";
 import DeleteIcon from "@mui/icons-material/Delete";
 import EditNoteIcon from "@mui/icons-material/EditNote";
 import { connect } from "react-redux";
 
 import { CurrentPagination } from "src/models/base/CurrentPagination";
 import useUtils from "src/appUtils";
+import TableCardHeader from "src/components/TableCardHeader";
+import TablePaginationFooter from "src/components/TablePaginationFooter";
+import RefreshButton from "src/components/Buttons/RefreshButton";
+import RowActionButton from "src/components/RowActionButton";
 import LockedButton from "src/components/LockedComponents/LockedButton/LockedButton";
 import CustomDialog from "src/components/Dialog";
 import { PaginationRequest } from "src/models/base/PaginationRequest";
 import { BudgetPosition } from "src/models/budgetTracker/BudgetPositions";
 import { DialogMode, OpenDialog } from "src/models/shared/DialogMode";
-import LockedIconButton from "src/components/LockedComponents/LockedIconButtons/LockedIconButton";
 import { compactIconButtonLayout } from "src/components/Buttons/buttonLayouts";
 import { BudgetTrackerAvailableCurrencies } from "src/models/shared/Currency";
 import DefaultTableConsts from "src/consts/DefaultTableConsts";
@@ -54,7 +52,6 @@ const DefaultPosition: BudgetPosition = {
 
 const PositionsTable = (props: PositionsTableProps) => {
   const u = useUtils();
-  const theme = useTheme();
 
   const {
     positions: positions,
@@ -137,36 +134,24 @@ const PositionsTable = (props: PositionsTableProps) => {
             </Typography>
           </TableCell>
           <TableCell align="center">
-            <LockedIconButton
-              sx={{
-                "&:hover": { background: theme.colors.warning.lighter },
-                color: theme.palette.warning.dark,
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
+            <RowActionButton
+              tone="warning"
+              icon={<EditNoteIcon fontSize="small" />}
+              aria-label={`${u.t("Update")} ${model.name}`}
+              onClick={() => {
                 setModelToUpdate(model);
                 setDialogMode(DialogMode.Update);
               }}
-              color="inherit"
-              size="small"
-            >
-              <EditNoteIcon fontSize="small" />
-            </LockedIconButton>
-            <LockedIconButton
-              sx={{
-                "&:hover": { background: theme.colors.error.lighter },
-                color: theme.palette.error.dark,
-              }}
-              onClick={(event) => {
-                event.stopPropagation();
+            />
+            <RowActionButton
+              tone="error"
+              icon={<DeleteIcon fontSize="small" />}
+              aria-label={`${u.t("Delete")} ${model.name}`}
+              onClick={() => {
                 setModelToUpdate(model);
                 setDialogMode(DialogMode.Delete);
               }}
-              color="inherit"
-              size="small"
-            >
-              <DeleteIcon fontSize="small" />
-            </LockedIconButton>
+            />
           </TableCell>
         </TableRow>
       );
@@ -175,8 +160,9 @@ const PositionsTable = (props: PositionsTableProps) => {
 
   return (
     <Card>
-      <CardHeader
-        action={
+      <TableCardHeader
+        title={u.t("budgetTracker:positions_table_title")}
+        actions={
           <>
             <LockedButton
               aria-label={u.t("budgetTracker:positions_dialog_title")}
@@ -190,30 +176,9 @@ const PositionsTable = (props: PositionsTableProps) => {
             >
               <AddIcon />
             </LockedButton>
-            <LockedButton
-              aria-label="Refresh positions"
-              sx={{ ...compactIconButtonLayout, mr: 1 }}
-              variant="outlined"
-              onClick={refresh}
-            >
-              <CachedIcon />
-            </LockedButton>
+            <RefreshButton aria-label={"Refresh positions"} onClick={refresh} />
           </>
         }
-        title={
-          <Typography
-            sx={{
-              fontSize: "1.7em",
-              fontWeight: "bold"
-            }}>
-            {u.t("budgetTracker:positions_table_title")}
-          </Typography>
-        }
-        slotProps={{
-          title: {
-            style: { fontSize: u.isMobile ? "1.5em" : "2em" },
-          }
-        }}
       />
       <Divider />
       <TableContainer>
@@ -239,41 +204,14 @@ const PositionsTable = (props: PositionsTableProps) => {
           <TableBody>{positions.map(renderRowInfo)}</TableBody>
         </Table>
       </TableContainer>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "flex-end",
-          flexWrap: "wrap",
-          gap: 0.5,
-          px: 1.5,
-          pt: 0.5,
-          pb: 0.75,
-        }}
-      >
-        <Typography
-          variant="body2"
-          sx={{
-            textAlign: "center",
-            fontSize: u.isMobile ? "0.68rem" : "0.8rem",
-            lineHeight: 1.2,
-          }}
-        >
-          {u.t("table_rows_per_page_label")}
-        </Typography>
-        <TablePagination
-          component="div"
-          count={pagination.totalItemsCount}
-          onPageChange={handlePageChange}
-          onRowsPerPageChange={handleLimitChange}
-          page={tablePagination.page}
-          rowsPerPage={tablePagination.pageSize}
-          rowsPerPageOptions={[10, 25, 50, 100]}
-          labelRowsPerPage=""
-          slotProps={{ select: { inputProps: { "aria-label": u.t("table_rows_per_page_label") } } }}
-          getItemAriaLabel={(type) => `${type} page`}
-        />
-      </Box>
+      <TablePaginationFooter
+        count={pagination.totalItemsCount}
+        page={tablePagination.page}
+        rowsPerPage={tablePagination.pageSize}
+        rowsPerPageOptions={[10, 25, 50, 100]}
+        onPageChange={handlePageChange}
+        onRowsPerPageChange={handleLimitChange}
+      />
       <CustomDialog
         title={u.t("budgetTracker:positions_dialog_title")}
         fullScreen

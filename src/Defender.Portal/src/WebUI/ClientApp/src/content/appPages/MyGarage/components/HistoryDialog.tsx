@@ -1,11 +1,6 @@
 import { useEffect, useState } from "react";
 import {
-  Button,
   Checkbox,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   FormControl,
   FormControlLabel,
   FormGroup,
@@ -19,12 +14,14 @@ import {
 } from "@mui/material";
 import { useTranslation } from "react-i18next";
 
+import { actionButtonLayout } from "src/components/Buttons/buttonLayouts";
+import FormDialog from "src/components/FormDialog";
 import { Currency, HistoryType } from "src/models/myGarage/CarModels";
 import { AllAvailableCurrencies } from "src/models/shared/Currency";
 import type { CreateServiceHistoryRequest } from "src/models/myGarage/CarRequests";
 import type { MaintenanceItem, ServiceHistoryRecord } from "src/models/myGarage/CarModels";
 
-import { majorToMinor } from "../helpers/money";
+import { majorToMinor } from "src/helpers/money";
 import { normalizeMaintenanceSelection, toggleMaintenanceSelection } from "../helpers/historySelection";
 
 interface HistoryDialogProps {
@@ -84,8 +81,7 @@ export default function HistoryDialog({
     setError(null);
   };
 
-  const submit = async (event: React.FormEvent) => {
-    event.preventDefault();
+  const submit = async () => {
     const odometerKm = Number(form.odometerKm);
     if (!form.date) {
       setError(t("validation.historyDate"));
@@ -121,60 +117,60 @@ export default function HistoryDialog({
   const editing = Boolean(record);
 
   return (
-    <Dialog open={open} onClose={busy ? undefined : onClose} fullWidth maxWidth="sm">
-      <form onSubmit={submit} noValidate>
-        <DialogTitle>{t(editing ? "actions.editHistory" : "actions.recordService")}</DialogTitle>
-        <DialogContent>
-          <Grid container spacing={2} sx={{ pt: 1 }}>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth required type="date" label={t("fields.date")} value={form.date} onChange={(event) => update("date", event.target.value)} slotProps={{ inputLabel: { shrink: true } }} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth required type="number" label={t("fields.odometerKm")} value={form.odometerKm} onChange={(event) => update("odometerKm", event.target.value)} slotProps={{ htmlInput: { min: 0, step: 1 } }} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <FormControl fullWidth disabled={busy}>
-                <InputLabel id="history-type-label">{t("fields.type")}</InputLabel>
-                <Select id="history-type" labelId="history-type-label" label={t("fields.type")} value={form.type} onChange={(event) => update("type", event.target.value as HistoryType)}>
-                  {Object.values(HistoryType).map((type) => <MenuItem key={type} value={type}>{t(`types.${type}`)}</MenuItem>)}
-                </Select>
-              </FormControl>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth required multiline minRows={2} maxRows={4} label={t("fields.title")} value={form.title} onChange={(event) => update("title", event.target.value)} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <TextField fullWidth multiline minRows={2} label={t("fields.notes")} value={form.notes} onChange={(event) => update("notes", event.target.value)} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12 }}>
-              <FormControl component="fieldset" fullWidth disabled={busy} aria-describedby="linked-maintenance-help">
-                <FormLabel component="legend">{t("fields.linkedMaintenance")}</FormLabel>
-                <FormGroup>
-                  {maintenanceItems.map((item) => <FormControlLabel key={item.id} control={<Checkbox checked={form.linkedMaintenanceItemIds.includes(item.id)} onChange={() => update("linkedMaintenanceItemIds", toggleMaintenanceSelection(form.linkedMaintenanceItemIds, item.id))} />} label={item.name} />)}
-                </FormGroup>
-                <FormHelperText id="linked-maintenance-help">{t("fields.linkedMaintenanceHelp")}</FormHelperText>
-              </FormControl>
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <TextField fullWidth type="number" label={t("fields.costAmount")} value={form.costAmount} onChange={(event) => update("costAmount", event.target.value)} slotProps={{ htmlInput: { min: 0, step: "0.01" } }} disabled={busy} />
-            </Grid>
-            <Grid size={{ xs: 12, sm: 6 }}>
-              <FormControl fullWidth disabled={busy}>
-                <InputLabel id="history-currency-label">{t("fields.costCurrency")}</InputLabel>
-                <Select id="history-currency" labelId="history-currency-label" label={t("fields.costCurrency")} value={form.costCurrency} onChange={(event) => update("costCurrency", event.target.value as Currency | "")}>
-                  <MenuItem value="">-</MenuItem>
-                  {AllAvailableCurrencies.map((currency) => <MenuItem key={currency} value={currency}>{currency}</MenuItem>)}
-                </Select>
-              </FormControl>
-            </Grid>
-            {error || submitError ? <Grid size={{ xs: 12 }}><div role="alert">{submitError || error}</div></Grid> : null}
-          </Grid>
-        </DialogContent>
-        <DialogActions>
-          <Button onClick={onClose} disabled={busy} sx={{ minHeight: 44 }}>{t("actions.cancel")}</Button>
-          <Button type="submit" variant="contained" disabled={busy} sx={{ minHeight: 44 }}>{t("actions.save")}</Button>
-        </DialogActions>
-      </form>
-    </Dialog>
+    <FormDialog
+      open={open}
+      title={t(editing ? "actions.editHistory" : "actions.recordService")}
+      submitLabel={t("actions.save")}
+      cancelLabel={t("actions.cancel")}
+      busy={busy}
+      actionSx={actionButtonLayout}
+      onSubmit={submit}
+      onClose={onClose}
+    >
+    <Grid container spacing={2} sx={{ pt: 1 }}>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth required type="date" label={t("fields.date")} value={form.date} onChange={(event) => update("date", event.target.value)} slotProps={{ inputLabel: { shrink: true } }} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth required type="number" label={t("fields.odometerKm")} value={form.odometerKm} onChange={(event) => update("odometerKm", event.target.value)} slotProps={{ htmlInput: { min: 0, step: 1 } }} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControl fullWidth disabled={busy}>
+          <InputLabel id="history-type-label">{t("fields.type")}</InputLabel>
+          <Select id="history-type" labelId="history-type-label" label={t("fields.type")} value={form.type} onChange={(event) => update("type", event.target.value as HistoryType)}>
+            {Object.values(HistoryType).map((type) => <MenuItem key={type} value={type}>{t(`types.${type}`)}</MenuItem>)}
+          </Select>
+        </FormControl>
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth required multiline minRows={2} maxRows={4} label={t("fields.title")} value={form.title} onChange={(event) => update("title", event.target.value)} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12 }}>
+        <TextField fullWidth multiline minRows={2} label={t("fields.notes")} value={form.notes} onChange={(event) => update("notes", event.target.value)} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12 }}>
+        <FormControl component="fieldset" fullWidth disabled={busy} aria-describedby="linked-maintenance-help">
+          <FormLabel component="legend">{t("fields.linkedMaintenance")}</FormLabel>
+          <FormGroup>
+            {maintenanceItems.map((item) => <FormControlLabel key={item.id} control={<Checkbox checked={form.linkedMaintenanceItemIds.includes(item.id)} onChange={() => update("linkedMaintenanceItemIds", toggleMaintenanceSelection(form.linkedMaintenanceItemIds, item.id))} />} label={item.name} />)}
+          </FormGroup>
+          <FormHelperText id="linked-maintenance-help">{t("fields.linkedMaintenanceHelp")}</FormHelperText>
+        </FormControl>
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <TextField fullWidth type="number" label={t("fields.costAmount")} value={form.costAmount} onChange={(event) => update("costAmount", event.target.value)} slotProps={{ htmlInput: { min: 0, step: "0.01" } }} disabled={busy} />
+      </Grid>
+      <Grid size={{ xs: 12, sm: 6 }}>
+        <FormControl fullWidth disabled={busy}>
+          <InputLabel id="history-currency-label">{t("fields.costCurrency")}</InputLabel>
+          <Select id="history-currency" labelId="history-currency-label" label={t("fields.costCurrency")} value={form.costCurrency} onChange={(event) => update("costCurrency", event.target.value as Currency | "")}>
+            <MenuItem value="">-</MenuItem>
+            {AllAvailableCurrencies.map((currency) => <MenuItem key={currency} value={currency}>{currency}</MenuItem>)}
+          </Select>
+        </FormControl>
+      </Grid>
+      {error || submitError ? <Grid size={{ xs: 12 }}><div role="alert">{submitError || error}</div></Grid> : null}
+    </Grid>
+    </FormDialog>
   );
 }
