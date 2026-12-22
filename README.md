@@ -71,15 +71,15 @@ Infrastructure   -> Repositories, clients, external adapters
 
 - .NET 10.0 (`TargetFramework` is centralized in `src/Directory.Build.props`)
 - ASP.NET Core
-- MediatR 14.2.0
-- AutoMapper 16.2.0
-- FluentValidation 12.1.1
-- MongoDB.Driver 3.10.0
-- Npgsql 10.0.3 (PostgreSQL access)
-- Confluent.Kafka 2.15.0
+- MediatR 14.3.0
+- AutoMapper 16.3.0
+- FluentValidation 12.2.0
+- MongoDB.Driver 3.14.2
+- Npgsql 10.0.4 (PostgreSQL access)
+- Confluent.Kafka 2.16.0
 - JWT Bearer Authentication
-- Serilog 4.4.0
-- Swashbuckle.AspNetCore 10.2.3
+- Serilog 4.4.2
+- Swashbuckle.AspNetCore 10.3.1
 
 #### Frontend Technologies
 

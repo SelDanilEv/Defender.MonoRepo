@@ -94,7 +94,7 @@ public class PostgresDistributedCacheUnitTests
         logger.Verify(x => x.Log(
             LogLevel.Warning,
             It.IsAny<EventId>(),
-            It.Is<It.IsAnyType>((state, _) => state.ToString()!.Contains("cache maintenance", StringComparison.OrdinalIgnoreCase)),
+            It.Is<It.IsAnyType>((state, _) => $"{state}".Contains("cache maintenance", StringComparison.OrdinalIgnoreCase)),
             It.IsAny<Exception>(),
             It.IsAny<Func<It.IsAnyType, Exception?, string>>()), Times.Once);
     }
