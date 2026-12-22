@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.budget-tracker
-  tag: sha-8a22119
+  tag: sha-ddc6982
   pullPolicy: Always
 ingress:
   enabled: true

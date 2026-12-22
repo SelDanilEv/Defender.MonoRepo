@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.portal
-  tag: 20261222-82_1.4.0
+  tag: sha-ddc6982
   pullPolicy: Always
 deploymentStrategy:
   type: RollingUpdate

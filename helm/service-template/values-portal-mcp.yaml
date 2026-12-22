@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.portal-mcp
-  tag: "20261222-80"
+  tag: "sha-ddc6982"
   pullPolicy: Always
 replicaCount: 1
 service:

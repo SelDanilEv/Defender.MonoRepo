@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.health-care
-  tag: sha-1d37718
+  tag: sha-ddc6982
   pullPolicy: Always
 deploymentStrategy:
   rollingUpdate:

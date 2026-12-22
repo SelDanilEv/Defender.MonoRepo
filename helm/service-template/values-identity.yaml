@@ -1,6 +1,6 @@
 image:
   repository: defendersd/defender.identity
-  tag: sha-1d37718
+  tag: sha-ddc6982
   pullPolicy: Always
 ingress:
   enabled: true
